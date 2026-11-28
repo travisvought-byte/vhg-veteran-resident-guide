@@ -17,6 +17,7 @@ import re
 from urllib.parse import quote
 
 import related_guides
+import summit_promo
 
 # Lucide icon drawings (24x24, 2px round strokes), ISC license.
 ICONS = {
@@ -106,9 +107,10 @@ def finish_named(name, text):
     and the printable flyer and packet views stay as they are, so their PDFs are not all rebuilt for no
     visible change. Scripts that also write pages on their own (build_flyers_page.py, build_packets.py)
     call this too, so their --check agrees with build_public.py. Every finished page also gets the
-    "More free guides" line in its footer (scripts/related_guides.py; November 28, 2026)."""
+    "More free guides" line in its footer (scripts/related_guides.py; November 28, 2026), and the home pages
+    get the High Ground summit card until the event ends (scripts/summit_promo.py)."""
     if name.endswith('.html') and isinstance(text, str) and not name.startswith(('tests/', 'flyers/')):
-        return finish(related_guides.add(name, text))
+        return finish(related_guides.add(name, summit_promo.add(name, text)))
     return text
 
 
