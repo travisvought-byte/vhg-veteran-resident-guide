@@ -58,7 +58,7 @@ def place(html, snippet, after=None, before=None):
 VETERANS = card('Free event for veterans · Columbus, Ohio',
                 'Two days of cannabis education built with veterans and their families in mind, along with people with '
                 'disabilities, moms and patients: learning, community education, clearing a record (expungement) and healing.',
-                track='guide:summit')
+                track='guide:summit', style='width:calc(100% - 32px)')  # the guide's <main> has no side padding
 BINGO = card('Free community event · Columbus, Ohio',
              'Two days of cannabis education for veterans, people with disabilities, moms and families, patients and the '
              'cannabis community: learning, community education, clearing a record (expungement) and healing.',
