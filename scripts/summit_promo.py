@@ -55,7 +55,7 @@ def place(html, snippet, after=None, before=None):
 
 # Where this repository shows the card: the Veteran Resource Guide's home page (for veterans) and Find Bingo's
 # home page and Ohio finder (findbingo.org, built here). Each goes at the top of <main>.
-VETERANS = card('Free event for veterans · Columbus, Ohio',
+VETERANS = card('Event for veterans · Columbus, Ohio',
                 'Two days of cannabis education built with veterans and their families in mind, along with people with '
                 'disabilities, moms and patients: learning, community education, clearing a record (expungement) and healing.',
                 track='guide:summit', style='width:calc(100% - 32px)')  # the guide's <main> has no side padding
