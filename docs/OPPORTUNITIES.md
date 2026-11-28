@@ -2,8 +2,8 @@
 
 https://guide.vethomeguard.org/opportunities/ puts in one place the programs, grants, scholarships, events, discounts,
 retreats and state benefits open to veterans and their families, one page per state, local ones first. Started
-November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely
-(see "Next states" below).
+November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely,
+then New Jersey, Georgia and Florida on November 28, 2026 (see "Next states" below).
 
 ## What a reader sees
 
@@ -93,9 +93,9 @@ programs, rebuild. Its guide page then links to its own page instead of the nati
 ## Next states
 
 Ranked November 27, 2026 by how completely each state publishes its own programs on one official page or guide:
-Pennsylvania and Michigan (done), then New Jersey (2026 benefits guide), Georgia (2026 resource guide), Florida (2026
-benefits guide), West Virginia and Kentucky (Ohio neighbors; Kentucky's summary is undated and needs each item
-rechecked), Tennessee, Illinois and Indiana.
+Pennsylvania and Michigan (done), New Jersey, Georgia and Florida (done November 28, 2026: 45, 40 and 45 listings, each
+read on the program's own official page), then West Virginia and Kentucky (Ohio neighbors; Kentucky's summary is
+undated and needs each item rechecked), Tennessee, Illinois and Indiana.
 
 ## Still to check
 
@@ -105,9 +105,21 @@ rechecked), Tennessee, Illinois and Indiana.
 - Ad leads not yet read on their own sites: Warrior Bonfire Program, America's Warrior Partnership, the USAA and Alamo
   Bowl spouse scholarship, and 75th Ranger Adaptive Sports. The Semper Fi Buckeye Foundation is held until it runs its
   first experience (planned for 2027).
-- Ohio programs rarely publish how many they serve; only 3 of 73 Ohio listings carry a figure.
+- Ohio programs rarely publish how many they serve; only 3 of 77 Ohio listings carry a figure.
 - Texas has a page only for the TWU Veteran Entrepreneur Grant so far; its own programs are not gathered yet. Whether
   that grant is open to men needs TWU's answer (its FAQ and guidelines disagree).
+- New Jersey, Georgia and Florida sources that disagree are noted on each listing. The main ones: New Jersey's $250
+  property tax deduction (Division of Taxation needs only honorable active service; NJ DVA's Gold Star page still says
+  wartime service) and the Veterans Tuition Credit residency rule (two years on the benefits page, one on the form);
+  Georgia's disabled veteran homestead amount (Revenue $126,526, GDVS $121,812 for 2025) and the veterans lifetime
+  license age (DNR 18 to 49, GDVS 16 to 49); Florida's free disabled veteran hunting and fishing license (FWC says a
+  50% rating, the 2025 guide says 100%) and whether the Florida Veterans Foundation dental program is taking
+  applications. Florida's 2026 benefits guide PDF would not load, so Florida listings rely on each agency's page plus
+  the 2025 guide.
+- Held for a readable official page: New Jersey's free state park entry for veterans (only bills found), Bringing
+  Veterans Home and the NJ Military Veterans Families Resource Guide (would not load); Georgia's veteran emergency
+  financial assistance (aggregator sites only) and any dated 2027 Georgia stand down; Florida's Governor's Challenge
+  and the Tallahassee and Jacksonville stand downs (no current dates).
 - Business funding between rounds (Veteran Shark Tank, Founders First, VetsinTech, Clemson, Women Veterans Giving,
   Farmer Veteran Coalition, TWU, Warrior Rising): recheck for next-round dates; Rice's 2027 application deadline is
   not published yet.
