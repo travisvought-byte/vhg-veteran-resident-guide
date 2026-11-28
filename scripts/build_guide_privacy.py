@@ -2,13 +2,13 @@
 
 Run by scripts/build_public.py. Keep it in plain words and true to what the pages do: page views are
 counted by GoatCounter without cookies (assets/analytics.js drops everything after the "?"), choices stay
-in the page address, drafts and checklists stay in the browser, and corrections go by email. Visitors who come
-from one of VHG's Google ads also load Google's ad measurement (assets/ads-measure.js); every guide page loads Google Tag Manager.
+in the page address, drafts and checklists stay in the browser, and corrections go by email. Every guide page loads Google's ad tag
+(assets/ads-measure.js), which pings Google when a local office phone link is tapped, and Google Tag Manager.
 """
 from html import escape
 import place_map
 
-UPDATED = 'November 24, 2026'
+UPDATED = 'November 28, 2026'
 EMAIL = 'travis@vethomeguard.org'
 
 
@@ -40,7 +40,7 @@ def page():
 <li>We do not sell personal information.</li></ul>
 <h2>Counting visits</h2>
 <p>We use {_a('https://www.goatcounter.com/help/privacy', 'GoatCounter')} to count page views, so we know which pages people use. GoatCounter does not use cookies and does not store personal information. For each page view it records things like the page visited, the site that sent you here, your browser, your screen size, and an approximate country worked out from your internet (IP) address. It does not store the IP address.</p>
-<p>We leave out everything after the question mark in a page address, so your county and the help you chose are never counted.</p>
+<p>We leave out everything after the question mark in a page address, so your county and the help you chose are never counted. The one exception is the name of an ad or campaign that sent you here (its utm tags). We also count when someone taps a link to a donation page, a link to claim a bingo listing, or a link to email us a correction. Only the kind of tap is counted, never which listing or what you write.</p>
 <h2>What you choose and type</h2>
 <p>The guide works in your browser. When you pick a state, a county or a kind of help, the page shows it from lists that download with the page; nothing is sent to us. Your choices show in the page address so you can bookmark or share them.</p>
 <p>Letters you write on the advocacy pages, checklists you tick and drafts in the guided assistance stay in your browser. We do not store or send them. You copy, print or send them yourself.</p>
@@ -51,7 +51,7 @@ def page():
 <p>The guide is hosted on GitHub Pages. GitHub may keep server logs, including IP addresses, for security. Read {_a('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub’s privacy statement')}. A few pages show a logo from a partner’s website, which receives an ordinary request for that picture.</p>
 <h2>Our Google ads</h2>
 <p>Veteran Home Guardians runs free Google search ads through Google’s nonprofit program, so more veterans find the guide. To measure them, every guide page loads Google Tag Manager, a Google script, and Google may set cookies and see your internet address and the page you are on, like any site that uses it.</p>
-<p>If you arrive by clicking one of our ads, Google adds a code to the page address and the guide also loads Google’s ad measurement for the rest of that visit, in that browser tab. If you then tap a local office’s phone number, Google Ads counts that an ad led to a call. It is not told the number, your county or anything you chose or typed, and we ask Google not to use it to personalize ads. Read {_a('https://policies.google.com/technologies/partner-sites', 'how Google uses information from sites that use its services')}.</p>
+<p>Guide pages also load Google’s ad tag, so Google Ads can confirm our measurement is installed. When you tap a local office’s phone number, the page tells Google that a call was started. Google Ads counts it only if you arrived by clicking one of our ads; otherwise Google has no ad click to match it to, and nothing is counted. It is not told the number, your county or anything you chose or typed, and we ask Google not to use it to personalize ads. Read {_a('https://policies.google.com/technologies/partner-sites', 'how Google uses information from sites that use its services')}.</p>
 <h2>Advertising on the guide</h2>
 <p>The guide does not show ads and has no affiliate links. When a business or group sponsors a guide to help keep it free, its spot is labeled “Sponsored”, and sponsorship never changes the free listings or their order.</p>
 <h2>Email and corrections</h2>

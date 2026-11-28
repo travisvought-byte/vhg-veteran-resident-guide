@@ -2,12 +2,22 @@
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const {JSDOM} = require('jsdom');
 const root = path.resolve(__dirname, '..'), site = path.join(root, 'findbingo-site');
+// Google AdSense (owner direction, November 27, 2026) is only in findbingo.org's copy (bingo-site/findbingo/), never in
+// findbingo-site/, which the guide's host serves. Comparing the two copies leaves out that one head snippet.
+const AD_HEAD = '<meta name="google-adsense-account" content="ca-pub-9220804879239310"><script>(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;</script>'
+  + '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9220804879239310" crossorigin="anonymous"></script>';
+function unAd(text, want = true) {
+  assert.equal(text.split(AD_HEAD).length - 1, want ? 1 : 0, want ? 'findbingo.org pages load the AdSense code once' : 'no AdSense code on this page');
+  return text.replace(AD_HEAD, '');
+}
 const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
 const data = JSON.parse(fs.readFileSync(path.join(site, 'data.json'), 'utf8'));
 const zips = JSON.parse(fs.readFileSync(path.join(site, 'zips.json'), 'utf8'));
 const states = JSON.parse(fs.readFileSync(path.join(root, 'data/public/bingo-states.json'), 'utf8'));
 for (const f of ['index.html', 'data.json', 'zips.json'])  // the Ohio-Bingo mirror carries the same files for Cloudflare Pages
-  assert.equal(fs.readFileSync(path.join(root, 'bingo-site/findbingo', f), 'utf8'), fs.readFileSync(path.join(site, f), 'utf8'), 'bingo-site/findbingo/' + f);
+  assert.equal(f.endsWith('.html') ? unAd(fs.readFileSync(path.join(root, 'bingo-site/findbingo', f), 'utf8')) : fs.readFileSync(path.join(root, 'bingo-site/findbingo', f), 'utf8'),
+    fs.readFileSync(path.join(site, f), 'utf8'), 'bingo-site/findbingo/' + f);
+assert(!html.includes('adsbygoogle') && !html.includes('google-adsense-account'), 'findbingo-site/ (served on the guide) never carries AdSense');
 // The Ohio finder is the folder ohio/ on the same site; other spellings forward to it.
 assert(fs.existsSync(path.join(root, 'bingo-site/findbingo/ohio/index.html')), 'Ohio finder is served at findbingo.org/ohio/');
 const redirects = fs.readFileSync(path.join(root, 'bingo-site/findbingo/_redirects'), 'utf8').trim().split('\n').map(l => l.split(' '));
@@ -18,7 +28,10 @@ const SLUGS = Object.fromEntries(states.map(s => [s.code, s.name.toLowerCase().r
 assert.equal(states.length, 51);
 assert.deepEqual(states.map(s => s.name), states.map(s => s.name).sort(), 'states are in alphabetical order');
 assert(SLUGS.DC === 'district-of-columbia' && SLUGS.WV === 'west-virginia');
-for (const r of redirects) assert(r.length === 3 && r[0].startsWith('/') && Object.values(SLUGS).some(s => r[1] === '/' + s + '/') && r[2] === '301' && r[0].toLowerCase() !== r[1], r.join(' '));
+// Pages that moved forward to their new address: the bingo class went from /learn/ to /how-to-play-bingo/ (November 27, 2026).
+const MOVED = {'/learn': '/how-to-play-bingo/', '/learn/': '/how-to-play-bingo/'};
+for (const r of redirects) assert(r.length === 3 && r[0].startsWith('/') && (Object.values(SLUGS).some(s => r[1] === '/' + s + '/') || MOVED[r[0]] === r[1]) && r[2] === '301' && r[0].toLowerCase() !== r[1], r.join(' '));
+for (const [from, to] of Object.entries(MOVED)) assert(redirects.some(r => r[0] === from && r[1] === to), from + ' forwards to ' + to);
 assert(redirects.some(r => r[0] === '/mi' && r[1] === '/michigan/') && redirects.some(r => r[0] === '/FL' && r[1] === '/florida/'));
 assert.equal(data.generated_on, [...states.map(s => s.reviewed_on), ...data.venues.map(v => v.reviewed_on), ...data.licensed.map(r => r.reviewed_on)].sort().pop());
 assert(data.venues.length > 150 && data.licensed.length > 300, 'Michigan venues and Indiana licenses are loaded');
@@ -81,6 +94,10 @@ for (const dir of ['findbingo-site', 'bingo-site/findbingo'])
 // Run the page on Monday, November 16, 2026 at 10 a.m. Data requests are answered from this folder.
 const sources = JSON.parse(html.match(/const DATA_SOURCES=(\[.*?\]);/)[1]);
 assert.deepEqual(sources, ['', 'https://guide.vethomeguard.org/findbingo-site/', 'https://raw.githubusercontent.com/travisvought-byte/vhg-veteran-resident-guide/main/findbingo-site/']);
+// Pages checked in a loop are parsed into scratch windows, closed before the next page, so the run stays within memory.
+const scratchWindows = [];
+function scratch(text) { const w = new JSDOM(text).window; scratchWindows.push(w); return w.document; }
+function freeScratch() { for (const w of scratchWindows.splice(0)) w.close(); }
 // Each open() loads the whole finder with its lists; close the previous one so a long run stays within memory.
 let lastDom = null;
 async function open(query, {served = ['https://www.findbingo.org/'], requests = [], served_data = data} = {}) {
@@ -439,13 +456,14 @@ assert(home.querySelector('footer a[href="https://mobilitytalk.org/states/"]') &
 const countWords = /\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties|groups?|games?|listings?|senior centers?)\b/i;
 const seen = {h1: new Set(), title: new Set(), description: new Set(), welcome: new Set(), og: new Set()};
 for (const s of states) {
+  freeScratch(); await new Promise(r => setImmediate(r));
   const slug = SLUGS[s.code];
   assert.equal(home.querySelector(`#state-buttons a[data-state="${s.code}"]`).getAttribute('href'), slug + '/', 'state buttons link to the state page');
   assert.equal(sitemap.includes(`<loc>https://www.findbingo.org/${slug}/</loc>`), s.coverage !== 'pending', slug + ' is in the sitemap once it has content');
   if (s.code === 'OH') continue;  // Ohio's page is the Ohio Bingo Finder
-  const file = path.join(root, 'bingo-site/findbingo', slug, 'index.html'), text = fs.readFileSync(file, 'utf8');
+  const file = path.join(root, 'bingo-site/findbingo', slug, 'index.html'), text = unAd(fs.readFileSync(file, 'utf8'));
   assert.equal(text, fs.readFileSync(path.join(site, slug, 'index.html'), 'utf8'), slug + ' copies match');
-  const d = new JSDOM(text).window.document;
+  const d = scratch(text);
   assert.equal(d.querySelector('link[rel=canonical]').href, `https://www.findbingo.org/${slug}/`);
   assert(d.title.startsWith(s.name + ' Bingo') && d.title.endsWith('| FindBingo.org'), d.title);
   assert(d.querySelector('meta[name=description]').content.includes(s.code === 'DC' ? 'DC' : s.name));
@@ -470,8 +488,12 @@ for (const s of states) {
   assert(form.querySelector('input[name=zip]') && form.querySelector('select[name=radius]'), 'the ZIP search opens the finder');
   assert.equal(d.querySelectorAll('.state-buttons a').length, states.length - 1, 'links to every other state');
   for (const a of d.querySelectorAll('a[href^="../"]')) {
-    const target = path.join(root, 'bingo-site/findbingo', slug, a.getAttribute('href'));
-    assert(fs.existsSync(target.endsWith('/') ? path.join(target, 'index.html') : target) || fs.existsSync(path.join(target, 'index.html')), a.getAttribute('href'));
+    // A link may open a place on the page (../bingo-age-by-state/#ohio): the page must exist and hold that id.
+    const [href, hash] = a.getAttribute('href').split('#');
+    const target = path.join(root, 'bingo-site/findbingo', slug, href);
+    const file = [target.endsWith('/') ? path.join(target, 'index.html') : target, path.join(target, 'index.html')].find(f => fs.existsSync(f));
+    assert(file, a.getAttribute('href'));
+    if (hash) assert(fs.readFileSync(file, 'utf8').includes(`id="${hash}"`), a.getAttribute('href'));
   }
   const ids = [...d.querySelectorAll('#listings article')].map(a => a.id);
   const today = data.generated_on;
@@ -501,16 +523,17 @@ assert(ky.querySelector('#about a[href="https://dcg.ky.gov/"]'));
 // Privacy and Advertise pages (November 19, 2026): one each, linked from every footer and in the sitemap.
 const findbingo = path.join(root, 'bingo-site/findbingo');
 for (const f of ['privacy/index.html', 'advertise/index.html'])
-  assert.equal(fs.readFileSync(path.join(findbingo, f), 'utf8'), fs.readFileSync(path.join(site, f), 'utf8'), f + ' copies match');
+  assert.equal(unAd(fs.readFileSync(path.join(findbingo, f), 'utf8'), f === 'advertise/index.html'), fs.readFileSync(path.join(site, f), 'utf8'), f + ' copies match');
 const privacy = new JSDOM(fs.readFileSync(path.join(site, 'privacy/index.html'), 'utf8')).window.document;
 assert.equal(privacy.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/privacy/');
 assert.equal(privacy.querySelector('h1').textContent, 'Privacy');
 const privacyText = privacy.querySelector('main').textContent;
-for (const words of ['November 21, 2026', 'GoatCounter does not use cookies', 'It does not store the IP address', 'on your own device',
-  'The ZIP code is not sent to us or to anyone else to look it up', 'Cloudflare', 'GitHub', 'This site may show ads. Every ad is labeled “Advertisement” and kept apart from the game listings.',
+for (const words of ['November 27, 2026', 'GoatCounter does not use cookies', 'It does not store the IP address', 'on your own device',
+  'The ZIP code is not sent to us or to anyone else to look it up', 'Cloudflare', 'GitHub', 'Google AdSense may show ads here and set cookies.',
+  'Find Bingo uses Google AdSense, so Google may show ads on this site and set cookies.', 'We ask Google for non-personalized ads',
+  'Ads are kept apart from the game listings, and they never change which games are listed or their order.',
   'We do not sell personal information', 'not directed to children under 13'])
   assert(privacyText.includes(words), 'privacy page says: ' + words);
-assert(!/ads (are|run) (now|on this site)/i.test(privacyText), 'the privacy page does not claim ads are running');
 for (const href of ['https://adssettings.google.com', 'https://policies.google.com/technologies/ads', 'https://optout.aboutads.info',
   'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', '../advertise/'])
   assert(privacy.querySelector(`main a[href="${href}"]`), 'privacy page links ' + href);
@@ -523,8 +546,8 @@ assert(privacy.querySelector('main a[href="https://osmfoundation.org/wiki/Privac
 assert(!/fetch\([^)]*zip=/i.test(html) && /getJSON\(/.test(html), 'no ZIP code is sent to a lookup service');
 const advertise = new JSDOM(fs.readFileSync(path.join(site, 'advertise/index.html'), 'utf8')).window.document;
 const advertiseText = advertise.querySelector('main').textContent;
-for (const words of ['Every ad is labeled “Advertisement.”', 'Never inside them', 'Ads never add, remove, change or reorder listings',
-  'We review every ad before it runs', 'misleading', 'Ad income supports Veteran Home Guardians'])
+for (const words of ['Every ad we sell is labeled “Advertisement.”', 'Ads from Google AdSense carry Google’s own ad label.', 'Never inside them', 'Ads never add, remove, change or reorder listings',
+  'We review every ad we sell before it runs', 'misleading', 'Ad income supports Veteran Home Guardians'])
   assert(advertiseText.includes(words), 'advertise page says: ' + words);
 // Prices on the page: the featured event's $100 and the hall game site's $100 a month (owner direction, November 20, 2026); ads have no listed price.
 assert.deepEqual(advertiseText.match(/\$\s?\d[\d,]*/g), ['$100', '$100', '$100', '$100'], 'only the featured event and hall site prices');
@@ -534,7 +557,7 @@ assert(advertise.querySelector('main a[href^="mailto:travis@vethomeguard.org?sub
 assert(sitemap.includes('<loc>https://www.findbingo.org/privacy/</loc>') && sitemap.includes('<loc>https://www.findbingo.org/advertise/</loc>'));
 // About and contact, and Terms of use (November 22, 2026): what an ad network's reviewers look for.
 for (const f of ['about/index.html', 'terms/index.html'])
-  assert.equal(fs.readFileSync(path.join(findbingo, f), 'utf8'), fs.readFileSync(path.join(site, f), 'utf8'), f + ' copies match');
+  assert.equal(unAd(fs.readFileSync(path.join(findbingo, f), 'utf8'), false), fs.readFileSync(path.join(site, f), 'utf8'), f + ' copies match');
 const aboutDoc = new JSDOM(fs.readFileSync(path.join(site, 'about/index.html'), 'utf8')).window.document;
 assert.equal(aboutDoc.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/about/');
 assert(aboutDoc.getElementById('contact') && aboutDoc.querySelector('main a[href^="mailto:travis@vethomeguard.org"]'), 'About names a contact address');
@@ -551,6 +574,26 @@ const hallsText = hallsDoc.querySelector('main').textContent;
 assert(sitemap.includes('<loc>https://www.findbingo.org/halls/</loc>'), 'halls page is in the sitemap');
 for (const s of states.filter(x => x.halls)) assert(hallsDoc.getElementById('rules-' + s.code.toLowerCase()), 'halls page summarizes ' + s.name);
 assert(hallsText.includes('not legal advice') && hallsText.includes('Bingo suppliers and distributors'));
+// How Find Bingo works for halls, in Travis's words of his model (November 27, 2026): free listings, update or claim,
+// community partner, paid help. Plain words beside decorative icons; no prices and no counts.
+{
+  const how = hallsDoc.querySelector('section.hall-how');
+  assert(how && how === hallsDoc.querySelector('main section'), 'the model comes first on the halls page');
+  assert.deepEqual([...how.querySelectorAll('.hall-steps h3')].map(h => h.textContent),
+    ['Every game is listed free', 'Update or claim your listing', 'Become a community partner', 'Paid help, if you prefer']);
+  const howText = how.textContent;
+  for (const words of ['for every hall, free', 'claim your listing', 'name Veteran Home Guardians as a charitable recipient of part of your bingo proceeds',
+    'name the local partner shown on your state’s page', 'a game website built for your hall and kept current', 'a featured event in local results', 'help with advertising'])
+    assert(howText.includes(words), 'halls page says: ' + words);
+  assert(!/\$|\d/.test(howText), 'no prices or numbers in the model');
+  for (const icon of how.querySelectorAll('.hall-ic')) {
+    assert.equal(icon.getAttribute('aria-hidden'), 'true', 'hall icons are decoration');
+    assert(icon.nextElementSibling.querySelector('h3').textContent.trim(), 'every icon sits beside words');
+  }
+  for (const href of ['../ohio/#submit-details', 'https://www.ohiobingo.org/claim.html', '../ohio/partners.html#sponsors', '#partners', '../advertise/'])
+    assert(how.querySelector(`a[href="${href}"]`), 'the model links ' + href);
+  assert(how.querySelector('a[href^="mailto:travis@vethomeguard.org?subject=Update%20our%20bingo%20listing"]') && how.querySelector('a.solid[href^="mailto:travis@vethomeguard.org"]'), 'halls reach us at the existing address');
+}
 assert(!hallsText.includes('$' + 100) && !kyDocText().includes('$' + 100), 'our prices live on the Advertise page; dollar figures elsewhere are legal limits');
 function kyDocText() { return ky.getElementById('run-a-game').textContent; }
 const kyRun = kyDocText();
@@ -589,16 +632,20 @@ const allPages = [];
 assert(allPages.length > 50);
 const noAdsPromise = /never depends? on (donations or )?advertising|(do not|don['’]t|never) (sell|show|run|carry|accept) (any )?(ads|advertising)|\bno (ads|advertising)\b|ad-free|without (ads|advertising)/i;
 for (const file of allPages) {
+  freeScratch(); await new Promise(r => setImmediate(r));
   const rel = path.relative(findbingo, file), text = fs.readFileSync(file, 'utf8');
   assert(!noAdsPromise.test(text), rel + ': no promise against ads');
   // Every page with a footer links Privacy and Advertise (the poster is a print-only page with no footer).
-  const d = new JSDOM(text).window.document;
+  const d = scratch(text);
   if (!d.querySelector('footer')) { assert.equal(rel, path.join('ohio', 'poster.html'), rel + ' has a footer'); continue; }
-  const up = path.dirname(rel) === '.' ? '' : '../';
+  // Pages sit at the top (''), one folder down (state pages, '../') or two (town pages, '../../').
+  const up = path.dirname(rel) === '.' ? '' : '../'.repeat(path.dirname(rel).split(path.sep).length);
   assert(d.querySelector(`footer a[href="${up}privacy/"]`) && d.querySelector(`footer a[href="${up}advertise/"]`), rel + ': footer links Privacy and Advertise');
   assert(d.querySelector(`footer a[href="${up}about/"]`) && d.querySelector(`footer a[href="${up}terms/"]`), rel + ': footer links About and Terms');
   // With the default (empty) ad list there is no ad markup at all.
-  assert(!d.querySelector('.ad-slot, .ad-label, [rel~="sponsored"]') && !text.includes('class="ad-slot'), rel + ': no ad markup when no ad is running');
+  // Shop picks (.picks) are store links, not ads; once an affiliate tag is set they carry rel="sponsored" too.
+  assert(!d.querySelector('.ad-slot, .ad-label') && ![...d.querySelectorAll('[rel~="sponsored"]')].some(a => !a.closest('.picks'))
+    && !text.includes('class="ad-slot'), rel + ': no ad markup when no ad is running');
 }
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'data/findbingo-ads.json'), 'utf8')), [], 'no ads by default');
 assert(/Ads, when shown, are labeled and never decide which games are listed\./.test(home.querySelector('footer').textContent));
@@ -663,40 +710,226 @@ assert(buildWith([{...sample[1], url: 'http://example.org/'}], []).error, 'ad li
 assert(buildWith([{...sample[0], alt: ''}], []).error, 'a picture needs alt text');
 assert(buildWith([{...sample[1], slot: 'sidebar'}], []).error, 'only known places');
 
-// Practice card (November 19, 2026): a just-for-fun card on the home page, nothing sent or stored.
+// Practice card (November 19, 2026), rebuilt as hall bingo (November 28, 2026, owner direction): faces three across like hall
+// paper, 3 to 18 of them, and a pattern picked at random each game that the game shows when a face completes. Nothing sent or stored.
 {
   const p = await open('');
-  const d = p.d, cells = [...d.querySelectorAll('#card-body button')];
-  assert.equal(cells.length, 25);
-  assert.equal(cells[12].textContent, 'FREE');
-  const nums = cells.filter((_, i) => i !== 12).map(b => +b.textContent);
-  assert.equal(new Set(nums).size, 24, 'no number twice on a card');
-  cells.forEach((b, i) => { if (i !== 12) { const col = i % 5, n = +b.textContent; assert(n > col * 15 && n <= col * 15 + 15, 'each column holds its own fifteen numbers') } });
-  assert(d.querySelector('header .teaser a[href="#play"]') && d.querySelector('header .chooser a[href="learn/"]'), 'the header invites people to play and to take the class');
+  const d = p.d, w = p.w, g = id => d.getElementById(id);
+  const faces = () => [...d.querySelectorAll('#sheet .face')];
+  const cellsOf = f => [...f.querySelectorAll('button')];
+  const checkFace = (f, k) => {
+    const cells = cellsOf(f);
+    assert.equal(cells.length, 25);
+    assert.equal(cells[12].textContent, 'FREE');
+    assert.equal(cells[12].getAttribute('aria-pressed'), 'true', 'the free space counts as daubed');
+    assert.equal(f.querySelector('caption').textContent.trim().split(' ').slice(0, 2).join(' '), 'Face ' + (k + 1));
+    assert.deepEqual([...f.querySelectorAll('th')].map(t => t.textContent), ['B', 'I', 'N', 'G', 'O']);
+    const nums = cells.filter((_, i) => i !== 12).map(b => +b.textContent);
+    assert.equal(new Set(nums).size, 24, 'no number twice on a face');
+    cells.forEach((b, i) => { if (i !== 12) { const col = i % 5, n = +b.textContent; assert(n > col * 15 && n <= col * 15 + 15, 'each column holds its own fifteen numbers') } });
+  };
+  // A sheet starts with 6 faces; the choices run 3 to 18, in strips of three.
+  assert.deepEqual([...g('faces').options].map(o => +o.value), [3, 6, 9, 12, 15, 18]);
+  assert.equal(faces().length, 6);
+  faces().forEach(checkFace);
+  g('faces').value = '18'; g('faces').dispatchEvent(new w.Event('change'));
+  assert.equal(faces().length, 18, 'up to 18 faces');
+  faces().forEach(checkFace);
+  assert.match(g('play-msg').textContent, /fresh sheet of 18 faces/);
+  // The pattern is named, explained and pictured before the first ball, and changes from game to game.
+  const KNOWN = ['Letter T', 'Letter X', 'Letter L', 'Letter H', 'Letter U', 'Letter C', 'Letter E', 'Letter Z', 'Letter N', 'Plus sign', 'Four corners',
+    'Postage stamp', 'Small picture frame', 'Large picture frame', 'Kite', 'Crazy T', 'Diamond', 'Coverall'];
+  const seen = new Set();
+  let before = g('pattern-name').textContent;
+  for (let i = 0; i < 40; i++) {
+    const name = g('pattern-name').textContent;
+    assert(KNOWN.includes(name), 'a known hall pattern: ' + name);
+    assert(g('pattern-text').textContent.length > 15 && g('pattern-pic').querySelectorAll('circle').length >= 4, name + ' is explained and pictured');
+    seen.add(name);
+    g('new-card').click();
+    assert.notEqual(g('pattern-name').textContent, name, 'a new game brings a new pattern');
+  }
+  assert(seen.size > 8, 'patterns are picked at random');
+  assert(!seen.has('Straight line'), 'no plain five-in-a-row');
+  before = g('pattern-name').textContent;
+  assert.match(g('play-msg').textContent, /^New game\. This game.s pattern: /);
+  // The sheet is one stop for the Tab key; the arrow keys move across it as it looks, from face to face.
+  const all = () => [...d.querySelectorAll('#sheet button')];
+  assert.equal(all().filter(b => b.tabIndex === 0).length, 1, 'one tab stop for the whole sheet');
+  const press = (key) => d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown', {key, bubbles: true}));
+  all()[0].focus();
+  press('ArrowRight'); assert.equal(d.activeElement, all()[1]);
+  press('End'); assert.equal(d.activeElement, all()[4]);
+  press('ArrowRight'); assert.equal(d.activeElement, all()[25], 'right from the O column goes to the next face');
+  press('ArrowDown'); press('ArrowDown'); press('ArrowDown'); press('ArrowDown'); press('ArrowDown');
+  assert.equal(d.activeElement, all()[4 * 25], 'down from the bottom row goes to the face below');
+  assert.equal(all().filter(b => b.tabIndex === 0).length, 1);
+  assert.match(all()[0].getAttribute('aria-label'), /^[BINGO] \d+.*, face 1$/, 'each square says its letter, number and face');
+  // Daubing for you, the balls run until a face has the pattern; the game names the face and the pattern.
+  let calls = 0;
+  while (!g('play').classList.contains('win') && calls < 75) { g('call-ball').click(); calls++; }
+  assert(g('play').classList.contains('win'), 'daubing for you reaches the pattern by the last ball');
+  assert.equal(g('pattern-name').textContent, before, 'the pattern holds through the game');
+  assert(g('call-ball').disabled, 'no more calls after a bingo');
+  const winners = d.querySelectorAll('#sheet .face.won');
+  assert(winners.length >= 1, 'the winning face is shown');
+  assert.equal(winners[0].querySelector('.face-need').textContent, 'BINGO!');
+  assert(winners[0].querySelectorAll('button.win-sq').length >= 4, 'the squares that made the pattern are marked');
+  assert.match(g('win-line').textContent, new RegExp('^BINGO on faces? [0-9, and]+: ' + before.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ', in \\d+ balls\\.$'));
+  assert.match(g('play-msg').textContent, /BINGO on face/);
+  assert.equal(d.querySelectorAll('#board span.lit').length, calls, 'the board lights every number called');
+  assert.equal(g('called-list').textContent.split(', ').length, calls);
+  assert.equal(g('play-find').getAttribute('href'), '#zip-form', 'a win points to the real search');
+  g('next-game').click();
+  assert(!g('play').classList.contains('win') && !g('call-ball').disabled && !d.querySelector('#sheet .face.won'), 'the next game starts fresh');
+  assert.equal(faces().length, 18, 'the next game keeps the number of faces');
+  // Daubing by hand: only called numbers, and hints count down on each face.
+  g('auto-mark').checked = false;
+  const first = d.querySelector('#sheet button:not(.free)');
+  first.click();
+  assert.match(g('play-msg').textContent, /hasn.t been called yet/, 'you can only daub numbers that were called');
+  assert.match(faces()[0].querySelector('.face-need').textContent, /^(needs \d+|1 away)$/, 'hints count down on each face');
+  assert(d.querySelectorAll('#sheet button.in-pat').length >= 18 * 4, 'hints outline the pattern on every face');
+  g('call-ball').click();
+  const n = +g('ball').querySelector('.bn').textContent, spot = all().find(b => b.textContent === String(n));
+  if (spot) {
+    assert(spot.classList.contains('cl') && spot.getAttribute('aria-pressed') === 'false', 'a called number waits for your daub');
+    spot.click();
+    assert.equal(spot.getAttribute('aria-pressed'), 'true');
+    assert.match(g('play-msg').textContent, /^Daubed [BINGO]-\d+ on face \d+\./);
+  }
+  g('hints').checked = false; g('hints').dispatchEvent(new w.Event('change'));
+  assert.equal(d.querySelectorAll('#sheet button.in-pat').length, 0, 'hints can be turned off');
+  g('big').checked = true; g('big').dispatchEvent(new w.Event('change'));
+  assert(g('sheet').classList.contains('big'), 'big squares, one face across');
+  const html_ = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  assert(html_.includes('@media print{#play,'), 'the practice game stays off printed lists');
+  assert(html_.includes('grid-template-columns:repeat(3,minmax(0,1fr))'), 'faces sit three across, like hall paper');
+  assert(d.querySelector('header .teaser a[href="#play"]') && d.querySelector('header .chooser a[href="how-to-play-bingo/"]'), 'the header invites people to play and to take the class');
   // The home page asks who is there and sends each person to a page that already exists (owner direction, November 23, 2026).
   assert.deepEqual([...d.querySelectorAll('header .chooser a')].map(a => [a.textContent, a.getAttribute('href')]),
-    [['Find a game near me', '#zip-form'], ['I run a bingo hall', 'halls/'], ['I want to learn to play', 'learn/'], ['My charity wants bingo support', 'halls/#partners']]);
+    [['Find a game near me', '#zip-form'], ['I run a bingo hall', 'halls/'], ['I want to learn to play', 'how-to-play-bingo/'], ['My charity wants bingo support', 'halls/#partners'], ['I want bingo gear or a gift', 'shop/']]);
   d.getElementById('choose-find').click();
   assert.equal(d.activeElement, d.getElementById('zip'), 'finding a game puts the cursor in the ZIP box');
-  let calls = 0;
-  while (!d.getElementById('play').classList.contains('win') && calls < 75) { d.getElementById('call-ball').click(); calls++; }
-  assert(d.getElementById('play').classList.contains('win'), 'marking for you reaches a bingo by the last ball');
-  assert.match(d.getElementById('call-line').textContent, /^[BINGO]-\d+/);
-  assert(d.getElementById('call-ball').disabled, 'no more calls after a bingo');
-  assert.equal(d.getElementById('play-find').getAttribute('href'), '#zip-form', 'a win points to the real search');
-  d.getElementById('new-card').click();
-  assert(!d.getElementById('play').classList.contains('win') && !d.getElementById('call-ball').disabled, 'a new card starts fresh');
-  d.getElementById('auto-mark').checked = false;
-  const first = d.querySelector('#card-body button:not(.free)');
-  first.click();
-  assert.match(d.getElementById('play-msg').textContent, /hasn.t been called yet/, 'you can only mark numbers that were called');
-  assert(fs.readFileSync(path.join(site, 'index.html'), 'utf8').includes('@media print{#play,'), 'the practice card stays off printed lists');
 }
-// The bingo class page: linked from every footer, in the sitemap.
+// The Veteran Home Guardians logo leads every page (owner direction, November 28, 2026), from the site root so it loads at any depth.
+for (const f of ['index.html', 'michigan/index.html', 'how-to-play-bingo/index.html', 'terms/index.html', 'texas/houston/index.html']) {
+  const head = new JSDOM(fs.readFileSync(path.join(site, f), 'utf8')).window.document.querySelector('header');
+  const logo = head.querySelector('.htop a.vhg-logo img');
+  assert(logo && logo.getAttribute('src') === '/assets/vhg-logo.png' && logo.alt === 'Veteran Home Guardians', f + ': the logo is at the top');
+  assert.equal(logo.closest('a').getAttribute('href'), 'https://www.vethomeguard.org/');
+}
+for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
+  assert(fs.readFileSync(path.join(dir, 'assets/vhg-logo.png')).equals(fs.readFileSync(path.join(root, 'assets/vhg-logo.png'))), dir + ': the logo file is served');
+// The guides for new players (November 27, 2026): how to play (the bingo class, moved from /learn/), bingo terms, pull tabs
+// and bingo age by state. Each is on findbingo.org with AdSense, in the sitemap, linked from the home page, every footer and
+// the other guides, with breadcrumbs, and with question markup only for questions written on the page in the same words.
 {
-  const learn = fs.readFileSync(path.join(site, 'learn/index.html'), 'utf8');
-  assert.match(learn, /<title>How to Play Bingo: A Friendly Class for First-Timers \| FindBingo\.org<\/title>/);
+  const GUIDES = {
+    'how-to-play-bingo/': ['How to Play Bingo: A Friendly Class for First-Timers | FindBingo.org', 'How to play bingo at a hall'],
+    'bingo-terms/': ['Bingo Terms and Slang: A Glossary of Hall Bingo Words | FindBingo.org', 'Bingo terms, A to Z'],
+    'pull-tabs/': ['Pull Tabs and Instant Bingo Tickets: How They Work | FindBingo.org', 'Pull tabs, explained'],
+    'bingo-age-by-state/': ['Bingo Age by State: How Old to Play Charity Bingo | FindBingo.org', 'How old do you have to be to play bingo?'],
+  };
+  const guide = {};
+  assert(home.querySelector('#new-to-bingo h2').textContent === 'New to hall bingo?', 'the home page has a panel for first-timers');
+  assert(home.getElementById('play').compareDocumentPosition(home.getElementById('new-to-bingo')) & 4, 'the guides follow the practice card');
+  for (const [p, [title, h1]] of Object.entries(GUIDES)) {
+    freeScratch(); await new Promise(r => setImmediate(r));
+    const text = unAd(fs.readFileSync(path.join(root, 'bingo-site/findbingo', p, 'index.html'), 'utf8'));
+    assert.equal(text, fs.readFileSync(path.join(site, p, 'index.html'), 'utf8'), p + ' copies match, apart from AdSense on findbingo.org');
+    guide[p] = text;
+    const d = scratch(text);
+    assert.equal(d.title, title);
+    assert.equal(d.querySelector('h1').textContent, h1);
+    assert.equal(d.querySelectorAll('h1').length, 1, p + ': one main heading');
+    assert.equal(d.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/' + p);
+    assert(d.querySelector('meta[name=description]').content.length > 80, p + ': a real description');
+    assert(sitemap.includes(`<loc>https://www.findbingo.org/${p}</loc>`), p + ' is in the sitemap');
+    // Headings never skip a level, so screen reader users can move through the page by heading.
+    let level = 1;
+    for (const h of d.querySelectorAll('h1, h2, h3, h4')) { const n = +h.tagName[1]; assert(n <= level + 1, p + ': heading order at ' + h.textContent); level = n; }
+    const ids = [...d.querySelectorAll('[id]')].map(e => e.id);
+    assert.equal(new Set(ids).size, ids.length, p + ': ids are unique');
+    for (const a of d.querySelectorAll('a[href^="#"]')) assert(a.getAttribute('href') === '#' + 'top' || d.getElementById(a.getAttribute('href').slice(1)), p + ': in-page link ' + a.getAttribute('href'));
+    const lds = [...d.querySelectorAll('script[type="application/ld+json"]')].map(x => JSON.parse(x.textContent));
+    const crumbs = lds.find(x => x['@type'] === 'BreadcrumbList');
+    assert.equal(crumbs.itemListElement[0].item, 'https://www.findbingo.org/');
+    assert.equal(crumbs.itemListElement.at(-1).item, 'https://www.findbingo.org/' + p, p + ': breadcrumbs end at the page');
+    const faq = lds.find(x => x['@type'] === 'FAQPage');
+    if (p === 'bingo-terms/') assert(!faq && !d.querySelector('section.faq'), 'no question markup where no questions are written');
+    else {
+      const shown = [...d.querySelectorAll('section.faq h3')].map(h => [h.textContent, h.nextElementSibling.textContent]);
+      assert(shown.length >= 3, p + ': common questions on the page');
+      assert.deepEqual(faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), shown, p + ': question markup matches the page word for word');
+    }
+    // Linked from the home page, every footer and the other guides.
+    assert(home.querySelector(`#new-to-bingo .guide-links a[href="${p}"]`), p + ' is linked from the home page');
+    assert(home.querySelector(`footer a[href="${p}"]`), p + ' is in the home page footer');
+    for (const other of Object.keys(GUIDES)) {
+      assert(d.querySelector(`footer a[href="../${other}"]`), p + ': footer links ' + other);
+      if (other !== p) assert(d.querySelector(`main a[href^="../${other}"]`), p + ' links ' + other);
+    }
+    assert(d.querySelector('header .brand a[href="../"]') && d.querySelector('main a[href="../"]'), p + ': a way back to the finder');
+  }
+  // How to play: the bingo class, written to a nervous first-timer, covering a whole night.
+  const learn = guide['how-to-play-bingo/'];
   assert(learn.includes('Nervous about the unwritten rules?'), 'the class speaks to a nervous first-timer');
+  for (const term of ['Buying in', 'Paper', 'Electronic bingo', 'Early birds', 'Regular games', 'Specials', 'Progressive jackpot', 'Coverall, or blackout',
+    'How the numbers are called', 'How to claim a win', 'When prizes are split', 'What to bring', 'The unwritten rules', 'Shout “Bingo!”', 'What changes from state to state', 'how pull tabs work'])
+    assert(learn.includes(term) || learn.toLowerCase().includes(term.toLowerCase()), term);
+  // The old address forwards: a 301 on findbingo.org and a small page that points to the new one, out of search and without ads.
+  const moved = fs.readFileSync(path.join(root, 'bingo-site/findbingo/learn/index.html'), 'utf8');
+  assert.equal(moved, fs.readFileSync(path.join(site, 'learn/index.html'), 'utf8'), 'the forwarding page has no AdSense on either copy');
+  assert(moved.includes('<meta name="robots" content="noindex,follow">') && moved.includes('<link rel="canonical" href="https://www.findbingo.org/how-to-play-bingo/">')
+    && moved.includes('url=../how-to-play-bingo/') && moved.includes('href="../how-to-play-bingo/"'), 'learn/ forwards to how-to-play-bingo/');
+  assert(!sitemap.includes('/learn/'), 'the old address leaves the sitemap');
+  // Bingo terms: A to Z, each word with its own address, every "see" pointing to a word on the page.
+  {
+    const d = scratch(guide['bingo-terms/']);
+    const words = [...d.querySelectorAll('.info dl dt')].map(dt => dt.textContent);
+    assert.deepEqual(words, [...words].sort((a, b) => a.toLowerCase() < b.toLowerCase() ? -1 : 1), 'the glossary is A to Z');
+    for (const w of ['Coverall', 'Dauber', 'Early birds', 'Flashboard', 'Pack', 'Progressive jackpot', 'Pull tab', 'Sleeper', 'Split']) assert(words.includes(w), 'glossary: ' + w);
+    for (const dt of d.querySelectorAll('.info dl dt')) assert(dt.id.startsWith('term-'), dt.textContent + ' has its own address');
+    for (const a of d.querySelectorAll('.alpha a')) assert(d.getElementById(a.getAttribute('href').slice(1)).tagName === 'H2', 'letter links open their letter');
+  }
+  // Pull tabs: what they are, and that whether a hall sells them depends on the state; age examples are sourced.
+  {
+    const d = scratch(guide['pull-tabs/']);
+    assert.match(d.getElementById('where').textContent, /depends on the state/);
+    const age = d.getElementById('age').nextElementSibling;
+    for (const c of ['VA', 'MN']) assert(age.querySelector(`a[href="${states.find(s => s.code === c).age.sources[0].url}"]`), 'pull tab age example cites ' + c);
+    assert(age.textContent.includes('checked November 27, 2026'));
+    assert(d.querySelector('figure.ptab svg[role="img"] title') && d.querySelector('figure.ptab svg desc').textContent.length > 40, 'the ticket picture is named and described');
+  }
+  // Bingo age by state: only states with listings here, each age from the state's own law, rule or regulator, with the source.
+  {
+    const d = scratch(guide['bingo-age-by-state/']);
+    const withAge = states.filter(s => s.age);
+    const rows = [...d.querySelectorAll('table.ages tbody tr')];
+    assert.deepEqual(rows.map(r => r.querySelector('th').textContent), withAge.map(s => s.name), 'one row for each state with a confirmed age, A to Z');
+    assert(d.querySelector('table.ages caption').textContent.endsWith('checked November 27, 2026'));
+    withAge.forEach((s, i) => {
+      assert(LISTED.includes(s.coverage), s.name + ' has games on Find Bingo');
+      assert.equal(rows[i].querySelector('th').id, SLUGS[s.code], s.name + ': each row has its own address');
+      assert(rows[i].querySelector('td').textContent.startsWith(s.age.rule) && (s.age.min === null ? /^No /.test(s.age.rule) : new RegExp(`^${s.age.min} and older`).test(s.age.rule)), s.name + ': the rule, in plain words');
+      assert.deepEqual([...rows[i].querySelectorAll('.src a')].map(a => a.getAttribute('href')), s.age.sources.map(x => x.url), s.name + ': every source is linked');
+      assert(s.age.sources.every(x => x.url.startsWith('https://') && x.reviewed_on === '2026-11-27' && x.label && x.scope), s.name + ': sources are https and checked November 27, 2026');
+    });
+    const unconfirmed = states.filter(s => LISTED.includes(s.coverage) && !s.age);
+    for (const s of unconfirmed) assert(d.getElementById('unconfirmed').nextElementSibling.textContent.includes(s.name), s.name + ' is named as not yet confirmed');
+    assert(!states.some(s => s.age && !LISTED.includes(s.coverage)), 'no age for a state without games here');
+    // Where the state's law sets no age (Iowa leaves it to each hall; Utah allows no paid bingo), the row says so and cites the law.
+    assert.deepEqual(withAge.filter(s => s.age.min === null).map(s => s.code), ['IA', 'UT'], 'Iowa and Utah are the states whose law sets no age');
+    assert(/Iowa sets no state minimum/.test(d.getElementById('faq-title').parentElement.textContent), 'the questions say Iowa sets no minimum');
+  }
+  // Every state page carries a line for first-timers, with the state's own age when it is confirmed.
+  for (const s of states) {
+    const t = s.code === 'OH' ? fs.readFileSync(path.join(root, 'bingo-site/findbingo/ohio/index.html'), 'utf8') : fs.readFileSync(path.join(site, SLUGS[s.code], 'index.html'), 'utf8');
+    const line = (t.match(/<p class="newbie">.*?<\/p>/) || [''])[0];
+    assert(line.includes('New to hall bingo?') && line.includes('href="../how-to-play-bingo/"') && line.includes('href="../bingo-terms/"'), s.name + ': a line for first-timers');
+    assert.equal(line.includes(`href="../bingo-age-by-state/#${SLUGS[s.code]}"`), Boolean(s.age), s.name + ': links its age when it is confirmed');
+  }
   // The other entry pages speak to who lands there too: halls trying to fill seats, a charity, suppliers, the Ohio player.
   const lead = f => new JSDOM(fs.readFileSync(path.join(root, f), 'utf8')).window.document;
   const halls = lead('findbingo-site/halls/index.html'), adv = lead('findbingo-site/advertise/index.html');
@@ -709,12 +942,10 @@ assert(buildWith([{...sample[1], slot: 'sidebar'}], []).error, 'only known place
   assert.equal(ohio.title, landing.OH.title);
   assert.equal(ohio.querySelector('header .lead').textContent, landing.OH.welcome);
   assert.equal(ohio.querySelector('meta[name=description]').content, landing.OH.description);
-  const titles = ['', 'learn/', 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/'].map(p => lead('findbingo-site/' + p + 'index.html').title);
+  const titles = ['', ...Object.keys(GUIDES), 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/'].map(p => lead('findbingo-site/' + p + 'index.html').title);
   assert.equal(new Set([...titles, ...Object.values(landing).map(e => e.title)]).size, titles.length + 51, 'every entry page has its own title');
-  assert(learn.includes('<link rel="canonical" href="https://www.findbingo.org/learn/">'));
-  for (const term of ['Early birds', 'Coverall, or blackout', 'Progressive jackpot', 'Pull-tabs', 'Shout “Bingo!”', 'What changes from state to state']) assert(learn.includes(term) || learn.toLowerCase().includes(term.toLowerCase()), term);
-  assert(sitemap.includes('<loc>https://www.findbingo.org/learn/</loc>'));
-  for (const f of ['findbingo-site/index.html', 'findbingo-site/michigan/index.html', 'findbingo-site/privacy/index.html', 'bingo-site/findbingo/ohio/index.html']) assert(fs.readFileSync(path.join(root, f), 'utf8').includes('learn/">How bingo works'), f + ' links the bingo class');
+  for (const f of ['findbingo-site/index.html', 'findbingo-site/michigan/index.html', 'findbingo-site/texas/houston/index.html', 'findbingo-site/privacy/index.html', 'bingo-site/findbingo/ohio/index.html'])
+    assert(fs.readFileSync(path.join(root, f), 'utf8').includes('how-to-play-bingo/">How to play bingo</a>'), f + ' links the guides');
 }
 
 // Visual pass (November 20, 2026): dark mode, small icons beside words, a "Today" tag on weekly games. No counts anywhere.
@@ -740,11 +971,12 @@ assert(buildWith([{...sample[1], slot: 'sidebar'}], []).error, 'only known place
   // Every Find Bingo page: dark mode, page counter, icons hidden from screen readers and drawn from symbols on the same page,
   // and no counts of halls, games, places or counties in the page's own words.
   for (const file of allPages) {
+    freeScratch(); await new Promise(r => setImmediate(r));
     const rel = path.relative(findbingo, file), text = fs.readFileSync(file, 'utf8');
     assert(/goatcounter|assets\/analytics\.js/.test(text), rel + ': counts page views');
     if (rel.startsWith('ohio' + path.sep)) continue;  // the Ohio finder is built by bingo_site.py with its own styles
     assert(text.includes('prefers-color-scheme:dark'), rel + ': dark mode');
-    const d = new JSDOM(text).window.document;
+    const d = scratch(text);
     for (const svg of d.querySelectorAll('svg.ic')) {
       assert.equal(svg.getAttribute('aria-hidden'), 'true', rel + ': icons are hidden from screen readers');
       const id = svg.querySelector('use').getAttribute('href');
@@ -752,7 +984,8 @@ assert(buildWith([{...sample[1], slot: 'sidebar'}], []).error, 'only known place
       assert(svg.parentElement.textContent.trim(), rel + ': every icon sits beside words');
     }
     const plain = d.body.cloneNode(true);
-    for (const e of plain.querySelectorAll('script, article h3, .org, .small, .address')) e.remove();
+    // Hall names can hold numbers ("777 Bingo Hall"): leave out names on listing cards and in a town's day-by-day list.
+    for (const e of plain.querySelectorAll('script, article h3, .by-day li a, .org, .small, .address')) e.remove();
     assert(!countWords.test(plain.textContent), rel + ': no counts on the site');
   }
   // The finder (Monday 10 a.m.): today's weekly games carry a "Today" tag in words, not color alone; monthly patterns never do.
@@ -775,6 +1008,282 @@ assert(buildWith([{...sample[1], slot: 'sidebar'}], []).error, 'only known place
   assert(miToday.length && miToday.every(li => li.dataset.day === '1' && li.closest('ul').hasAttribute('data-weekly') && li.querySelector('.today-tag').textContent === 'Today'));
   assert(!runAt('florida/index.html', [2026, 10, 16, 10, 0]).querySelector('#fl-carvill-senior-center-jacksonville .today-tag'), 'monthly calendars are not marked');
   assert(!mi.querySelector('.today-tag'), 'without JavaScript the page is unchanged');
+}
+
+// Shop: bingo gear and gifts (draft, November 25, 2026). Plain store links, a commission disclosure, no prices,
+// ratings or donation-for-purchase wording, sponsored marking once tagged, and in every footer and the sitemap.
+{
+  const shopHtml = fs.readFileSync(path.join(site, 'shop/index.html'), 'utf8');
+  assert.equal(shopHtml, unAd(fs.readFileSync(path.join(root, 'bingo-site/findbingo/shop/index.html'), 'utf8')), 'shop copies match');
+  const shop = new JSDOM(shopHtml).window.document;
+  const text = shop.querySelector('main').textContent;
+  assert.equal(shop.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/shop/');
+  assert(text.includes('Find Bingo may earn a small commission. It costs you nothing extra.'), 'the shop discloses commissions');
+  assert(!/\$\s?\d|\bstars?\b|\d[\d,]* (ratings|reviews)/i.test(text), 'no prices or star ratings on the shop page');
+  assert(!/donat/i.test(text), 'buying is never tied to a donation');
+  const buy = [...shop.querySelectorAll('.picks a')];
+  assert(buy.length > 0);
+  for (const a of buy) {
+    assert.match(a.href, /^https:\/\/www\.(amazon|walmart|etsy)\.com\//, a.href);
+    // Plain links until an affiliate tag is set; a tagged link is marked sponsored.
+    assert.equal(a.getAttribute('rel'), /[?&]tag=/.test(a.href) ? 'sponsored noopener' : 'noopener', a.href);
+    assert(a.querySelector('.vh') && /opens a new tab/.test(a.textContent), 'new-tab links say so');
+  }
+  for (const svg of shop.querySelectorAll('main svg')) assert.equal(svg.getAttribute('aria-hidden'), 'true', 'shop icons are decoration');
+  assert(shop.querySelectorAll('.shop-group h2').length === shop.querySelectorAll('.shop-jump a').length, 'every section has a jump link');
+  assert(text.includes('must come from a licensed distributor'), 'halls are pointed to their state rules for game supplies');
+  assert(sitemap.includes('<loc>https://www.findbingo.org/shop/</loc>'), 'the shop is in the sitemap');
+  assert(home.querySelector('.chooser a[href="shop/"]') && home.querySelector('footer a[href="shop/"]'), 'the home page links the shop');
+}
+
+// Day pages (findbingo.org/texas/monday/) share the state folders with the town pages: a folder named for a weekday is a
+// day page, never a town (the builder refuses a town that would take a weekday's address).
+const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DAY_SLUGS = WEEKDAY_NAMES.map(n => n.toLowerCase());
+const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0].map(d => DAY_SLUGS[d]);  // Monday first, as the pages list them
+const dayPagesOf = dir => DAY_ORDER.filter(x => fs.existsSync(path.join(dir, x, 'index.html')));
+const townSlug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Town pages (owner direction, November 26, 2026): a town with at least three listings gets its own page, linked
+// from its state page and listed in the sitemap, with its games day by day and Event markup for weekly games.
+{
+  const sitemapText = fs.readFileSync(path.join(root, 'bingo-site/findbingo/sitemap.xml'), 'utf8');
+  const townDirs = [];
+  for (const s of states) {
+    const dir = path.join(site, SLUGS[s.code]);
+    if (!fs.existsSync(dir)) continue;
+    for (const t of fs.readdirSync(dir)) if (!DAY_SLUGS.includes(t) && fs.existsSync(path.join(dir, t, 'index.html'))) townDirs.push([s, t]);
+  }
+  assert(townDirs.length >= 20, 'town pages are built');
+  const COUNT = /\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties|groups?|games?|listings?|senior centers?)\b/i;
+  let marked = 0;
+  for (const [s, t] of townDirs) {
+    freeScratch(); await new Promise(r => setImmediate(r));
+    const file = path.join(site, SLUGS[s.code], t, 'index.html'), text = fs.readFileSync(file, 'utf8');
+    assert.equal(unAd(fs.readFileSync(path.join(root, 'bingo-site/findbingo', SLUGS[s.code], t, 'index.html'), 'utf8')), text, 'mirror copy of ' + t);
+    const url = `https://www.findbingo.org/${SLUGS[s.code]}/${t}/`;
+    assert(sitemapText.includes(`<loc>${url}</loc>`), 'town page in the sitemap: ' + url);
+    const doc = scratch(text);
+    assert.equal(doc.querySelector('link[rel=canonical]').href, url);
+    const title = doc.title, h1 = doc.querySelector('h1').textContent, lead = doc.querySelector('header .lead').textContent;
+    const desc = doc.querySelector('meta[name=description]').content;
+    assert(title.startsWith('Bingo in ') && title.endsWith(' | FindBingo.org') && title.length <= 70, title);
+    assert(desc.length <= 165 && h1.startsWith('Bingo in '), t);
+    assert(!COUNT.test(title + desc + h1 + lead), 'no counts in the words written for ' + t);
+    assert(!/\.\./.test(lead), 'no doubled period: ' + t);
+    assert(doc.querySelectorAll('#listings article').length >= 3, 'a town page has at least three listings: ' + t);
+    assert(doc.querySelector('.by-day h3'), 'games day by day: ' + t);
+    assert(doc.querySelector(`header a[href="../"]`) && doc.querySelector('a[href="../../"]'), 'links up to the state and the finder: ' + t);
+    assert(/gc\.zgo\.at|goatcounter/.test(text), 'visit counter on ' + t);
+    const statePage = scratch(fs.readFileSync(path.join(site, SLUGS[s.code], 'index.html'), 'utf8'));
+    assert(statePage.querySelector(`nav.towns a[href="${t}/"]`), 'the state page links ' + t);
+    assert.deepEqual([...doc.querySelectorAll('nav.weekdays a')].map(a => a.getAttribute('href')), dayPagesOf(path.join(site, SLUGS[s.code])).map(x => `../${x}/`),
+      'a town page links its state\'s day pages, and only those: ' + t);
+    const ld = doc.getElementById('games-ld');
+    if (!ld) continue;
+    const events = JSON.parse(ld.textContent);
+    assert(Array.isArray(events) && events.length);
+    for (const e of events) {
+      marked++;
+      assert.equal(e['@type'], 'Event');
+      assert(e.name && e.location && e.location.address && e.location.address.postalCode && e.organizer && e.organizer.name, e.name);
+      assert(!e.startDate && !e.offers, 'no fixed date or price is written into the page: ' + e.name);
+      assert(/^https:\/\/schema\.org\/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day$/.test(e.eventSchedule.byDay) && /^\d\d:\d\d:00$/.test(e.eventSchedule.startTime), e.name);
+      const id = e.url.split('#')[1];
+      assert(doc.getElementById(id), 'event points at a listing on the page: ' + id);
+    }
+  }
+  freeScratch(); await new Promise(r => setImmediate(r));
+  assert(marked > 100, 'weekly games carry Event markup');
+  // The date script fills the next date for each weekly game, local to the hall, on or after today.
+  const sa = fs.readFileSync(path.join(site, 'texas/san-antonio/index.html'), 'utf8');
+  const dom = new JSDOM(sa, {runScripts: 'dangerously'});
+  const filled = JSON.parse(dom.window.document.getElementById('games-ld').textContent);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  for (const e of filled) {
+    assert(/^\d{4}-\d\d-\d\dT\d\d:\d\d:00$/.test(e.startDate), e.startDate);
+    const d = new Date(e.startDate.slice(0, 10) + 'T00:00:00');
+    assert(d >= today && (d - today) / 864e5 < 7, 'the next date, within a week: ' + e.startDate);
+    assert.equal(names[d.getDay()], e.eventSchedule.byDay.split('/').pop(), 'the date falls on the listed weekday');
+    if (e.endDate) assert(e.endDate > e.startDate, 'ends after it starts: ' + e.name);
+  }
+}
+
+// Ohio town pages (owner direction, November 27, 2026): built from the Ohio finder's own records into its folder
+// (findbingo.org/ohio/columbus/), linked from the finder's "Bingo by town" list and back, listed in the sitemap, with
+// the same layout and Event markup rules as the other town pages. Only bingo-site/findbingo/ has the ohio/ folder.
+{
+  const ohioDir = path.join(root, 'bingo-site/findbingo/ohio');
+  const sitemapText = fs.readFileSync(path.join(root, 'bingo-site/findbingo/sitemap.xml'), 'utf8');
+  const finderHtml = fs.readFileSync(path.join(ohioDir, 'index.html'), 'utf8');
+  const finder = scratch(finderHtml);
+  const ids = new Set(JSON.parse(/const BINGO=(\[.*?\]);/s.exec(finderHtml)[1]).map(r => r.id));
+  const towns = fs.readdirSync(ohioDir).filter(t => !DAY_SLUGS.includes(t) && fs.existsSync(path.join(ohioDir, t, 'index.html')));
+  assert(towns.length >= 20, 'Ohio town pages are built');
+  const ohioDays = dayPagesOf(ohioDir);
+  assert.deepEqual([...finder.querySelectorAll('nav.towns a')].map(a => a.getAttribute('href')).sort(), towns.map(t => t + '/').sort(), 'the Ohio finder links every town page');
+  assert(!/\d/.test(finder.querySelector('nav.towns').textContent), 'no counts in the town list');
+  assert(!fs.readFileSync(path.join(root, 'bingo.html'), 'utf8').includes('class="towns"'), 'the guide copy of the finder has no town list');
+  // "Bingo by day" on the finder: plain links to the day pages; the finder's own "Which day?" filter stays as it was.
+  assert.deepEqual([...finder.querySelectorAll('nav.weekdays a')].map(a => a.getAttribute('href')), ohioDays.map(x => x + '/'), 'the Ohio finder links every day page');
+  assert(finder.querySelector('select#bingo-day') && finder.querySelector('nav.weekdays').compareDocumentPosition(finder.querySelector('nav.towns')) & 4, 'day links sit beside the town list');
+  assert(!fs.readFileSync(path.join(root, 'bingo.html'), 'utf8').includes('class="weekdays"'), 'the guide copy of the finder has no day links');
+  const COUNT = /\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties|groups?|games?|listings?|senior centers?)\b/i;
+  let marked = 0;
+  for (const t of towns) {
+    freeScratch(); await new Promise(r => setImmediate(r));
+    const text = fs.readFileSync(path.join(ohioDir, t, 'index.html'), 'utf8');
+    assert(!fs.existsSync(path.join(site, 'ohio', t)), 'Ohio town pages are not copied into findbingo-site: ' + t);
+    const url = `https://www.findbingo.org/ohio/${t}/`;
+    assert(sitemapText.includes(`<loc>${url}</loc>`), 'Ohio town page in the sitemap: ' + url);
+    const doc = scratch(text);
+    assert.equal(doc.querySelector('link[rel=canonical]').href, url);
+    const title = doc.title, h1 = doc.querySelector('h1').textContent, lead = doc.querySelector('header .lead').textContent;
+    const desc = doc.querySelector('meta[name=description]').content;
+    assert(title.startsWith('Bingo in ') && title.includes(', OH') && title.endsWith(' | FindBingo.org') && title.length <= 70, title);
+    assert(desc.length <= 165 && h1.startsWith('Bingo in ') && h1.endsWith(', Ohio'), t);
+    assert(!COUNT.test(title + desc + h1 + lead), 'no counts in the words written for ' + t);
+    const plain = doc.body.cloneNode(true);
+    for (const e of plain.querySelectorAll('script, article, .by-day li a')) e.remove();
+    assert(!COUNT.test(plain.textContent), 'no counts on the Ohio town page outside the listings: ' + t);
+    const cards = [...doc.querySelectorAll('#listings article')];
+    assert(cards.length >= 3, 'an Ohio town page has at least three listings: ' + t);
+    for (const a of cards) {
+      assert(ids.has(a.id), 'every listing is an Ohio finder record: ' + a.id);
+      assert(a.querySelector(`a[href="../#${a.id}"]`), 'every listing links to its card on the Ohio finder: ' + a.id);
+    }
+    assert(doc.querySelector('.by-day h3'), 'games day by day: ' + t);
+    assert(doc.querySelector('header a[href="../"]') && doc.querySelector('header a[href="../../"]'), 'links up to the Ohio finder and Find Bingo: ' + t);
+    assert.equal(doc.querySelector('form.zip-box').getAttribute('action'), '../', 'the ZIP box searches the Ohio finder: ' + t);
+    assert(doc.querySelector('#run-a-game a[href="../#submit-details"]') && doc.querySelector('#run-a-game a[href="https://www.ohiobingo.org/claim.html"]'), 'halls can update or claim a listing: ' + t);
+    assert(/Every game is listed free, for every hall\./.test(doc.getElementById('run-a-game').textContent), t);
+    for (const a of doc.querySelectorAll('nav.towns a')) assert(towns.includes(a.getAttribute('href').replace(/^\.\.\/|\/$/g, '')), 'links another Ohio town page: ' + a.getAttribute('href'));
+    assert.deepEqual([...doc.querySelectorAll('nav.weekdays a')].map(a => a.getAttribute('href')), ohioDays.map(x => `../${x}/`), 'an Ohio town page links the Ohio day pages: ' + t);
+    assert(/gc\.zgo\.at|goatcounter/.test(text), 'visit counter on ' + t);
+    const ld = doc.getElementById('games-ld');
+    if (!ld) continue;
+    for (const e of JSON.parse(ld.textContent)) {
+      marked++;
+      assert.equal(e['@type'], 'Event');
+      assert(e.name && e.location.address.postalCode && e.location.address.addressRegion === 'OH' && e.organizer.name, e.name);
+      assert(!e.startDate && !e.offers, 'no fixed date or price is written into the page: ' + e.name);
+      assert(/^https:\/\/schema\.org\/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day$/.test(e.eventSchedule.byDay) && /^\d\d:\d\d:00$/.test(e.eventSchedule.startTime), e.name);
+      const card = doc.getElementById(e.url.split('#')[1]);
+      assert(card && !card.querySelector('.badge.muted'), 'Event markup only for a listing with posted times: ' + e.name);
+    }
+  }
+  freeScratch(); await new Promise(r => setImmediate(r));
+  assert(marked > 10, 'weekly Ohio games with a posted start time carry Event markup');
+}
+
+// Day pages (owner direction, November 27, 2026): findbingo.org/<state>/<weekday>/ lists every game that runs that weekday in
+// the state, town by town (A to Z), earliest start first, for each weekday with at least three listings. Linked from the
+// state page (for Ohio, the Ohio finder), every town page and the other day pages; in the sitemap; no counts; the same cards
+// as the town pages, showing that day's games; Event markup only for that day's weekly games. Ohio's day pages are built
+// from the Ohio finder's records, list games with a posted schedule, and exist only in bingo-site/findbingo/ohio/.
+{
+  const fbDir = path.join(root, 'bingo-site/findbingo');
+  const sitemapText = fs.readFileSync(path.join(fbDir, 'sitemap.xml'), 'utf8');
+  const COUNT = /\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties|groups?|games?|listings?|senior centers?)\b/i;
+  const byId = new Map(data.venues.map(v => [v.id, v]));
+  const ohioIds = new Set(JSON.parse(/const BINGO=(\[.*?\]);/s.exec(fs.readFileSync(path.join(fbDir, 'ohio/index.html'), 'utf8'))[1]).map(r => r.id));
+  const firstStart = (v, d) => v.sessions.filter(x => x.day === d && x.start).map(x => x.start).sort()[0] || '99:99';
+  let pages = 0, marked = 0;
+  for (const s of states) {
+    const slug = SLUGS[s.code], ohio = s.code === 'OH', have = dayPagesOf(path.join(fbDir, slug));
+    if (!ohio) {
+      const want = DAY_ORDER.filter(x => data.venues.filter(v => v.state === s.code && v.sessions.some(y => y.day === DAY_SLUGS.indexOf(x))).length >= 3);
+      assert.deepEqual(have, want, s.name + ': a day page for each weekday with at least three listings, and no other');
+      assert.deepEqual(dayPagesOf(path.join(site, slug)), have, s.name + ': findbingo-site has the same day pages');
+    } else {
+      assert(!fs.existsSync(path.join(site, 'ohio')), 'Ohio day pages are not copied into findbingo-site');
+    }
+    if (!have.length) continue;
+    freeScratch(); await new Promise(r => setImmediate(r));
+    const statePage = scratch(fs.readFileSync(path.join(fbDir, slug, 'index.html'), 'utf8'));
+    assert.deepEqual([...statePage.querySelectorAll('nav.weekdays a')].map(a => a.getAttribute('href')), have.map(x => x + '/'), s.name + ': the state page links its day pages');
+    assert(!/\d/.test(statePage.querySelector('nav.weekdays').textContent), s.name + ': no counts in the day links');
+    for (const x of have) {
+      freeScratch(); await new Promise(r => setImmediate(r));
+      pages++;
+      const d = DAY_SLUGS.indexOf(x), day = WEEKDAY_NAMES[d], rel = path.join(slug, x, 'index.html');
+      const raw = fs.readFileSync(path.join(fbDir, rel), 'utf8'), text = unAd(raw);  // findbingo.org's copy loads AdSense once
+      if (!ohio) assert.equal(text, fs.readFileSync(path.join(site, rel), 'utf8'), 'mirror copy of ' + rel);
+      const url = `https://www.findbingo.org/${slug}/${x}/`;
+      assert(sitemapText.includes(`<loc>${url}</loc>`), 'day page in the sitemap: ' + url);
+      const doc = scratch(text);
+      assert.equal(doc.querySelector('link[rel=canonical]').href, url);
+      const title = doc.title, h1 = doc.querySelector('h1').textContent, lead = doc.querySelector('header .lead').textContent;
+      const desc = doc.querySelector('meta[name=description]').content;
+      assert.equal(h1, `${day} bingo in ${s.name}`);
+      assert(title.startsWith(h1) && title.endsWith(' | Find Bingo') && title.length <= 70, title);
+      assert(desc.length <= 165 && desc.startsWith(h1), desc);
+      assert(!COUNT.test(title + desc + h1 + lead), 'no counts in the words written for ' + rel);
+      const plain = doc.body.cloneNode(true);
+      for (const e of plain.querySelectorAll(ohio ? 'script, article' : 'script, article h3, .org, .small, .address')) e.remove();
+      assert(!COUNT.test(plain.textContent), 'no counts on ' + rel);
+      // Every card shows this day's games only, and outside Ohio the page holds exactly the listings with a game that day.
+      const cards = [...doc.querySelectorAll('#listings article')];
+      assert(cards.length >= 3, 'a day page has at least three listings: ' + rel);
+      for (const a of cards) {
+        const lis = [...a.querySelectorAll('ul.sessions li')];
+        assert(lis.length && lis.every(li => li.textContent.startsWith(day)), 'the card shows the day\'s games: ' + a.id);
+        if (ohio) {
+          assert(ohioIds.has(a.id) && a.querySelector(`a[href="../#${a.id}"]`), 'an Ohio finder record, linked to its card on the finder: ' + a.id);
+          assert(!a.querySelector('.badge.muted'), 'Ohio day pages list games with a posted schedule only: ' + a.id);
+        }
+      }
+      if (!ohio) {
+        const want = data.venues.filter(v => v.state === s.code && v.sessions.some(y => y.day === d)).map(v => v.id).sort();
+        assert.deepEqual(cards.map(a => a.id).sort(), want, 'every ' + day + ' listing in ' + s.name + ', once');
+      }
+      // Town by town, A to Z, earliest start first; a town with its own page links to it.
+      const sections = [...doc.querySelectorAll('#listings > section')];
+      const towns = sections.map(sec => sec.querySelector('h2').textContent);
+      for (let i = 1; i < towns.length; i++) assert(towns[i - 1].toLowerCase() <= towns[i].toLowerCase(), 'towns A to Z: ' + towns[i - 1] + ', ' + towns[i]);
+      if (towns.length > 4) assert.deepEqual([...doc.querySelectorAll('nav.jump a')].map(a => a.getAttribute('href')), sections.map(sec => '#' + sec.querySelector('h2').id), 'jump to your town: ' + rel);
+      for (const sec of sections) {
+        const t = sec.querySelector('h2').textContent, page = path.join(fbDir, slug, townSlug(t), 'index.html');
+        assert.equal(!!sec.querySelector(`p.top a[href="../${townSlug(t)}/"]`), fs.existsSync(page) && !DAY_SLUGS.includes(townSlug(t)), 'the town links its own page where it has one: ' + t);
+        if (!ohio) {
+          const starts = [...sec.querySelectorAll('article')].map(a => firstStart(byId.get(a.id), d));
+          assert.deepEqual(starts, [...starts].sort(), 'earliest start first in ' + t + ' on ' + rel);
+        }
+      }
+      assert.deepEqual([...doc.querySelectorAll('nav.weekdays a')].map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]),
+        have.map(y => [`../${y}/`, y === x ? 'page' : null]), 'the day links, with this day marked as the current page: ' + rel);
+      assert(doc.querySelector('header a[href="../"]') && doc.querySelector('header a[href="../../"]') && doc.querySelector('main a[href="../"]'), 'links up to the state and Find Bingo: ' + rel);
+      const form = doc.querySelector('form.zip-box');
+      assert(form.getAttribute('action') === (ohio ? '../' : '../../') && form.querySelector('input[type=hidden][name=day]').value === String(d), 'the ZIP box searches this day: ' + rel);
+      assert(/gc\.zgo\.at|goatcounter/.test(text), 'visit counter on ' + rel);
+      const ld = doc.getElementById('games-ld');
+      if (!ld) continue;
+      for (const e of JSON.parse(ld.textContent)) {
+        marked++;
+        assert.equal(e['@type'], 'Event');
+        assert(e.name && e.location.address.addressRegion === s.code && e.organizer.name, e.name);
+        assert(!e.startDate && !e.offers, 'no fixed date or price is written into the page: ' + e.name);
+        assert.equal(e.eventSchedule.byDay, 'https://schema.org/' + day, 'only this day\'s games carry markup: ' + e.name);
+        const [base, id] = e.url.split('#'), card = doc.getElementById(id);
+        assert(card && card.tagName === 'ARTICLE' && !card.querySelector('.badge.muted'), 'event points at a listing on the page: ' + id);
+        // A game whose town has its own page points there, so it is one event with one address on both pages.
+        const town = card.closest('section').querySelector('h2').textContent, townPage = `https://www.findbingo.org/${slug}/${townSlug(town)}/`;
+        assert.equal(base, fs.existsSync(path.join(fbDir, slug, townSlug(town), 'index.html')) ? townPage : url, 'event address: ' + e.name);
+      }
+    }
+  }
+  freeScratch(); await new Promise(r => setImmediate(r));
+  assert(pages >= 40 && fs.existsSync(path.join(fbDir, 'ohio/monday/index.html')) && fs.existsSync(path.join(fbDir, 'texas/friday/index.html')), 'day pages are built');
+  assert(marked > 100, 'weekly games on day pages carry Event markup');
+  // The date script fills each game's next date on the page's own weekday.
+  const dom = new JSDOM(fs.readFileSync(path.join(site, 'michigan/monday/index.html'), 'utf8'), {runScripts: 'dangerously'});
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  for (const e of JSON.parse(dom.window.document.getElementById('games-ld').textContent)) {
+    const when = new Date(e.startDate.slice(0, 10) + 'T00:00:00');
+    assert(when.getDay() === 1 && when >= today && (when - today) / 864e5 < 7, 'the next Monday: ' + e.startDate);
+  }
+  dom.window.close();
 }
 
 console.log('FindBingo.org checks passed.');

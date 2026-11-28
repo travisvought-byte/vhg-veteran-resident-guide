@@ -10,7 +10,8 @@ printed posters and QR codes keep working.
 import json
 import re
 from instant_bingo import instant_page
-from findbingo_site import indexed_state_pages, INFO_PAGES, load_landing, load_events, upcoming_events, events_html, EVENT_CSS
+from findbingo_site import (indexed_state_pages, indexed_city_pages, indexed_day_pages, INFO_PAGES, load_landing, load_events, upcoming_events,
+                            events_html, EVENT_CSS, ohio_towns, ohio_days, _slug, DAY_NAMES, DAY_SLUGS, GUIDE_LINKS, newbie_line)
 from html import escape
 
 SITE = 'https://www.findbingo.org/ohio'
@@ -268,6 +269,33 @@ def ohio_events(root, page, events=None):
     return _replace(_replace(page, '</style>', EVENT_CSS + '</style>', 1), '<p id="count"', box + '<p id="count"', 1)
 
 
+# Links from the Ohio finder to its town pages (findbingo.org/ohio/columbus/), built by findbingo_site.py
+# (owner direction, November 27, 2026). A plain list of town names: no counts.
+TOWNS_CSS = ('.towns{margin:26px 0}.towns h2{margin:0 0 6px}.towns p{margin:0 0 10px}.towns ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}'
+             '.towns a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--green);border-radius:24px;background:#fff;'
+             'color:var(--green);font-weight:650;text-decoration:none}.towns a:hover,.towns a:focus-visible{background:#e8eeea}@media print{.towns{display:none}}')
+
+
+def towns_nav(towns):
+    return ('<nav class="towns" aria-labelledby="towns-title"><h2 id="towns-title">Bingo by town</h2>'
+            '<p>Each town page shows its games day by day, with phone numbers and directions.</p><ul>'
+            + ''.join(f'<li><a href="{_slug(t)}/">{escape(t)}</a></li>' for t in towns) + '</ul></nav>')
+
+
+# Links from the Ohio finder to its day pages (findbingo.org/ohio/monday/), built by findbingo_site.py (owner direction,
+# November 27, 2026). The finder's own "Which day?" filter stays as it is; these are plain links to one page per day,
+# for the days that have one. The class is "weekdays" because the submission form already has a fieldset named "days".
+WEEKDAYS_CSS = TOWNS_CSS.replace('.towns', '.weekdays')
+
+
+def days_nav(days):
+    if not days:
+        return ''
+    return ('<nav class="weekdays" aria-labelledby="days-title"><h2 id="days-title">Bingo by day</h2>'
+            '<p>Each day’s page lists that day’s games with posted times, town by town, earliest first.</p><ul>'
+            + ''.join(f'<li><a href="{DAY_SLUGS[d]}/">{DAY_NAMES[d]}</a></li>' for d in days) + '</ul></nav>')
+
+
 def make_bingo_site(root, finder_page):
     stats = finder_stats(finder_page)
     site = {
@@ -283,10 +311,16 @@ def make_bingo_site(root, finder_page):
         'assets/bingo-qr.svg': (root / 'assets/findbingo-ohio-qr.svg').read_text(),
         'assets/bingo-submit-qr.svg': (root / 'assets/findbingo-ohio-submit-qr.svg').read_text(),
     }
+    site['index.html'] = _replace(_replace(site['index.html'], '</style>', TOWNS_CSS + WEEKDAYS_CSS + '</style>', 1),
+                                  '<section class="help-box"', days_nav(ohio_days(root)) + towns_nav(ohio_towns(root)) + '<section class="help-box"', 1)
+    # The line for first-timers that every state page carries (findbingo_site.newbie_line), here under "Good to know".
+    ohio = next(x for x in json.loads((root / 'data/public/bingo-states.json').read_text()) if x['code'] == 'OH')
+    site['index.html'] = _replace(site['index.html'], '<h2 id="good-to-know">Good to know</h2>',
+                                  '<h2 id="good-to-know">Good to know</h2>' + newbie_line(ohio, icon=False), 1)
     national = 'https://www.findbingo.org'
     # The Ohio finder is part of findbingo.org, so its footers link the site's Privacy and Advertise pages.
     for name in ('index.html', 'partners.html', 'distributions.html', 'instant.html'):
-        site[name] = _replace(site[name], '</footer>', '<p><a href="../learn/">How bingo works: a free bingo class</a> · <a href="../about/">About and contact</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms of use</a> · <a href="../advertise/">Advertise on Find Bingo</a> · <a href="../halls/">For bingo halls</a></p><p class="noprint">Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p></footer>', 1)
+        site[name] = _replace(site[name], '</footer>', '<p>' + GUIDE_LINKS.format(up='../') + '</p><p><a href="../about/">About and contact</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms of use</a> · <a href="../advertise/">Advertise on Find Bingo</a> · <a href="../halls/">For bingo halls</a> · <a href="../shop/">Bingo gear and gifts</a></p><p class="noprint">Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p></footer>', 1)
     files = {OUT + name: content for name, content in site.items()}
     files.update({
         # Served by Cloudflare at www.findbingo.org: one sitemap for the national page and the Ohio finder.
@@ -295,6 +329,10 @@ def make_bingo_site(root, finder_page):
                                              + f'  <url><loc>{national}/</loc></url>\n'
                                              # One page per state, built by findbingo_site.py.
                                              + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in indexed_state_pages(root))
+                                             # Town pages (findbingo.org/texas/san-antonio/), for towns with enough listings.
+                                             + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in indexed_city_pages(root))
+                                             # Day pages (findbingo.org/texas/monday/, /ohio/monday/), for days with enough games.
+                                             + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in indexed_day_pages(root))
                                              # The Privacy and Advertise pages, linked from every footer.
                                              + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in INFO_PAGES)
                                              + ''.join(f'  <url><loc>{SITE}/{p}</loc></url>\n' for p in ('',) + PAGES)

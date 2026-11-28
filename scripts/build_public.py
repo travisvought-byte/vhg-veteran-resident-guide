@@ -9,7 +9,7 @@ from state_registry import (load_registry, load_counties, state_resources, make_
 from bingo_edition import make_bingo
 from a11y_finish import finish_all as a11y_finish_all
 from bingo_site import make_bingo_site, SITE as OHIO_BINGO
-from findbingo_site import make_findbingo
+from findbingo_site import make_findbingo, adsense as findbingo_adsense
 from bingo_pipeline import outputs as bingo_pipeline_outputs
 from facilities_edition import make_facilities
 from unified_guide import unified_outputs
@@ -18,18 +18,26 @@ from build_mobility_routes import outputs as mobility_route_outputs
 from build_family_guide import outputs as family_guide_outputs
 from build_guide_privacy import outputs as privacy_outputs
 from build_world import outputs as world_outputs, pages as world_pages
+from build_world_lite import outputs as world_lite_outputs
 from build_packets import outputs as packet_outputs
 from build_county_pages import outputs as county_outputs
 from build_va_pages import outputs as va_outputs
+from build_opportunities import outputs as opportunity_outputs
 from build_core_care import (outputs as core_care_outputs, pages as core_care_pages,
                              add_cards as core_care_cards, add_facilities_links)
 from build_bad_paper import outputs as bad_paper_outputs, pages as bad_paper_pages
 import landing
 from build_justice import outputs as justice_outputs
+from build_contractors import outputs as contractor_outputs, pages as contractor_pages
+from build_help_at_home import outputs as help_at_home_outputs, pages as help_at_home_pages, county_blocks as help_at_home_counties
 from build_topic_pages import outputs as topic_outputs, pages as topic_pages, add_language_links
 import visuals
+import state_visuals
+import page_visuals
 
 ROOT = Path(__file__).resolve().parents[1]
+# Hand-written pages, finished with the rest so their footers name the other free guides too.
+COMMITTED_PAGES = ['404.html', 'assistant/index.html']
 
 def outputs():
     resources = json.loads((ROOT / 'prototype-data.json').read_text())
@@ -99,6 +107,8 @@ def outputs():
     result['bingo.html'] = result['bingo.html'].replace(canonical, forward)
     result.update(make_findbingo(ROOT))
     result.update(findbingo_finishing(result))
+    # Google AdSense on findbingo.org only (bingo-site/findbingo/); never on the guide or findbingo-site/ (Ad Grants).
+    result.update(findbingo_adsense(result))
     # The bingo pipeline's normalized CSV and coverage report (docs/BINGO-PIPELINE.md) follow the lists they read.
     result.update({str(p.relative_to(ROOT)): t for p, t in bingo_pipeline_outputs().items()})
     result['facilities.html'] = make_facilities(ROOT)
@@ -118,8 +128,14 @@ def outputs():
     result.update(privacy_outputs())
     # Country pages for veterans outside the U.S. (data/world/countries.json); each carries the visit counter.
     result.update(world_outputs())
+    # Their text-only, low-data copies (world/lite/), for slow connections, basic phones and the offline pack; not in the sitemap.
+    result.update(world_lite_outputs())
     # Veterans in the justice system (data/justice.json); linked from every state page.
     result.update(justice_outputs())
+    # Veteran-owned Ohio contractors, fair prices and free profiles (data/contractors/); linked from the Ohio front page.
+    result.update(contractor_outputs())
+    # Help at home (data/help-at-home/): find help by kind and county, who pays, and the provider signup.
+    result.update(help_at_home_outputs())
     # Printable resource packets (paper handouts) and their download page; PDFs: node scripts/build_packets.cjs.
     result.update(packet_outputs())
     # One page per county veterans office (counties/<st>/<county>.html), and a link to the state's list from its guide.
@@ -138,6 +154,24 @@ def outputs():
     for s in states:
         if s['code'] in va_links:
             result[s['page']] = result[s['page']].replace('<section id="county-start"', va_links[s['code']] + '<section id="county-start"', 1)
+    # Programs, grants, scholarships, events and benefits open to veterans (scripts/build_opportunities.py): a page per
+    # state that has data, local ones first, and a nationwide page. Every state guide links to its own page, or to the
+    # nationwide one until its state is added; every Ohio county office page lists the local programs that serve it.
+    opp_pages, opp_urls, opp_links, opp_county = opportunity_outputs(ROOT)
+    result.update(opp_pages)
+    for s in states:
+        link = opp_links.get(s['code'], opp_links.get('*'))
+        if link:
+            result[s['page']] = result[s['page']].replace('<section id="county-start"', link + '<section id="county-start"', 1)
+    for page, block in opp_county.items():
+        marker = '<section class="notice" aria-labelledby="now">'
+        assert result[page].count(marker) == 1, page
+        result[page] = result[page].replace(marker, block + marker, 1)
+    # The counties help at home covers (Morrow and Knox first) link to it from their veterans office page.
+    for page, block in help_at_home_counties().items():
+        marker = '<section class="notice" aria-labelledby="now">'
+        assert result[page].count(marker) == 1, page
+        result[page] = result[page].replace(marker, block + marker, 1)
     # Other-than-honorable and bad-conduct discharges (templates/bad-paper/); each page carries the visit counter.
     result.update(bad_paper_outputs(result))
     # Each entry page speaks to the person most likely to land on it (data/landing/): the sharing kits to the
@@ -168,17 +202,34 @@ def outputs():
     urls += county_urls
     # VA locations: the by-state list and each state's page.
     urls += va_urls
+    # Veteran programs: the by-state list, each state's page, the nationwide page and one page per program.
+    urls += opp_urls
     # Pages for veterans in nursing homes and their families.
     urls += [BASE_URL + page for page in core_care_pages()]
     # Bad paper: VA options, discharge boards, records and free help for other-than-honorable discharges.
     urls += [BASE_URL + page for page in bad_paper_pages()]
     # Help after MST, Gold Star and surviving families, and the guide in Spanish.
     urls += [BASE_URL + page for page in topic_pages()]
+    # Veteran-owned Ohio contractors: the directory, fair prices and the free-profile page.
+    urls += [BASE_URL + page for page in contractor_pages()]
+    # Help at home: find help, who pays, provider signup.
+    urls += [BASE_URL + page for page in help_at_home_pages()]
     result['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>' + u.replace('&', '&amp;') + '</loc></url>\n' for u in urls) + '</urlset>\n'
     result['robots.txt'] = 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE_URL + 'sitemap.xml\n'
+    # Each state page's at-a-glance map and counts and its who-to-call-first diagram, and the tile map on the
+    # by-state hub pages (scripts/state_visuals.py).
+    result.update(state_visuals.add(result, editions))
+    result.update(state_visuals.add_hubs(result, states))
+    # Topic, hub and sharing pages: symbols, diagrams and charts from each page's own facts (scripts/page_visuals.py).
+    result.update(page_visuals.add(result))
     # The guide's line icons, drawn once for every page that uses them (scripts/visuals.py).
     result[visuals.SPRITE] = visuals.sprite()
-    # Last step: a skip link, a <main> target, reduced motion and link symbols on every page (scripts/a11y_finish.py).
+    # Committed pages that no script builds (the page for bad links, the assistance tool) are read from disk, so the
+    # finishing step below gives them the same "More free guides" footer line as every other page.
+    for page in COMMITTED_PAGES:
+        result.setdefault(page, (ROOT / page).read_text())
+    # Last step: a skip link, a <main> target, reduced motion and link symbols on every page, and the line naming the
+    # other free guides at the end of each footer (scripts/a11y_finish.py, scripts/related_guides.py).
     result.update(a11y_finish_all(result))
     return result
 

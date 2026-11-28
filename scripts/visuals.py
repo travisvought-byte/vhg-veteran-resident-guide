@@ -54,6 +54,13 @@ ICONS = {
     'calendar': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     'check': '<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7 5.3-5.6"/>',
     'arrow-right': '<path d="M4 12h15M13 6l6 6-6 6"/>',
+    'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+    'bolt': '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+    'drop': '<path d="M12 21.5a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5s-3 3.5-3 5.5a7 7 0 0 0 7 7z"/>',
+    'thermo': '<path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/>',
+    'brush': '<path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-3-3z"/><path d="M9 12c-2.2 0-4 1.6-4 3.8 0 1.6-.9 2.8-2.5 3.6 3.8 1.1 8.2.4 9.5-3.4"/>',
+    'tree': '<path d="M12 3 8 8h2.5L7 13h3l-4 5h12l-4-5h3l-3.5-5H16zM12 18v3.5"/>',
+    'snow': '<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
 }
 
 
@@ -132,3 +139,32 @@ def count_bars(rows, chart_id, title, unit_words, up=''):
             f'<details class="vz-data"><summary>Chart data</summary><table><caption>{escape(title)}</caption>'
             f'<thead><tr><th scope="col">Kind</th><th scope="col">{escape(unit_words)}</th></tr></thead>'
             f'<tbody>{rows_html}</tbody></table></details></figure>')
+
+
+TILE, GAP = 22, 3
+COLS, ROWS = 11, 8
+
+
+def locator(code, name, uid):
+    """The 50 states and D.C. as equal squares (the guide's tile map, scripts/unified_guide.py), this state dark with a
+    white ring: a shape, not only a color. An image with a title and a description; the page also says it in words.
+    Fills are written on the shapes so the map still reads without a stylesheet; CSS can restyle them (dark mode,
+    Windows high contrast)."""
+    from unified_guide import TILES
+    w, h = COLS * (TILE + GAP) - GAP, ROWS * (TILE + GAP) - GAP
+    tiles = []
+    for c, (col, row) in sorted(TILES.items(), key=lambda kv: (kv[1][1], kv[1][0])):
+        x, y = col * (TILE + GAP), row * (TILE + GAP)
+        if c == code:
+            continue
+        tiles.append(f'<rect x="{x}" y="{y}" width="{TILE}" height="{TILE}" rx="3" fill="#e6ebe8" stroke="#6f8078"/>')
+    col, row = TILES[code]
+    x, y = col * (TILE + GAP), row * (TILE + GAP)
+    mark = (f'<rect class="vz-loc-cur" x="{x - 1.5}" y="{y - 1.5}" width="{TILE + 3}" height="{TILE + 3}" rx="4" fill="#183449"/>'
+            f'<circle class="vz-loc-ring" cx="{x + TILE / 2}" cy="{y + TILE / 2}" r="6" fill="none" stroke="#fff" stroke-width="2.5"/>')
+    t, d = uid + '-t', uid + '-d'
+    return (f'<svg class="vz-loc" viewBox="-3 -3 {w + 6} {h + 6}" width="{w + 6}" height="{h + 6}" role="img" '
+            f'aria-labelledby="{t} {d}"><title id="{t}">Where {escape(name)} is</title>'
+            f'<desc id="{d}">A map of the 50 states and the District of Columbia drawn as equal squares, '
+            f'roughly where each one sits. {escape(name)} is the dark square with a white ring.</desc>'
+            + ''.join(tiles) + mark + '</svg>')

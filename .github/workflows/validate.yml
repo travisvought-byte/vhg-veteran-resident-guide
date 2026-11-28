@@ -20,7 +20,7 @@ jobs:
           python3 tests/mobility_law_map.py
       - name: Check all states, county mappings, referral behavior and feedback links
         run: node tests/feedback.cjs
-      - name: Check Google ad measurement stays limited to ad visitors
+      - name: Check Google ad measurement (one local-office call ping, no details sent)
         run: node tests/ads-measure.cjs
       - name: Check bingo report extraction regressions
         run: |
@@ -31,16 +31,26 @@ jobs:
           node tests/facilities.cjs
       - name: Check public data and sharing files
         run: python3 scripts/validate_public.py
+      - name: Keep Google AdSense on findbingo.org only (never on the guide, which runs Ad Grants)
+        run: python3 tests/adsense_scope.py
       - name: Check country pages for veterans outside the U.S.
         run: python3 tests/world.py
+      - name: Check the text-only, low-data country pages
+        run: python3 tests/world_lite.py
       - name: Check the bad paper section
         run: python3 tests/bad_paper.py
       - name: Check the veterans in the justice system page
         run: python3 tests/justice.py
       - name: Check featured local partners on county pages
         run: python3 tests/local_partners.py
+      - name: Check the veteran-owned contractor directory, fair prices and signup
+        run: python3 tests/contractors.py
+      - name: Check the help-at-home section (accepted providers only, sourced programs, signup, county links)
+        run: python3 tests/help_at_home.py
       - name: Check the resource-mining pipeline and its generated reports
         run: python3 tests/mining.py
+      - name: Check the veteran programs pages (sources, published-only figures, local-first links, sitemap)
+        run: python3 tests/opportunities.py
       - name: Bingo pipeline (source registry, normalized CSV, merge checks)
         run: python3 tests/bingo_pipeline.py
       - name: Check link-check sorting, report wording and coverage

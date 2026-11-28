@@ -48,14 +48,95 @@ HTML by county with "Jump to your county" links. Indiana's page lists licenses c
 The home page's state buttons link to these pages (with the lists loaded, the finder still shows the state
 in place), they are in `sitemap.xml`, and short addresses such as findbingo.org/mi or /FL forward to them
 (`_redirects`). The home page carries WebSite markup naming Veteran Home Guardians as publisher; state
-pages carry breadcrumb markup. There is no Event markup, because the lists hold weekly schedules, not
-dated events.
+pages carry breadcrumb markup. Event markup is on the town pages (below), for weekly games only.
 
 **No counts.** Travis's rule (November 16, 2026): never state how many halls, places, groups or counties
 are listed, anywhere on the site. `tests/findbingo.cjs` checks the state pages and the finder's wording.
 
 Ohio data is not copied into the national page. Ohio searches hand off to https://www.findbingo.org/ohio/
 with the same ZIP code and distance, so Ohio has one source of truth.
+
+## Town pages and Event markup (added November 26, 2026)
+
+Travis's direction (November 26, 2026): lean into Find Bingo, his best site on Google. Search Console showed people
+searching "bingo near me", "bingo tonight", a weekday ("bingo tuesday night near me") and a hall plus its town.
+
+- **Town pages.** Every town outside Ohio with at least three listings (`CITY_MIN`) gets a page such as
+  https://www.findbingo.org/texas/san-antonio/: the ZIP box, the week chart for the town, "day by day" (each weekday,
+  the places with a game and their hours, linking to the listing), every listing in the town, links to the state's
+  other town pages and back to the state. Fewer than three would be a thin page, so those towns stay on the state page.
+  State pages have a "Bingo by town" list. Town pages are in `sitemap.xml` (`indexed_city_pages`), carry breadcrumb
+  markup and follow the no-counts rule. Built by `city_groups`, `_city_page` and `_towns_nav` in `scripts/findbingo_site.py`.
+- **Event markup** (`game_events`) is written only for games that run every week: no schedule note on the listing
+  and no label such as "Some Fridays" or "First Saturday of the month" on the session. It holds only what the list
+  says: the place and its address, the group that runs the game, the weekday and hours (`eventSchedule`). No price,
+  because the lists do not give one. The page never holds a fixed date: `EVENT_DATES_LD` fills `startDate` (and
+  `endDate`) in the browser with the next listed weekday, as local time at the hall, so the date is never stale.
+  Games that run only some weeks get no markup.
+- `tests/findbingo.cjs` checks every town page (sitemap, canonical, title and description limits, no counts, at least
+  three listings, day-by-day list, links, visit counter, the state page's link) and every Event (address, organizer,
+  weekday, no fixed date or price, points at a listing on the page), and runs the date script.
+
+## Ohio town pages (added November 27, 2026)
+
+Travis's direction (November 27, 2026): Ohio is the core market (findbingo.org/ohio/ is the best page in Search
+Console), so Ohio towns get pages like the other states'.
+
+- **Which towns.** Every Ohio town with at least three bingo listings (`CITY_MIN`) gets a page such as
+  https://www.findbingo.org/ohio/columbus/, inside the Ohio finder's folder (`bingo-site/findbingo/ohio/<town>/`; only
+  that copy has `ohio/`, so `findbingo-site/` has no Ohio town pages). Built by `ohio_venues`, `ohio_town_groups` and
+  `_city_page(..., ohio=True)` in `scripts/findbingo_site.py` from the Ohio finder's own records
+  (`bingo_edition.ohio_records`), with the same layout, Event markup rules and sitemap entries as the other town pages.
+- **What counts as a listing.** Researched games and senior centers with bingo, plus halls on the state's authorized
+  bingo list with weekdays on their license. Halls licensed only for set dates (one-off fundraisers) and senior centers
+  without bingo stay on the Ohio finder. The town comes from the address (the state's report has no town field; spellings
+  in capitals or lower case are merged). The build uses the newest review date as "today", so it gives the same pages
+  on any day.
+- **Times.** A start time is shown only where the posted schedule gives exactly one game time for that day (doors,
+  meals, instant sales and ticket sales are left out). Otherwise the day shows "see the listing for times" and the card
+  has the whole posted schedule. Halls with no posted schedule show the days on their state license, never a time.
+  Event markup is written only for a weekly game with one posted start time, no "some weeks" or monthly pattern, no
+  published end date, and a schedule from the hall or its organizer (not a newspaper or listing site) at a hall with no
+  state licensing notice.
+- **Links.** The Ohio finder has a plain "Bingo by town" list (`towns_nav` in `scripts/bingo_site.py`); each town page
+  links back to the finder (its ZIP box searches the finder), its other towns, and each card's place on the finder
+  (`../#id`). Halls update a listing with the finder's form (`../#submit-details`) or claim it at
+  https://www.ohiobingo.org/claim.html, as on the finder.
+- `tests/findbingo.cjs` checks every Ohio town page (sitemap, canonical, title and description, no counts outside the
+  listings, each card is a finder record and links to it, the finder's town list, Event markup only for listings with
+  posted times).
+
+## Day pages (added November 27, 2026)
+
+Older players search "bingo tonight", "monday night bingo near me" and "bingo on sunday in <state>". Each state gets a page
+per weekday, such as https://www.findbingo.org/texas/monday/ and https://www.findbingo.org/ohio/friday/.
+
+- **Which days.** A state gets a day page when at least three of its listings (`DAY_MIN`) have a game that weekday; fewer
+  would be a thin page. Built by `day_groups`, `ohio_day_groups` and `_day_page` in `scripts/findbingo_site.py`. Outside
+  Ohio the listings are the state lists (`load_venues`); Ohio's come from the Ohio finder's records (`ohio_venues`) and
+  only games with a posted schedule count. Halls known only from Ohio's license list have no game times, so they stay on
+  the town pages and the finder, and the Ohio day pages say so with a link to the finder (`../?all=1`).
+- **What a day page shows.** The heading ("Monday bingo in Ohio"), a ZIP box that opens the finder on that day's games
+  (`day=` in the link; Ohio's searches the Ohio finder), "Bingo by day" links with the current day marked, "Jump to your
+  town" when there are more than four towns, the map, then each town A to Z with its listings earliest start first. The
+  cards are the town pages' cards (`_venue_html`, `_ohio_card` with `pick=`), showing only that day's games; national
+  cards add a line naming the hall's other bingo days, and Ohio cards keep the posted schedule text. A town with its own
+  page links to it. Titles read "Monday bingo in Texas: games, times and places | Find Bingo" (shorter forms when that
+  passes 70 characters). No counts.
+- **Event markup** follows the town pages' rules (`game_events(..., only_day=)`): weekly games with a start time, that
+  weekday only, the next date filled in the browser. A game whose town has a town page points its `url` at the town page,
+  so the same game is one event with one address on both pages.
+- **Links.** Every state page and town page has a "Bingo by day in <state>" row (`_days_nav`) listing only the days with
+  a page. The Ohio finder keeps its own "Which day?" filter and adds a plain "Bingo by day" row of links beside "Bingo by
+  town" (`days_nav` in `scripts/bingo_site.py`; class `weekdays`, because the submission form already has a `days`
+  fieldset). Day pages link back to the state page (or the Ohio finder) and to their town pages. They are in
+  `sitemap.xml` (`indexed_day_pages`). National day pages are written to both copies like the town pages; Ohio's only to
+  `bingo-site/findbingo/ohio/`. Google AdSense loads on them on findbingo.org as on every other page there.
+- `tests/findbingo.cjs` checks that each state has a day page exactly for the weekdays with three or more listings, that
+  each page holds exactly those listings (outside Ohio), the card contents, the town order and start-time order, the day
+  links on state, town and day pages, the ZIP box, the sitemap, no counts, and each Event (that weekday only, no fixed
+  date, pointing at a card on the page), and runs the date script. A town can never take a weekday's address: the
+  builder stops if one would.
 
 ## Every page speaks to who lands there (added November 23, 2026)
 
@@ -79,7 +160,7 @@ and a sentence or two written to that visitor.
 - **Ohio** (findbingo.org/ohio/) takes its title, description, heading and welcome from the same file's `OH` entry
   (`scripts/bingo_site.py`); the guide's own `bingo.html` keeps its wording.
 - **Home page:** after the heading, "What brings you here?" offers four big choices that go only to pages that exist:
-  Find a game near me (puts the cursor in the ZIP box), I run a bingo hall (`halls/`), I want to learn to play (`learn/`)
+  Find a game near me (puts the cursor in the ZIP box), I run a bingo hall (`halls/`), I want to learn to play (`how-to-play-bingo/`)
   and My charity wants bingo support (`halls/#partners`, which opens with a paragraph for charities). Two across on phones.
 - **Other pages:** the bingo class speaks to a first-timer nervous about the unwritten rules; the halls and advertise pages
   to a hall volunteer or manager trying to fill seats (suppliers and distributors have `halls/#suppliers`); about, privacy
@@ -108,6 +189,29 @@ be bought; ads are labeled and never decide which games are listed or their orde
 - Review every ad before it runs and turn down misleading ones (the Advertise page promises this). Remove an
   ad's entry once it ends; an ad picture removed from the list is not deleted from `findbingo-site/ads/` by the build.
 
+## Google AdSense (added November 27, 2026)
+
+Travis's direction (November 27, 2026): get findbingo.org ready for AdSense, publisher `ca-pub-9220804879239310`.
+
+- **Where.** `adsense()` in `scripts/findbingo_site.py`, run by `scripts/build_public.py` after the other Find Bingo
+  steps, puts Google's Auto ads code in the `<head>` of every page in `bingo-site/findbingo/` (the copy Cloudflare
+  serves at findbingo.org) except page not found, the print-only Ohio poster, and the privacy, terms and about pages.
+  It asks for non-personalized ads before the code loads, as Mobility Talk does. No visible ad slot is added; Google
+  places Auto ads. `bingo-site/findbingo/ads.txt` holds the one line
+  `google.com, pub-9220804879239310, DIRECT, f08c47fec0942fa0` and is served at https://findbingo.org/ads.txt and
+  https://www.findbingo.org/ads.txt.
+- **Never on the guide (HARD RULE).** guide.vethomeguard.org runs Google Ad Grants, which forbids AdSense. So the code
+  and ads.txt are never in `findbingo-site/` (served at guide.vethomeguard.org/findbingo-site/) or anywhere else the
+  guide publishes, and `_config.yml` keeps `bingo-site/` out of the guide's GitHub Pages build. `tests/adsense_scope.py`
+  (run in CI) fails if the code or an ads.txt appears anywhere else in the repository or the build, or if `_config.yml`
+  stops excluding `bingo-site`.
+- The Ohio-Bingo repository also serves its own root at the retired bingo.vethomeguard.org (forwarding pages), and
+  GitHub Pages there can serve the mirrored `findbingo/` folder too. AdSense serves ads only on sites approved in the
+  AdSense account, so add only findbingo.org there.
+- The privacy page says Google AdSense may show ads and set cookies, and that we ask for non-personalized ads. In the
+  AdSense account: add findbingo.org, turn on Auto ads with ad labels, and keep ads out of the listings if Auto ads
+  places them there (the Advertise page says ads we sell sit apart from the listings).
+
 ## Help for halls, state by state (added November 20, 2026)
 
 Travis's direction: the people who run bingo are the ones who need information and advertising, and the
@@ -129,7 +233,11 @@ pitch has to match each state's own rules on bingo money.
   has `halls`, shows "What [state] law says about your bingo money" (`#money-rule`), any ad rule (`#ad-rule`),
   the sources and a "not legal advice" line, and the offer that fits the rule. A state without `halls` makes no
   claim about its rules.
-- **https://www.findbingo.org/halls/** (`halls_page` in the generator): what we offer every hall, the three ways
+- **https://www.findbingo.org/halls/** (`halls_page` in the generator): "How Find Bingo works for your hall" first
+  (`HALL_HOW`, owner direction November 27, 2026, in Travis's words: every game is listed free, for every hall; halls can
+  update or claim their listing; a hall can become a community partner by naming Veteran Home Guardians in Ohio, or the
+  local partner on its state's page, as a charitable recipient of part of its bingo proceeds; halls that would rather pay
+  can ask about a game website, a featured event or advertising help; no prices, no partner benefits), then the three ways
   states treat bingo money, every checked state's rules with sources, links to every other state's
   `#run-a-game`, and a line for suppliers and distributors. Linked from every footer (the Ohio finder's too) and
   in the sitemap.
@@ -193,20 +301,70 @@ Leaflet 1.9.4 with Leaflet.markercluster 1.5.3 in `assets/map/`, served from the
 
 Travis's direction: give people a reason to come and look around, and a bingo class for new and older players.
 
-- **Practice card** (home page, `#play`, in `templates/findbingo/index.html`). A just-for-fun 75-ball card:
-  "Call a ball" draws a ball, shows its traditional nickname when it has one ("Legs eleven") or a short cheer,
-  and marks the card unless "Mark my card for me" is turned off. A new card shows a clean bingo joke. Five in a
-  row ends the game and points to the ZIP search. Nothing is stored or sent, it is left off printed lists,
+- **Practice game** (home page, `#play`, in `templates/findbingo/index.html`). Rebuilt November 28, 2026, at Travis's
+  direction ("5 across is not how bingo works"): it plays like hall paper. A sheet holds 3 to 18 faces (6 to start), printed
+  three across in strips. Each game picks a pattern at random (letters T, X, L, H, U, C, E, Z and N, crazy T, plus sign,
+  four corners, postage stamp, kite, small and large picture frames, diamond, coverall), names it, explains it in words and
+  pictures it before the first ball; a new game never repeats the last pattern. "Call a ball" draws a ball (with its
+  traditional nickname when it has one); "Auto call" draws one every 6 seconds, about a hall's pace, and pauses on a
+  second press. "Daub my faces for me" is on to start; turned off, players daub by hand and only called numbers take a
+  daub. "Show hints" outlines the squares the pattern needs and counts down on each face ("needs 4", "1 away"). The
+  first face to finish ends the game: it is ringed and labeled BINGO, its winning squares turn green, the caller bar
+  names the face, the pattern and the number of balls, and the win points to the ZIP search. A board in "The board"
+  lights every number called. Accessibility: the sheet is one Tab stop and the arrow keys move across it face to face;
+  each square reads its letter, number, whether it was called, whether it is in the pattern and its face; calls and wins
+  are announced; daubs are round, called-but-not-daubed squares get a thick ring and hint squares a dashed outline, so
+  nothing depends on color alone. "Big squares" shows one face across, and very narrow screens do the same. The caller
+  bar stays at the top of the screen while you scroll the sheet. Nothing is stored or sent, it is left off printed lists,
   and it sits below the search so the search stays first. The header links to it and to the class.
-- **Bingo class** at https://www.findbingo.org/learn/ (`LEARN` in `scripts/findbingo_site.py`): what happens
-  on a bingo night, the card, the kinds of games and what the words mean, the unwritten rules, help for eyes,
-  ears and hands, and what changes from state to state. It speaks in general terms and sends people to their
-  state page and the hall for specifics. Linked from every footer (the Ohio finder's too) and in the sitemap.
+- **Logo** (November 28, 2026, owner direction): every Find Bingo page leads with the Veteran Home Guardians logo,
+  linked to vethomeguard.org. It loads from `/assets/vhg-logo.png`, which the build writes beside the pages; on the
+  guide's copy the same address is the guide's own logo.
+- **Bingo class**, now at https://www.findbingo.org/how-to-play-bingo/ (see "Guides for new players" below; it
+  was at `/learn/` until November 27, 2026): what happens on a bingo night, the card, the games, the unwritten rules,
+  help for eyes, ears and hands, and what changes from state to state. It speaks in general terms and sends people to
+  their state page and the hall for specifics.
 - **Pictures** (added November 24, 2026). The home page shows "Find a game in three steps" under the search. Each
   state page with listed game times has a week chart: a ball where at least one listing begins in that part of the
   day, a dash where none does. It is a real table and never states a count (`week_chart`). The bingo class has a
   sample card, the common patterns, and its bingo-night steps numbered as bingo balls (`card_figure`,
   `patterns_figure`, `LEARN_CSS`). All are original SVG or CSS in the site's colors, and `tests/visuals.cjs` checks them.
+
+## Guides for new players (added November 27, 2026)
+
+Travis's direction for the search push: evergreen pages for what people search before their first hall night. Built in
+`scripts/findbingo_site.py` (`learn_page`, `glossary_page`, `pull_tabs_page`, `age_page`), written to both copies, with
+AdSense only in `bingo-site/findbingo/` like the other findbingo.org pages, in the sitemap (`INFO_PAGES`), with
+breadcrumb markup, and with FAQPage markup built from the very same questions and answers shown on the page.
+
+- **How to play bingo** (`/how-to-play-bingo/`): the bingo class, moved from `/learn/` so the address matches what people
+  search, and grown to cover buying in (packs, paper, electronics, hard cards), early birds, regular games, specials,
+  progressives, calling, claiming, splitting, what to bring and etiquette. `/learn` and `/learn/` answer with a 301 in
+  `_redirects` (`MOVED`), and `learn/index.html` is a small forwarding page (noindex, canonical to the new address, no
+  AdSense, out of the sitemap) for any copy served without `_redirects`.
+- **Bingo terms** (`/bingo-terms/`, `GLOSSARY`): A to Z, each word with its own address (`#term-dauber`); the build
+  checks the order and that every "see" points to a defined word. The words that used to sit on the class page live here.
+- **Pull tabs** (`/pull-tabs/`): what they are, how to read one against the flare, other kinds, and that whether a hall
+  sells them depends on the state's law and the hall's license. Its under-18 examples cite Virginia's and Minnesota's
+  rules from the age data.
+- **Bingo age by state** (`/bingo-age-by-state/`): the `age` entry in `data/public/bingo-states.json` (`min`, a plain
+  `rule`, and `sources` with `url`, `label`, `scope` and `reviewed_on`). Only for states with listings here, and only
+  from the state's own statute, administrative rule or bingo regulator, fetched and checked November 27, 2026. `min` is
+  null where the state's law sets no age, and the rule then starts "No": Iowa (Iowa Code chapter 99B, 725.19 and
+  481—103.5 IAC: no state minimum, a hall may post its own limit for children) and Utah (Utah Constitution art. VI
+  sec. 27 and Utah Code 76-9-1402, formerly 76-10-1102: no gambling, so no paid bingo; the bingo listed there is free).
+  States without a confirmed age are named on the page as not yet confirmed (Arizona: its bingo age is in the
+  administrative rules, R15-7-223, whose Secretary of State file could not be reached; A.R.S. title 5 chapter 4 has no
+  age. New Mexico: no player age found in the Gaming Control Board's rules (15.4.1, 15.4.4 and 15.4.7 NMAC) or pages,
+  and the current statute, NMSA 60-2F, was not found on an official site). To add a state, read its own law or
+  regulator, add the entry and rebuild; `validate` and `age_page` check the shape.
+- **Where they are linked:** the home page's "New to hall bingo?" panel under the practice card and its chooser; every
+  footer, the Ohio finder's included (`GUIDE_LINKS`); each guide's "Keep learning" list; and a "New to hall bingo?"
+  line under the intro on every state page (`newbie_line`), with a link to that state's age row when it is confirmed.
+  The Ohio finder carries the same line under "Good to know".
+- `tests/findbingo.cjs` checks titles, headings, canonicals, the sitemap, breadcrumbs, that question markup matches the
+  page, the links, the age rows and their sources, the state-page lines and the forwarding page; `tests/visuals.cjs`
+  checks the class's pictures at the new address.
 
 ## Sources and how they were read (November 15, 2026)
 
@@ -342,6 +500,21 @@ Orchard Eagles (no current dated schedule), Burlington Senior Center (newest new
 Harman Center (its own brochures disagree on the day), Lake Chelan and Burien Eagles (members and invited guests
 only), Manson Grange (season ended November 19) and games published only on Facebook. Washington's partner panel
 (Light Upon Light) is unchanged; partner states now sit with the listed states on the home page.
+
+**Washington, second batch (November 27, 2026).** Sixteen more places, each from the organizer's own page read
+November 27 (22 places, 46 weekly sessions, 13 of 39 counties): 220th Street Bingo in Mountlake Terrace (charity
+hall for the Seattle Junior Hockey Association, nine sessions Thursday to Sunday), American Legion Post 176 in
+Vancouver (nine sessions Tuesday to Saturday, open to the public), Elks lodges in Lakewood, Burien, Vancouver, Long
+Beach, Sequim, Ballard (Seattle) and Forks, and senior centers in Spokane Valley, Spokane (Hillyard), Snohomish, Lake
+Stevens, Ellensburg, Wenatchee (Foothills Community Center) and Oroville. Ballard, Forks and Vancouver's Thursday game
+post no start time, so those sessions have none. Left out: Bellingham Elks #194 (current on the Elks calendar, but its
+ZIP 98229 still has no map point), Bingo Boulevard in Kennewick (Columbia Center Rotary; only a news article, no page
+of its own), Mother Aerie #1 in Seattle (third Saturday, no time or who may play), Mount Vernon Senior Center (newest
+newsletter May 2026), Everett's Carl Gipson Center (calendar PDF unreadable), and games found only on Facebook,
+radio-station calendars or directories (VFW 1045 Longview, Fruitland Grange, Roslyn Eagles). Tribal casino bingo
+(Tulalip, Muckleshoot, Spokane Tribe and others) is outside this list. The Gambling Commission's licensee site
+turned the reader away this time; its county and city licence notices on wsgc.wa.gov name current bingo licensees
+and are the next lead list.
 
 **Kentucky and West Virginia (starter states, added November 17, 2026).** Files:
 `data/public/kentucky-bingo.json` and `west-virginia-bingo.json`, in the same shape as Florida's. Every
@@ -617,6 +790,14 @@ ohiobingo.org is the Ohio front door where Veteran Home Guardians operates.
 - Other states are plain directories. Partnerships there are meant for local organizations in each
   state, not Veteran Home Guardians.
 
+## The other free guides (added November 28, 2026)
+
+Every Find Bingo page, the Ohio finder's included, ends its footer with a "More free guides" line naming the
+Veteran Resource Guide, Mobility Talk, Yoga Mom Talk, Nina's Map, Abuse of Office, The Reefer and Earth Rules, each
+with who it is for (owner direction: the guides promote each other). It is added by `scripts/related_guides.py`
+through the build's finishing step, so `bingo-site/findbingo/` and `findbingo-site/` stay identical, and it is kept
+off paper like the footer's other lines. The print-only poster has no footer and no line.
+
 ## Related work
 
 Open draft PR #116 (`codex/bingo-multistate`) adds starter pages for Pennsylvania, New York,
@@ -649,3 +830,13 @@ Required: `id`, `title` (90 characters at most), `host`, `address`, `city`, `sta
 `date`, `start` (24-hour HH:MM), `details` (200 characters at most) and `paid_on`. Optional: `end`, `phone`
 (555-555-5555 form) and `url` (https). `paid_on` stays in this file and is not published. The event must be run by a
 group allowed to hold bingo where it takes place. `tests/findbingo-events.cjs` checks all of this.
+
+## Shop: bingo gear and gifts (draft, November 25, 2026)
+
+findbingo.org/shop/ lists hand-picked bingo gear and gifts (daubers, bags, large-print and no-ink options, home and
+party sets, lucky charms, sweatshirts), from `data/findbingo-shop.json`, built by `shop_page` in `scripts/findbingo_site.py`.
+Each pick links to a store search with **no affiliate ID** until Travis joins a program and fills in `AFFILIATE_TAGS`
+(a tagged link is then marked `rel="sponsored"`). The page discloses commissions, shows no prices or star ratings
+(they change, and Amazon's terms limit showing its ratings), never ties a purchase to a donation (Amazon's operating
+agreement bars that), and names no brand as a partner until it has agreed. Halls are reminded that paper and cages for
+a licensed game come from a licensed distributor in most states.

@@ -22,8 +22,8 @@ def state_list(states):
 def count_words(n):
     return ['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n] if n<=10 else str(n)
 
-# Where each state sits on the tile map: (column, row) on an 11 by 8 grid. Equal tiles keep
-# small states (Rhode Island, Delaware, DC) as easy to tap as large ones.
+# Where each state sits on the square tile maps used elsewhere (the county and VA location hubs): (column, row)
+# on an 11 by 8 grid.
 TILES={'AK':(0,0),'ME':(10,0),'WI':(5,1),'VT':(9,1),'NH':(10,1),
  'WA':(0,2),'ID':(1,2),'MT':(2,2),'ND':(3,2),'MN':(4,2),'IL':(5,2),'MI':(6,2),'NY':(8,2),'MA':(9,2),
  'OR':(0,3),'NV':(1,3),'WY':(2,3),'SD':(3,3),'IA':(4,3),'IN':(5,3),'OH':(6,3),'PA':(7,3),'NJ':(8,3),'CT':(9,3),'RI':(10,3),
@@ -32,19 +32,29 @@ TILES={'AK':(0,0),'ME':(10,0),'WI':(5,1),'VT':(9,1),'NH':(10,1),
  'OK':(3,6),'LA':(4,6),'MS':(5,6),'AL':(6,6),'GA':(7,6),
  'HI':(0,7),'TX':(3,7),'FL':(8,7)}
 
+# The state map: real state shapes, the same map Nina's Map uses (data/map/us-states.json, from U.S. Census
+# Bureau shapes). Travis asked for it on November 28, 2026 in place of the square tile map. Every state is a plain
+# link, so it works before the page script loads and with the keyboard; the same links follow as a list by name,
+# which is also the easier way to reach the smallest states on a phone.
+from pathlib import Path
+US_MAP=json.loads((Path(__file__).resolve().parent.parent/'data/map/us-states.json').read_text())
+
 def place_map(states, current, world_count, open_map):
-    """The guide's starting point: every state as a link on a tile map, then the world pages.
-    Plain links, so it works before the page script loads and with the keyboard."""
-    tiles=[]
-    for s in sorted(states,key=lambda s:(TILES[s['code']][1],TILES[s['code']][0])):
-        col,row=TILES[s['code']]
-        href='./' if s['page']=='index.html' else s['page']
-        cur=' aria-current="page"' if s['code']==current else ''
-        tiles.append('<li style="grid-column:'+str(col+1)+';grid-row:'+str(row+1)+'"><a href="'+href+'" data-state="'+s['code']+'"'+cur+'><abbr title="'+escape(s['name'])+'" aria-hidden="true">'+s['code']+'</abbr><span class="sr-only">'+escape(s['name'])+'</span></a></li>')
+    """The guide's starting point: a map of every state, a list of the same states by name, then the world pages."""
+    by_code={s['code']:s for s in states}
+    assert set(by_code)=={m['code'] for m in US_MAP['states']},'the map and the guide cover the same states'
+    def href(s):return './' if s['page']=='index.html' else s['page']
+    def cur(code):return ' aria-current="page"' if code==current else ''
+    shapes=''.join('<a href="'+href(by_code[m['code']])+'" data-state="'+m['code']+'"'+cur(m['code'])+' aria-label="'+escape(by_code[m['code']]['name'])+'"><title>'+escape(by_code[m['code']]['name'])+'</title><path d="'+m['d']+'"/></a>' for m in US_MAP['states'])
+    svg=('<svg class="usmap" viewBox="0 0 '+str(US_MAP['width'])+' '+str(US_MAP['height'])+'" role="group" aria-labelledby="usmap-t usmap-d">'
+         '<title id="usmap-t">Map of the United States</title><desc id="usmap-d">Each state is a link to its page in this guide. The same links are in the list of states after the map.</desc>'
+         '<g>'+shapes+'</g></svg>')
+    names=''.join('<li><a href="'+href(s)+'" data-state="'+s['code']+'"'+cur(s['code'])+'>'+escape(s['name'])+'</a></li>' for s in sorted(states,key=lambda s:s['name']))
+    listing='<details class="state-list"><summary>All states by name</summary><ul class="state-tiles" aria-label="States">'+names+'</ul></details>'
     world='<p class="world-start"><a href="world/"><strong>Outside the United States</strong><span>Emergency numbers and veterans contacts in '+str(world_count)+' countries, and VA help for U.S. veterans abroad</span></a></p>'
-    body='<ul class="state-tiles" aria-label="States">'+''.join(tiles)+'</ul>'+world
+    body=svg+listing+world
     if open_map:
-        return '<section id="place-start" class="place-start" aria-labelledby="place-title"><h2 id="place-title">Where do you need help?</h2><p>Choose a state on the map, or pick it from the list below.</p>'+body+'</section>'
+        return '<section id="place-start" class="place-start" aria-labelledby="place-title"><h2 id="place-title">Where do you need help?</h2><p>Choose your state on the map, or open the list of states by name.</p>'+body+'</section>'
     return '<details id="place-start" class="place-start"><summary>Show the map of states and countries</summary>'+body+'</details>'
 
 def unified_outputs(root, editions, states):
@@ -131,10 +141,10 @@ def unified_outputs(root, editions, states):
     unified=unified.replace('<p>Choose a need to see practical starting points. Your county selection stays in place.</p>','')
     unified=unified.replace('<p id="county-intro">County veterans offices can help you explore benefits and the right referral route. If the resident recently moved into a facility, ask which county should handle the referral.</p>','<p id="county-intro">Choose a county to find local contacts.</p>')
     unified=unified.replace('</head>','<link rel="stylesheet" href="assets/unified.css"></head>')
-    unified=re.sub(r'<section id="urgent-help".*?</section>', '<section id="urgent-help" class="notice" aria-labelledby="urgent-title"><h2 id="urgent-title">Need help now?</h2><p>Crisis: <a href="tel:988">988</a> (veterans: press 1). Immediate danger: <a href="tel:911">911</a>.<br>Veteran housing help: <a href="tel:8774243838">877-424-3838</a> · 24/7.</p><p><a href="?view=crisis">Mental health support</a> · <a href="?view=housing">Housing resources</a></p><p id="world-link">Outside the United States? <a href="world/">Emergency and crisis numbers in other countries</a>, and VA help for U.S. veterans abroad.</p></section>', unified, flags=re.S)
+    unified=re.sub(r'<section id="urgent-help".*?</section>', '<section id="urgent-help" class="help-lines" aria-labelledby="urgent-title"><h2 id="urgent-title">Crisis and urgent lines</h2><p>Crisis: <a href="tel:988">988</a> (veterans: press 1). Immediate danger: <a href="tel:911">911</a>.<br>Veteran housing help: <a href="tel:8774243838">877-424-3838</a> · 24/7.</p><p><a href="?view=crisis">Mental health support</a> · <a href="?view=housing">Housing resources</a></p><p id="world-link">Outside the United States? <a href="world/">Emergency and crisis numbers in other countries</a>, and VA help for U.S. veterans abroad.</p></section>', unified, flags=re.S)
     unified=unified.replace('<a class="jump" href="#support-vhg">Support VHG</a>', '<a class="jump" data-advocacy-route href="disability-advocacy.html">Disability rights &amp; advocacy</a><a class="jump" data-family-route href="family-guide.html">Families: autism, ADHD &amp; disabilities</a><a class="jump" href="flyers.html">Printable flyers</a><a class="jump" href="packets.html">Printable packets</a><a class="jump" href="world/">Veterans outside the U.S.</a><a class="jump" href="justice.html">Veterans in the justice system</a><a class="jump" href="https://mobilitytalk.org/states/" rel="noopener">Mobility &amp; disability resources in every state</a><a class="jump" href="#support-vhg">Support VHG</a>',1)
     # On a phone the header keeps its first four links and folds the rest behind "More guides",
-    # so the state picker and the crisis numbers fit on the first screen. Wider screens show every link.
+    # so the chooser and the state picker fit on the first screen. Wider screens show every link.
     first='<a class="jump" href="assistant/">Guided assistance (beta)</a>'
     last='<a class="jump" href="#support-vhg">Support VHG</a>'
     assert unified.count(first)==1 and unified.count(last)==1,'header links to fold'
@@ -153,8 +163,10 @@ def unified_outputs(root, editions, states):
     result['assets/guide.js']=guide
     base=states[0]['code']
     unified=unified.replace('</select></nav>','</select><p id="edition-status" class="small" role="status" aria-live="polite"></p></nav>',1)
-    # A visitor's first screen: crisis numbers, then where they need help (map, list, other countries),
-    # then their county. Everything about sources and coverage comes after.
+    # A visitor's first screen: who they are, where they need help (map, list, other countries), then their
+    # county. Everything about sources and coverage comes after. The crisis and urgent lines are ordinary resource
+    # content near the end of the page (before "Support VHG"), not a box at the top: Travis asked on November 28,
+    # 2026 that the guide read as a normal resource guide anyone can use. A footer link points to them.
     urgent=section(unified,'urgent-help')
     picker=re.search(r'<nav class="edition-picker".*?</nav>',unified,re.S).group()
     coverage='<details id="edition-coverage" class="edition-coverage"><summary>Coverage and source checks</summary><div id="coverage-detail"></div></details>'
@@ -162,10 +174,16 @@ def unified_outputs(root, editions, states):
         assert unified.count(part)==1,'opening part'
         unified=unified.replace(part,'')
     assert unified.count('<main>')==1,'main'
-    unified=unified.replace('<main>','<main>'+urgent+'<!--who-start--><!--place-map-->'+picker+coverage,1)
+    unified=unified.replace('<main>','<main><!--who-start--><!--place-map-->'+picker+coverage,1)
+    support='<section id="support-vhg"'
+    assert unified.count(support)==1,'support section'
+    unified=unified.replace(support,urgent+support,1)
+    footer_links='<div class="footer-links">'
+    assert unified.count(footer_links)==1,'footer links'
+    unified=unified.replace(footer_links,footer_links+'<a href="#urgent-help">Crisis and urgent lines</a>',1)
     world_count=len(json.loads((root/'data/world/countries.json').read_text())['countries'])
     def with_map(text,state,open_map):
-        # Right after the crisis numbers: "I'm here as..." routes each visitor to the parts of the guide that fit them.
+        # At the top of the page: "I'm here as..." routes each visitor to the parts of the guide that fit them.
         land=landings[state]
         text=text.replace('<!--who-start-->',landing.chooser(state,root),1)
         for key,value in (('eyebrow','Veteran Home Guardians · '+escape(land['eyebrow'],quote=False)),('h1',land['h1']),('intro',escape(land['intro'],quote=False))):
