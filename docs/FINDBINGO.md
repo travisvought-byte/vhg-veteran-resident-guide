@@ -362,6 +362,31 @@ at guide.vethomeguard.org/findbingo-site/play/). Free, just for fun, no money, n
   practice game with the next start time, every footer (`LIVE_LINE`, the Ohio finder too) and the sitemap. AdSense
   lands on findbingo.org/play/ by the usual rule; findbingo-site/ stays ad-free.
 
+## Solitaire and the daily word search (added November 29, 2026)
+
+Travis's direction (November 29, 2026): "Yeah, go ahead and add stuff ... we love facts." Two games that run entirely
+on the page, for the wait between live games or any time: https://www.findbingo.org/solitaire/ and
+https://www.findbingo.org/word-search/ (ad-free copies in findbingo-site/). No server, no accounts, nothing sent.
+
+- **Solitaire** (`templates/findbingo/solitaire-core.js` for the rules, `solitaire.js` for the table; `solitaire_page`):
+  Klondike with big cards that fill the screen's width. Tap a card and it moves to its foundation if it can, otherwise
+  onto a pile (or turn off one-tap moves to pick a card, then its place). Draw one (default) or three, as many times
+  through the deck as you like, unlimited undo, hints, "I can't find a move that helps" when stuck, and the rest put
+  away automatically once every card is face up. A deal of the day (the same shuffle for everyone, from the local date)
+  is the first deal of the day; New deal shuffles at random. Large print and four suit colors in Settings.
+- **Word search** (`wordsearch-core.js`, `wordsearch.js`; `wordsearch_page`): one puzzle a day for everyone, made on
+  the page from the local date. Sixteen themes take turns (`THEMES`; the page lists them from the script). Regular is 10
+  by 10 with eight words across, down or on a slant; Big letters is 8 by 8 with six words across and down. Words always
+  read forward and each is in the grid exactly once. Tap the first letter, then the last (either way round); arrow keys
+  move around the grid. Hint shows where a word starts; "Show all the words" asks twice.
+- **Facts** (`data/findbingo-games-facts.json`): one shown after each win or finished puzzle, all listed on the page with
+  the page each was checked against. `load_game_facts` refuses a fact without an https source or with a count of places.
+- **What it keeps** (privacy page, `#games`): the game in progress, settings and win counts in the browser
+  (`fb-sol-*`, `fb-ws-*`). GoatCounter events: `games/solitaire-played`, `games/solitaire-won`, `games/word-search-finished`.
+- **Links:** every footer (`LIVE_LINE`), a "While you wait" box on the live game (new tab, so the game keeps going),
+  each game page's "More to play" and the sitemap. `tests/findbingo-games.cjs` plays the rules (a year of puzzles,
+  whole solitaire games); `tests/findbingo.cjs` checks the pages and plays them with clicks and keys.
+
 ## Guides for new players (added November 27, 2026)
 
 Travis's direction for the search push: evergreen pages for what people search before their first hall night. Built in

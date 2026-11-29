@@ -405,6 +405,12 @@ Lists updated {_date_label(generated_on)}.
     pages['play/index.html'] = _info_page('play', *play_page(root, load_facts(root)),
                                           style.replace('</style>', (root / 'templates/findbingo/live.css').read_text() + '</style>'),
                                           analytics, generated_on, ld=(_crumbs(('Free live bingo', 'play/')),), boxed=False)
+    games_style = style.replace('</style>', (root / GAMES_CSS).read_text() + '</style>')
+    game_facts = load_game_facts(root)
+    pages['solitaire/index.html'] = _info_page('solitaire', *solitaire_page(root, game_facts), games_style, analytics, generated_on,
+                                               ld=(_crumbs(('Free solitaire', 'solitaire/')),), boxed=False)
+    pages['word-search/index.html'] = _info_page('word-search', *wordsearch_page(root, game_facts), games_style, analytics, generated_on,
+                                                 ld=(_crumbs(('Free daily word search', 'word-search/')),), boxed=False)
     # Ad pictures are served beside the pages, in ads/.
     pages.update({'ads/' + a['image'].rsplit('/', 1)[1]: (root / a['image']).read_bytes() for a in ads if a.get('image')})
     site = {
@@ -1659,7 +1665,7 @@ def events_html(events, up, heading='Featured bingo events'):
 ADS_FILE = 'data/findbingo-ads.json'
 AD_KEYS = {'slot', 'sponsor', 'text', 'url', 'image', 'alt', 'start', 'end'}
 # The bingo class, About, Privacy, Terms, Advertise, halls, shop and live bingo pages, linked from every footer and listed in the sitemap.
-INFO_PAGES = ('how-to-play-bingo/', 'bingo-terms/', 'pull-tabs/', 'bingo-age-by-state/', 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/', 'shop/', 'play/')
+INFO_PAGES = ('how-to-play-bingo/', 'bingo-terms/', 'pull-tabs/', 'bingo-age-by-state/', 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/', 'shop/', 'play/', 'solitaire/', 'word-search/')
 # Dated ads are written hidden; this shows the one whose dates include today, so a page built before an ad
 # starts or after it ends never shows it on the wrong day. Without JavaScript a dated ad stays hidden.
 AD_DATES_SCRIPT = ("<script>(function(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),"
@@ -1840,7 +1846,8 @@ GUIDE_LINKS = ('New to bingo? <a href="{up}how-to-play-bingo/">How to play bingo
                '<a href="{up}pull-tabs/">Pull tabs explained</a> · <a href="{up}bingo-age-by-state/">Bingo age by state</a>')
 GUIDE_TRAIL = (('How to play bingo', '../how-to-play-bingo/'),)
 # Find Bingo Live in every footer (owner direction, November 29, 2026: "build live bingo first").
-LIVE_LINE = 'Free live bingo with everyone online, a new game every 15 minutes: <a href="{up}play/">play Find Bingo Live</a>.'
+LIVE_LINE = ('Free live bingo with everyone online, a new game every 15 minutes: <a href="{up}play/">play Find Bingo Live</a>. '
+             'Or play <a href="{up}solitaire/">solitaire</a> or <a href="{up}word-search/">today’s word search</a>.')
 
 
 def _crumbs(*pairs):
@@ -2317,6 +2324,7 @@ PRIVACY = (
     '<li>We count visits without cookies and without keeping personal information.</li>'
     '<li>Your ZIP code search is worked out on your own phone or computer.</li>'
     '<li>Find Bingo Live counts players without names, and forgets them after two days.</li>'
+    '<li>Solitaire and the word search keep your games on your own device.</li>'
     '<li>The map pictures come from OpenStreetMap, which sees your internet address and the area on the map.</li>'
     '<li>Google AdSense may show ads here and set cookies.</li>'
     '<li>We do not sell personal information.</li></ul>'
@@ -2341,6 +2349,10 @@ PRIVACY = (
     'to list today’s winners. Hellos are set phrases shown with your state, never words you type. The game server does not keep your internet address.</p>'
     '<p>We also count a few moments in the game, like joining a game, calling a winning bingo and looking for a real game afterward, the same way we '
     'count page views: without cookies and without personal information.</p>'
+    '<h2 id="games">Solitaire and the word search</h2>'
+    '<p><a href="../solitaire/">Solitaire</a> and <a href="../word-search/">the daily word search</a> run entirely in your browser. '
+    'Your game in progress, your settings and how many games you have won are kept on your device, and nothing about them is sent to us. '
+    'We count a finished game the same way we count page views: without cookies and without personal information.</p>'
     '<h2>The map and “Use my location”</h2>'
     '<p>' + place_map.TILE_PRIVACY + 'Read ' + _ext(place_map.TILE_PRIVACY_URL, 'the OpenStreetMap Foundation’s privacy policy') + '. '
     'The map code itself (Leaflet) comes from this site. If you hide the map, your browser remembers that on your device, and the map pictures stop loading.</p>'
@@ -2722,6 +2734,11 @@ def play_page(root, facts):
         '<ul id="live-winners"><li>No winners yet today. It could be you.</li></ul></section>'
         '<section class="side-box" aria-labelledby="feat-title"><h2 id="feat-title">Featured games</h2>'
         '<p>Three games a day play a special pattern, at 11 AM, 3 PM and 7 PM Eastern time.</p><p id="live-featured"></p></section>'
+        # Something to do between games (November 29, 2026). New tabs, so the live game keeps its place.
+        '<section class="side-box" aria-labelledby="wait-title"><h2 id="wait-title">While you wait</h2>'
+        '<p>Play solitaire or today’s word search between games. They open in a new tab, so this game keeps going.</p>'
+        '<p class="wait-links"><a href="../solitaire/" target="_blank" rel="noopener">Solitaire</a> · '
+        '<a href="../word-search/" target="_blank" rel="noopener">Today’s word search</a></p></section>'
         '</aside></div>'
         '<noscript><p class="empty">Live bingo needs JavaScript. You can still read how it works and the bingo facts below, '
         'or <a href="../">find a bingo game near you</a>.</p></noscript>')
@@ -2785,6 +2802,151 @@ LIVE_STRIP_CSS = ('.live-strip{display:flex;flex-wrap:wrap;align-items:center;ga
                   '.live-strip a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:10px;background:#f3c74f;'
                   'color:#1d1606;font-size:20px;font-weight:800;text-decoration:none}.live-strip a:hover,.live-strip a:focus-visible{background:#fff}'
                   '@media(forced-colors:active){.live-strip{border:2px solid CanvasText}.live-strip a{border:2px solid ButtonText}}@media print{.live-strip{display:none}}')
+
+
+
+# ---- Solitaire and the daily word search (owner direction, November 29, 2026: "go ahead and add stuff ... we love facts") ----
+# Two games that run entirely on the page, for the wait between live games or any time: Klondike solitaire with big cards
+# (templates/findbingo/solitaire-core.js has the rules, solitaire.js the table) and one word search a day, the same for
+# everyone, made from the date (wordsearch-core.js and wordsearch.js). No server, no accounts; the device keeps the game in
+# progress, settings and win counts. After a game, a fact about the game's history, each checked against the page it links
+# to (data/findbingo-games-facts.json). tests/findbingo-games.cjs plays the rules; tests/findbingo.cjs checks the pages.
+GAMES_FACTS_FILE = 'data/findbingo-games-facts.json'
+GAMES_CSS = 'templates/findbingo/games.css'
+SOLITAIRE_SCRIPTS = ('templates/findbingo/solitaire-core.js', 'templates/findbingo/solitaire.js')
+WORDSEARCH_SCRIPTS = ('templates/findbingo/wordsearch-core.js', 'templates/findbingo/wordsearch.js')
+
+
+def load_game_facts(root):
+    """The facts shown after solitaire and the word search, checked: each with the page it was checked against."""
+    facts = json.loads((root / GAMES_FACTS_FILE).read_text())
+    for game in ('solitaire', 'word_search'):
+        assert len(facts[game]) >= 6, game
+        for h in facts[game]:
+            assert set(h) == {'text', 'source_url', 'source_label', 'checked_on'} and 20 <= len(h['text']) <= 200 and '<' not in h['text'], h
+            assert h['source_url'].startswith('https://') and h['source_label'] and date.fromisoformat(h['checked_on']), h
+            assert not HALL_COUNT.search(h['text']), ('no counts of halls or places', h['text'])
+    return facts
+
+
+def _game_script(root, files, data_id, data):
+    scripts = '\n'.join((root / f).read_text() for f in files)
+    assert '</script' not in scripts.lower()
+    return (f'<script type="application/json" id="{data_id}">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+            + '<script>' + scripts + '</script>')
+
+
+def _game_facts(facts, summary):
+    items = ''.join(f'<li>{escape(h["text"])}{_fact_source(h)}</li>' for h in facts)
+    return (f'<h2 id="facts">{escape(summary)}</h2><p>After each game, the page shows one of these. Here they all are, with where each one comes from.</p>'
+            f'<ul class="facts-list">{items}</ul>'
+            '<p>Spot a wrong fact? <a href="' + escape(_mailto('A fact on a Find Bingo game', 'Which fact:\nWhat is wrong:\nA source, if you have one:\n'))
+            + '">Tell us</a> and we’ll fix it.</p>')
+
+
+GAMES_MORE = ('<h2 id="more">More to play</h2><div class="game-links"><a href="../play/">Live bingo with everyone online</a>'
+              '<a href="../solitaire/">Solitaire</a><a href="../word-search/">Today’s word search</a><a href="../#play">Practice bingo on your own</a></div>')
+GAMES_KEPT = ('<h2 id="kept">What we keep</h2><p>Nothing about your game leaves your device. Your game in progress, your settings and how many '
+              'you have won are kept in your browser, so you can close the page and pick up where you left off. We count finished games the '
+              'way we count page views, without cookies or personal information. <a href="../privacy/#games">More on our privacy page</a>.</p>')
+
+
+def solitaire_page(root, facts):
+    """findbingo.org/solitaire/: Klondike with big cards, one tap to move, undo, hints and a deal of the day."""
+    checks = ''.join(f'<label class="play-check"><input type="checkbox" id="sol-{k}"> {w}</label>' for k, w in (
+        ('tap', 'Move a card with one tap'), ('big', 'Large print on the cards'), ('four', 'Four suit colors (clubs green, diamonds blue)')))
+    game = (
+        '<div id="sol" class="game"><div class="game-bar"><div><h2 class="game-title" id="sol-title">Solitaire</h2>'
+        '<p class="sol-moves" id="sol-moves"></p></div>'
+        '<div class="game-buttons"><button type="button" class="act" id="sol-undo" disabled>Undo</button>'
+        '<button type="button" class="act" id="sol-hint">Hint</button><button type="button" class="act" id="sol-new">New deal</button>'
+        '<button type="button" class="act" id="sol-daily" hidden>Deal of the day</button>'
+        '<button type="button" class="act" id="sol-restart">Start this deal over</button></div></div>'
+        '<p class="game-msg" id="sol-msg" role="status">Dealing the cards…</p>'
+        '<div class="game-done" id="sol-done" hidden><p class="won" id="sol-done-line"></p>'
+        '<p><strong>Did you know?</strong> <span id="sol-fact-text"></span><a id="sol-fact-src" href="#facts" target="_blank" rel="noopener" hidden></a></p>'
+        '<div class="game-buttons"><button type="button" class="act" id="sol-next">Deal again</button></div></div>'
+        '<p class="game-tip">Turn your phone sideways for bigger cards.</p>'
+        '<div class="sol-table" id="sol-table" role="group" aria-label="The cards" aria-describedby="sol-help"></div>'
+        '<p class="small" id="sol-help">Tap a card and it moves to the best place it fits. Tap the deck in the top left corner to turn over cards. '
+        'On a keyboard, Tab to a card and press Enter.</p>'
+        '<section class="game-settings" aria-labelledby="sol-set-title"><h2 id="sol-set-title">Settings</h2>'
+        '<fieldset><legend>Turn over from the deck</legend><div class="grid2">'
+        '<label class="play-check"><input type="radio" name="sol-draw" id="sol-draw1" checked> One card at a time (easier)</label>'
+        '<label class="play-check"><input type="radio" name="sol-draw" id="sol-draw3"> Three cards at a time (the classic way)</label></div></fieldset>'
+        f'<div class="grid2">{checks}</div>'
+        '<p class="small">With one-tap moves turned off, tap a card to pick it up, then tap where it goes. Your settings stay on this device.</p></section>'
+        '<p class="game-stats" id="sol-stats"></p></div>'
+        '<noscript><p class="empty">Solitaire needs JavaScript. You can still read how to play below, or '
+        '<a href="../">find a bingo game near you</a>.</p></noscript>')
+    about = (
+        '<section class="info game-about" aria-labelledby="sol-how"><h2 id="sol-how">How to play</h2>'
+        '<p>The goal is to build four piles, one for each suit, from the ace up to the king. These piles go in the four spaces at the top right.</p>'
+        '<ol class="steps">'
+        '<li>Below them are seven columns. You can put a card on a card one higher in rank and the other color: a red 6 on a black 7, or a black jack on a red queen.</li>'
+        '<li>You can move a run of cards together, as long as they go down in order and the colors take turns.</li>'
+        '<li>When a face-down card is left on top of a column, it turns over.</li>'
+        '<li>Only a king, or a run that starts with a king, can go in an empty column.</li>'
+        '<li>When you’re out of moves, tap the deck to turn over a card. When the deck runs out, tap it again to start back through the turned cards, as many times as you like.</li>'
+        '<li>When every card is face up, the game puts the rest away for you.</li></ol>'
+        '<p>Not every deal can be won, just like with real cards. If you get stuck, try Undo or a hint, or start a new deal. '
+        'The deal of the day is the same for everyone who plays that day.</p>'
+        + GAMES_KEPT + GAMES_MORE + _game_facts(facts['solitaire'], 'Solitaire facts') + '</section>')
+    body = game + about + _game_script(root, SOLITAIRE_SCRIPTS, 'sol-facts', {'solitaire': [{k: h[k] for k in ('text', 'source_url', 'source_label')} for h in facts['solitaire']]})
+    title = 'Free Solitaire with Big, Easy-to-Read Cards | FindBingo.org'
+    description = ('Play classic Klondike solitaire free, with big cards, one tap to move, undo, hints and a new deal of the day. '
+                   'No sign-up and nothing to download.')
+    lead = 'Classic solitaire with big cards. Tap a card and it moves where it fits. Undo as often as you like, and ask for a hint when you’re stuck.'
+    assert len(title) <= 70 and len(description) <= 165 and not COUNT_WORDS.search(title + description + lead)
+    return title, description, 'Free solitaire with big cards', lead, body
+
+
+def wordsearch_page(root, facts):
+    """findbingo.org/word-search/: one word search a day, the same for everyone, in big letters."""
+    game = (
+        '<div id="ws" class="game"><div class="game-bar"><div><h2 class="game-title" id="ws-title">Today’s word search</h2>'
+        '<p class="game-sub">A new puzzle every day at midnight.</p></div>'
+        '<div class="game-buttons" role="group" aria-label="Puzzle size">'
+        '<button type="button" class="act" id="ws-mode-regular" aria-pressed="true">Regular</button>'
+        '<button type="button" class="act" id="ws-mode-big" aria-pressed="false">Big letters</button></div></div>'
+        '<p class="game-msg" id="ws-msg" role="status">Making today’s puzzle…</p>'
+        '<div class="game-done" id="ws-done" hidden><p class="won" id="ws-done-line"></p>'
+        '<p><strong>Did you know?</strong> <span id="ws-fact-text"></span><a id="ws-fact-src" href="#facts" target="_blank" rel="noopener" hidden></a></p></div>'
+        '<div class="ws-play"><div><div id="ws-grid" role="grid" aria-label="Letters" aria-describedby="ws-help"></div>'
+        '<p class="ws-help" id="ws-help">Tap the first letter of a word, then its last letter. Words read forward: across, down or on a slant. '
+        'On a keyboard, move with the arrow keys and press Enter on the first and last letters.</p></div>'
+        '<div class="ws-side"><h2 id="ws-list-title">Find these words</h2><p class="ws-progress" id="ws-progress"></p>'
+        '<ul id="ws-words" aria-labelledby="ws-list-title"></ul>'
+        '<div class="game-buttons"><button type="button" class="act" id="ws-hint">Hint</button>'
+        '<button type="button" class="act" id="ws-reveal">Show all the words</button></div></div></div>'
+        '<p class="game-stats" id="ws-stats"></p></div>'
+        '<noscript><p class="empty">The word search needs JavaScript. You can still read about it below, or '
+        '<a href="../">find a bingo game near you</a>.</p></noscript>')
+    themes = ', '.join(t.lower() if i else t for i, t in enumerate(_ws_themes(root)))
+    about = (
+        '<section class="info game-about" aria-labelledby="ws-how"><h2 id="ws-how">How it works</h2>'
+        '<ul><li>There is one puzzle a day, and everyone gets the same one. A new one starts at midnight, your time.</li>'
+        '<li>Each day has a theme. They take turns: ' + escape(themes) + '.</li>'
+        '<li>The regular puzzle has eight words in a grid ten letters across, running across, down or on a slant. '
+        'Big letters has six words in a smaller grid, running only across and down.</li>'
+        '<li>Words always read forward, never backward, and each word is in the grid just once.</li>'
+        '<li>Stuck? A hint shows where a word starts. You can also show all the words.</li></ul>'
+        + GAMES_KEPT + GAMES_MORE + _game_facts(facts['word_search'], 'Word puzzle facts') + '</section>')
+    body = game + about + _game_script(root, WORDSEARCH_SCRIPTS, 'ws-facts', {'word_search': [{k: h[k] for k in ('text', 'source_url', 'source_label')} for h in facts['word_search']]})
+    title = 'Free Daily Word Search in Big Letters | FindBingo.org'
+    description = ('A free word search every day, the same puzzle for everyone, in big easy-to-read letters. '
+                   'Words read forward only. No sign-up and nothing to download.')
+    lead = 'A new word search every day, with a theme and big letters. Tap a word’s first letter, then its last. Words always read forward.'
+    assert len(title) <= 70 and len(description) <= 165 and not COUNT_WORDS.search(title + description + lead)
+    return title, description, 'Free daily word search', lead, body
+
+
+def _ws_themes(root):
+    """The word search's themes, in order, read from wordsearch-core.js so the page and the game always agree."""
+    core = (root / WORDSEARCH_SCRIPTS[0]).read_text()
+    themes = re.findall(r"^  \['([^']+)', '[A-Z ]+'\]", core, re.M)
+    assert len(themes) >= 12, themes
+    return themes
 
 
 # ---- Google AdSense, on findbingo.org only (owner direction, November 27, 2026) ------------------------------
