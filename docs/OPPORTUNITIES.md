@@ -3,7 +3,8 @@
 https://guide.vethomeguard.org/opportunities/ puts in one place the programs, grants, scholarships, events, discounts,
 retreats and state benefits open to veterans and their families, one page per state, local ones first. Started
 November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely,
-then New Jersey, Georgia and Florida on November 28, 2026 (see "Next states" below).
+then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
+Indiana on November 29, 2026 (see "Next states" below).
 
 ## What a reader sees
 
@@ -94,8 +95,9 @@ programs, rebuild. Its guide page then links to its own page instead of the nati
 
 Ranked November 27, 2026 by how completely each state publishes its own programs on one official page or guide:
 Pennsylvania and Michigan (done), New Jersey, Georgia and Florida (done November 28, 2026: 45, 40 and 45 listings, each
-read on the program's own official page), then West Virginia and Kentucky (Ohio neighbors; Kentucky's summary is
-undated and needs each item rechecked), Tennessee, Illinois and Indiana.
+read on the program's own official page), West Virginia, Kentucky, Tennessee, Illinois and Indiana (done November 29,
+2026: 39, 45, 42, 44 and 43 listings, each read on the program's own official page). Next: the remaining states, in
+order of how completely each publishes its programs on one official page or guide.
 
 ## Still to check
 
@@ -120,6 +122,17 @@ undated and needs each item rechecked), Tennessee, Illinois and Indiana.
   Veterans Home and the NJ Military Veterans Families Resource Guide (would not load); Georgia's veteran emergency
   financial assistance (aggregator sites only) and any dated 2027 Georgia stand down; Florida's Governor's Challenge
   and the Tallahassee and Jacksonville stand downs (no current dates).
+- West Virginia, Kentucky, Tennessee, Illinois and Indiana conflicts are noted on each listing. The main ones:
+  Kentucky's homestead exemption (Revenue $49,100 for 2025-2026, KDVA still $40,500); Tennessee's surviving spouse
+  property tax cap (TDVS $100,000, Comptroller $175,000) and Helping Heroes spring deadline (TSAC rules Feb 1, THEC
+  March 1); Illinois's 70% disabled veterans homestead (Revenue: first $250,000 exempt; the Attorney General's guide:
+  fully exempt); Indiana's disabled veteran property tax (new 100% deduction and credits on the June 2026 DLGF FAQ,
+  old deductions still on IDVA's summary pages); West Virginia's in-state tuition rule (WVDVA's three-year wording
+  vs WVU's current rule).
+- Held for a readable official page or a current date: the Illinois Warrior Assistance Program (its site would not
+  load), Illinois Secretary of State plate pages (block automated reading), Tennessee State Parks veterans pages and
+  the TDVS state veterans homes page (would not load), West Virginia's Charles Calvin Rogers nursing facility (under
+  construction), and 2027 stand downs in all five states (none dated yet).
 - Business funding between rounds (Veteran Shark Tank, Founders First, VetsinTech, Clemson, Women Veterans Giving,
   Farmer Veteran Coalition, TWU, Warrior Rising): recheck for next-round dates; Rice's 2027 application deadline is
   not published yet.
