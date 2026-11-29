@@ -306,7 +306,8 @@ def make_findbingo(root, ads=None, events=None):
                        ('__LOCATE__', place_map.locate_button('zip', 'zip-form', 'zip-status', 'ZIPS', 'Or use my location')),
                        ('__SOURCES__', json.dumps(DATA_SOURCES)), ('__STATE_BUTTONS__', buttons), ('__ABOUT__', about), ('__ICONS__', ICONS), ('__BALLS__', BALLS),
                        ('__UPDATED__', _date_label(generated_on)), ('__AD_HOME__', _ad_html(_ads_for(ads, 'home'), '')),
-                       ('__GUIDES__', guides_panel()), ('__GUIDE_LINKS__', GUIDE_LINKS.format(up=''))):
+                       ('__GUIDES__', guides_panel()), ('__GUIDE_LINKS__', GUIDE_LINKS.format(up='')),
+                       ('__LIVE_STRIP__', LIVE_STRIP), ('__LIVE_LINE__', LIVE_LINE.format(up=''))):
         assert page.count(key) == 1, key
         page = page.replace(key, value)
     readme = f'''# FindBingo.org
@@ -346,7 +347,7 @@ Lists updated {_date_label(generated_on)}.
     page = page.replace('</style>', EVENT_CSS + '</style>', 1)
     style = re.search(r'<style>.*?</style>', page, re.S).group(0).replace('</style>', STATE_CSS + CITY_CSS + '</style>')
     # The home page's guide links (guides_panel); the guide pages get the same rules through guide_style.
-    page = page.replace('</style>', GUIDE_LINKS_CSS + '</style>', 1)
+    page = page.replace('</style>', GUIDE_LINKS_CSS + LIVE_STRIP_CSS + '</style>', 1)
     today = generated_on
     pages = {}
     groups = city_groups(venues)
@@ -400,6 +401,10 @@ Lists updated {_date_label(generated_on)}.
     pages['learn/index.html'] = moved_page('how-to-play-bingo', 'The bingo class', style, analytics, generated_on)
     pages['halls/index.html'] = _info_page('halls', *halls_page(states), style.replace('</style>', HALL_CSS + '</style>'), analytics, generated_on)
     pages['shop/index.html'] = _info_page('shop', *shop_page(load_shop(root)), style.replace('</style>', SHOP_CSS + '</style>'), analytics, generated_on)
+    # Find Bingo Live (owner direction, November 29, 2026): one free game every 15 minutes, played by everyone on the page.
+    pages['play/index.html'] = _info_page('play', *play_page(root, load_facts(root)),
+                                          style.replace('</style>', (root / 'templates/findbingo/live.css').read_text() + '</style>'),
+                                          analytics, generated_on, ld=(_crumbs(('Free live bingo', 'play/')),), boxed=False)
     # Ad pictures are served beside the pages, in ads/.
     pages.update({'ads/' + a['image'].rsplit('/', 1)[1]: (root / a['image']).read_bytes() for a in ads if a.get('image')})
     site = {
@@ -1534,6 +1539,7 @@ def _footer(generated_on, up='../'):
             'Listings are free. Ads, when shown, are labeled and never decide which games are listed.</p>'
             '<p class="noprint">Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p>'
             '<p class="noprint">Need help getting to the game? <a href="https://mobilitytalk.org/states/">Mobility Talk</a> lists mobility and disability resources in every state.</p>'
+            f'<p class="noprint">{LIVE_LINE.format(up=up)}</p>'
             f'<p class="noprint">Questions or corrections: <a href="mailto:{EMAIL}?subject=FindBingo.org">{EMAIL}</a> · Made by <a href="https://travisvought.com/">Travis Vought</a></p>'
             f'<p class="noprint">{GUIDE_LINKS.format(up=up)}</p>'
             f'<p class="noprint"><a href="{up}about/">About and contact</a> · <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms of use</a> · <a href="{up}advertise/">Advertise on Find Bingo</a> · <a href="{up}halls/">For bingo halls</a> · <a href="{up}shop/">Bingo gear and gifts</a></p>'
@@ -1651,8 +1657,8 @@ def events_html(events, up, heading='Featured bingo events'):
 
 ADS_FILE = 'data/findbingo-ads.json'
 AD_KEYS = {'slot', 'sponsor', 'text', 'url', 'image', 'alt', 'start', 'end'}
-# The bingo class, About, Privacy, Terms, Advertise, halls and shop pages, linked from every footer and listed in the sitemap.
-INFO_PAGES = ('how-to-play-bingo/', 'bingo-terms/', 'pull-tabs/', 'bingo-age-by-state/', 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/', 'shop/')
+# The bingo class, About, Privacy, Terms, Advertise, halls, shop and live bingo pages, linked from every footer and listed in the sitemap.
+INFO_PAGES = ('how-to-play-bingo/', 'bingo-terms/', 'pull-tabs/', 'bingo-age-by-state/', 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/', 'shop/', 'play/')
 # Dated ads are written hidden; this shows the one whose dates include today, so a page built before an ad
 # starts or after it ends never shows it on the wrong day. Without JavaScript a dated ad stays hidden.
 AD_DATES_SCRIPT = ("<script>(function(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),"
@@ -1717,13 +1723,14 @@ def _ad_html(ads, up):
 
 
 # ---- Privacy and Advertise pages ---------------------------------------------------------------------
-POLICY_DATE = 'November 27, 2026'
-TERMS_DATE = 'November 22, 2026'
+POLICY_DATE = 'November 29, 2026'
+TERMS_DATE = 'November 29, 2026'
 
 
-def _info_page(slug, title, description, heading, lead, body, style, analytics, generated_on, ld=(), trail=(), icons=False):
+def _info_page(slug, title, description, heading, lead, body, style, analytics, generated_on, ld=(), trail=(), icons=False, boxed=True):
     """An information page at findbingo.org/<slug>/. ld: extra JSON-LD objects for the head (breadcrumbs, questions);
-    trail: (label, address) pairs shown between FindBingo.org and the publisher in the header's brand line."""
+    trail: (label, address) pairs shown between FindBingo.org and the publisher in the header's brand line;
+    boxed=False puts the body straight into the page's main column (the live game) instead of the white text box."""
     url = f'{SITE}/{slug}/'
     head = (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(description)}">\n<link rel="canonical" href="{url}">\n'
@@ -1733,7 +1740,7 @@ def _info_page(slug, title, description, heading, lead, body, style, analytics, 
     brand = '<a href="../">FindBingo.org</a> · ' + ''.join(f'<a href="{escape(href)}">{escape(label)}</a> · ' for label, href in trail)
     return (head + f'<body id="top">{ICONS if icons else ""}<a class="skip" href="#main">Skip to the page</a>'
             f'<header>{BALLS}<p class="brand">{brand}free from Veteran Home Guardians</p><h1>{escape(heading)}</h1><p class="lead">{escape(lead)}</p></header>'
-            f'<main id="main"><div class="info">{body}</div>'
+            '<main id="main">' + (f'<div class="info">{body}</div>' if boxed else body) +
             '<p class="small-links"><a href="../">Find bingo near you</a></p></main>'
             f'{_footer(generated_on)}<script>{analytics}</script></body></html>\n')
 
@@ -1831,6 +1838,8 @@ LEARN_CSS = (
 GUIDE_LINKS = ('New to bingo? <a href="{up}how-to-play-bingo/">How to play bingo</a> · <a href="{up}bingo-terms/">Bingo terms, A to Z</a> · '
                '<a href="{up}pull-tabs/">Pull tabs explained</a> · <a href="{up}bingo-age-by-state/">Bingo age by state</a>')
 GUIDE_TRAIL = (('How to play bingo', '../how-to-play-bingo/'),)
+# Find Bingo Live in every footer (owner direction, November 29, 2026: "build live bingo first").
+LIVE_LINE = 'Free live bingo with everyone online, a new game every 15 minutes: <a href="{up}play/">play Find Bingo Live</a>.'
 
 
 def _crumbs(*pairs):
@@ -2306,6 +2315,7 @@ PRIVACY = (
     '<ul><li>There are no accounts and no sign-in. We never ask for your name.</li>'
     '<li>We count visits without cookies and without keeping personal information.</li>'
     '<li>Your ZIP code search is worked out on your own phone or computer.</li>'
+    '<li>Find Bingo Live counts players without names, and forgets them after two days.</li>'
     '<li>The map pictures come from OpenStreetMap, which sees your internet address and the area on the map.</li>'
     '<li>Google AdSense may show ads here and set cookies.</li>'
     '<li>We do not sell personal information.</li></ul>'
@@ -2321,6 +2331,15 @@ PRIVACY = (
     '<p>Your ZIP code does show in the page address (for example, findbingo.org/?zip=48161), so you can bookmark or share a search. '
     'If you search from a state page, or open Ohio’s finder with your ZIP code, your browser asks our web host for that address, '
     'the same way it asks for any web page.</p>'
+    '<h2 id="live">Find Bingo Live</h2>'
+    '<p>The live game at <a href="../play/">findbingo.org/play/</a> needs no name and no sign-in. Your browser makes up a random number for your device '
+    'and keeps it on your device, with your settings and your cards for the next game. When you open the game, your browser connects to our game server, '
+    'which runs on Cloudflare. For each day, the server keeps a scrambled (hashed) form of that number that changes every day, with your state or country '
+    'as Cloudflare works it out from your internet address, so it can show how many people played today and where from. It deletes these after two days. '
+    'When you call bingo, the server gets your card number. It keeps each winning card number, the ball it won on and the winner’s state for seven days, '
+    'to list today’s winners. Hellos are set phrases shown with your state, never words you type. The game server does not keep your internet address.</p>'
+    '<p>We also count a few moments in the game, like joining a game, calling a winning bingo and looking for a real game afterward, the same way we '
+    'count page views: without cookies and without personal information.</p>'
     '<h2>The map and “Use my location”</h2>'
     '<p>' + place_map.TILE_PRIVACY + 'Read ' + _ext(place_map.TILE_PRIVACY_URL, 'the OpenStreetMap Foundation’s privacy policy') + '. '
     'The map code itself (Leaflet) comes from this site. If you hide the map, your browser remembers that on your device, and the map pictures stop loading.</p>'
@@ -2414,11 +2433,11 @@ TERMS = (
     'Terms of Use: A Free Bingo Directory | FindBingo.org',
     'The terms for using FindBingo.org: a free bingo directory with no wagering on the site, listings to check with the hall, and labeled ads.',
     'Terms of use',
-    f'The short of it: Find Bingo is a free directory. It runs no games and takes no bets, so check game details with the hall before you go. Last updated {TERMS_DATE}.',
+    f'The short of it: Find Bingo is a free directory. It runs no games for money and takes no bets, so check game details with the hall before you go. Last updated {TERMS_DATE}.',
     '<h2>What this site is</h2>'
     '<p>FindBingo.org is a free directory of bingo games, run by Veteran Home Guardians. Using the site means you accept these terms.</p>'
     '<h2>No gambling on this site</h2>'
-    '<p>Find Bingo does not run games, sell cards, take bets or pay prizes. The practice game is free, just for fun, and wins nothing. '
+    '<p>Find Bingo does not run games for money, sell cards, take bets or pay prizes. The practice game and Find Bingo Live are free, just for fun, and win nothing. '
     'Real games are run by the halls and groups listed, under their state’s law and their own house rules. '
     'Follow the age and other rules where you play.</p>'
     '<h2>Check before you go</h2>'
@@ -2605,6 +2624,166 @@ def shop_page(shop):
             'Bingo gear and gifts',
             'Looking for a new dauber, a bag that holds it all, or a gift for the bingo lover in your life? These are the things players rate best.',
             body)
+
+
+# ---- Find Bingo Live: one free game every 15 minutes that everyone on the page plays together ------------------
+# Owner direction, November 29, 2026: "build live bingo first ... we love facts. Give us some facts." The bingo-hall
+# server (ohio-cannabis-directory, tools/bingo-hall: a Cloudflare Worker with one Durable Object) deals the cards before
+# each game, hands out the ball seed when the game starts and checks every bingo; the page works out the balls from the
+# seed and calls one every 7 seconds on the shared clock. templates/findbingo/live-core.js is the server's core.js as a
+# plain script, so both sides deal the same cards and draw the same balls (tests/findbingo.cjs checks the server's own
+# test values). No money, no prizes, no accounts. Facts: data/findbingo-facts.json, one for every ball plus bingo history,
+# each history fact with the page it was checked against. Never a count of halls or places, here or in the facts.
+BINGO_HALL = 'https://bingo-hall.veteranhomeguardians.workers.dev'
+FACTS_FILE = 'data/findbingo-facts.json'
+LIVE_SCRIPTS = ('templates/findbingo/live-core.js', 'templates/findbingo/live.js')
+HALL_COUNT = re.compile(r'\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties|senior centers?)\b', re.I)
+LIVE_PHRASES = ('Hello!', 'Good luck, everyone!', 'Congratulations!', 'So close!', 'Thanks for the game!', 'Good morning!', 'Good evening!', 'Eyes down!')
+
+
+def load_facts(root):
+    """The facts shown in the live game, checked: one for every ball, 1 to 75, and history facts with their sources."""
+    facts = json.loads((root / FACTS_FILE).read_text())
+    nums, hist = facts['numbers'], facts['history']
+    assert list(nums) == [str(n) for n in range(1, 76)], 'one fact for every ball, 1 to 75, in order'
+    for n, text in nums.items():
+        assert isinstance(text, str) and 10 <= len(text) <= 150 and '<' not in text and text.endswith('.'), ('ball fact', n)
+    assert len(hist) >= 12
+    for h in hist:
+        assert set(h) == {'text', 'source_url', 'source_label', 'checked_on'} and 20 <= len(h['text']) <= 280 and '<' not in h['text'], h
+        if h['source_url']:
+            assert h['source_url'].startswith('https://') and h['source_label'] and date.fromisoformat(h['checked_on']), h
+    for text in list(nums.values()) + [h['text'] for h in hist]:
+        assert not HALL_COUNT.search(text), ('no counts of halls or places', text)
+    return facts
+
+
+def _fact_source(h):
+    if h['source_url']:
+        return f' <span class="src">Source: {_out(h["source_url"], h["source_label"])}</span>'
+    return f' <span class="src">({escape(h["source_label"])})</span>' if h['source_label'] else ''
+
+
+def play_page(root, facts):
+    """findbingo.org/play/: Find Bingo Live. The game's markup (every id live.js uses), how it works, fair play, what is
+    kept, and every fact with its source, written out so the page reads well without the game too."""
+    sizes = ''.join(f'<button type="button" class="s{i}" data-size="{i}" aria-pressed="{"true" if i == 0 else "false"}">{w}</button>'
+                    for i, w in enumerate(('Normal', 'Large', 'Largest')))
+    hellos = ''.join(f'<button type="button" data-p="{i}">{escape(t)}</button>' for i, t in enumerate(LIVE_PHRASES))
+    cards = ''.join(f'<option value="{n}">{n} card{"s" if n > 1 else ""}</option>' for n in range(1, 5))
+    checks = ''.join(f'<label class="play-check"><input type="checkbox" id="set-{k}"> {w}</label>' for k, w in (
+        ('auto', 'Daub my card for me'), ('forme', 'Call bingo for me'), ('voice', 'Read the balls out loud'),
+        ('names', 'Say the caller’s nicknames, like “legs eleven”'), ('announce', 'Announce each ball to my screen reader'),
+        ('contrast', 'High contrast colors')))
+    history = ''.join(f'<li>{escape(h["text"])}{_fact_source(h)}</li>' for h in facts['history'])
+    balls = ''.join(f'<li>{escape(t)}</li>' for t in facts['numbers'].values())
+    game = (
+        f'<div id="live" class="live-wrap" data-hall="{BINGO_HALL}">'
+        '<section class="live" aria-labelledby="live-title"><h2 id="live-title" class="vh">This game</h2>'
+        '<div class="live-top"><div><p class="live-when" id="live-when">Connecting to the bingo hall…</p>'
+        '<p class="live-room" id="live-room"></p><p class="live-where" id="live-where"></p></div>'
+        f'<div class="size-set" id="set-size" role="group" aria-labelledby="size-label"><span id="size-label">Text size</span>{sizes}</div></div>'
+        '<div class="pattern-box"><svg id="live-pic" viewBox="0 0 110 110" width="96" height="96" aria-hidden="true" focusable="false"></svg>'
+        '<div><p class="pattern-kicker" id="live-kicker">This game’s pattern</p><p class="pattern-name" id="live-pattern">Any line</p>'
+        '<p class="pattern-words"><span id="live-words">A full row, column or diagonal. The free space counts.</span> '
+        '<a href="../how-to-play-bingo/#games">Patterns, with pictures</a></p></div></div>'
+        '<div class="caller"><div class="ball idle" id="live-ball" aria-hidden="true"><span class="bl">?</span><span class="bn"></span></div>'
+        '<div class="caller-text"><p id="live-line">Eyes down soon</p><p id="live-count"></p></div>'
+        '<button type="button" class="live-bingo" id="live-bingo" disabled>BINGO!</button></div>'
+        '<p class="vh" id="live-call" aria-live="polite"></p><p class="live-msg" id="live-msg" role="status"></p>'
+        '<div class="live-fact" id="live-fact" hidden><p><strong id="live-fact-n"></strong><span id="live-fact-text"></span> '
+        '<a id="live-fact-src" href="#facts" target="_blank" rel="noopener" hidden></a></p></div>'
+        '<div class="live-result" id="live-result" hidden><p id="live-result-line"></p>'
+        '<form id="live-find" action="../" method="get"><label for="live-zip">Now find a real game near you</label><div class="row">'
+        '<input id="live-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="Your ZIP code">'
+        '<button class="primary" type="submit">Find bingo near me</button></div></form></div>'
+        '<h2 id="cards-title">Your card</h2><p class="cards-note" id="cards-note"></p>'
+        '<div class="sheet live-sheet" id="live-sheet" role="group" aria-labelledby="cards-title" aria-describedby="sheet-help">'
+        '<p class="empty-sheet">Your card will appear here when the hall connects.</p></div>'
+        '<p class="sheet-help" id="sheet-help">Your squares daub themselves as the balls come out. To daub them yourself, turn off '
+        '“Daub my card for me” below. On a keyboard, Tab to your card, move with the arrow keys and press Space to daub.</p>'
+        '<details class="called"><summary>The board: every number called so far</summary><div class="board" id="live-board" aria-hidden="true"></div>'
+        '<p class="called-list" id="live-called">No balls called yet.</p></details>'
+        '<p class="live-seal" id="live-seal"></p>'
+        '<div class="live-resting" id="live-resting" hidden><p><strong>The live hall isn’t answering right now.</strong> We’ll keep trying. '
+        'In the meantime, <a href="../#play">play practice hall bingo on your own</a>.</p></div>'
+        '<section class="live-settings" aria-labelledby="set-title"><h2 id="set-title">Settings</h2>'
+        f'<div><label for="set-cards">Cards per game</label><select id="set-cards" aria-describedby="cards-hint">{cards}</select>'
+        '<p class="small" id="cards-hint">More cards, more chances. The number is set when each game starts.</p></div>'
+        f'<div class="grid2">{checks}</div><p class="small">Your settings stay on this device.</p></section>'
+        '</section>'
+        '<aside class="live-side" aria-label="Who’s playing">'
+        '<section class="side-box" aria-labelledby="hello-title"><h2 id="hello-title">Say hello</h2>'
+        '<p>Tap a greeting. Everyone playing sees it, with your state.</p>'
+        f'<div class="hellos" id="live-hellos">{hellos}</div><p class="hello-note" id="live-hello-note" role="status"></p>'
+        '<ul id="live-wall" aria-label="Hellos from other players"><li id="live-wall-empty">No hellos yet. Be the first.</li></ul></section>'
+        '<section class="side-box" aria-labelledby="win-title"><h2 id="win-title">Today’s winners</h2>'
+        '<ul id="live-winners"><li>No winners yet today. It could be you.</li></ul></section>'
+        '<section class="side-box" aria-labelledby="feat-title"><h2 id="feat-title">Featured games</h2>'
+        '<p>Three games a day play a special pattern, at 11 AM, 3 PM and 7 PM Eastern time.</p><p id="live-featured"></p></section>'
+        '</aside></div>'
+        '<noscript><p class="empty">Live bingo needs JavaScript. You can still read how it works and the bingo facts below, '
+        'or <a href="../">find a bingo game near you</a>.</p></noscript>')
+    about = (
+        '<section class="info live-about" aria-labelledby="how-title"><h2 id="how-title">How Find Bingo Live works</h2>'
+        '<ol class="steps">'
+        '<li>A new game starts every 15 minutes: on the hour, at quarter past, half past and quarter to.</li>'
+        '<li>Your card is dealt before each game, the way you buy your paper before a session starts. You can play up to four cards; choose in Settings.</li>'
+        '<li>Each game has a pattern, shown above the balls. Most games are any line: a full row, column or diagonal, and the free space counts.</li>'
+        '<li>A ball comes out every 7 seconds. Your squares daub themselves unless you turn that off.</li>'
+        '<li>When a card has the pattern, press BINGO within two balls, or turn on “Call bingo for me” and never miss one.</li>'
+        '<li>Everyone who finishes on the same ball shares the win, like a split pot at a hall, minus the pot.</li></ol>'
+        '<h2 id="fair">Fair play</h2>'
+        '<p>Each game’s balls are set before it starts, and nobody can change them, us included. Before a game, the page shows a fingerprint '
+        'of its ball order (a SHA-256 hash, for anyone who likes the details). When the game starts, your own browser checks the balls against '
+        'that fingerprint and says so under the board. Cards come from the hall before the game starts, so nobody can pick a card after seeing '
+        'the balls, and the hall checks every bingo.</p>'
+        '<h2 id="fun">Just for fun</h2>'
+        '<p>Find Bingo Live is free. There is no money, nothing to buy and no prize: just the game and the people playing it. '
+        'For real prizes, <a href="../">find a bingo game near you</a> at a hall, a church or a veterans’ post.</p>'
+        '<h2 id="kept">What we keep</h2>'
+        '<p>No names and no sign-in. Your device makes up a random number so we can count players. The hall keeps a scrambled form of that number, '
+        'with your state worked out from your internet connection, for two days, to show how many people played today and where from. '
+        'It keeps each winning card number, the ball it won on and the winner’s state for seven days, to show today’s winners. '
+        'Hellos are set phrases, so nobody can type a phone number or an address. <a href="../privacy/#live">More on our privacy page</a>.</p>'
+        '<h2 id="facts">Bingo facts</h2>'
+        '<p>Between games, the page shows a fact about bingo, and each ball comes with a fact about its number. Here they all are, '
+        'with where each history fact comes from.</p>'
+        f'<ul class="facts-list">{history}</ul>'
+        f'<details class="ball-facts"><summary>A fact for every ball, 1 to 75</summary><ol>{balls}</ol></details>'
+        '<p>Spot a wrong fact? <a href="'
+        + escape(_mailto('A fact on Find Bingo Live', 'Which fact:\nWhat is wrong:\nA source, if you have one:\n'))
+        + '">Tell us</a> and we’ll fix it.</p></section>')
+    data = {'numbers': facts['numbers'], 'history': [{k: h[k] for k in ('text', 'source_url', 'source_label')} for h in facts['history']]}
+    scripts = '\n'.join((root / f).read_text() for f in LIVE_SCRIPTS)
+    assert '</script' not in scripts.lower()
+    body = (game + about
+            + '<script type="application/json" id="live-facts">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+            + '<script>' + scripts + '</script>')
+    title = 'Free Live Bingo Online: A New Game Every 15 Minutes | FindBingo.org'
+    description = ('Play free live bingo with everyone online. A new game every 15 minutes, big-print cards, the balls read aloud '
+                   'and a fact for every ball. No sign-up, no money.')
+    lead = ('A new game starts every 15 minutes, and everyone on this page plays the same game. Your card is dealt before each game '
+            'and a ball comes out every 7 seconds. No money, nothing to sign up for.')
+    assert len(title) <= 70 and len(description) <= 165 and not COUNT_WORDS.search(title + description + lead)
+    return title, description, 'Free live bingo with everyone online', lead, body
+
+
+# The home page's strip for the live game, above the practice card: the next game's time, worked out from the device's clock.
+LIVE_STRIP = ('<section class="live-strip" aria-labelledby="live-strip-title"><p><strong id="live-strip-title">Play live bingo with everyone online</strong>'
+              '<span id="live-next">A new game starts every 15 minutes, free, with a fact for every ball.</span></p>'
+              '<a href="play/">Play Find Bingo Live</a></section>'
+              "<script>(function(){var el=document.getElementById('live-next');if(!el)return;function t(){var n=Math.ceil(Date.now()/9e5)*9e5,"
+              "m=Math.max(1,Math.round((n-Date.now())/6e4));el.textContent='Next game at '+new Date(n).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})"
+              "+(m>1?', in '+m+' minutes':', in about a minute')+'. Free, with a fact for every ball.'}t();"
+              # Tick only while the page is in view, so a tab in the background (or a test window) runs nothing.
+              "var iv=0;function go(){clearInterval(iv);iv=0;if(!document.hidden){t();iv=setInterval(t,10000)}}go();"
+              "document.addEventListener('visibilitychange',go)})()</script>")
+LIVE_STRIP_CSS = ('.live-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;margin:28px 0 0}'
+                  '.live-strip p{margin:0;font-size:19px;flex:1 1 280px}.live-strip strong{display:block;font:700 23px/1.25 Georgia,"Times New Roman",serif;color:#fff}'
+                  '.live-strip a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:10px;background:#f3c74f;'
+                  'color:#1d1606;font-size:20px;font-weight:800;text-decoration:none}.live-strip a:hover,.live-strip a:focus-visible{background:#fff}'
+                  '@media(forced-colors:active){.live-strip{border:2px solid CanvasText}.live-strip a{border:2px solid ButtonText}}@media print{.live-strip{display:none}}')
 
 
 # ---- Google AdSense, on findbingo.org only (owner direction, November 27, 2026) ------------------------------

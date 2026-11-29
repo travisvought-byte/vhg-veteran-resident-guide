@@ -330,6 +330,38 @@ Travis's direction: give people a reason to come and look around, and a bingo cl
   sample card, the common patterns, and its bingo-night steps numbered as bingo balls (`card_figure`,
   `patterns_figure`, `LEARN_CSS`). All are original SVG or CSS in the site's colors, and `tests/visuals.cjs` checks them.
 
+## Find Bingo Live (added November 29, 2026)
+
+Travis's direction (November 27 and 29, 2026): a real bingo game that works across whoever is on the site at the time,
+a drawing every 15 minutes, "and give us some facts". It lives at https://www.findbingo.org/play/ (and the ad-free copy
+at guide.vethomeguard.org/findbingo-site/play/). Free, just for fun, no money, nothing to buy and no prize.
+
+- **One game for everyone.** Game n starts at n x 15 minutes (UTC). A ball is called 5 seconds in and every 7 seconds
+  after, to 75. The pattern rotates (any line, postage stamp, four corners, two lines); the 11 AM, 3 PM and 7 PM Eastern
+  games are featured. `templates/findbingo/live-core.js` works out the schedule, the cards and the ball order on the
+  page; it is a copy of the server's `core.js`, and `tests/findbingo.cjs` checks both give the same numbers.
+- **The server** is the `bingo-hall` Cloudflare Worker in ohio-cannabis-directory (`tools/bingo-hall`), one Durable
+  Object per hall. It deals signed cards (up to four per player, for the next game only), seals each game's ball order
+  in advance (the page shows the seal and checks it once the game ends, so nobody can change the balls, us included),
+  checks every BINGO call against the called balls, and lists the winners once a game closes. A bingo is good until two
+  more balls are called. Its `ORIGINS` list must name every host that serves the page (findbingo.org, www, and
+  guide.vethomeguard.org). If the Worker is down, the page says so and points to the practice game.
+- **The page** (`templates/findbingo/live.js`, `live.css`; built by `play_page` in `scripts/findbingo_site.py`): big
+  BINGO button that lights gold and says so in words, three text sizes, high contrast, read-the-calls-aloud, daub for me
+  (on) or by hand, call BINGO for me, 1 to 4 cards, a pattern picture, the called board, a "who's here" count by state,
+  eight set hellos (no free text, so nothing to moderate), today's winners, and after each game the next start time and
+  a ZIP box for a real game nearby. Keyboard and screen reader friendly: calls are announced politely, the sheet is
+  reachable by Tab, nothing depends on color alone. GoatCounter events: `live/joined`, `live/bingo`, `live/find-game`.
+- **Facts** (`data/findbingo-facts.json`): one short fact for every ball (shown as it is called, and listed on the page)
+  and history facts shown between games, each with its source link and the date it was checked. `load_facts` refuses a
+  missing ball, a fact that runs long, a source that is not https or a count of halls or places. Readers can mail a
+  correction from the page.
+- **What it keeps** (privacy page, `#live`): a random device number, stored on the server only as a daily hash with the
+  player's state, deleted after two days; winning cards for seven days. No names, no internet addresses, no cookies.
+- **Links:** the home page chooser ("I want to play bingo right now"), the header teaser, a navy strip above the
+  practice game with the next start time, every footer (`LIVE_LINE`, the Ohio finder too) and the sitemap. AdSense
+  lands on findbingo.org/play/ by the usual rule; findbingo-site/ stays ad-free.
+
 ## Guides for new players (added November 27, 2026)
 
 Travis's direction for the search push: evergreen pages for what people search before their first hall night. Built in

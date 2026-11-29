@@ -1,0 +1,104 @@
+/* Find Bingo Live (findbingo.org/play/, November 29, 2026). Builds on the practice game's styles (.face, .ball, .caller,
+   .pattern-box, .board): the same hall look, made for one to four cards that everyone plays at once. Every state shows in
+   words or shape as well as color: daubed squares are round, called-but-not-daubed squares get a thick ring, a winning
+   card gets a thick border and the word BINGO. */
+.live-wrap{display:grid;gap:18px 24px;align-items:start}
+@media(min-width:980px){.live-wrap{grid-template-columns:minmax(0,1fr) 320px}}
+.live{background:#fffdf6;border:2px solid #e3d6b4;border-radius:14px;padding:12px 18px 18px;margin:0}
+.live h2{font-size:26px;margin:14px 0 4px}
+.live-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:0 0 6px}
+.live-when{margin:0;font:700 clamp(22px,4.4vw,28px)/1.25 Georgia,"Times New Roman",serif;color:var(--head)}
+.live-room{margin:2px 0 0;font-size:18px}.live-where{margin:2px 0 0;font-size:16px}
+.size-set{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;font-weight:700}
+.size-set button{min-height:44px;min-width:44px;padding:0 10px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:800;cursor:pointer}
+.size-set button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.size-set .s1{font-size:20px}.size-set .s2{font-size:24px}
+.live .pattern-box{margin:8px 0 10px}
+#live.featured .pattern-box{border-color:#b8862b;box-shadow:0 0 0 3px #f3e2b0}
+/* The caller bar holds the ball, the call and the BINGO button, and stays in view while the cards scroll. */
+.live .caller{max-width:none}
+#live-line{margin:0;font-size:22px;font-weight:700;line-height:1.2}#live-count{margin:2px 0 0;font-size:16px}
+.live-bingo{flex:0 0 auto;min-width:150px}
+.live .caller button.live-bingo{min-height:64px;font-size:26px;font-weight:900;letter-spacing:.04em;border:3px solid #fff;background:transparent;color:#fff}
+.live .caller button.live-bingo.ready{background:#f3c74f;border-color:#f3c74f;color:#1d1606;opacity:1;box-shadow:0 0 0 4px #fff}
+.live .caller button.live-bingo.ready::after{content:" \2190 press";font-size:15px;font-weight:700;letter-spacing:0}
+.live-msg{font-size:20px;font-weight:700;min-height:1.4em;margin:6px 0 0;color:var(--head)}
+.live-fact{background:var(--card);border:2px solid var(--line);border-left:8px solid #2f6fb5;border-radius:10px;padding:10px 14px;margin:10px 0}
+.live-fact p{margin:0;font-size:19px}.live-fact strong{color:var(--head)}.live-fact a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.live-result{background:#e7f2ea;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.live-result p{margin:0 0 8px;font-size:21px;font-weight:700;color:var(--accent)}
+.live-result label{font-size:19px}.live-result .row{display:flex;flex-wrap:wrap;gap:10px}
+.live-result input{flex:1 1 160px;min-height:56px;font-size:24px;letter-spacing:.08em;padding:6px 12px;border:2px solid #6f8279;background:#fff}
+.live-result button.primary{flex:1 1 200px;width:auto;min-height:56px;font-size:20px}
+.cards-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.cards-head h2{margin-bottom:0}
+.cards-note{font-size:17px;margin:2px 0 8px}
+/* One to four cards, as big as the screen allows. Numbers grow with each card (container units), so one card is large. */
+.live-sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;max-width:900px}
+.live-sheet .face{container-type:inline-size;max-width:440px;width:100%}
+.live-sheet .face button{font-size:clamp(14px,4vw,26px);font-size:clamp(14px,8cqi,34px)}
+.live-sheet .face th{font-size:clamp(13px,3.4vw,22px);font-size:clamp(13px,6.5cqi,26px)}
+.live-sheet .face button.free{font-size:clamp(9px,2vw,14px);font-size:clamp(9px,3.6cqi,16px)}
+.live-sheet .face caption{font-size:17px;white-space:normal}
+.live-sheet.later .face{border-style:dashed}
+.live-sheet .face.won{animation:won 1.2s ease-out}
+@keyframes won{0%{transform:scale(1)}30%{transform:scale(1.03)}100%{transform:scale(1)}}
+.empty-sheet{font-size:19px;margin:6px 0;grid-column:1/-1}
+.live .called{max-width:none}
+.live-seal{font-size:16px;margin:10px 0 0}
+.live-resting{background:#fff6dc;border:2px solid #e2c98a;border-radius:12px;padding:10px 16px;margin:10px 0}.live-resting p{margin:4px 0}
+/* The side column: today's room, hellos and winners. */
+.live-side{display:grid;gap:14px}
+.side-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px}
+.side-box h2{font-size:22px;margin:10px 0 6px}.side-box p{margin:6px 0;font-size:17px}
+.side-box ul{list-style:none;padding:0;margin:6px 0}.side-box li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:17px;line-height:1.35}.side-box li:last-child{border-bottom:0}
+.hellos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.hellos button{min-height:44px;padding:0 12px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-size:16px;font-weight:700;cursor:pointer;border-radius:22px}
+.hello-note{font-size:15px;min-height:1.3em}
+.live-settings{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 12px;margin:16px 0 0}
+.live-settings h2{font-size:22px;margin:10px 0 4px}
+.live-settings .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 20px}
+.live-settings label[for=set-cards]{font-size:18px}.live-settings select{min-height:52px;max-width:300px}
+.live-settings .hint{font-size:15px;margin:0 0 6px 36px;color:#454c57}
+/* Text size and high contrast, from Settings. */
+#live.sz1{font-size:22px}#live.sz2{font-size:25px}
+#live.sz1 .caller-text #live-line,#live.sz1 #live-line{font-size:26px}#live.sz2 #live-line{font-size:30px}
+#live.sz1 #live-count{font-size:19px}#live.sz2 #live-count{font-size:21px}
+#live.sz1 .ball{width:76px;height:76px}#live.sz1 .ball .bn{font-size:30px}#live.sz1 .ball .bl{font-size:16px}
+#live.sz2 .ball{width:88px;height:88px}#live.sz2 .ball .bn{font-size:36px}#live.sz2 .ball .bl{font-size:18px}
+#live.sz1 .live-fact p,#live.sz1 .live-msg{font-size:23px}#live.sz2 .live-fact p,#live.sz2 .live-msg{font-size:26px}
+#live.sz1 .live-sheet{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#live.sz2 .live-sheet{grid-template-columns:minmax(0,520px)}#live.sz2 .live-sheet .face{max-width:520px}
+#live.sz1 .face caption,#live.sz2 .face caption{font-size:20px}
+#live.hc .live,#live.hc .side-box,#live.hc .live-settings{background:#fff;border-color:#000;color:#000}
+#live.hc .caller{background:#000}
+#live.hc .face{border:3px solid #000;background:#fff}
+#live.hc .face th{background:#000;color:#fff}
+#live.hc .face button{background:#fff;color:#000;border:2px solid #000;font-weight:800}
+#live.hc .face button.free{background:#fff;color:#000}
+#live.hc .face button[aria-pressed=true]:not(.free){background:radial-gradient(circle closest-side,#000 0 88%,transparent 92%);color:#fff}
+#live.hc .face button.cl{box-shadow:inset 0 0 0 4px #000;text-decoration:underline}
+#live.hc .brow span{color:#000;border-color:#000}#live.hc .brow span.lit{background:#000;color:#fff}
+#live.hc .live-fact,#live.hc .live-result{background:#fff;border-color:#000;color:#000}
+#live.hc .pt-grid rect{stroke:#000}#live.hc .pt-daub circle{fill:#000}
+/* How it works, fair play and the facts, below the game. */
+.live-about{margin-top:22px}
+.facts-list li{margin:8px 0}.facts-list .src{font-size:16px}
+.ball-facts ol{columns:2 300px;column-gap:28px;padding-left:34px}.ball-facts li{break-inside:avoid;margin:0 0 6px}
+.ball-facts summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:20px;color:var(--head)}
+@media(max-width:600px){.live{margin-left:-12px;margin-right:-12px;padding:8px 8px 14px;border-radius:10px}.live-bingo{flex:1 1 100%}
+ .live .caller button.live-bingo{min-height:58px;width:100%}.live-sheet{gap:8px}}
+@media(prefers-reduced-motion:reduce){.live-sheet .face.won{animation:none}}
+@media(forced-colors:active){.live .caller button.live-bingo.ready{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:HighlightText}
+ .live-fact,.live-result,.side-box,.live-settings{border:2px solid CanvasText}}
+@media screen and (prefers-color-scheme:dark){
+ .live{background:#1d1b14;border-color:#5c5032}#live.featured .pattern-box{box-shadow:0 0 0 3px #5c5032}
+ .live-result{background:#1d2e27}.live-result input{background:#0f171c;border-color:#83988f}
+ .live-resting{background:#2c2614;border-color:#7d6630;color:#f4e6bf}.live-settings .hint{color:#c3d0d6}
+ .live-fact{border-left-color:#7fb2e5}
+ #live.hc .live,#live.hc .side-box,#live.hc .live-settings{background:#000;border-color:#fff;color:#fff}#live.hc .face{background:#000;border-color:#fff}#live.hc .face th{background:#fff;color:#000}
+ #live.hc .face button,#live.hc .face button.free{background:#000;color:#fff;border-color:#fff}
+ #live.hc .face button[aria-pressed=true]:not(.free){background:radial-gradient(circle closest-side,#ffe14d 0 88%,transparent 92%);color:#000}
+ #live.hc .face button.cl{box-shadow:inset 0 0 0 4px #ffe14d}#live.hc .brow span{color:#fff;border-color:#fff}#live.hc .brow span.lit{background:#ffe14d;color:#000}
+ #live.hc .live-fact,#live.hc .live-result{background:#000;border-color:#fff;color:#fff}#live.hc .pt-grid rect{stroke:#fff;fill:#000}#live.hc .pt-daub circle{fill:#ffe14d}
+}
+@media print{.live,.live-side,.live-settings{display:none!important}}

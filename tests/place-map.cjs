@@ -42,6 +42,7 @@ function fakeLeaflet(w, log) {
   w.L.markerClusterGroup.bind(w.L);
 }
 
+const opened = [];
 function run(file, url, {storage = {}, before} = {}) {
   const log = {maps: [], tiles: [], clusters: []};
   const dom = new JSDOM(read(file), {url, runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) {
@@ -51,6 +52,7 @@ function run(file, url, {storage = {}, before} = {}) {
     w.print = () => {};
     if (before) before(w);
   }});
+  opened.push(dom);
   return {dom, w: dom.window, d: dom.window.document, log};
 }
 const settle = () => new Promise(r => setTimeout(r, 120));
@@ -159,5 +161,7 @@ const settle = () => new Promise(r => setTimeout(r, 120));
   assert.equal(ohio.dataset.pmBase, '../assets/map/');
   assert.equal(ohio.dataset.pmNumbers, undefined);
   assert(ohio.querySelector('a[href="../privacy/"]'));
+  // Close every page this test opened: a page that keeps a clock (Find Bingo's next-game line) would keep Node running.
+  for (const dom of opened) dom.window.close();
   console.log('PASS place map: pins only at known ZIP code points, numbered group dots on Find Bingo, pin boxes with call, directions and the listing, list buttons, keyboard names, remembered hiding, the map following the list, and Use my location.');
 })().catch(e => { console.error(e); process.exit(1); });
