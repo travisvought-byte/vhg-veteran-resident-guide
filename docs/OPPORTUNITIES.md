@@ -6,7 +6,8 @@ November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
 and South Carolina, Missouri, Colorado and Alabama, Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
-Louisiana, and Massachusetts, Nevada and Arkansas the same day (see "Next states" below).
+Louisiana, Massachusetts, Nevada and Arkansas, and Iowa, Connecticut and Kansas the same day (see "Next states"
+below).
 
 ## What a reader sees
 
@@ -103,8 +104,8 @@ Carolina and New York (done November 29, 2026: 40, 35, 33, 32 and 42 listings, c
 populations), Arizona, Washington and South Carolina (done November 29, 2026: 31, 45 and 43 listings), Missouri,
 Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings), Maryland, Wisconsin, Minnesota, Oklahoma,
 Oregon and Louisiana (done November 29, 2026: 41, 41, 45, 40, 42 and 38 listings), Massachusetts, Nevada and
-Arkansas (done November 29, 2026: 37, 41 and 35 listings). Next: the remaining states, largest veteran populations
-first.
+Arkansas (done November 29, 2026: 37, 41 and 35 listings), Iowa, Connecticut and Kansas (done November 29, 2026: 25,
+35 and 24 listings). Next: the remaining states, largest veteran populations first.
 
 ## Still to check
 
@@ -154,6 +155,13 @@ first.
   sites refused automated reads, so license terms come from NDVS pages and the Guard's state programs are not listed.
   Arkansas: the dependents' scholarship follows ADHE's current name and rules (Arkansas Heroes Scholarship), and the
   disabled veteran camping discount rests on ADVA's state benefits page.
+- Iowa and Kansas are thinner. Iowa: IDVA's state benefits page shows program headings only, so the Children of
+  Fallen Service Members scholarship, Operation Recognition, funeral honors reimbursement, War Orphans and the DNR
+  veteran lifetime license wait for a readable page, and no county program could be verified. Kansas: the Office of
+  Veterans Services site loads its links by script, so the Fort Dodge and Winfield homes and the cemeteries are
+  listed from its facility directory only (no eligibility or cost), and the license designation, military retirement
+  exemption and park discounts were not reached. Connecticut: the Soldiers', Sailors' and Marines' Fund site would
+  not load, and state job veterans' preference had only a staging page.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
