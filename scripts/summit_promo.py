@@ -57,11 +57,11 @@ def place(html, snippet, after=None, before=None):
 # home page and Ohio finder (findbingo.org, built here). Each goes at the top of <main>.
 VETERANS = card('Event for veterans · Columbus, Ohio',
                 'Two days of cannabis education built with veterans and their families in mind, along with people with '
-                'disabilities, moms and patients: learning, community education, clearing a record (expungement) and healing.',
+                'disabilities, moms and patients: learning, community education, record sealing and expungement and healing.',
                 track='guide:summit', style='width:calc(100% - 32px)')  # the guide's <main> has no side padding
 BINGO = card('Community event · Columbus, Ohio',
              'Two days of cannabis education for veterans, people with disabilities, moms and families, patients and the '
-             'cannabis community: learning, community education, clearing a record (expungement) and healing.',
+             'cannabis community: learning, community education, record sealing and expungement and healing.',
              track='findbingo:summit')
 PAGES = {
     'index.html': VETERANS,
