@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Live Bingo Online: A New Game Every 15 Minutes | FindBingo.org</title>
+<meta name="description" content="Play free live bingo with everyone online. A new game every 15 minutes, big-print cards, the balls read aloud and a fact for every ball. No sign-up, no money.">
+<link rel="canonical" href="https://www.findbingo.org/play/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Find Bingo"><meta property="og:title" content="Free live bingo with everyone online"><meta property="og:description" content="Play free live bingo with everyone online. A new game every 15 minutes, big-print cards, the balls read aloud and a fact for every ball. No sign-up, no money."><meta property="og:url" content="https://www.findbingo.org/play/"><meta property="og:image" content="https://www.findbingo.org/ohio/assets/vhg-logo.png">
+<style>
+:root{--navy:#183449;--green:#2f5a45;--paper:#f6f3ec;--line:#cfd8d2;--ink:#1f2f38;--gold:#7a5712;--card:#fff;--head:#183449;--accent:#2f5a45;--link:#1d5672;--today:#fff1c2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:3px}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--head);line-height:1.2}
+.skip{position:absolute;left:12px;top:-100px;background:var(--card);padding:12px 16px;border-radius:8px;z-index:9}.skip:focus{top:12px}
+:focus-visible{outline:3px solid #b8862b;outline-offset:3px}
+header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100vw - 1080px)/2)) 26px}header h1{color:#fff;font-size:clamp(34px,7vw,50px);margin:6px 0}
+header .brand{margin:0;font-size:16px;letter-spacing:.05em;text-transform:uppercase;opacity:.9}header .lead{font-size:22px;margin:4px 0 0;max-width:760px}
+main{max-width:1120px;margin:0 auto;padding:20px 18px 10px}
+.zip-box{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:18px 20px 20px;margin:4px 0 8px;box-shadow:0 2px 10px rgba(24,52,73,.08)}
+.tools{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:16px;align-items:end}
+label{display:block;font-weight:700;font-size:20px;color:var(--head);margin-bottom:6px}
+input,select,button{font:inherit;color:inherit;border-radius:10px}
+#zip{width:100%;font-size:28px;min-height:64px;letter-spacing:.08em;padding:8px 14px;border:2px solid #6f8279;background:#fff}#zip::placeholder{letter-spacing:0;font-size:21px;color:#5b6b64}
+select{width:100%;min-height:64px;font-size:20px;padding:8px 12px;border:2px solid #6f8279;background:#fff}
+button.primary,a.primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;font-size:22px;font-weight:700;border:0;background:var(--green);color:#fff;cursor:pointer;text-decoration:none;border-radius:10px;padding:0 18px}
+#zip-status{font-size:17px;margin:8px 0 0}#zip-status.bad{color:#8f1d1d;font-weight:700;font-size:19px}
+.states{margin:22px 0 8px}.states h2{font-size:24px;margin:0 0 8px}.state-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.state-buttons a{display:inline-flex;align-items:center;min-height:54px;padding:0 20px;border:2px solid var(--accent);border-radius:28px;background:var(--card);color:var(--accent);font-weight:700;font-size:19px;text-decoration:none}
+.state-buttons a[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.more-states{flex-basis:100%;margin-top:4px}.more-states summary{cursor:pointer;font-size:19px;font-weight:700;color:var(--accent);min-height:48px;display:flex;align-items:center}.more-states div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.more-states a{min-height:46px;padding:0 14px;font-size:17px}
+.narrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 16px;margin:18px 0}.narrow h2{font-size:22px;margin:12px 0 4px}.narrow .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.narrow label{font-size:18px}.narrow select{min-height:54px;font-size:19px}.narrow button{min-height:54px;font-size:18px;padding:0 18px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;cursor:pointer}
+#count{font-family:Georgia,serif;font-size:clamp(24px,5vw,30px);color:var(--head);line-height:1.25;margin:26px 0 4px;scroll-margin-top:12px}
+#change-search{margin:0 0 6px}#change-search a{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:650}
+#more-note{font-size:18px}#more-note button{min-height:48px;padding:0 16px;font-size:17px;border-radius:8px;border:0;background:var(--green);color:#fff;cursor:pointer;margin-left:4px}
+#results>section>h2{font-size:28px;margin:24px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{background:var(--card);border:1px solid #c9d3cd;border-top:6px solid var(--accent);border-radius:14px;padding:16px 20px 18px;overflow-wrap:anywhere;box-shadow:0 1px 4px rgba(24,52,73,.07)}article h3{font-size:26px;margin:8px 0 4px}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;background:#e7eee9;font-size:15px;font-weight:650}.badge.state{background:#eef1f6;color:#23415a}.badge.muted{background:#f3eee2;color:#5a4410}
+.where{font-size:19px;margin:2px 0 10px}.where strong{color:var(--head)}
+.when{background:#eef4f0;border-left:6px solid var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:19px}.when p{margin:4px 0}
+.sessions{list-style:none;padding:0;margin:6px 0}.sessions li{padding:3px 0;border-bottom:1px dashed #cdd9d1}.sessions li:last-child{border-bottom:0}.sessions .org{font-size:16px;color:#3c4d55}.sessions strong{color:var(--head)}
+.note{font-size:16px;color:#3b2f12;background:#fff6dc;border:1px solid #e2c98a;border-radius:8px;padding:8px 10px;margin:10px 0 4px}
+.big-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}.big-actions a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:10px;font-size:19px;font-weight:700;text-decoration:none;text-align:center}
+.big-actions .solid{background:var(--green);color:#fff}.big-actions .outline{background:var(--card);color:var(--accent);border:2px solid var(--accent)}
+.address{font-size:17px;color:#33444c;margin:6px 0}details.sources{font-size:16px;border-top:1px solid var(--line);margin-top:8px}details.sources summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.small-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;margin:4px 0 0}.small-links a{display:inline-flex;align-items:center;min-height:44px}
+.small{font-size:16px}.state-card{border:2px solid var(--accent);border-top-width:6px}.state-card h3{margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px 16px;margin:28px 0 0}.panel h2{font-size:26px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;grid-column:1/-1}
+footer{max-width:1120px;margin:0 auto;padding:10px 18px 40px;font-size:16px}footer p{margin:8px 0}
+/* Ads sit apart from the listings: a grey, dashed box with the word Advertisement on top. Hidden until a dated ad starts. */
+.ad-slot{background:#eceef2;border:2px dashed #7d8592;border-radius:14px;padding:10px 20px 16px;margin:28px 0 0;max-width:760px}.ad-slot[hidden]{display:none}
+.ad-label{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#454c57}
+.ad-body{display:block;color:var(--ink);text-decoration:none;font-size:19px;overflow-wrap:anywhere}.ad-body img{display:block;max-width:100%;height:auto;max-height:220px;margin:0 0 10px;border-radius:8px}
+.ad-sponsor{display:block;font-size:21px;color:var(--link);text-decoration:underline;text-underline-offset:3px}.ad-text{display:block;margin-top:4px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px 18px;margin:18px 0 0;max-width:860px}.info h2{font-size:26px;margin:22px 0 6px}.info p,.info li{max-width:760px}.info li{margin:6px 0}.info dt{font-size:20px;color:var(--head);margin:18px 0 2px}.info dd{margin:0;max-width:760px}.info ol{padding-left:28px}
+/* Find a game in three steps (November 24, 2026): numbered steps joined by an arrow, stacked on phones. */.how{margin:14px 0 4px}.how h2{font-size:22px;margin:0 0 8px}.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:how}.how li{position:relative;counter-increment:how;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.35}.how li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:10px solid #5d7068;border-right:0;z-index:1}.how li>.ic{grid-row:1/3;width:52px;height:52px;padding:10px;border:3px solid var(--accent);border-radius:50%;color:var(--accent);box-sizing:border-box;vertical-align:top}.how li::before{content:counter(how);content:counter(how) / "";position:absolute;left:6px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:15px;font-weight:700;line-height:24px;text-align:center}.how strong{font-size:19px;color:var(--head)}.how li>span:last-child{font-size:16px}@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr);gap:14px}.how li:not(:last-child)::after{right:auto;left:38px;top:auto;bottom:-14px;margin:0;border:8px solid transparent;border-top:10px solid #5d7068;border-bottom:0}}@media (prefers-color-scheme:dark){.how li:not(:last-child)::after{border-left-color:#a9b8b1}}@media (prefers-color-scheme:dark) and (max-width:760px){.how li:not(:last-child)::after{border-left-color:transparent;border-top-color:#a9b8b1}}@media (forced-colors:active){.how li::before{forced-color-adjust:none;background:CanvasText;color:Canvas}}@media print{.how{display:none}}.chooser{margin:16px 0 0;max-width:900px}.chooser p{margin:0 0 8px;font-size:19px;font-weight:700}.chooser ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.chooser a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;height:100%;padding:6px 12px;border:2px solid #fff;border-radius:12px;color:#fff;font-size:19px;font-weight:700;line-height:1.25;text-decoration:none}.chooser li:first-child a{background:#fff;color:#183449}.chooser a:hover{text-decoration:underline}@media(max-width:760px){.chooser ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chooser a{min-height:56px;font-size:17px;padding:6px 8px}}
+/* Practice bingo, hall style (November 28, 2026): faces three across like hall paper, this game's pattern on top, and a caller bar that stays in view while you scroll the sheet. Daubs are round, called-but-not-daubed squares get a thick ring, hint squares a dashed outline: shapes, never color alone. */
+#play{background:#fffdf6;border:2px solid #e3d6b4}#play h2{margin-bottom:4px}
+.pattern-box{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--navy);border-radius:12px;padding:12px 16px;margin:12px 0;max-width:860px}
+.pattern-box svg{flex:none;width:96px;height:96px}.pt-grid rect{fill:var(--card);stroke:#5b6b64;stroke-width:1.5}.pt-daub circle{fill:#b52a1f}
+.pattern-kicker{margin:0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a4410}
+.pattern-name{margin:0;font:700 clamp(26px,5vw,34px)/1.15 Georgia,"Times New Roman",serif;color:var(--head)}.pattern-words{margin:2px 0 0;font-size:18px}.pattern-words a{display:inline-flex;align-items:center;min-height:44px}
+.play-set{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:end;margin:4px 0 12px}.play-set>div{min-width:200px}.play-set label[for=faces]{font-size:18px}.play-set select{min-height:52px;font-size:19px}
+.play-check{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:400;color:var(--ink);min-height:48px;margin:0}.play-check input{width:26px;height:26px;flex:none}
+#new-card{min-height:52px;padding:0 20px;font-size:19px;font-weight:700;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
+.caller{z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px;max-width:860px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+@media(min-height:560px){.caller{position:sticky;top:0}}
+.caller-text{flex:1 1 150px;min-width:0}#call-line{margin:0;font-size:22px;font-weight:700;line-height:1.2}#call-count{margin:2px 0 0;font-size:16px}
+.caller .mini{flex:none;width:52px;height:52px}.caller-buttons{display:flex;gap:10px}
+.caller button{min-height:52px;padding:0 16px;font-size:19px;font-weight:700;border-radius:10px;cursor:pointer;border:2px solid #fff;background:transparent;color:#fff;white-space:nowrap}
+.caller button.go{background:#f3c74f;border-color:#f3c74f;color:#1d1606}.caller button:disabled{opacity:.5;cursor:default}
+#pace::before{content:"\25B6\FE0E";display:inline-block;width:1.1em}#pace[aria-pressed=true]{background:#fff;color:var(--navy)}#pace[aria-pressed=true]::before{content:"\25A0"}
+#next-game{display:none}#play.win #next-game{display:inline-block}#play.win #call-ball,#play.win #pace{display:none}
+.ball{--c:#f3c74f;flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#fff 0 54%,var(--c) 55% 100%);border:2px solid rgba(0,0,0,.25);color:#183449;font-weight:800;box-shadow:inset -5px -6px 0 rgba(0,0,0,.12)}.ball.b-B{--c:#2f6fb5}.ball.b-I{--c:#c8382c}.ball.b-N{--c:#8a8f96}.ball.b-G{--c:#2f8a4d}.ball.b-O{--c:#e08a1e}
+.ball .bl{font-size:14px;line-height:1}.ball .bn{font-size:24px;line-height:1}.ball.idle{--c:#ccc;color:#555}.ball.pop{animation:pop .45s ease-out}@keyframes pop{0%{transform:scale(.5) rotate(-40deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+#play-msg{font-size:19px;min-height:1.4em;margin:6px 0 0;max-width:860px}
+#play-win{display:none;margin:10px 0;padding:14px 16px;border-radius:12px;background:#e7f2ea;border:2px solid var(--accent);max-width:860px}#play.win #play-win{display:block}#play-win p{font-size:22px;font-weight:700;margin:0 0 10px;color:var(--accent)}
+.sheet-help{font-size:17px;margin:10px 0 8px;max-width:860px}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;max-width:860px}.sheet.big{grid-template-columns:minmax(0,420px)}
+.face{background:var(--card);border:2px solid #8b9891;border-radius:8px;padding:3px}
+.face table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.face caption{caption-side:top;text-align:left;font-size:clamp(12px,2.4vw,16px);font-weight:700;padding:0 3px 2px;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.face-need{font-weight:600;color:var(--ink)}.face.near{border:3px dashed #8a5d00}.face.near .face-need{font-weight:800}
+.face.won{border:4px solid #2f6a3f;box-shadow:0 0 0 3px #bfe0c9}.face.won .face-need{background:#2f6a3f;color:#fff;padding:0 6px;border-radius:4px}.face.won .face-need::after{content:" \2713"}
+.face th{background:var(--navy);color:#fff;font:800 clamp(11px,2.5vw,19px)/1.5 system-ui,sans-serif;border-radius:4px;padding:0}
+.face td{padding:0}
+.face button{display:block;width:100%;aspect-ratio:1;padding:0;margin:0;font:700 clamp(12px,2.7vw,21px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid #8b9891;background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer}
+.face button.free{font-size:clamp(8px,1.6vw,13px);letter-spacing:.02em;background:#e8edf4;color:#183449;cursor:default}
+.face button[aria-pressed=true]:not(.free){background:radial-gradient(circle closest-side,#b52a1f 0 88%,transparent 92%);color:#fff}
+.face button.cl{box-shadow:inset 0 0 0 3px #b8862b;font-weight:900}
+.face button.in-pat{border:2px dashed #8a5d00}
+.face.won button.win-sq:not(.free){background:radial-gradient(circle closest-side,#226b3a 0 88%,transparent 92%);border:2px solid #226b3a}.face.won button.win-sq.free{border:2px solid #226b3a}
+.sheet.big .face button{font-size:22px}.sheet.big .face th{font-size:20px}.sheet.big .face button.free{font-size:14px}.sheet.big .face caption{font-size:17px}
+.called{margin:12px 0 0;font-size:17px;color:#454c57;max-width:860px}.called summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.called-list{margin:4px 0 0;overflow-wrap:anywhere}
+.board{display:grid;gap:3px;margin:6px 0 8px}.brow{display:grid;grid-template-columns:2em repeat(15,minmax(0,1fr));gap:2px}.brow b{background:var(--navy);color:#fff;text-align:center;border-radius:4px}
+.brow span{text-align:center;font-size:clamp(10px,2.1vw,15px);border:1px solid var(--line);border-radius:4px;color:#56636b;background:var(--card)}.brow span.lit{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800}
+.teaser{font-size:19px;margin:10px 0 0}.teaser a{font-weight:700;color:#fff}
+@media(max-width:600px){#play{margin-left:-12px;margin-right:-12px;padding:6px 8px 14px}.pattern-box{padding:10px;gap:12px}.pattern-box svg{width:72px;height:72px}.caller{padding:6px 8px;gap:6px 10px}.caller .mini{display:none}
+ .ball{width:50px;height:50px}.ball .bl{font-size:12px}.ball .bn{font-size:19px}#call-line{font-size:18px}#call-count{font-size:15px}.caller-buttons{flex:1 1 100%}.caller-buttons button{flex:1;min-height:48px;padding:0 10px;font-size:18px}
+ .sheet{gap:8px 4px}.face{padding:1px;border-width:1px}.face table{border-spacing:1px}.face button{border-radius:3px}}
+@media(max-width:339px){.sheet{grid-template-columns:minmax(0,1fr)}.face button{font-size:20px}.face th{font-size:18px}.face button.free{font-size:12px}.face caption{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ball.pop{animation:none}}
+@media(forced-colors:active){.face button,.pattern-box svg,.caller .mini,.ball,.brow span{forced-color-adjust:none}}
+@media(max-width:760px){.tools,.narrow .tools,.grid{grid-template-columns:1fr}header{padding-top:16px}.zip-box{padding:16px}.big-actions a{flex-basis:100%}}
+/* Small line icons beside words (never instead of them), a gentle mark on today's games, and five bingo balls in the header. */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.when .ic,.where .ic{color:var(--accent);margin-right:6px}.big-actions .ic{width:1.25em;height:1.25em}button.primary .ic{margin-right:10px}
+.sessions li.today{background:var(--today);box-shadow:inset 5px 0 0 var(--gold);border-radius:6px;padding-left:12px;padding-right:8px}
+.today-tag{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
+.balls{display:flex;gap:6px;margin:0 0 8px}.balls i{--c:#2f6fb5;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 15px/1 system-ui,sans-serif;font-style:normal;color:#183449;background:radial-gradient(circle,#fff 0 50%,var(--c) 52% 100%);box-shadow:inset -3px -4px 0 rgba(0,0,0,.15)}
+.balls i:nth-child(2){--c:#c8382c}.balls i:nth-child(3){--c:#8a8f96}.balls i:nth-child(4){--c:#2f8a4d}.balls i:nth-child(5){--c:#e08a1e}
+/* The Veteran Home Guardians logo leads every page (November 28, 2026): a white tile, since the logo is drawn on white. */.htop{display:flex;align-items:center;gap:14px;margin:0 0 10px}.htop .balls{margin:0}.vhg-logo{display:inline-flex;flex:none;background:#fff;border-radius:12px;padding:3px;line-height:0}.vhg-logo img{display:block;width:64px;height:64px}@media(max-width:600px){.vhg-logo img{width:54px;height:54px}.htop{gap:10px}}
+/* Dark mode follows the visitor's device setting. Printing always uses the light colors. */
+@media screen and (prefers-color-scheme:dark){
+:root{color-scheme:dark;--paper:#10181d;--card:#1a242b;--ink:#e4ecef;--line:#3d4d55;--head:#dce9f2;--accent:#93d6b1;--green:#2e6a51;--link:#9fd0ef;--gold:#e3b75e;--navy:#0d2333;--today:#3a3116}
+#zip,select{background:#0f171c;border-color:#83988f}#zip::placeholder{color:#9fb1aa}#zip-status.bad{color:#ffb4ab}
+article{border-color:#3d4d55;border-top-color:var(--accent);box-shadow:none}.state-card{border-color:var(--accent)}.zip-box{box-shadow:none}
+.badge{background:#25372e;color:#d7eee1}.badge.state{background:#22313f;color:#d3e3f2}.badge.muted{background:#382d17;color:#f2dfb2}
+.when,#play-win{background:#1d2e27}.sessions li{border-bottom-color:#3d5047}.sessions .org,.address,.called{color:#c3d0d6}
+.note{color:#f4e6bf;background:#2c2614;border-color:#7d6630}.today-tag{background:var(--gold);color:#1d1606}
+.ad-slot{background:#1f242b;border-color:#8b94a1}.ad-label{color:#c9d0da}
+#play{background:#1d1b14;border-color:#5c5032}.pattern-kicker{color:#ecd28c}.pt-grid rect{stroke:#9fb1aa}.face,.face button{border-color:#6f8279}.face button.free{background:#22313f;color:#dce9f2}.face button.in-pat,.face.near{border-color:#e3b75e}.brow span{color:#b9c7cc}.face.won{box-shadow:0 0 0 3px #2f6a3f}
+/* The featured-events styles come later in the page, so these carry :root to win. */
+:root .featured-events{background:#2a2414;border-color:#a88a3f}:root .featured-events .ad-label{color:#ecd28c}:root .featured-events article{background:var(--card);border-color:#6b5a2c}
+}
+@media print{#play,.ad-slot,header,.zip-box,.states,.narrow,#change-search,#more-note button,.small-links,.panel,footer .noprint,.skip{display:none!important}body{background:#fff;font-size:12pt}
+ main{padding:0}.grid{display:block}article{break-inside:avoid;margin:0 0 10px;padding:8px 10px;border:1px solid #999}.when{background:none;border:0;padding:0}.big-actions{display:none}#count{font-size:16pt;margin:0 0 8px}details.sources{display:none}.sessions li.today{background:none;box-shadow:none;padding:3px 0}.today-tag{background:none;color:#000;border:1px solid #000}.ic{display:none}}
+.featured-events{background:#fff8e6;border:2px solid #d9b45a;border-radius:14px;padding:8px 20px 16px;margin:18px 0}.featured-events[hidden]{display:none}.featured-events h2{font-size:26px;margin:6px 0 10px}.featured-events .ad-label{margin:6px 0 0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b5414}.featured-events article{background:#fff;border:1px solid #e2c98a;border-radius:12px;padding:14px 16px;margin:0 0 12px}.featured-events article[hidden]{display:none}.featured-events h3{font-size:23px;margin:4px 0}.featured-events p{margin:6px 0}header a{color:#fff}.intro{font-size:20px;max-width:860px}.newbie{display:flex;gap:10px;align-items:flex-start;font-size:18px;max-width:860px;margin:0 0 14px}.newbie .ic{color:var(--accent);margin-top:.15em}@media print{.newbie{display:none}}.where{margin:4px 0 16px;max-width:300px}.where svg{display:block;width:100%;height:auto}.where figcaption{font-size:17px;margin-top:6px}@media (prefers-color-scheme:dark){.vz-loc rect{fill:#26343c;stroke:#8fa39a}.vz-loc .vz-loc-cur{fill:#9fd0ef}.vz-loc-ring{stroke:#10181d}}@media (forced-colors:active){.where svg{forced-color-adjust:none}.vz-loc rect{fill:Canvas;stroke:CanvasText}.vz-loc .vz-loc-cur{fill:CanvasText}.vz-loc-ring{stroke:Canvas}}@media print{.where{display:none}}.counties{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.counties h2{font-size:24px;margin:10px 0 8px}.counties ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.counties a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--accent);border-radius:24px;color:var(--accent);font-weight:700;text-decoration:none}#listings>section>h2{font-size:28px;margin:28px 0 10px;scroll-margin-top:12px}.top{font-size:17px;margin:10px 0 0}.top a{display:inline-flex;align-items:center;min-height:44px}@media print{.counties,.top,#run-a-game,#partner{display:none!important}}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 12px;margin:18px 0}.week h2{font-size:24px;margin:10px 0 6px;display:flex;align-items:center;gap:10px}.week h2 .ic{color:var(--accent)}.week>p{margin:6px 0}.week-wrap{overflow-x:auto}.week table{border-collapse:collapse;width:100%;max-width:640px;margin:8px 0;font-size:17px}.week th,.week td{text-align:center;padding:6px 2px;border-bottom:1px solid var(--line)}.week thead th{font-weight:700;color:var(--head)}.week tbody th{text-align:left;font-weight:700;padding-right:8px;color:var(--head);line-height:1.2}.week tbody th small{display:block;font-weight:400;font-size:14px;color:inherit;opacity:.85}.week .off{color:#5b6b64}.ball{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--accent);box-shadow:inset 0 0 0 3px var(--card);vertical-align:middle}.week p.small .ball{width:16px;height:16px;border-width:2px;box-shadow:inset 0 0 0 2px var(--card)}@media (prefers-color-scheme:dark){.week .off{color:#a9b8b1}}@media (forced-colors:active){.ball{forced-color-adjust:none;background:CanvasText;border-color:CanvasText;box-shadow:inset 0 0 0 3px Canvas}}@media(max-width:420px){.week{padding:6px 12px 10px}.week table{font-size:15px}.ball{width:18px;height:18px}}@media print{.week{border:1px solid #999}.ball{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.by-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.by-day h2{font-size:24px;margin:10px 0 6px}.by-day h3{font-size:21px;margin:16px 0 4px;color:var(--head)}.by-day ul{margin:0;padding-left:22px}.by-day li{margin:6px 0;font-size:18px}.by-day li a{font-weight:700}.towns{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.towns h2{font-size:24px;margin:10px 0 8px}.towns ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.towns a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--accent);border-radius:24px;color:var(--accent);font-weight:700;text-decoration:none}@media print{.towns{display:none!important}}.weekdays{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.weekdays h2{font-size:24px;margin:10px 0 8px}.weekdays ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.weekdays a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--accent);border-radius:24px;color:var(--accent);font-weight:700;text-decoration:none}.weekdays a[aria-current]{background:var(--accent);color:var(--card)}@media (forced-colors:active){.weekdays a[aria-current]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}@media print{.weekdays,.jump{display:none!important}}/* Find Bingo Live (findbingo.org/play/, November 29, 2026). Builds on the practice game's styles (.face, .ball, .caller,
+   .pattern-box, .board): the same hall look, made for one to four cards that everyone plays at once. Every state shows in
+   words or shape as well as color: daubed squares are round, called-but-not-daubed squares get a thick ring, a winning
+   card gets a thick border and the word BINGO. */
+.live-wrap{display:grid;gap:18px 24px;align-items:start}
+@media(min-width:980px){.live-wrap{grid-template-columns:minmax(0,1fr) 320px}}
+.live{background:#fffdf6;border:2px solid #e3d6b4;border-radius:14px;padding:12px 18px 18px;margin:0}
+.live h2{font-size:26px;margin:14px 0 4px}
+.live-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:0 0 6px}
+.live-when{margin:0;font:700 clamp(22px,4.4vw,28px)/1.25 Georgia,"Times New Roman",serif;color:var(--head)}
+.live-room{margin:2px 0 0;font-size:18px}.live-where{margin:2px 0 0;font-size:16px}
+.size-set{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;font-weight:700}
+.size-set button{min-height:44px;min-width:44px;padding:0 10px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:800;cursor:pointer}
+.size-set button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.size-set .s1{font-size:20px}.size-set .s2{font-size:24px}
+.live .pattern-box{margin:8px 0 10px}
+#live.featured .pattern-box{border-color:#b8862b;box-shadow:0 0 0 3px #f3e2b0}
+/* The caller bar holds the ball, the call and the BINGO button, and stays in view while the cards scroll. */
+.live .caller{max-width:none}
+#live-line{margin:0;font-size:22px;font-weight:700;line-height:1.2}#live-count{margin:2px 0 0;font-size:16px}
+.live-bingo{flex:0 0 auto;min-width:150px}
+.live .caller button.live-bingo{min-height:64px;font-size:26px;font-weight:900;letter-spacing:.04em;border:3px solid #fff;background:transparent;color:#fff}
+.live .caller button.live-bingo.ready{background:#f3c74f;border-color:#f3c74f;color:#1d1606;opacity:1;box-shadow:0 0 0 4px #fff}
+.live .caller button.live-bingo.ready::after{content:" \2190 press";font-size:15px;font-weight:700;letter-spacing:0}
+.live-msg{font-size:20px;font-weight:700;min-height:1.4em;margin:6px 0 0;color:var(--head)}
+.live-fact{background:var(--card);border:2px solid var(--line);border-left:8px solid #2f6fb5;border-radius:10px;padding:10px 14px;margin:10px 0}
+.live-fact p{margin:0;font-size:19px}.live-fact strong{color:var(--head)}.live-fact a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.live-result{background:#e7f2ea;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.live-result p{margin:0 0 8px;font-size:21px;font-weight:700;color:var(--accent)}
+.live-result label{font-size:19px}.live-result .row{display:flex;flex-wrap:wrap;gap:10px}
+.live-result input{flex:1 1 160px;min-height:56px;font-size:24px;letter-spacing:.08em;padding:6px 12px;border:2px solid #6f8279;background:#fff}
+.live-result button.primary{flex:1 1 200px;width:auto;min-height:56px;font-size:20px}
+.cards-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.cards-head h2{margin-bottom:0}
+.cards-note{font-size:17px;margin:2px 0 8px}
+/* One to four cards, as big as the screen allows. Numbers grow with each card (container units), so one card is large. */
+.live-sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;max-width:900px}
+.live-sheet .face{container-type:inline-size;max-width:440px;width:100%}
+.live-sheet .face button{font-size:clamp(14px,4vw,26px);font-size:clamp(14px,8cqi,34px)}
+.live-sheet .face th{font-size:clamp(13px,3.4vw,22px);font-size:clamp(13px,6.5cqi,26px)}
+.live-sheet .face button.free{font-size:clamp(9px,2vw,14px);font-size:clamp(9px,3.6cqi,16px)}
+.live-sheet .face caption{font-size:17px;white-space:normal}
+.live-sheet.later .face{border-style:dashed}
+.live-sheet .face.won{animation:won 1.2s ease-out}
+@keyframes won{0%{transform:scale(1)}30%{transform:scale(1.03)}100%{transform:scale(1)}}
+.empty-sheet{font-size:19px;margin:6px 0;grid-column:1/-1}
+.live .called{max-width:none}
+.live-seal{font-size:16px;margin:10px 0 0}
+.live-resting{background:#fff6dc;border:2px solid #e2c98a;border-radius:12px;padding:10px 16px;margin:10px 0}.live-resting p{margin:4px 0}
+/* The side column: today's room, hellos and winners. */
+.live-side{display:grid;gap:14px}
+.side-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px}
+.side-box h2{font-size:22px;margin:10px 0 6px}.side-box p{margin:6px 0;font-size:17px}
+.side-box ul{list-style:none;padding:0;margin:6px 0}.side-box li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:17px;line-height:1.35}.side-box li:last-child{border-bottom:0}
+.hellos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.hellos button{min-height:44px;padding:0 12px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-size:16px;font-weight:700;cursor:pointer;border-radius:22px}
+.hello-note{font-size:15px;min-height:1.3em}
+.live-settings{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 12px;margin:16px 0 0}
+.live-settings h2{font-size:22px;margin:10px 0 4px}
+.live-settings .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 20px}
+.live-settings label[for=set-cards]{font-size:18px}.live-settings select{min-height:52px;max-width:300px}
+.live-settings .hint{font-size:15px;margin:0 0 6px 36px;color:#454c57}
+/* Text size and high contrast, from Settings. */
+#live.sz1{font-size:22px}#live.sz2{font-size:25px}
+#live.sz1 .caller-text #live-line,#live.sz1 #live-line{font-size:26px}#live.sz2 #live-line{font-size:30px}
+#live.sz1 #live-count{font-size:19px}#live.sz2 #live-count{font-size:21px}
+#live.sz1 .ball{width:76px;height:76px}#live.sz1 .ball .bn{font-size:30px}#live.sz1 .ball .bl{font-size:16px}
+#live.sz2 .ball{width:88px;height:88px}#live.sz2 .ball .bn{font-size:36px}#live.sz2 .ball .bl{font-size:18px}
+#live.sz1 .live-fact p,#live.sz1 .live-msg{font-size:23px}#live.sz2 .live-fact p,#live.sz2 .live-msg{font-size:26px}
+#live.sz1 .live-sheet{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#live.sz2 .live-sheet{grid-template-columns:minmax(0,520px)}#live.sz2 .live-sheet .face{max-width:520px}
+#live.sz1 .face caption,#live.sz2 .face caption{font-size:20px}
+#live.hc .live,#live.hc .side-box,#live.hc .live-settings{background:#fff;border-color:#000;color:#000}
+#live.hc .caller{background:#000}
+#live.hc .face{border:3px solid #000;background:#fff}
+#live.hc .face th{background:#000;color:#fff}
+#live.hc .face button{background:#fff;color:#000;border:2px solid #000;font-weight:800}
+#live.hc .face button.free{background:#fff;color:#000}
+#live.hc .face button[aria-pressed=true]:not(.free){background:radial-gradient(circle closest-side,#000 0 88%,transparent 92%);color:#fff}
+#live.hc .face button.cl{box-shadow:inset 0 0 0 4px #000;text-decoration:underline}
+#live.hc .brow span{color:#000;border-color:#000}#live.hc .brow span.lit{background:#000;color:#fff}
+#live.hc .live-fact,#live.hc .live-result{background:#fff;border-color:#000;color:#000}
+#live.hc .pt-grid rect{stroke:#000}#live.hc .pt-daub circle{fill:#000}
+/* How it works, fair play and the facts, below the game. */
+.live-about{margin-top:22px}
+.facts-list li{margin:8px 0}.facts-list .src{font-size:16px}
+.ball-facts ol{columns:2 300px;column-gap:28px;padding-left:34px}.ball-facts li{break-inside:avoid;margin:0 0 6px}
+.ball-facts summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:20px;color:var(--head)}
+@media(max-width:600px){.live{margin-left:-12px;margin-right:-12px;padding:8px 8px 14px;border-radius:10px}.live-bingo{flex:1 1 100%}
+ .live .caller button.live-bingo{min-height:58px;width:100%}.live-sheet{gap:8px}}
+@media(prefers-reduced-motion:reduce){.live-sheet .face.won{animation:none}}
+@media(forced-colors:active){.live .caller button.live-bingo.ready{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:HighlightText}
+ .live-fact,.live-result,.side-box,.live-settings{border:2px solid CanvasText}}
+@media screen and (prefers-color-scheme:dark){
+ .live{background:#1d1b14;border-color:#5c5032}#live.featured .pattern-box{box-shadow:0 0 0 3px #5c5032}
+ .live-result{background:#1d2e27}.live-result input{background:#0f171c;border-color:#83988f}
+ .live-resting{background:#2c2614;border-color:#7d6630;color:#f4e6bf}.live-settings .hint{color:#c3d0d6}
+ .live-fact{border-left-color:#7fb2e5}
+ #live.hc .live,#live.hc .side-box,#live.hc .live-settings{background:#000;border-color:#fff;color:#fff}#live.hc .face{background:#000;border-color:#fff}#live.hc .face th{background:#fff;color:#000}
+ #live.hc .face button,#live.hc .face button.free{background:#000;color:#fff;border-color:#fff}
+ #live.hc .face button[aria-pressed=true]:not(.free){background:radial-gradient(circle closest-side,#ffe14d 0 88%,transparent 92%);color:#000}
+ #live.hc .face button.cl{box-shadow:inset 0 0 0 4px #ffe14d}#live.hc .brow span{color:#fff;border-color:#fff}#live.hc .brow span.lit{background:#ffe14d;color:#000}
+ #live.hc .live-fact,#live.hc .live-result{background:#000;border-color:#fff;color:#fff}#live.hc .pt-grid rect{stroke:#fff;fill:#000}#live.hc .pt-daub circle{fill:#ffe14d}
+}
+@media print{.live,.live-side,.live-settings{display:none!important}}
+/* a11y-base */.a11y-skip{position:absolute;left:8px;top:-200px;z-index:10000;background:#fff;color:#14303f;padding:10px 14px;border:2px solid #14303f;border-radius:6px;font:700 17px/1.3 system-ui,sans-serif;text-decoration:underline}.a11y-skip:focus{top:8px;outline:3px solid #a07014;outline-offset:2px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}main a[href^="tel:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before,main a[href^="sms:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before,main a[href^="mailto:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.3em;vertical-align:-.13em;background:currentColor;-webkit-mask:var(--a11y-icon) center/contain no-repeat;mask:var(--a11y-icon) center/contain no-repeat}main a[href^="tel:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{--a11y-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384'/%3E%3C/svg%3E")}main a[href^="sms:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{--a11y-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z'/%3E%3C/svg%3E")}main a[href^="mailto:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{--a11y-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'/%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3C/svg%3E")}@media print{.a11y-skip{display:none!important}main a[href^="tel:"]::before,main a[href^="sms:"]::before,main a[href^="mailto:"]::before{display:none!important}}@media (forced-colors:active){main a[href^="tel:"]::before,main a[href^="sms:"]::before,main a[href^="mailto:"]::before{background:LinkText;forced-color-adjust:none}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Find Bingo", "item": "https://www.findbingo.org/"}, {"@type": "ListItem", "position": 2, "name": "Free live bingo", "item": "https://www.findbingo.org/play/"}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><meta name="google-adsense-account" content="ca-pub-9220804879239310"><script>(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9220804879239310" crossorigin="anonymous"></script></head><body id="top"><a class="skip" href="#main">Skip to the page</a><header><div class="htop"><a class="vhg-logo" href="https://www.vethomeguard.org/"><img src="/assets/vhg-logo.png" alt="Veteran Home Guardians" width="64" height="64"></a><div class="balls" aria-hidden="true"><i>B</i><i>I</i><i>N</i><i>G</i><i>O</i></div></div><p class="brand"><a href="../">FindBingo.org</a> · free from Veteran Home Guardians</p><h1>Free live bingo with everyone online</h1><p class="lead">A new game starts every 15 minutes, and everyone on this page plays the same game. Your card is dealt before each game and a ball comes out every 7 seconds. No money, nothing to sign up for.</p></header><main id="main"><div id="live" class="live-wrap" data-hall="https://bingo-hall.veteranhomeguardians.workers.dev"><section class="live" aria-labelledby="live-title"><h2 id="live-title" class="vh">This game</h2><div class="live-top"><div><p class="live-when" id="live-when">Connecting to the bingo hall…</p><p class="live-room" id="live-room"></p><p class="live-where" id="live-where"></p></div><div class="size-set" id="set-size" role="group" aria-labelledby="size-label"><span id="size-label">Text size</span><button type="button" class="s0" data-size="0" aria-pressed="true">Normal</button><button type="button" class="s1" data-size="1" aria-pressed="false">Large</button><button type="button" class="s2" data-size="2" aria-pressed="false">Largest</button></div></div><div class="pattern-box"><svg id="live-pic" viewBox="0 0 110 110" width="96" height="96" aria-hidden="true" focusable="false"></svg><div><p class="pattern-kicker" id="live-kicker">This game’s pattern</p><p class="pattern-name" id="live-pattern">Any line</p><p class="pattern-words"><span id="live-words">A full row, column or diagonal. The free space counts.</span> <a href="../how-to-play-bingo/#games">Patterns, with pictures</a></p></div></div><div class="caller"><div class="ball idle" id="live-ball" aria-hidden="true"><span class="bl">?</span><span class="bn"></span></div><div class="caller-text"><p id="live-line">Eyes down soon</p><p id="live-count"></p></div><button type="button" class="live-bingo" id="live-bingo" disabled>BINGO!</button></div><p class="vh" id="live-call" aria-live="polite"></p><p class="live-msg" id="live-msg" role="status"></p><div class="live-fact" id="live-fact" hidden><p><strong id="live-fact-n"></strong><span id="live-fact-text"></span> <a id="live-fact-src" href="#facts" target="_blank" rel="noopener" hidden></a></p></div><div class="live-result" id="live-result" hidden><p id="live-result-line"></p><form id="live-find" action="../" method="get"><label for="live-zip">Now find a real game near you</label><div class="row"><input id="live-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="Your ZIP code"><button class="primary" type="submit">Find bingo near me</button></div></form></div><h2 id="cards-title">Your card</h2><p class="cards-note" id="cards-note"></p><div class="sheet live-sheet" id="live-sheet" role="group" aria-labelledby="cards-title" aria-describedby="sheet-help"><p class="empty-sheet">Your card will appear here when the hall connects.</p></div><p class="sheet-help" id="sheet-help">Your squares daub themselves as the balls come out. To daub them yourself, turn off “Daub my card for me” below. On a keyboard, Tab to your card, move with the arrow keys and press Space to daub.</p><details class="called"><summary>The board: every number called so far</summary><div class="board" id="live-board" aria-hidden="true"></div><p class="called-list" id="live-called">No balls called yet.</p></details><p class="live-seal" id="live-seal"></p><div class="live-resting" id="live-resting" hidden><p><strong>The live hall isn’t answering right now.</strong> We’ll keep trying. In the meantime, <a href="../#play">play practice hall bingo on your own</a>.</p></div><section class="live-settings" aria-labelledby="set-title"><h2 id="set-title">Settings</h2><div><label for="set-cards">Cards per game</label><select id="set-cards" aria-describedby="cards-hint"><option value="1">1 card</option><option value="2">2 cards</option><option value="3">3 cards</option><option value="4">4 cards</option></select><p class="small" id="cards-hint">More cards, more chances. The number is set when each game starts.</p></div><div class="grid2"><label class="play-check"><input type="checkbox" id="set-auto"> Daub my card for me</label><label class="play-check"><input type="checkbox" id="set-forme"> Call bingo for me</label><label class="play-check"><input type="checkbox" id="set-voice"> Read the balls out loud</label><label class="play-check"><input type="checkbox" id="set-names"> Say the caller’s nicknames, like “legs eleven”</label><label class="play-check"><input type="checkbox" id="set-announce"> Announce each ball to my screen reader</label><label class="play-check"><input type="checkbox" id="set-contrast"> High contrast colors</label></div><p class="small">Your settings stay on this device.</p></section></section><aside class="live-side" aria-label="Who’s playing"><section class="side-box" aria-labelledby="hello-title"><h2 id="hello-title">Say hello</h2><p>Tap a greeting. Everyone playing sees it, with your state.</p><div class="hellos" id="live-hellos"><button type="button" data-p="0">Hello!</button><button type="button" data-p="1">Good luck, everyone!</button><button type="button" data-p="2">Congratulations!</button><button type="button" data-p="3">So close!</button><button type="button" data-p="4">Thanks for the game!</button><button type="button" data-p="5">Good morning!</button><button type="button" data-p="6">Good evening!</button><button type="button" data-p="7">Eyes down!</button></div><p class="hello-note" id="live-hello-note" role="status"></p><ul id="live-wall" aria-label="Hellos from other players"><li id="live-wall-empty">No hellos yet. Be the first.</li></ul></section><section class="side-box" aria-labelledby="win-title"><h2 id="win-title">Today’s winners</h2><ul id="live-winners"><li>No winners yet today. It could be you.</li></ul></section><section class="side-box" aria-labelledby="feat-title"><h2 id="feat-title">Featured games</h2><p>Three games a day play a special pattern, at 11 AM, 3 PM and 7 PM Eastern time.</p><p id="live-featured"></p></section></aside></div><noscript><p class="empty">Live bingo needs JavaScript. You can still read how it works and the bingo facts below, or <a href="../">find a bingo game near you</a>.</p></noscript><section class="info live-about" aria-labelledby="how-title"><h2 id="how-title">How Find Bingo Live works</h2><ol class="steps"><li>A new game starts every 15 minutes: on the hour, at quarter past, half past and quarter to.</li><li>Your card is dealt before each game, the way you buy your paper before a session starts. You can play up to four cards; choose in Settings.</li><li>Each game has a pattern, shown above the balls. Most games are any line: a full row, column or diagonal, and the free space counts.</li><li>A ball comes out every 7 seconds. Your squares daub themselves unless you turn that off.</li><li>When a card has the pattern, press BINGO within two balls, or turn on “Call bingo for me” and never miss one.</li><li>Everyone who finishes on the same ball shares the win, like a split pot at a hall, minus the pot.</li></ol><h2 id="fair">Fair play</h2><p>Each game’s balls are set before it starts, and nobody can change them, us included. Before a game, the page shows a fingerprint of its ball order (a SHA-256 hash, for anyone who likes the details). When the game starts, your own browser checks the balls against that fingerprint and says so under the board. Cards come from the hall before the game starts, so nobody can pick a card after seeing the balls, and the hall checks every bingo.</p><h2 id="fun">Just for fun</h2><p>Find Bingo Live is free. There is no money, nothing to buy and no prize: just the game and the people playing it. For real prizes, <a href="../">find a bingo game near you</a> at a hall, a church or a veterans’ post.</p><h2 id="kept">What we keep</h2><p>No names and no sign-in. Your device makes up a random number so we can count players. The hall keeps a scrambled form of that number, with your state worked out from your internet connection, for two days, to show how many people played today and where from. It keeps each winning card number, the ball it won on and the winner’s state for seven days, to show today’s winners. Hellos are set phrases, so nobody can type a phone number or an address. <a href="../privacy/#live">More on our privacy page</a>.</p><h2 id="facts">Bingo facts</h2><p>Between games, the page shows a fact about bingo, and each ball comes with a fact about its number. Here they all are, with where each history fact comes from.</p><ul class="facts-list"><li>Bingo&#x27;s family tree starts with lotto, which was being played in Italy by about 1530. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Bingo_(American_version)" target="_blank" rel="noopener noreferrer">Wikipedia: Bingo (American version) ↗</a></span></li><li>France&#x27;s Le Lotto appeared in 1778, with cards of 27 squares in three rows of nine: the same shape as a British 90-ball ticket today. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Bingo_(American_version)" target="_blank" rel="noopener noreferrer">Wikipedia: Bingo (American version) ↗</a></span></li><li>In 1800s Germany, a game like bingo was widely played to teach children spelling. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Bingo_(American_version)" target="_blank" rel="noopener noreferrer">Wikipedia: Bingo (American version) ↗</a></span></li><li>In December 1929, a traveling toy salesman named Edwin S. Lowe watched people playing a game called Beano at a carnival near Atlanta. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Edwin_S._Lowe" target="_blank" rel="noopener noreferrer">Wikipedia: Edwin S. Lowe ↗</a></span></li><li>Lowe took Beano home to New York. One of his friends got so excited at winning that she shouted &quot;Bingo!&quot; and the name stuck. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Edwin_S._Lowe" target="_blank" rel="noopener noreferrer">Wikipedia: Edwin S. Lowe ↗</a></span></li><li>Lowe&#x27;s first bingo sets came with just 24 cards. He grew that to more than 6,000 different cards so a big room wouldn&#x27;t have a pile of winners. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Edwin_S._Lowe" target="_blank" rel="noopener noreferrer">Wikipedia: Edwin S. Lowe ↗</a></span></li><li>Edwin Lowe also named Yahtzee, after the game&#x27;s start as a game played on a yacht. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Edwin_S._Lowe" target="_blank" rel="noopener noreferrer">Wikipedia: Edwin S. Lowe ↗</a></span></li><li>During the Great Depression, Catholic churches took up bingo to raise money, and by the 1940s there were games all over the country. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Bingo_(American_version)" target="_blank" rel="noopener noreferrer">Wikipedia: Bingo (American version) ↗</a></span></li><li>Ohio voters made charity bingo legal on November 4, 1975. It passed with 53.84 percent of the vote. <span class="src">Source: <a href="https://ballotpedia.org/Ohio_Regulation_of_Charity_Bingo_Amendment_(1975)" target="_blank" rel="noopener noreferrer">Ballotpedia: Ohio Regulation of Charity Bingo Amendment (1975) ↗</a></span></li><li>There are 552,446,474,061,128,648,601,600,000 different 75-ball cards: about 552 septillion. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Bingo_(American_version)" target="_blank" rel="noopener noreferrer">Wikipedia: Bingo (American version), and our own arithmetic ↗</a></span></li><li>The Bingo Paradox: on one card, a row and a column are equally likely, but in a big room the winning card shows a row far more often than a column. Mathematicians Arthur Benjamin, Joseph Kisenwether and Ben Weiss explained why in 2017. <span class="src">Source: <a href="https://math.hmc.edu/wp-content/uploads/sites/5/2019/06/The-BINGO-Paradox.pdf" target="_blank" rel="noopener noreferrer">Math Horizons, via Harvey Mudd College ↗</a></span></li><li>We checked the Bingo Paradox on this game&#x27;s own cards: with 1,000 cards in play, the first winner had a row about 1.5 times as often as a column (diagonals count here too). <span class="src">(Our own test: 600 simulated games, November 29, 2026)</span></li><li>The more cards in the room, the sooner someone wins. Any line here takes about 42 balls with one card in play, 26 with ten and 19 with forty. <span class="src">(Our own test of this game&#x27;s cards and balls)</span></li><li>The bingo hall&#x27;s caller names: in British halls, 11 is &quot;legs eleven&quot;, 22 is &quot;two little ducks&quot; and 88 is &quot;two fat ladies&quot;. Turn on the nicknames in Settings to hear them.</li><li>In British 90-ball bingo, each ticket has 15 numbers spread over three rows of nine squares, and a game pays out for one line, two lines and a full house.</li><li>Every game here is sealed before it starts: we show a fingerprint of its ball order, and when the game begins your browser checks the balls against it.</li></ul><details class="ball-facts"><summary>A fact for every ball, 1 to 75</summary><ol><li>1 is neither prime nor composite: it&#x27;s in a class of its own.</li><li>2 is the only even prime number.</li><li>The U.S. Constitution sets up three branches of government: Congress, the president and the courts.</li><li>The human heart has four chambers: two atria and two ventricles.</li><li>There are five Great Lakes: Superior, Michigan, Huron, Erie and Ontario.</li><li>Every insect has six legs.</li><li>We count seven colors in a rainbow because Isaac Newton chose seven.</li><li>Spiders have eight legs, which is why they aren&#x27;t insects.</li><li>A regulation baseball game lasts nine innings.</li><li>The first ten amendments to the Constitution are the Bill of Rights, ratified in 1791.</li><li>Soccer and American football both put eleven players a side on the field.</li><li>A dozen is 12, and a clock face shows 12 hours.</li><li>The U.S. flag has 13 stripes, one for each of the original colonies.</li><li>A sonnet has 14 lines.</li><li>Each letter on a 75-ball card covers 15 numbers: B is 1 to 15 and O is 61 to 75.</li><li>There are 16 ounces in a pound.</li><li>Ohio became the 17th state in 1803.</li><li>A full round of golf is 18 holes, the number the Old Course at St Andrews settled on in 1764.</li><li>The 19th Amendment, ratified in 1920, guaranteed women the right to vote.</li><li>Children have 20 baby teeth.</li><li>The spots on a standard die add up to 21.</li><li>The 22nd Amendment, ratified in 1951, limits a president to two elected terms.</li><li>Michael Jordan made number 23 famous with the Chicago Bulls.</li><li>Pure gold is 24 karat.</li><li>A 25th wedding anniversary is the silver anniversary.</li><li>The English alphabet has 26 letters.</li><li>The Constitution has 27 amendments. The 27th was proposed in 1789 and not ratified until 1992.</li><li>February has 28 days, and 29 in a leap year.</li><li>Saturn takes about 29 and a half Earth years to go once around the sun.</li><li>A 30th wedding anniversary is the pearl anniversary.</li><li>Seven months of the year have 31 days.</li><li>Water freezes at 32 degrees Fahrenheit.</li><li>Long-playing records spin at 33 and a third turns a minute.</li><li>Kansas became the 34th state in 1861.</li><li>You must be at least 35 years old to be president.</li><li>There are 36 inches in a yard.</li><li>The classic normal body temperature is 37 degrees Celsius, or 98.6 Fahrenheit.</li><li>Colorado became the 38th state in 1876, a century after 1776, so it&#x27;s the Centennial State.</li><li>Comedian Jack Benny claimed to be 39 years old for decades.</li><li>A 40th wedding anniversary is the ruby anniversary.</li><li>Tom Seaver wore 41 for the New York Mets, who retired the number.</li><li>In The Hitchhiker&#x27;s Guide to the Galaxy, 42 is the answer to life, the universe and everything.</li><li>A Rubik&#x27;s Cube can be mixed into about 43 quintillion positions.</li><li>Hank Aaron wore number 44.</li><li>A 45th wedding anniversary is the sapphire anniversary.</li><li>Most human cells hold 46 chromosomes, 23 from each parent.</li><li>New Mexico became the 47th state in January 1912.</li><li>Arizona became the 48th state on Valentine&#x27;s Day, 1912.</li><li>Alaska became the 49th state in January 1959.</li><li>Hawaii became the 50th state in August 1959, and a 50th anniversary is the golden one.</li><li>Ichiro Suzuki wore 51 for the Seattle Mariners.</li><li>A deck has 52 cards, and a year has 52 weeks plus a day (two in a leap year).</li><li>Herbie the Love Bug, Disney&#x27;s Volkswagen Beetle, wore number 53.</li><li>A deck of cards with its two jokers has 54 cards.</li><li>A 55th wedding anniversary is the emerald anniversary.</li><li>Joe DiMaggio&#x27;s 56-game hitting streak in 1941 still stands.</li><li>Heinz started its &quot;57 varieties&quot; slogan in 1896, when it already sold more than 60 products.</li><li>The Vietnam Veterans Memorial lists more than 58,000 names.</li><li>Simon and Garfunkel&#x27;s &quot;The 59th Street Bridge Song (Feelin&#x27; Groovy)&quot; came out in 1966.</li><li>A 60th wedding anniversary is the diamond anniversary, and an hour has 60 minutes.</li><li>Roger Maris hit 61 home runs in 1961.</li><li>Aaron Judge hit 62 home runs in 2022, an American League record.</li><li>63 is the biggest number you can write with six binary digits: 111111.</li><li>A chessboard has 64 squares, and the Beatles asked if you&#x27;d still need them when they&#x27;re 64.</li><li>Most people become eligible for Medicare at 65.</li><li>Route 66 ran about 2,400 miles from Chicago to Santa Monica.</li><li>The first Super Bowl was played in January 1967. Green Bay beat Kansas City 35 to 10.</li><li>68 degrees Fahrenheit is 20 degrees Celsius.</li><li>Apollo 11 landed on the moon in July 1969.</li><li>A 70th wedding anniversary is the platinum anniversary.</li><li>About 71 percent of Earth&#x27;s surface is water.</li><li>The rule of 72: divide 72 by an interest rate to guess how many years money takes to double.</li><li>Ham radio operators sign off with &quot;73&quot;, meaning best regards.</li><li>Ken Jennings won 74 Jeopardy! games in a row in 2004.</li><li>American halls mostly play 75-ball bingo. British halls play 90-ball.</li></ol></details><p>Spot a wrong fact? <a href="mailto:travis@vethomeguard.org?subject=A%20fact%20on%20Find%20Bingo%20Live&amp;body=Which%20fact%3A%0AWhat%20is%20wrong%3A%0AA%20source%2C%20if%20you%20have%20one%3A%0A">Tell us</a> and we’ll fix it.</p></section><script type="application/json" id="live-facts">{"numbers":{"1":"1 is neither prime nor composite: it's in a class of its own.","2":"2 is the only even prime number.","3":"The U.S. Constitution sets up three branches of government: Congress, the president and the courts.","4":"The human heart has four chambers: two atria and two ventricles.","5":"There are five Great Lakes: Superior, Michigan, Huron, Erie and Ontario.","6":"Every insect has six legs.","7":"We count seven colors in a rainbow because Isaac Newton chose seven.","8":"Spiders have eight legs, which is why they aren't insects.","9":"A regulation baseball game lasts nine innings.","10":"The first ten amendments to the Constitution are the Bill of Rights, ratified in 1791.","11":"Soccer and American football both put eleven players a side on the field.","12":"A dozen is 12, and a clock face shows 12 hours.","13":"The U.S. flag has 13 stripes, one for each of the original colonies.","14":"A sonnet has 14 lines.","15":"Each letter on a 75-ball card covers 15 numbers: B is 1 to 15 and O is 61 to 75.","16":"There are 16 ounces in a pound.","17":"Ohio became the 17th state in 1803.","18":"A full round of golf is 18 holes, the number the Old Course at St Andrews settled on in 1764.","19":"The 19th Amendment, ratified in 1920, guaranteed women the right to vote.","20":"Children have 20 baby teeth.","21":"The spots on a standard die add up to 21.","22":"The 22nd Amendment, ratified in 1951, limits a president to two elected terms.","23":"Michael Jordan made number 23 famous with the Chicago Bulls.","24":"Pure gold is 24 karat.","25":"A 25th wedding anniversary is the silver anniversary.","26":"The English alphabet has 26 letters.","27":"The Constitution has 27 amendments. The 27th was proposed in 1789 and not ratified until 1992.","28":"February has 28 days, and 29 in a leap year.","29":"Saturn takes about 29 and a half Earth years to go once around the sun.","30":"A 30th wedding anniversary is the pearl anniversary.","31":"Seven months of the year have 31 days.","32":"Water freezes at 32 degrees Fahrenheit.","33":"Long-playing records spin at 33 and a third turns a minute.","34":"Kansas became the 34th state in 1861.","35":"You must be at least 35 years old to be president.","36":"There are 36 inches in a yard.","37":"The classic normal body temperature is 37 degrees Celsius, or 98.6 Fahrenheit.","38":"Colorado became the 38th state in 1876, a century after 1776, so it's the Centennial State.","39":"Comedian Jack Benny claimed to be 39 years old for decades.","40":"A 40th wedding anniversary is the ruby anniversary.","41":"Tom Seaver wore 41 for the New York Mets, who retired the number.","42":"In The Hitchhiker's Guide to the Galaxy, 42 is the answer to life, the universe and everything.","43":"A Rubik's Cube can be mixed into about 43 quintillion positions.","44":"Hank Aaron wore number 44.","45":"A 45th wedding anniversary is the sapphire anniversary.","46":"Most human cells hold 46 chromosomes, 23 from each parent.","47":"New Mexico became the 47th state in January 1912.","48":"Arizona became the 48th state on Valentine's Day, 1912.","49":"Alaska became the 49th state in January 1959.","50":"Hawaii became the 50th state in August 1959, and a 50th anniversary is the golden one.","51":"Ichiro Suzuki wore 51 for the Seattle Mariners.","52":"A deck has 52 cards, and a year has 52 weeks plus a day (two in a leap year).","53":"Herbie the Love Bug, Disney's Volkswagen Beetle, wore number 53.","54":"A deck of cards with its two jokers has 54 cards.","55":"A 55th wedding anniversary is the emerald anniversary.","56":"Joe DiMaggio's 56-game hitting streak in 1941 still stands.","57":"Heinz started its \"57 varieties\" slogan in 1896, when it already sold more than 60 products.","58":"The Vietnam Veterans Memorial lists more than 58,000 names.","59":"Simon and Garfunkel's \"The 59th Street Bridge Song (Feelin' Groovy)\" came out in 1966.","60":"A 60th wedding anniversary is the diamond anniversary, and an hour has 60 minutes.","61":"Roger Maris hit 61 home runs in 1961.","62":"Aaron Judge hit 62 home runs in 2022, an American League record.","63":"63 is the biggest number you can write with six binary digits: 111111.","64":"A chessboard has 64 squares, and the Beatles asked if you'd still need them when they're 64.","65":"Most people become eligible for Medicare at 65.","66":"Route 66 ran about 2,400 miles from Chicago to Santa Monica.","67":"The first Super Bowl was played in January 1967. Green Bay beat Kansas City 35 to 10.","68":"68 degrees Fahrenheit is 20 degrees Celsius.","69":"Apollo 11 landed on the moon in July 1969.","70":"A 70th wedding anniversary is the platinum anniversary.","71":"About 71 percent of Earth's surface is water.","72":"The rule of 72: divide 72 by an interest rate to guess how many years money takes to double.","73":"Ham radio operators sign off with \"73\", meaning best regards.","74":"Ken Jennings won 74 Jeopardy! games in a row in 2004.","75":"American halls mostly play 75-ball bingo. British halls play 90-ball."},"history":[{"text":"Bingo's family tree starts with lotto, which was being played in Italy by about 1530.","source_url":"https://en.wikipedia.org/wiki/Bingo_(American_version)","source_label":"Wikipedia: Bingo (American version)"},{"text":"France's Le Lotto appeared in 1778, with cards of 27 squares in three rows of nine: the same shape as a British 90-ball ticket today.","source_url":"https://en.wikipedia.org/wiki/Bingo_(American_version)","source_label":"Wikipedia: Bingo (American version)"},{"text":"In 1800s Germany, a game like bingo was widely played to teach children spelling.","source_url":"https://en.wikipedia.org/wiki/Bingo_(American_version)","source_label":"Wikipedia: Bingo (American version)"},{"text":"In December 1929, a traveling toy salesman named Edwin S. Lowe watched people playing a game called Beano at a carnival near Atlanta.","source_url":"https://en.wikipedia.org/wiki/Edwin_S._Lowe","source_label":"Wikipedia: Edwin S. Lowe"},{"text":"Lowe took Beano home to New York. One of his friends got so excited at winning that she shouted \"Bingo!\" and the name stuck.","source_url":"https://en.wikipedia.org/wiki/Edwin_S._Lowe","source_label":"Wikipedia: Edwin S. Lowe"},{"text":"Lowe's first bingo sets came with just 24 cards. He grew that to more than 6,000 different cards so a big room wouldn't have a pile of winners.","source_url":"https://en.wikipedia.org/wiki/Edwin_S._Lowe","source_label":"Wikipedia: Edwin S. Lowe"},{"text":"Edwin Lowe also named Yahtzee, after the game's start as a game played on a yacht.","source_url":"https://en.wikipedia.org/wiki/Edwin_S._Lowe","source_label":"Wikipedia: Edwin S. Lowe"},{"text":"During the Great Depression, Catholic churches took up bingo to raise money, and by the 1940s there were games all over the country.","source_url":"https://en.wikipedia.org/wiki/Bingo_(American_version)","source_label":"Wikipedia: Bingo (American version)"},{"text":"Ohio voters made charity bingo legal on November 4, 1975. It passed with 53.84 percent of the vote.","source_url":"https://ballotpedia.org/Ohio_Regulation_of_Charity_Bingo_Amendment_(1975)","source_label":"Ballotpedia: Ohio Regulation of Charity Bingo Amendment (1975)"},{"text":"There are 552,446,474,061,128,648,601,600,000 different 75-ball cards: about 552 septillion.","source_url":"https://en.wikipedia.org/wiki/Bingo_(American_version)","source_label":"Wikipedia: Bingo (American version), and our own arithmetic"},{"text":"The Bingo Paradox: on one card, a row and a column are equally likely, but in a big room the winning card shows a row far more often than a column. Mathematicians Arthur Benjamin, Joseph Kisenwether and Ben Weiss explained why in 2017.","source_url":"https://math.hmc.edu/wp-content/uploads/sites/5/2019/06/The-BINGO-Paradox.pdf","source_label":"Math Horizons, via Harvey Mudd College"},{"text":"We checked the Bingo Paradox on this game's own cards: with 1,000 cards in play, the first winner had a row about 1.5 times as often as a column (diagonals count here too).","source_url":"","source_label":"Our own test: 600 simulated games, November 29, 2026"},{"text":"The more cards in the room, the sooner someone wins. Any line here takes about 42 balls with one card in play, 26 with ten and 19 with forty.","source_url":"","source_label":"Our own test of this game's cards and balls"},{"text":"The bingo hall's caller names: in British halls, 11 is \"legs eleven\", 22 is \"two little ducks\" and 88 is \"two fat ladies\". Turn on the nicknames in Settings to hear them.","source_url":"","source_label":""},{"text":"In British 90-ball bingo, each ticket has 15 numbers spread over three rows of nine squares, and a game pays out for one line, two lines and a full house.","source_url":"","source_label":""},{"text":"Every game here is sealed before it starts: we show a fingerprint of its ball order, and when the game begins your browser checks the balls against it.","source_url":"","source_label":""}]}</script><script>/* Find Bingo Live: the shared rules, copied from ohio-cannabis-directory's tools/bingo-hall/core.js (the server's copy) with
+   only the export words taken out. Both repos' tests check the same golden values: change both or neither. */
+const B=(function(){
+const SLOT = 900000;   // a game every 15 minutes: :00, :15, :30 and :45
+const LEAD = 5000;     // "eyes down": the first ball comes 5 seconds after the start
+const EVERY = 7000;    // then a ball every 7 seconds
+const BALLS = 75;
+const GRACE = 2;       // a bingo can be called on its own ball or during the next two
+const MAX_CARDS = 4;
+const PHRASES = 8;     // the hello wall's set phrases; their words live in the page
+
+function letter(n) { return 'BINGO'[Math.floor((n - 1) / 15)]; }
+
+// Two small seeded random number makers: mulberry32 deals cards, sfc32 mixes the balls.
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function sfc32(a, b, c, d) {
+  return function () {
+    a >>>= 0; b >>>= 0; c >>>= 0; d >>>= 0;
+    let t = (a + b) | 0;
+    a = b ^ b >>> 9;
+    b = c + (c << 3) | 0;
+    c = (c << 21 | c >>> 11);
+    d = d + 1 | 0;
+    t = t + d | 0;
+    c = c + t | 0;
+    return (t >>> 0) / 4294967296;
+  };
+}
+
+// A card from its serial number (1 to 999999): 25 squares row by row, with 0 for the free space in the middle.
+// B is 1-15, I 16-30, N 31-45, G 46-60 and O 61-75, like a paper card.
+function card(serial) {
+  const r = mulberry32(Math.imul(serial, 0x9E3779B1) ^ 0x5BD1E995), cols = [];
+  for (let c = 0; c < 5; c++) {
+    const pool = [];
+    for (let i = 1; i <= 15; i++) pool.push(c * 15 + i);
+    for (let i = 0; i < 5; i++) { const j = i + Math.floor(r() * (15 - i)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    cols.push(pool.slice(0, 5));
+  }
+  const out = [];
+  for (let row = 0; row < 5; row++) for (let c = 0; c < 5; c++) out.push(row === 2 && c === 2 ? 0 : cols[c][row]);
+  return out;
+}
+
+// The order the 75 balls come out in, from a game's seed (64 hex digits; the first 32 are used).
+function order(seed) {
+  const w = [0, 8, 16, 24].map(i => parseInt(seed.slice(i, i + 8), 16) >>> 0);
+  const r = sfc32(w[0], w[1], w[2], w[3]);
+  for (let i = 0; i < 12; i++) r();
+  const b = [];
+  for (let i = 1; i <= BALLS; i++) b.push(i);
+  for (let i = BALLS - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; }
+  return b;
+}
+
+// The patterns. Squares are numbered 0 to 24, row by row; 12 is the free space.
+const LINES = [];
+for (let i = 0; i < 5; i++) LINES.push([0, 1, 2, 3, 4].map(c => i * 5 + c));
+for (let i = 0; i < 5; i++) LINES.push([0, 1, 2, 3, 4].map(r => r * 5 + i));
+LINES.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
+const PATTERNS = {
+  line: {name: 'Any line', need: 1, masks: LINES},
+  stamp: {name: 'Postage stamp', need: 1, masks: [[0, 1, 5, 6], [3, 4, 8, 9], [15, 16, 20, 21], [18, 19, 23, 24]]},
+  corners: {name: 'Four corners', need: 1, masks: [[0, 4, 20, 24]]},
+  two: {name: 'Two lines', need: 2, masks: LINES}
+};
+// Featured games, in Eastern time: 11 AM, 3 PM and 7 PM. Every other game is any line.
+const FEATURED = {11: 'stamp', 15: 'corners', 19: 'two'};
+const ET = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'});
+function patternOf(n) {
+  const parts = ET.formatToParts(new Date(n * SLOT));
+  const h = +parts.find(p => p.type === 'hour').value % 24, m = +parts.find(p => p.type === 'minute').value;
+  return m === 0 && FEATURED[h] ? FEATURED[h] : 'line';
+}
+
+// The ball count (1 to 75) at which a card has the pattern.
+function completes(nums, balls, pattern) {
+  const pos = new Array(BALLS + 1).fill(BALLS + 1), p = PATTERNS[pattern];
+  balls.forEach((n, i) => { pos[n] = i + 1; });
+  const when = p.masks.map(m => Math.max(...m.map(i => nums[i] ? pos[nums[i]] : 0))).sort((a, b) => a - b);
+  return when[p.need - 1];
+}
+// The squares that make the pattern once `count` balls are out, or null.
+function winning(nums, balls, pattern, count) {
+  const out = new Set(balls.slice(0, count)), p = PATTERNS[pattern], done = p.masks.filter(m => m.every(i => !nums[i] || out.has(nums[i])));
+  if (done.length < p.need) return null;
+  return [...new Set(done.slice(0, p.need).flat())];
+}
+
+// The clock. Game n starts at n * 15 minutes since 1970 (UTC), so every device and the server agree.
+function gameAt(t) { return Math.floor(t / SLOT); }
+function startOf(n) { return n * SLOT; }
+function ballTime(n, k) { return n * SLOT + LEAD + (k - 1) * EVERY; }
+function called(n, t) { const s = t - n * SLOT - LEAD; return s < 0 ? 0 : Math.min(BALLS, Math.floor(s / EVERY) + 1); }
+// When game n is over: one ball gap after the second ball past the winning ball (time for bingos on the same
+// ball to be called), or after ball 75 when nobody has called one.
+function closesAt(n, win) { return ballTime(n, win ? Math.min(BALLS, win + GRACE) : BALLS) + EVERY; }
+return {SLOT,LEAD,EVERY,BALLS,GRACE,MAX_CARDS,PHRASES,letter,mulberry32,sfc32,card,order,PATTERNS,patternOf,completes,winning,gameAt,startOf,ballTime,called,closesAt};
+})();
+
+// Find Bingo Live (findbingo.org/play/, owner direction November 29, 2026): one free game of bingo every 15 minutes
+// that everyone on the page plays together. The bingo-hall server (ohio-cannabis-directory, tools/bingo-hall) deals the
+// cards before each game, hands out the ball seed at the start and checks every bingo. This page works out the balls
+// from the seed and calls one every 7 seconds on the shared clock. No accounts, no money, no prizes.
+// Kept on this device: a random device id, your settings and this game's cards. Sent: the device id (the server keeps
+// only a daily hash of it, for "players today"), your cards' numbers when you call bingo, and the set phrases you pick.
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const root = $('live');
+if (!root) return;
+const HALL = root.dataset.hall, WSURL = HALL.replace(/^http/, 'ws') + '/api/hall';
+const FACTS = JSON.parse($('live-facts').textContent);
+const NAMES = {1: "Kelly's eye", 2: 'One little duck', 3: 'Cup of tea', 4: 'Knock at the door', 5: 'Man alive', 6: 'Half a dozen', 7: 'Lucky seven', 8: 'Garden gate', 9: "Doctor's orders", 11: 'Legs eleven', 12: 'One dozen', 13: 'Unlucky for some', 14: "Valentine's Day", 15: 'Young and keen', 16: 'Sweet sixteen', 18: 'Coming of age', 19: 'Goodbye teens', 20: 'One score', 21: 'Key of the door', 22: 'Two little ducks', 24: 'Two dozen', 25: 'Duck and dive', 31: 'Get up and run', 32: 'Buckle my shoe', 33: 'All the threes', 39: 'Thirty-nine steps', 44: 'All the fours', 45: 'Halfway there', 50: 'Half a century', 52: 'Deck of cards', 55: 'Snakes alive', 60: 'Five dozen', 66: 'Clickety-click', 71: 'Bang on the drum', 72: 'Six dozen', 75: 'Last one in the cage'};
+// The hello wall's set phrases, in the server's order (core.js PHRASES). No typing, so nobody can pass on contact details.
+const PHRASES = ['Hello!', 'Good luck, everyone!', 'Congratulations!', 'So close!', 'Thanks for the game!', 'Good morning!', 'Good evening!', 'Eyes down!'];
+const STATES = {AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'Washington, D.C.', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming', PR: 'Puerto Rico', VI: 'the U.S. Virgin Islands', GU: 'Guam', AS: 'American Samoa', MP: 'the Northern Mariana Islands'};
+const WORDS = {
+  line: 'A full row, column or diagonal. The free space counts.',
+  stamp: 'A block of four squares in any corner.',
+  corners: 'Just the four corner squares.',
+  two: 'Any two full rows, columns or diagonals.'
+};
+const PICTURE = {line: [0, 1, 2, 3, 4], stamp: [0, 1, 5, 6], corners: [0, 4, 20, 24], two: [0, 1, 2, 3, 4, 2, 7, 12, 17, 22]};
+
+/* ---------- small helpers ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('fb-live-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('fb-live-' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+};
+const prefs = Object.assign({cards: 1, auto: true, forme: false, voice: false, names: true, announce: true, size: 0, contrast: false}, store.get('prefs', {}));
+let dev = store.get('dev', '');
+if (!/^[a-f0-9]{16}$/.test(dev)) { dev = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join(''); store.set('dev', dev); }
+const say = n => B.letter(n) + ' ' + n, label = n => B.letter(n) + '-' + n;
+const clock = t => new Date(t).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+let regions = null;
+function placeName(st) {
+  if (!st) return 'somewhere';
+  if (st[0] === '@') {
+    try { regions = regions || new Intl.DisplayNames(['en'], {type: 'region'}); return regions.of(st.slice(1)); } catch (e) { return 'outside the U.S.'; }
+  }
+  return STATES[st] || st;
+}
+const list = a => a.length < 2 ? String(a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+function count(path, title) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'live/' + path, title: title, event: true}); } catch (e) { /* counting is optional */ }
+}
+const quiet = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+async function sha256(s) {
+  if (!window.crypto || !crypto.subtle) return '';
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ---------- what we know ---------- */
+let offset = 0, info = null, room = null, ws = null, wsUp = false, wsTries = 0, httpOnly = false, everConnected = false;
+const seeds = {}, seals = {}, results = {}, checked = {};
+let deck = store.get('deck', {});          // game number -> the cards dealt for it: [{s, sig}]
+let marks = {};                            // 'game:serial' -> daubed squares, when you daub yourself
+const claimed = {}, cache = {};            // 'game:serial' -> claim state; game -> {order, pattern, done}
+let shown = {g: -1, k: -1}, playing = {g: -1, n: 0}, sheetKey = '', lastAsk = 0, dealing = 0, joined = false, wakeLock = null;
+const now = () => Date.now() + offset;
+
+function game(g) {
+  if (!cache[g] && seeds[g]) cache[g] = {order: B.order(seeds[g]), pattern: B.patternOf(g), done: {}};
+  return cache[g];
+}
+function doneAt(g, s) {
+  const c = game(g);
+  if (!c) return 99;
+  if (!(s in c.done)) c.done[s] = B.completes(B.card(s), c.order, c.pattern);
+  return c.done[s];
+}
+
+/* ---------- talking to the hall ---------- */
+function connect() {
+  if (httpOnly || !('WebSocket' in window)) { httpOnly = true; return poll(true); }
+  try { ws = new WebSocket(WSURL + '?d=' + dev); } catch (e) { return fallBack(); }
+  const sock = ws;
+  sock.onopen = () => { wsUp = true; wsTries = 0; everConnected = true; resting(false); };
+  sock.onmessage = e => { try { hear(JSON.parse(e.data)); } catch (err) { /* not for us */ } };
+  sock.onclose = () => {
+    if (sock !== ws) return;
+    wsUp = false; ws = null; wsTries++;
+    if (wsTries >= 3 && !everConnected) return fallBack();
+    setTimeout(connect, Math.min(60000, 2000 * Math.pow(2, Math.min(wsTries, 5))));
+  };
+}
+function fallBack() { httpOnly = true; poll(true); }
+function send(m) { if (wsUp && ws) { ws.send(JSON.stringify(m)); return true; } return false; }
+async function http(path, body) {
+  const r = await fetch(HALL + path, body ? {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)} : {cache: 'no-store'});
+  if (!r.ok) throw new Error('hall ' + r.status);
+  return r.json();
+}
+async function poll(first) {
+  try { const t0 = Date.now(), m = await http('/api/game'); offset = m.now - (t0 + Date.now()) / 2; hear(m); resting(false); everConnected = true; }
+  catch (e) { if (first || !everConnected) resting(true); }
+}
+// Ask for the game: over the WebSocket when it's open, or over plain web requests when it isn't.
+function ask(soon) {
+  const t = Date.now();
+  if (t - lastAsk < (soon ? 1200 : httpOnly ? 20000 : 15000)) return;
+  lastAsk = t;
+  if (!send({t: 'game'}) && (httpOnly || !wsUp)) poll(false);
+}
+function deal(g) {
+  if (deck[g] || Date.now() - dealing < 5000) return;
+  dealing = Date.now();
+  if (!send({t: 'deal', g, k: B.MAX_CARDS}) && httpOnly) http('/api/deal', {g, k: B.MAX_CARDS}).then(hear).catch(() => {});
+}
+function hear(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'hi' || m.t === 'game') {
+    if (m.t === 'hi') offset = m.now - Date.now();
+    info = m;
+    seeds[m.game.n] = m.game.seed;
+    seals[m.next.n] = m.next.seal;
+    results[m.game.n] = {w: m.game.w, wins: m.game.wins || [], closes: m.game.closes};
+    if (typeof m.online === 'number') room = m;
+    seal(m.game.n);
+    showWinners(m.winners || []);
+    paintRoom();
+  } else if (m.t === 'room') { room = m; paintRoom(); }
+  else if (m.t === 'cards') {
+    dealing = 0;
+    if (m.ok) {
+      deck[m.g] = m.cards;
+      for (const k of Object.keys(deck)) if (+k < m.g - 1) delete deck[k];
+      store.set('deck', deck);
+      tick();
+    }
+  } else if (m.t === 'claim') claimHeard(m);
+  else if (m.t === 'bingo') bingoHeard(m);
+  else if (m.t === 'hello') helloHeard(m);
+}
+// The seal: before each game the hall shows a fingerprint (SHA-256) of its seed; at the start we check the seed matches it.
+async function seal(g) {
+  if (checked[g] || !seeds[g] || !seals[g]) return;
+  checked[g] = 'checking';
+  const ok = (await sha256(seeds[g])) === seals[g];
+  checked[g] = ok ? 'ok' : 'bad';
+  $('live-seal').textContent = ok
+    ? 'The ' + clock(B.startOf(g)) + ' game’s balls matched the seal shown before it started. ✓'
+    : 'The ' + clock(B.startOf(g)) + ' game’s balls did not match their seal. Please tell us.';
+}
+
+/* ---------- the room ---------- */
+function paintRoom() {
+  if (!room) return;
+  let line;
+  if (room.online >= 3) line = room.online + ' playing now';
+  else if (room.today > 1) line = room.today + ' players today' + (room.states.length > 1 ? ' from ' + room.states.length + ' places' : '');
+  else line = 'You’re one of the first players today. Say hello: the next player will see it.';
+  $('live-room').textContent = line;
+  const names = (room.states || []).map(placeName);
+  $('live-where').textContent = names.length ? 'Playing today from ' + (names.length > 8 ? names.slice(0, 8).join(', ') + ' and ' + (names.length - 8) + ' more' : list(names)) + '.' : '';
+}
+function showWinners(rows) {
+  const ul = $('live-winners');
+  ul.textContent = '';
+  if (!rows.length) { const li = document.createElement('li'); li.textContent = 'No winners yet today. It could be you.'; ul.appendChild(li); return; }
+  for (const r of rows.slice(0, 8)) {
+    const li = document.createElement('li');
+    li.textContent = 'The ' + clock(B.startOf(r.g)) + ' game: a player in ' + placeName(r.st) + ', card ' + r.s + ', on ball ' + r.c + '.';
+    ul.appendChild(li);
+  }
+}
+function helloHeard(m) {
+  const ul = $('live-wall'), li = document.createElement('li');
+  li.innerHTML = '<strong></strong> <span></span>';
+  li.firstChild.textContent = PHRASES[m.p] || '';
+  li.lastChild.textContent = 'from ' + placeName(m.st);
+  ul.insertBefore(li, ul.firstChild);
+  while (ul.children.length > 6) ul.removeChild(ul.lastChild);
+  const empty = $('live-wall-empty');
+  if (empty) empty.remove();
+}
+let helloAt = 0;
+function hello(p) {
+  if (Date.now() - helloAt < 8000) { $('live-hello-note').textContent = 'One hello every few seconds, so the wall stays readable.'; return; }
+  if (!send({t: 'hello', p})) { $('live-hello-note').textContent = 'Hellos need the live connection, which isn’t open right now.'; return; }
+  helloAt = Date.now();
+  $('live-hello-note').textContent = 'Sent: ' + PHRASES[p];
+}
+
+/* ---------- the clock: everything below follows from it ---------- */
+function tick() {
+  const t = now(), g = B.gameAt(t);
+  if (!info) return paintWait(t, g);
+  if (info.game.n < g) ask(true); else ask(false);
+  deal(g + 1);
+  const r = results[g] || {w: null, wins: [], closes: B.closesAt(g, null)};
+  const closes = B.closesAt(g, r.w);
+  if (t < closes && seeds[g]) live(t, g, r, closes);
+  else if (t < closes) paintStarting(t, g);
+  else between(t, g, r);
+}
+function paintWait(t, g) {
+  $('live-when').textContent = 'Next game at ' + clock(B.startOf(g + 1)) + ', in ' + mmss(B.startOf(g + 1) - t) + '.';
+}
+function paintStarting(t, g) {
+  $('live-when').textContent = 'Eyes down: the ' + clock(B.startOf(g)) + ' game is starting.';
+}
+function pattern(g, kicker) {
+  const p = B.patternOf(g);
+  $('live-kicker').textContent = kicker;
+  $('live-pattern').textContent = B.PATTERNS[p].name;
+  $('live-words').textContent = WORDS[p];
+  const pic = PICTURE[p];
+  let svg = '<g class="pt-grid">';
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) svg += '<rect x="' + (5 + 20 * c) + '" y="' + (5 + 20 * r) + '" width="20" height="20"/>';
+  svg += '</g><g class="pt-daub">' + [...new Set(pic)].map(i => '<circle cx="' + (15 + 20 * (i % 5)) + '" cy="' + (15 + 20 * Math.floor(i / 5)) + '" r="7"/>').join('') + '</g>';
+  if ($('live-pic').dataset.p !== p) { $('live-pic').innerHTML = svg; $('live-pic').dataset.p = p; }
+  root.classList.toggle('featured', p !== 'line');
+}
+
+// A game under way (or the 5 seconds of "eyes down" before its first ball).
+function live(t, g, r, closes) {
+  const k = B.called(g, t), c = game(g);
+  if (playing.g !== g) {
+    // Your cards for this game are the ones dealt before it started; the number you play is set at the start.
+    playing = {g, n: deck[g] ? Math.min(prefs.cards, deck[g].length) : 0};
+    marks = {};
+    if (playing.n && !joined) { joined = true; count('joined', 'Joined a live game'); }
+    if (playing.n) keepAwake(true);
+  }
+  root.classList.remove('between');
+  root.classList.add('playing');
+  $('live-result').hidden = true;
+  pattern(g, (B.patternOf(g) !== 'line' ? 'Featured game. ' : '') + 'This game’s pattern');
+  const yours = cardsFor(g, playing.n);
+  $('live-when').textContent = k === 0
+    ? 'Eyes down! The first ball is coming.'
+    : (r.w ? 'Bingo called on ball ' + r.w + '. Checking for others on the same ball…' : 'Game on: ball ' + k + ' of 75.');
+  $('cards-title').textContent = yours.length ? (yours.length > 1 ? 'Your cards' : 'Your card') + ' for this game' : 'You’re watching this game';
+  $('cards-note').textContent = yours.length ? '' : 'Cards are dealt before each game starts, like buying cards at a hall. Your card for the ' + clock(B.startOf(g + 1)) + ' game is below.';
+  if (k !== shown.k || g !== shown.g) {
+    const fresh = g === shown.g && k === shown.k + 1;
+    shown = {g, k};
+    called(g, k, fresh);
+  }
+  const showCards = yours.length ? yours : cardsFor(g + 1, prefs.cards);
+  paintSheet(yours.length ? g : g + 1, showCards, yours.length ? k : 0, !yours.length);
+  bingoButton(g, yours, k);
+}
+function called(g, k, fresh) {
+  const c = game(g), out = c.order.slice(0, k), n = out[k - 1];
+  const ball = $('live-ball');
+  ball.className = 'ball' + (n ? ' b-' + B.letter(n) : ' idle');
+  ball.firstChild.textContent = n ? B.letter(n) : '?';
+  ball.lastChild.textContent = n || '';
+  if (n && fresh && !quiet()) { ball.classList.remove('pop'); void ball.offsetWidth; ball.classList.add('pop'); }
+  const nick = prefs.names && NAMES[n] ? ', ' + NAMES[n].toLowerCase() : '';
+  $('live-line').textContent = n ? say(n) + nick : 'Eyes down';
+  $('live-count').textContent = n ? 'Ball ' + k + ' of 75 · next in ' + Math.round(B.EVERY / 1000) + ' seconds' : 'First ball in a few seconds';
+  const f = n && FACTS.numbers[String(n)];
+  $('live-fact').hidden = !f;
+  if (f) { $('live-fact-n').textContent = label(n) + ':'; $('live-fact-text').textContent = ' ' + f; }
+  const lit = new Set(out);
+  $('live-board').querySelectorAll('span').forEach(s => s.classList.toggle('lit', lit.has(+s.dataset.n)));
+  $('live-called').textContent = out.length ? 'Called: ' + out.map(label).join(', ') : 'No balls called yet.';
+  if (n && fresh) {
+    if (prefs.announce) $('live-call').textContent = say(n) + (prefs.names && NAMES[n] ? '. ' + NAMES[n] : '');
+    if (prefs.voice) speak(say(n) + (prefs.names && NAMES[n] ? '. ' + NAMES[n] : ''));
+  }
+}
+
+/* ---------- cards ---------- */
+function cardsFor(g, n) { return (deck[g] || []).slice(0, n); }
+function daubed(g, s, k) {
+  const c = game(g), nums = B.card(s);
+  if (!c || !k) return new Set([12]);
+  if (prefs.auto) { const out = new Set(c.order.slice(0, k)); return new Set(nums.map((v, i) => (!v || out.has(v)) ? i : -1).filter(i => i >= 0)); }
+  const m = marks[g + ':' + s] || (marks[g + ':' + s] = new Set([12]));
+  return m;
+}
+function paintSheet(g, cards, k, later) {
+  const key = g + '|' + cards.map(c => c.s).join(',') + '|' + later;
+  const sheet = $('live-sheet');
+  if (key !== sheetKey) {
+    sheetKey = key;
+    sheet.textContent = '';
+    sheet.classList.toggle('later', later);
+    cards.forEach((cd, j) => {
+      const nums = B.card(cd.s), box = document.createElement('div'), tbl = document.createElement('table');
+      box.className = 'face'; box.dataset.s = cd.s;
+      tbl.innerHTML = '<caption>Card ' + cd.s + ' <span class="face-need"></span></caption><thead><tr>' + [...'BINGO'].map(l => '<th scope="col">' + l + '</th>').join('') + '</tr></thead>';
+      const body = document.createElement('tbody');
+      for (let r = 0; r < 5; r++) {
+        const tr = document.createElement('tr');
+        for (let c = 0; c < 5; c++) {
+          const i = r * 5 + c, n = nums[i], td = document.createElement('td'), b = document.createElement('button');
+          b.type = 'button'; b.dataset.i = i; b.tabIndex = i === 0 ? 0 : -1;
+          if (!n) { b.className = 'free'; b.textContent = 'FREE'; b.setAttribute('aria-disabled', 'true'); } else b.textContent = n;
+          td.appendChild(b); tr.appendChild(td);
+        }
+        body.appendChild(tr);
+      }
+      tbl.appendChild(body); box.appendChild(tbl); sheet.appendChild(box);
+      box.setAttribute('aria-label', 'Card ' + cd.s + (later ? ', for the ' + clock(B.startOf(g)) + ' game' : ''));
+      void j;
+    });
+    if (!cards.length) { const p = document.createElement('p'); p.className = 'empty-sheet'; p.textContent = info ? 'Dealing your card…' : 'Your card will appear here when the hall connects.'; sheet.appendChild(p); }
+  }
+  const c = game(g), out = new Set(c && k ? c.order.slice(0, k) : []);
+  sheet.querySelectorAll('.face').forEach(box => {
+    const s = +box.dataset.s, nums = B.card(s), set = later ? new Set([12]) : daubed(g, s, k);
+    const win = !later && c ? B.winning(nums, c.order, c.pattern, k) : null;
+    const yourWin = win && win.every(i => set.has(i));
+    box.classList.toggle('won', !!yourWin);
+    const need = box.querySelector('.face-need'), state = claimed[g + ':' + s];
+    need.textContent = later ? '(next game)' : state === 'won' ? 'BINGO!' : state === 'lost' ? '' : yourWin ? 'Bingo! Press BINGO' : '';
+    box.querySelectorAll('button').forEach(b => {
+      const i = +b.dataset.i, n = nums[i], on = set.has(i), waiting = n && !on && out.has(n);
+      b.setAttribute('aria-pressed', on && n ? 'true' : 'false');
+      b.classList.toggle('cl', !!waiting);
+      b.classList.toggle('win-sq', !!(yourWin && win.includes(i)));
+      b.setAttribute('aria-label', (n ? say(n) + (on ? ', daubed' : waiting ? ', called' : '') : 'Free space') + ', card ' + s);
+    });
+  });
+}
+// Daub a square yourself (when "Daub for me" is off), and move around a card with the arrow keys.
+$('live-sheet').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.classList.contains('free') || prefs.auto) return;
+  const box = b.closest('.face'), g = playing.g, s = +box.dataset.s;
+  if ($('live-sheet').classList.contains('later') || !deck[g] || !deck[g].some(c => c.s === s)) return;
+  const m = marks[g + ':' + s] || (marks[g + ':' + s] = new Set([12])), i = +b.dataset.i;
+  if (m.has(i)) m.delete(i); else m.add(i);
+  tick();
+});
+$('live-sheet').addEventListener('keydown', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const move = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -5, ArrowDown: 5}[e.key];
+  if (move === undefined) return;
+  const i = +b.dataset.i, j = i + move;
+  if (j < 0 || j > 24 || (Math.abs(move) === 1 && Math.floor(j / 5) !== Math.floor(i / 5))) return;
+  e.preventDefault();
+  const all = b.closest('.face').querySelectorAll('button');
+  all.forEach(x => { x.tabIndex = -1; });
+  all[j].tabIndex = 0; all[j].focus();
+});
+
+/* ---------- calling bingo ---------- */
+function claimable(g, yours, k) {
+  return yours.filter(cd => {
+    const d = doneAt(g, cd.s), key = g + ':' + cd.s;
+    if (claimed[key] || d > k || k - d > B.GRACE) return false;
+    if (prefs.auto || prefs.forme) return true;
+    const win = B.winning(B.card(cd.s), game(g).order, game(g).pattern, k);
+    return win && win.every(i => daubed(g, cd.s, k).has(i));
+  });
+}
+let readyBefore = 0;
+function bingoButton(g, yours, k) {
+  const ready = claimable(g, yours, k), btn = $('live-bingo');
+  btn.disabled = !ready.length;
+  btn.classList.toggle('ready', !!ready.length);
+  if (ready.length && prefs.forme) callBingo();
+  else if (ready.length > readyBefore) {
+    // Say it in words too, for anyone who can't see the button light up.
+    note((ready.length > 1 ? 'Bingo on ' + ready.length + ' cards' : 'Bingo on card ' + ready[0].s) + '! Press BINGO now.');
+    if (prefs.voice) speak('You have bingo!');
+  }
+  readyBefore = ready.length;
+  // A bingo nobody called in time: say so once.
+  for (const cd of yours) {
+    const key = g + ':' + cd.s, d = doneAt(g, cd.s);
+    if (!claimed[key] && k - d > B.GRACE && k >= d) { claimed[key] = 'slept'; note('Card ' + cd.s + ' had bingo on ball ' + d + ', but it wasn’t called within two balls. Turn on “Call bingo for me” in Settings so that never happens.'); }
+  }
+}
+function callBingo() {
+  const g = playing.g, k = B.called(g, now()), ready = claimable(g, cardsFor(g, playing.n), k);
+  for (const cd of ready) {
+    claimed[g + ':' + cd.s] = 'sent';
+    const m = {t: 'claim', g, s: cd.s, sig: cd.sig};
+    if (!send(m)) http('/api/claim', {g, s: cd.s, sig: cd.sig}).then(hear).catch(() => { claimed[g + ':' + cd.s] = ''; note('Your bingo didn’t reach the hall. Press BINGO again.'); });
+  }
+  if (ready.length) { note('BINGO called! Checking your card…'); if (prefs.voice) speak('Bingo!'); }
+}
+$('live-bingo').addEventListener('click', callBingo);
+function claimHeard(m) {
+  const key = m.g + ':' + m.s;
+  if (m.ok) {
+    claimed[key] = 'won';
+    results[m.g] = {w: m.w, wins: m.wins, closes: m.closes};
+    note('BINGO! Card ' + m.s + ' won on ball ' + m.c + '. Others who finished on the same ball share the win.');
+    count('bingo', 'Called a winning bingo');
+  } else {
+    claimed[key] = 'lost';
+    const why = {early: 'That card doesn’t have the pattern yet.', late: 'That bingo came more than two balls ago, so it can’t be called now.',
+      beaten: 'Someone finished on an earlier ball, so this one doesn’t win.', over: 'This game is already over.', card: 'The hall didn’t recognize that card.'}[m.why] || 'The hall couldn’t check that card.';
+    note(why);
+  }
+  tick();
+}
+function bingoHeard(m) {
+  results[m.g] = {w: m.w, wins: m.wins, closes: m.closes};
+  const mine = (deck[m.g] || []).map(c => c.s), others = m.wins.filter(w => !mine.includes(w.s));
+  if (others.length) note('BINGO! ' + list(others.map(w => 'A player in ' + placeName(w.st))) + ' called it on ball ' + m.w + '.');
+  tick();
+}
+function note(text) { $('live-msg').textContent = text; }
+
+/* ---------- between games ---------- */
+let factAt = 0, factI = Math.floor(Math.random() * 1000), closedAsk = -1;
+function between(t, g, r) {
+  const next = g + 1, start = B.startOf(next);
+  // Once a game closes, ask the hall again: its list of today's winners takes in a game only after it closes.
+  if (closedAsk !== g && t >= B.closesAt(g, r.w) + 1500) { closedAsk = g; lastAsk = 0; ask(true); }
+  root.classList.remove('playing');
+  root.classList.add('between');
+  keepAwake(false);
+  pattern(next, (B.patternOf(next) !== 'line' ? 'Featured game. ' : '') + 'Next game’s pattern');
+  $('live-when').textContent = 'Next game at ' + clock(start) + ', in ' + mmss(start - t) + '.';
+  const ball = $('live-ball');
+  ball.className = 'ball idle'; ball.firstChild.textContent = '?'; ball.lastChild.textContent = '';
+  $('live-line').textContent = 'Next game in ' + mmss(start - t);
+  $('live-count').textContent = 'Your card is ready below.';
+  $('live-bingo').disabled = true; $('live-bingo').classList.remove('ready');
+  // How the last game went.
+  const res = $('live-result');
+  if (seeds[g] && shown.g === g) {
+    res.hidden = false;
+    const mine = r.wins.filter(w => (deck[g] || []).some(c => c.s === w.s));
+    $('live-result-line').textContent = !r.w ? 'Nobody called bingo that game. All 75 balls are out.'
+      : mine.length ? 'You won the ' + clock(B.startOf(g)) + ' game on ball ' + r.w + '! Well played.'
+      : 'The ' + clock(B.startOf(g)) + ' game went to ' + list(r.wins.map(w => 'a player in ' + placeName(w.st))) + ' on ball ' + r.w + '.';
+  } else res.hidden = true;
+  // A fact to read while you wait, a new one every 25 seconds.
+  if (Date.now() - factAt > 25000) {
+    factAt = Date.now();
+    const f = FACTS.history[factI++ % FACTS.history.length];
+    $('live-fact').hidden = false;
+    $('live-fact-n').textContent = 'Did you know?';
+    $('live-fact-text').textContent = ' ' + f.text;
+    const src = $('live-fact-src');
+    src.hidden = !f.source_url;
+    if (f.source_url) { src.href = f.source_url; src.textContent = 'Source: ' + f.source_label; }
+  }
+  paintSheet(next, cardsFor(next, prefs.cards), 0, true);
+  if (shown.g !== -1 && shown.g !== g) shown = {g: -1, k: -1};
+}
+
+/* ---------- voice and staying awake ---------- */
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { /* no voice */ }
+}
+async function keepAwake(on) {
+  try {
+    if (on && !wakeLock && navigator.wakeLock && document.visibilityState === 'visible') { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (e) { wakeLock = null; }
+}
+function resting(on) {
+  $('live-resting').hidden = !on;
+  if (on) $('live-when').textContent = 'The live hall isn’t answering right now. We’ll keep trying.';
+}
+
+/* ---------- settings ---------- */
+function applyPrefs() {
+  root.classList.toggle('sz1', prefs.size === 1);
+  root.classList.toggle('sz2', prefs.size === 2);
+  root.classList.toggle('hc', !!prefs.contrast);
+  $('set-cards').value = String(prefs.cards);
+  for (const [id, k] of [['set-auto', 'auto'], ['set-forme', 'forme'], ['set-voice', 'voice'], ['set-names', 'names'], ['set-announce', 'announce'], ['set-contrast', 'contrast']]) $(id).checked = !!prefs[k];
+  document.querySelectorAll('#set-size button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.size === prefs.size)));
+  store.set('prefs', prefs);
+}
+$('set-cards').addEventListener('change', e => {
+  prefs.cards = Math.max(1, Math.min(4, +e.target.value || 1));
+  if (root.classList.contains('playing') && playing.n) note('You’ll have ' + prefs.cards + (prefs.cards > 1 ? ' cards' : ' card') + ' from the next game on.');
+  applyPrefs(); sheetKey = ''; tick();
+});
+for (const [id, k] of [['set-auto', 'auto'], ['set-forme', 'forme'], ['set-voice', 'voice'], ['set-names', 'names'], ['set-announce', 'announce'], ['set-contrast', 'contrast']]) {
+  $(id).addEventListener('change', e => {
+    prefs[k] = e.target.checked; applyPrefs(); sheetKey = '';
+    if (k === 'voice' && prefs.voice) speak('The caller’s voice is on.');
+    tick();
+  });
+}
+$('set-size').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { prefs.size = +b.dataset.size; applyPrefs(); } });
+$('live-hellos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) hello(+b.dataset.p); });
+$('live-find').addEventListener('submit', () => count('find-game', 'Find a real game after live bingo'));
+
+/* ---------- the board, today's featured games, and away we go ---------- */
+(function board() {
+  let html = '';
+  for (let r = 0; r < 5; r++) {
+    html += '<div class="brow"><b>' + 'BINGO'[r] + '</b>';
+    for (let n = r * 15 + 1; n <= r * 15 + 15; n++) html += '<span data-n="' + n + '">' + n + '</span>';
+    html += '</div>';
+  }
+  $('live-board').innerHTML = html;
+})();
+(function featured() {
+  // Today's featured games in your own time: 11 AM, 3 PM and 7 PM Eastern.
+  const t = Date.now(), base = B.gameAt(t), out = [];
+  for (let g = base; g < base + 96 && out.length < 3; g++) if (B.patternOf(g) !== 'line') out.push(clock(B.startOf(g)) + ' (' + B.PATTERNS[B.patternOf(g)].name.toLowerCase() + ')');
+  $('live-featured').textContent = 'Coming up: ' + list(out) + ', in your time.';
+})();
+applyPrefs();
+connect();
+setInterval(tick, 250);
+setTimeout(() => { if (!everConnected) resting(true); }, 9000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { lastAsk = 0; ask(true); if (root.classList.contains('playing') && playing.n) keepAwake(true); } });
+tick();
+})();
+</script><p class="small-links"><a href="../">Find bingo near you</a></p></main><footer><p>FindBingo.org is a free community resource from <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>. Listings are free. Ads, when shown, are labeled and never decide which games are listed.</p><p class="noprint">Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p><p class="noprint">Need help getting to the game? <a href="https://mobilitytalk.org/states/">Mobility Talk</a> lists mobility and disability resources in every state.</p><p class="noprint">Free live bingo with everyone online, a new game every 15 minutes: <a href="../play/">play Find Bingo Live</a>.</p><p class="noprint">Questions or corrections: <a href="mailto:travis@vethomeguard.org?subject=FindBingo.org">travis@vethomeguard.org</a> · Made by <a href="https://travisvought.com/">Travis Vought</a></p><p class="noprint">New to bingo? <a href="../how-to-play-bingo/">How to play bingo</a> · <a href="../bingo-terms/">Bingo terms, A to Z</a> · <a href="../pull-tabs/">Pull tabs explained</a> · <a href="../bingo-age-by-state/">Bingo age by state</a></p><p class="noprint"><a href="../about/">About and contact</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms of use</a> · <a href="../advertise/">Advertise on Find Bingo</a> · <a href="../halls/">For bingo halls</a> · <a href="../shop/">Bingo gear and gifts</a></p><p class="noprint">Lists updated November 27, 2026.</p><!--related--><p class="related noprint">More free guides: <a href="https://guide.vethomeguard.org/">Veteran Resource Guide</a> (veterans and their families) · <a href="https://mobilitytalk.org/">Mobility Talk</a> (disability and mobility help) · <a href="https://www.yogamomtalk.com/">Yoga Mom Talk</a> (moms, parents and families) · <a href="https://ninas-map.com/">Nina's Map</a> (Native and Indigenous people) · <a href="https://abuseofoffice.org/">Abuse of Office</a> (rights with police, jails and courts in Ohio) · <a href="https://the-reefer.com/">The Reefer</a> (cannabis laws and help in every state) · <a href="https://earthrules.org/">Earth Rules</a> (everyday adult know-how)</p><!--/related--></footer><script>// Page views only. Never send directory filters, ZIPs, searches or form values.
+(function () {
+  'use strict';
+  if (window.vhgAnalyticsLoaded) return;
+  window.vhgAnalyticsLoaded = true;
+  // Google Tag Manager for VHG's Google Ads account (container GTM-PGHMBBZK, owner direction Nov 24, 2026), guide only.
+  // Conversions are not sent from here: assets/ads-measure.js sends the one call conversion, so nothing counts twice.
+  if (location.hostname === 'guide.vethomeguard.org') {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PGHMBBZK';
+    document.head.appendChild(gtm);
+  }
+  // Ad visits on the guide itself: assets/ads-measure.js loads Google's ad tag only for people who came from our ad.
+  if (location.hostname === 'guide.vethomeguard.org' && document.currentScript && document.currentScript.src) {
+    var ads = document.createElement('script');
+    ads.defer = true;
+    ads.src = new URL('ads-measure.js', document.currentScript.src).href;
+    document.head.appendChild(ads);
+  }
+  window.goatcounter = {no_onload: true, no_events: true};
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://gc.zgo.at/count.js';
+  script.dataset.goatcounter = 'https://vhg-guide.goatcounter.com/count';
+  script.onload = function () {
+    var counter = window.goatcounter;
+    var getData = counter.get_data;
+    if (typeof getData !== 'function' || typeof counter.count !== 'function') return;
+    counter.get_data = function (vars) {
+      var data = getData(vars);
+      // One dashboard counts every site (guide.vethomeguard.org, findbingo.org, ohiobingo.org and the rest).
+      // Paths start with the site name, so each site's home page gets its own row instead of sharing "/".
+      var host = location.hostname.replace(/^www\./, '');
+      var site = '/' + host;
+      // A state switch on a page arrives as an event named state/xx, kept under the same site name.
+      data.p = vars && vars.event && vars.path ? site + '/' + String(vars.path).replace(/^\//, '')
+        : site + location.pathname.replace(/\/index\.html$/, '/');
+      // Only ad and campaign tags survive from the query (utm_source, utm_medium, utm_campaign), so a paid
+      // Facebook visit shows as its campaign instead of blending into ordinary Facebook visits. Nothing typed is kept.
+      data.q = '';
+      try {
+        var params = new URLSearchParams(location.search), kept = [];
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+          var v = (params.get(k) || '').replace(/[^\w.-]/g, '').slice(0, 40);
+          if (v) kept.push(k + '=' + v);
+        });
+        if (kept.length) data.q = '?' + kept.join('&');
+      } catch (_) { data.q = ''; }
+      // Retain referral attribution without query strings or fragments.
+      try {
+        var referrer = new URL(document.referrer);
+        data.r = referrer.origin + referrer.pathname;
+      } catch (_) { data.r = ''; }
+      return data;
+    };
+    counter.count();
+    // Donation clicks: one event each time someone taps a link to a donation page, so ads can be judged by gifts started.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || !/zeffy\.com|\/donate(\.html)?(\b|$)|givebutter|paypal\.com\/donate/i.test(a.href)) return;
+      counter.count({path: 'click/donate', title: 'Donate click', event: true});
+    }, true);
+    // Weekly win count: a hall or reader starting a listing claim or a correction email to us.
+    // Only the kind of action is sent, never the listing, the address or anything typed.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '', kind = '';
+      if (/^mailto:(travis@vethomeguard\.org|veteranhomeguardians@gmail\.com)/i.test(href)) {
+        kind = /subject=[^&]*correction/i.test(href) ? 'email-correction' : 'email-us';
+      } else if (/ohiobingo\.org\/claim(\.html)?|[?&#\/]claim\b/i.test(a.href)) {
+        kind = 'claim';
+      }
+      if (kind) counter.count({path: 'click/' + kind, title: 'Win: ' + kind, event: true});
+    }, true);
+    // Which state's guide people read: the page marks the state it shows on <html data-edition>.
+    var root = document.documentElement, shown = root.dataset.edition || '';
+    if (window.MutationObserver) new MutationObserver(function () {
+      var state = root.dataset.edition || '';
+      if (!/^[A-Z]{2}$/.test(state) || state === shown) return;
+      shown = state;
+      counter.count({path: 'state/' + state.toLowerCase(), title: document.title, event: true});
+    }).observe(root, {attributes: true, attributeFilter: ['data-edition']});
+  };
+  document.head.appendChild(script);
+}());</script></body></html>

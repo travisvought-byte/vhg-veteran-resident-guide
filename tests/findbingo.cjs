@@ -565,7 +565,7 @@ assert(!/\b\d[\d,]* (halls|places|games|states|counties|listings)\b/i.test(about
 const termsDoc = new JSDOM(fs.readFileSync(path.join(site, 'terms/index.html'), 'utf8')).window.document;
 const termsText = termsDoc.querySelector('main').textContent;
 assert.equal(termsDoc.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/terms/');
-for (const words of ['does not run games, sell cards, take bets or pay prizes', 'Call the hall before you go', 'Ads and featured events are labeled'])
+for (const words of ['does not run games for money, sell cards, take bets or pay prizes', 'Call the hall before you go', 'Ads and featured events are labeled'])
   assert(termsText.includes(words), 'terms say: ' + words);
 assert(sitemap.includes('<loc>https://www.findbingo.org/about/</loc>') && sitemap.includes('<loc>https://www.findbingo.org/terms/</loc>'), 'About and Terms are in the sitemap');
 // Help for halls (owner direction, November 20, 2026): the pitch follows each state's own rule on bingo money.
@@ -808,7 +808,8 @@ assert(buildWith([{...sample[1], slot: 'sidebar'}], []).error, 'only known place
   assert(d.querySelector('header .teaser a[href="#play"]') && d.querySelector('header .chooser a[href="how-to-play-bingo/"]'), 'the header invites people to play and to take the class');
   // The home page asks who is there and sends each person to a page that already exists (owner direction, November 23, 2026).
   assert.deepEqual([...d.querySelectorAll('header .chooser a')].map(a => [a.textContent, a.getAttribute('href')]),
-    [['Find a game near me', '#zip-form'], ['I run a bingo hall', 'halls/'], ['I want to learn to play', 'how-to-play-bingo/'], ['My charity wants bingo support', 'halls/#partners'], ['I want bingo gear or a gift', 'shop/']]);
+    [['Find a game near me', '#zip-form'], ['I run a bingo hall', 'halls/'], ['I want to learn to play', 'how-to-play-bingo/'], ['My charity wants bingo support', 'halls/#partners'], ['I want bingo gear or a gift', 'shop/'],
+     ['I want to play bingo right now', 'play/']]);
   d.getElementById('choose-find').click();
   assert.equal(d.activeElement, d.getElementById('zip'), 'finding a game puts the cursor in the ZIP box');
 }
@@ -1034,6 +1035,79 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
   assert(text.includes('must come from a licensed distributor'), 'halls are pointed to their state rules for game supplies');
   assert(sitemap.includes('<loc>https://www.findbingo.org/shop/</loc>'), 'the shop is in the sitemap');
   assert(home.querySelector('.chooser a[href="shop/"]') && home.querySelector('footer a[href="shop/"]'), 'the home page links the shop');
+}
+
+// Find Bingo Live (owner direction, November 29, 2026): findbingo.org/play/, one free game every 15 minutes that
+// everyone on the page plays together. The bingo-hall server (ohio-cannabis-directory, tools/bingo-hall) deals and checks;
+// the page works out the balls with live-core.js, a copy of the server's core.js, so both must give the same numbers.
+{
+  const vm = require('vm');
+  const B = vm.runInNewContext(fs.readFileSync(path.join(root, 'templates/findbingo/live-core.js'), 'utf8') + '\n;B');
+  // The same values the server's own test checks (ohio-cannabis-directory, tests/bingo-hall-worker.mjs).
+  const SEED = '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff';
+  const same = (a, b, m) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b, m);
+  same(B.card(1), [9, 16, 39, 51, 63, 6, 26, 36, 52, 72, 14, 28, 0, 57, 74, 1, 30, 37, 59, 71, 7, 18, 34, 53, 64], 'card 1');
+  same(B.card(48213), [9, 22, 45, 53, 61, 13, 20, 34, 57, 75, 5, 18, 0, 48, 71, 12, 16, 32, 54, 66, 4, 27, 35, 49, 74], 'card 48213');
+  same(B.order(SEED), [23, 39, 47, 51, 48, 27, 17, 7, 5, 56, 40, 8, 61, 58, 41, 20, 55, 60, 46, 66, 69, 29, 59, 4, 53, 33, 44, 68, 64, 28, 10, 12, 21, 3, 25, 14, 38, 42, 74, 62, 65, 35, 50, 11, 6, 72, 37, 34, 1, 52, 43, 73, 54, 9, 18, 31, 13, 36, 45, 70, 2, 16, 71, 24, 67, 49, 75, 63, 32, 30, 57, 15, 22, 26, 19], 'ball order');
+  same(['line', 'stamp', 'corners', 'two'].map(p => B.completes(B.card(48213), B.order(SEED), p)), [54, 62, 54, 57], 'when each pattern completes');
+  same(B.winning(B.card(48213), B.order(SEED), 'line', 54), [0, 6, 12, 18, 24], 'the winning squares');
+  const at = iso => Date.parse(iso) / B.SLOT;
+  same(['2026-11-29T16:00:00Z', '2026-11-29T20:00:00Z', '2026-11-30T00:00:00Z', '2026-07-04T15:00:00Z', '2026-11-29T16:15:00Z'].map(t => B.patternOf(at(t))),
+    ['stamp', 'corners', 'two', 'stamp', 'line'], 'featured games at 11 AM, 3 PM and 7 PM Eastern');
+  assert.equal(B.closesAt(0, null), 530000);
+  assert.equal(B.closesAt(0, 30), 229000);
+
+  const playHtml = fs.readFileSync(path.join(site, 'play/index.html'), 'utf8');
+  assert.equal(playHtml, unAd(fs.readFileSync(path.join(root, 'bingo-site/findbingo/play/index.html'), 'utf8')), 'play copies match');
+  const play = new JSDOM(playHtml).window.document;
+  assert.equal(play.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/play/');
+  assert.equal(play.getElementById('live').dataset.hall, 'https://bingo-hall.veteranhomeguardians.workers.dev');
+  // Every element the game script looks up is on the page.
+  const js = fs.readFileSync(path.join(root, 'templates/findbingo/live.js'), 'utf8');
+  const ids = new Set([...js.matchAll(/\$\('([\w-]+)'\)/g)].map(m => m[1]));
+  assert(ids.size > 30);
+  for (const id of ids) assert(play.getElementById(id), 'the play page has #' + id);
+  assert.equal(new Set([...play.querySelectorAll('[id]')].map(e => e.id)).size, play.querySelectorAll('[id]').length, 'ids are unique');
+  assert.equal(play.querySelector('#live-ball').childNodes.length, 2, 'the ball holds its letter and number, nothing else');
+  assert.deepEqual([...play.querySelectorAll('#live-hellos button')].map(b => +b.dataset.p), [0, 1, 2, 3, 4, 5, 6, 7], 'eight set hellos, in the server\'s order');
+  assert.deepEqual([...play.querySelectorAll('#set-cards option')].map(o => o.value), ['1', '2', '3', '4'], 'up to four cards');
+  assert.deepEqual([...play.querySelectorAll('#set-size button')].map(b => b.textContent), ['Normal', 'Large', 'Largest'], 'text size in words');
+  for (const box of play.querySelectorAll('.live-settings input[type=checkbox]')) assert(box.closest('label'), box.id + ' has a label');
+  assert(play.getElementById('live-call').getAttribute('aria-live') === 'polite' && play.getElementById('live-msg').getAttribute('role') === 'status', 'calls and news reach screen readers');
+  assert.equal(play.getElementById('live-find').getAttribute('action'), '../', 'after a game, a real game near you');
+  // The facts: one for every ball, and history facts with their sources, written out on the page too.
+  const facts = JSON.parse(play.getElementById('live-facts').textContent);
+  assert.deepEqual(Object.keys(facts.numbers), Array.from({length: 75}, (_, i) => String(i + 1)));
+  assert(facts.history.length >= 12 && facts.history.every(h => h.text && (!h.source_url || h.source_url.startsWith('https://'))));
+  assert.equal(play.querySelectorAll('.facts-list li').length, facts.history.length, 'every history fact is written out');
+  assert.equal(play.querySelectorAll('.facts-list a').length, facts.history.filter(h => h.source_url).length, 'with a link to its source');
+  assert.equal(play.querySelectorAll('.ball-facts li').length, 75, 'and a fact for every ball');
+  assert(play.querySelector('main a[href^="mailto:"]').href.includes('A%20fact%20on%20Find%20Bingo%20Live'), 'a way to report a wrong fact');
+  const text = play.querySelector('main').textContent;
+  assert(!/\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties)\b/i.test(text), 'no counts of halls or places');
+  for (const words of ['no money, nothing to buy and no prize', 'nobody can change them, us included', 'for two days', 'for seven days'])
+    assert(text.includes(words), 'the page says: ' + words);
+  assert(play.querySelector('.live-resting a[href="../#play"]'), 'if the hall is down, the practice game');
+  // Linked from the home page (chooser, header and the strip above the practice game), every footer, the sitemap and privacy.
+  assert(home.querySelector('.chooser a[href="play/"]') && home.querySelector('header .teaser a[href="play/"]'), 'the home page header links live bingo');
+  const strip = home.querySelector('.live-strip');
+  assert(strip && strip.querySelector('a[href="play/"]') && strip.compareDocumentPosition(home.getElementById('play')) & 4, 'the live strip sits above the practice game');
+  assert(home.querySelector('footer a[href="play/"]') && play.querySelector('footer a[href="../play/"]'), 'footers link live bingo');
+  assert(sitemap.includes('<loc>https://www.findbingo.org/play/</loc>'), 'live bingo is in the sitemap');
+  const priv = new JSDOM(fs.readFileSync(path.join(site, 'privacy/index.html'), 'utf8')).window.document;
+  assert(priv.getElementById('live') && priv.querySelector('main').textContent.includes('The game server does not keep your internet address'), 'privacy explains live bingo');
+  for (const f of ['ohio/index.html', 'texas/houston/index.html', 'michigan/monday/index.html', 'how-to-play-bingo/index.html']) {
+    const d = new JSDOM(fs.readFileSync(path.join(findbingo, f), 'utf8')).window.document;
+    const up = '../'.repeat(f.split('/').length - 1);
+    assert(d.querySelector(`footer a[href="${up}play/"]`), f + ': footer links live bingo');
+  }
+  // The strip's time is worked out on the page: the next quarter hour.
+  const sdom = new JSDOM(`<p id="live-next"></p>${strip.nextElementSibling.outerHTML}`, {runScripts: 'dangerously', beforeParse(w) {
+    const RealDate = w.Date, when = Date.parse('2026-11-29T20:52:00Z');
+    w.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [when])); } static now() { return when; } };
+  }});
+  assert.match(sdom.window.document.getElementById('live-next').textContent, /^Next game at .+, in 8 minutes\. Free, with a fact for every ball\.$/);
+  sdom.window.close();
 }
 
 // Day pages (findbingo.org/texas/monday/) share the state folders with the town pages: a folder named for a weekday is a
