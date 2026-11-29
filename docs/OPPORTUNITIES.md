@@ -5,7 +5,8 @@ retreats and state benefits open to veterans and their families, one page per st
 November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely,
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
-and South Carolina, and Missouri, Colorado and Alabama the same day (see "Next states" below).
+and South Carolina, Missouri, Colorado and Alabama, and Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
+Louisiana the same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -100,8 +101,9 @@ read on the program's own official page), West Virginia, Kentucky, Tennessee, Il
 2026: 39, 45, 42, 44 and 43 listings, each read on the program's own official page), Texas, California, Virginia, North
 Carolina and New York (done November 29, 2026: 40, 35, 33, 32 and 42 listings, chosen next for their large veteran
 populations), Arizona, Washington and South Carolina (done November 29, 2026: 31, 45 and 43 listings), Missouri,
-Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings). Next: Maryland, Wisconsin and Minnesota, then
-the remaining states, largest veteran populations first.
+Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings), Maryland, Wisconsin, Minnesota, Oklahoma,
+Oregon and Louisiana (done November 29, 2026: 41, 41, 45, 40, 42 and 38 listings). Next: the remaining states,
+largest veteran populations first.
 
 ## Still to check
 
@@ -134,6 +136,17 @@ the remaining states, largest veteran populations first.
   Alabama: about 18 listings (plates, tax items, licenses, tuition waivers, job preference) rest on ADVA's 2026
   "Alabama Laws Affecting Veterans" booklet because the Revenue, ALEA and Outdoor Alabama pages do not describe them;
   the Adkins home reopened to residents September 30, 2026 after its April 2025 fire, so call before applying.
+- Maryland: Calvert and Harford county veteran tax credit pages would not load; disabled veteran plates follow the
+  MVA (free from 50%), not the department's page (100% only). Wisconsin: Milwaukee, Dane and Marathon county veterans
+  pages and Revenue's military tax page would not load; the veterans homes follow their own admissions pages (no
+  residency rule since 2013). Minnesota: no veteran license designation or plate page with veteran content could be
+  read; home phones follow the admissions page where MDVA pages differ.
+- Oklahoma: no page was found for the Oklahoma Veterans Financial Assistance Program or the Regents' veteran tuition
+  waivers, and the military retirement exemption and park admission rest on ODVA's benefits page; hunting and fishing
+  follow the Wildlife Department's fees, not ODVA's summary. Oregon: the service-disabled veteran business
+  certification page refused automated reads; the veterans homes' daily rates are dated January 1, 2023. Louisiana:
+  LaVetCorps rests on LDVA's 2026-2027 guidebook (no web page), and Title 29 follows LDVA's eligibility sheet (90 to
+  100% rating) where its main page reads more broadly.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
