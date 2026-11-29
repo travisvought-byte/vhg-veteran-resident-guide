@@ -7,8 +7,9 @@ then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Ke
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
 and South Carolina, Missouri, Colorado and Alabama, Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
 Louisiana, Massachusetts, Nevada and Arkansas, Iowa, Connecticut and Kansas, Mississippi, New Mexico and Utah,
-Idaho, Nebraska and Maine, New Hampshire, Hawaii and Montana, Alaska, Delaware and South Dakota, and Rhode Island, North Dakota and Wyoming the
-same day (see "Next states" below).
+Idaho, Nebraska and Maine, New Hampshire, Hawaii and Montana, Alaska, Delaware and South Dakota, Rhode Island,
+North Dakota and Wyoming, and Vermont and the District of Columbia the same day. Every state and the District now has
+its own page (see "Next states" below).
 
 ## What a reader sees
 
@@ -109,8 +110,10 @@ Arkansas (done November 29, 2026: 37, 41 and 35 listings), Iowa, Connecticut and
 35 and 24 listings), Mississippi, New Mexico and Utah (done November 29, 2026: 39, 45 and 44 listings), Idaho,
 Nebraska and Maine (done November 29, 2026: 34, 43 and 32 listings), New Hampshire, Hawaii and Montana (done November
 29, 2026: 35, 32 and 37 listings), Alaska, Delaware and South Dakota (done November 29, 2026: 33, 33 and 42
-listings), Rhode Island, North Dakota and Wyoming (done November 29, 2026: 33, 39 and 33 listings). Next: Vermont and
-the District of Columbia.
+listings), Rhode Island, North Dakota and Wyoming (done November 29, 2026: 33, 39 and 33 listings), Vermont and the District
+of Columbia (done November 29, 2026: 30 and 30 listings). All 50 states and the District are done. Next: fill the
+gaps listed under "Still to check", thinnest states first (Iowa, Kansas, Vermont, the District of Columbia), and
+re-read each listing before its dated deadline passes.
 
 ## Still to check
 
@@ -200,6 +203,11 @@ the District of Columbia.
   over Job Service. Wyoming: the UW veterans pages and Sweetwater County's Tri-County Veterans Services page would not
   load, the combat veteran tuition listings rest on Casper College and the state form, and the property tax
   exemption follows the Department of Revenue ($6,000) over the Military Department ($3,000).
+- Vermont: the Fish and Wildlife license pages, the Department of Taxes veteran pages and the National Guard outreach
+  pages would not load, so five listings rest on the statutes, and the Vietnam-era state pay listing says to confirm
+  claims are still paid. The Vermont Veterans Fund grant round is listed as paused because no dates could be read.
+  District of Columbia: no veterans treatment court page could be read, MOVA's events list was empty, and the
+  homestead deduction's income test follows MOVA, which runs the application, over OTR's tax year.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
