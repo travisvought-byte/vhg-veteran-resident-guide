@@ -12,7 +12,8 @@ Outputs:
   counties/<st>/<county>.html        one county's office, with crisis and housing lines and next steps
 
 Featured local partners (data/local-partners.json) show on their county's page only once their status is
-"featured", which means the nonprofit has agreed to it. "proposed" entries never show. Pages with no featured
+"featured". The page says a partner is featured with its agreement only when its entry has "agreed": true.
+"proposed" entries never show. Pages with no featured
 partner are byte-for-byte what they were before partners existed.
 
 Every county page ends with the highlighted local nonprofits slot (scripts/featured_nonprofits.py): confirmed
@@ -130,8 +131,9 @@ def partner_section(partners, name):
         if p.get('phone'):
             parts.append(f'<p>Call {tel(p["phone"])}</p>')
         parts.append(f'<p><a class="button" href="{e(p["website"])}" rel="noopener">Visit {e(p["name"])}</a></p>'
-                     f'<p class="meta">An independent nonprofit serving {e(name)}, featured here with its agreement. '
-                     f'Veteran Home Guardians does not run it. Checked {when(p["reviewed_on"])}.</p></article>')
+                     f'<p class="meta">An independent nonprofit serving {e(name)}'
+                     + (', featured here with its agreement' if p.get('agreed') else '')
+                     + f'. Veteran Home Guardians does not run it. Checked {when(p["reviewed_on"])}.</p></article>')
     parts.append('</section>')
     return ''.join(parts)
 

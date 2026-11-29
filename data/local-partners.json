@@ -1,4 +1,17 @@
 {
-  "about": "Featured local partners for county pages (counties/<st>/<county>.html). A partner shows only when status is \"featured\", meaning the nonprofit has agreed to be featured. Use \"proposed\" to stage an entry without showing it. Each entry: id, name, state (two-letter code), counties (names exactly as in the state's county office file), status, blurb (one or two plain sentences), website (https), optional phone, reviewed_on (YYYY-MM-DD).",
-  "partners": []
+  "about": "Featured local partners for county pages (counties/<st>/<county>.html). A partner shows only when status is \"featured\". Use \"proposed\" to stage an entry without showing it. Each entry: id, name, state (two-letter code), counties (names exactly as in the state's county office file), status, blurb (one or two plain sentences), website (https), optional phone, optional agreed (true once the nonprofit has agreed; the page then says it is featured with its agreement), reviewed_on (YYYY-MM-DD).",
+  "partners": [
+    {
+      "id": "cardington-legion-97",
+      "name": "Jenkins-Vaughan American Legion Post 97",
+      "state": "OH",
+      "counties": [
+        "Morrow"
+      ],
+      "status": "featured",
+      "blurb": "Cardington's American Legion post holds bingo every Saturday night at its hall on East Park Street, with doors at 4 p.m. and early bird games at 6 p.m. Members meet the second Tuesday of each month at 7 p.m.",
+      "website": "https://www.facebook.com/CardingtonAmericanLegion",
+      "reviewed_on": "2026-11-29"
+    }
+  ]
 }

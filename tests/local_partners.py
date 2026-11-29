@@ -22,6 +22,7 @@ for p in data['partners']:
     assert p['id'] not in ids, (p['id'], 'duplicate id')
     ids.add(p['id'])
     assert p['status'] in ('proposed', 'featured'), (p['id'], p['status'])
+    assert isinstance(p.get('agreed', False), bool), (p['id'], 'agreed is true or false')
     assert urlsplit(p['website']).scheme == 'https', (p['id'], 'https website')
     assert date.fromisoformat(p['reviewed_on']) <= date.today(), (p['id'], 'reviewed_on')
     assert '<' not in p['blurb'] and len(p['blurb']) <= 320, (p['id'], 'blurb is short plain text')
@@ -40,6 +41,9 @@ assert 'aria-hidden="true" focusable="false"' in html, 'the symbol is decorative
 assert '>Visit Sample Veterans Fund &amp; Friends</a>' in html, 'link text names the partner'
 assert '&lt;b&gt;' in html and '<b>' not in html, 'data is escaped'
 assert 'href="tel:+17405550100"' in html, 'phone is a tel link'
+assert 'with its agreement' not in html, 'no agreement claimed unless agreed is set'
+assert 'featured here with its agreement.' in county.partner_section([dict(sample, agreed=True)], 'Delaware County'), \
+    'agreement shown when agreed'
 two = county.partner_section([sample, dict(sample, id='s2', name='Second')], 'Delaware County')
 assert 'Featured local partners<' in two and two.count('<article') == 2, 'plural heading for two'
 
