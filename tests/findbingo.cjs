@@ -528,7 +528,7 @@ const privacy = new JSDOM(fs.readFileSync(path.join(site, 'privacy/index.html'),
 assert.equal(privacy.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/privacy/');
 assert.equal(privacy.querySelector('h1').textContent, 'Privacy');
 const privacyText = privacy.querySelector('main').textContent;
-for (const words of ['November 27, 2026', 'GoatCounter does not use cookies', 'It does not store the IP address', 'on your own device',
+for (const words of ['November 29, 2026', 'GoatCounter does not use cookies', 'It does not store the IP address', 'on your own device',
   'The ZIP code is not sent to us or to anyone else to look it up', 'Cloudflare', 'GitHub', 'Google AdSense may show ads here and set cookies.',
   'Find Bingo uses Google AdSense, so Google may show ads on this site and set cookies.', 'We ask Google for non-personalized ads',
   'Ads are kept apart from the game listings, and they never change which games are listed or their order.',
