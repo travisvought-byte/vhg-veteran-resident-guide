@@ -7,7 +7,8 @@ then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Ke
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
 and South Carolina, Missouri, Colorado and Alabama, Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
 Louisiana, Massachusetts, Nevada and Arkansas, Iowa, Connecticut and Kansas, Mississippi, New Mexico and Utah,
-Idaho, Nebraska and Maine, New Hampshire, Hawaii and Montana, and Alaska, Delaware and South Dakota the same day (see "Next states" below).
+Idaho, Nebraska and Maine, New Hampshire, Hawaii and Montana, Alaska, Delaware and South Dakota, and Rhode Island, North Dakota and Wyoming the
+same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -108,7 +109,8 @@ Arkansas (done November 29, 2026: 37, 41 and 35 listings), Iowa, Connecticut and
 35 and 24 listings), Mississippi, New Mexico and Utah (done November 29, 2026: 39, 45 and 44 listings), Idaho,
 Nebraska and Maine (done November 29, 2026: 34, 43 and 32 listings), New Hampshire, Hawaii and Montana (done November
 29, 2026: 35, 32 and 37 listings), Alaska, Delaware and South Dakota (done November 29, 2026: 33, 33 and 42
-listings). Next: the remaining states, largest veteran populations first.
+listings), Rhode Island, North Dakota and Wyoming (done November 29, 2026: 33, 39 and 33 listings). Next: Vermont and
+the District of Columbia.
 
 ## Still to check
 
@@ -191,6 +193,13 @@ listings). Next: the remaining states, largest veteran populations first.
   read, the Veterans Home bed count follows the home (144) over OVS (150), and UD, DSU and Delaware Tech tuition were
   not checked. South Dakota: individual county veterans office pages were not read, and the lifetime park license
   follows GFP, which also covers POWs and Purple Heart recipients.
+- Rhode Island: the vets.ri.gov benefits and calendar pages, DEM's hunting and fishing license pages, DLT's veterans
+  page and URI's veterans page would not load, many listings rest on undated vets.ri.gov program pages, and Taxation
+  had no text on the military retirement exclusion. North Dakota: NDDVA's events calendar is hosted off the state's
+  domain, so no events are listed, and veterans' preference follows NDDVA (180 days of active duty, no wartime test)
+  over Job Service. Wyoming: the UW veterans pages and Sweetwater County's Tri-County Veterans Services page would not
+  load, the combat veteran tuition listings rest on Casper College and the state form, and the property tax
+  exemption follows the Department of Revenue ($6,000) over the Military Department ($3,000).
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
