@@ -6,8 +6,8 @@ November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
 and South Carolina, Missouri, Colorado and Alabama, Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
-Louisiana, Massachusetts, Nevada and Arkansas, Iowa, Connecticut and Kansas, and Mississippi, New Mexico and Utah
-the same day (see "Next states" below).
+Louisiana, Massachusetts, Nevada and Arkansas, Iowa, Connecticut and Kansas, Mississippi, New Mexico and Utah, and
+Idaho, Nebraska and Maine the same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -105,8 +105,9 @@ populations), Arizona, Washington and South Carolina (done November 29, 2026: 31
 Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings), Maryland, Wisconsin, Minnesota, Oklahoma,
 Oregon and Louisiana (done November 29, 2026: 41, 41, 45, 40, 42 and 38 listings), Massachusetts, Nevada and
 Arkansas (done November 29, 2026: 37, 41 and 35 listings), Iowa, Connecticut and Kansas (done November 29, 2026: 25,
-35 and 24 listings), Mississippi, New Mexico and Utah (done November 29, 2026: 39, 45 and 44 listings). Next: the
-remaining states, largest veteran populations first.
+35 and 24 listings), Mississippi, New Mexico and Utah (done November 29, 2026: 39, 45 and 44 listings), Idaho,
+Nebraska and Maine (done November 29, 2026: 34, 43 and 32 listings). Next: the remaining states, largest veteran
+populations first.
 
 ## Still to check
 
@@ -168,6 +169,12 @@ remaining states, largest veteran populations first.
   New Mexico: the NMDVS event pages would not load, and the 2026 property tax exemption for 10 to 90% ratings was
   not on a page that could be read, so that listing says to ask. Utah: the disabled veteran property tax maximum
   follows the Tax Commission's Pub 36 ($535,459) where UDVMA's pages give older figures.
+- Idaho: the Fish and Game military licenses page and the DOPL licensing page would not load. The disabled veteran
+  big game tag follows Fish and Game (hunts with fewer than 10 tags excluded), and Gold Star plates follow ITD.
+  Nebraska: the Douglas County veterans office and veterans treatment court pages would not load. The veterans homes'
+  combined waitlist PDF is linked in notes because its numbers could not be tied to each home, and the CDL skills
+  waiver follows DMV (24 months). Maine: the state benefits guide PDF failed, so the 2023 Legislature volume was used,
+  the Marine Resources license pages failed, and no Military Family Relief Fund or Guard tuition page was found.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
