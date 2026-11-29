@@ -6,8 +6,8 @@ November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
 and South Carolina, Missouri, Colorado and Alabama, Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
-Louisiana, Massachusetts, Nevada and Arkansas, Iowa, Connecticut and Kansas, Mississippi, New Mexico and Utah, and
-Idaho, Nebraska and Maine the same day (see "Next states" below).
+Louisiana, Massachusetts, Nevada and Arkansas, Iowa, Connecticut and Kansas, Mississippi, New Mexico and Utah,
+Idaho, Nebraska and Maine, and New Hampshire, Hawaii and Montana the same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -106,8 +106,8 @@ Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings), Maryland,
 Oregon and Louisiana (done November 29, 2026: 41, 41, 45, 40, 42 and 38 listings), Massachusetts, Nevada and
 Arkansas (done November 29, 2026: 37, 41 and 35 listings), Iowa, Connecticut and Kansas (done November 29, 2026: 25,
 35 and 24 listings), Mississippi, New Mexico and Utah (done November 29, 2026: 39, 45 and 44 listings), Idaho,
-Nebraska and Maine (done November 29, 2026: 34, 43 and 32 listings). Next: the remaining states, largest veteran
-populations first.
+Nebraska and Maine (done November 29, 2026: 34, 43 and 32 listings), New Hampshire, Hawaii and Montana (done November
+29, 2026: 35, 32 and 37 listings). Next: the remaining states, largest veteran populations first.
 
 ## Still to check
 
@@ -175,6 +175,14 @@ populations first.
   combined waitlist PDF is linked in notes because its numbers could not be tied to each home, and the CDL skills
   waiver follows DMV (24 months). Maine: the state benefits guide PDF failed, so the 2023 Legislature volume was used,
   the Marine Resources license pages failed, and no Military Family Relief Fund or Guard tuition page was found.
+- New Hampshire: the Veterans Home site, Fish and Game licensing pages, NHES veteran pages and the professional
+  licensing office would not load, so the DMV, Fish and Game and state park listings rest on the DMAVS benefits page
+  and the statutes. Where DMAVS and the statute differ (the disability tax credit up to $5,000, the 100% permanent
+  and total home exemption, the War on Terror bonus medals), the listing follows the statute. Hawaii: no Maui County
+  or Hawaii County disabled veteran property tax exemption could be confirmed, the UH veterans pages and OVS events
+  page would not load, and the Akaka home is listed as an interest list because its own site gives no opening date.
+  Montana: no events are listed because the division's calendars are embedded, the state hiring preference listing
+  rests on a rule copy last amended in 2003, and the county burial allowance follows the statute over DLI's page.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
