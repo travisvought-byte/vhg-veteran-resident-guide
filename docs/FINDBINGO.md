@@ -106,6 +106,20 @@ Console), so Ohio towns get pages like the other states'.
   listings, each card is a finder record and links to it, the finder's town list, Event markup only for listings with
   posted times).
 
+## Local causes on Ohio town pages (added November 29, 2026)
+
+Travis's direction (November 29, 2026): promote the nonprofits of Gerald Moore Jr. (Ohio Cannabis Report, Afromaps co-founder) next
+to the local bingo where it is logical, so halls and players can back them with a benefit night or part of the charitable
+distributions Ohio bingo already makes.
+
+- `data/public/bingo-local-causes.json` lists each cause: name, EIN, `irs` ("501(c)(3)"), `irs_checked` (the day it was found on the
+  IRS exempt list), the Ohio towns it serves (`towns`), link, volunteer link, a short summary and its sources. Only registered
+  501(c)(3) organizations are added.
+- `scripts/bingo_local_causes.py` draws the section "A <town> cause bingo can back" on each named town's page, after the
+  listings. Halls that want an introduction email Find Bingo's own address, so the page promises nothing for the nonprofit.
+- First entry: Green Environmental Outreach (GEO), Springfield (Gerald is president), on findbingo.org/ohio/springfield/.
+- `tests/bingo_local_causes.py` (in the Validate workflow) checks the data and that each town page shows its causes.
+
 ## Day pages (added November 27, 2026)
 
 Older players search "bingo tonight", "monday night bingo near me" and "bingo on sunday in <state>". Each state gets a page

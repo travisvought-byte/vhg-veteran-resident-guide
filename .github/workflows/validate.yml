@@ -45,6 +45,8 @@ jobs:
         run: python3 tests/local_partners.py
       - name: Check highlighted local nonprofits on county and state pages (confirmed 501(c)(3) only, one ask line)
         run: python3 tests/featured_nonprofits.py
+      - name: Check local causes beside the bingo on Ohio town pages (registered 501(c)(3) only)
+        run: python3 tests/bingo_local_causes.py
       - name: Check the veteran-owned contractor directory, fair prices and signup
         run: python3 tests/contractors.py
       - name: Check the help-at-home section (accepted providers only, sourced programs, signup, county links)
