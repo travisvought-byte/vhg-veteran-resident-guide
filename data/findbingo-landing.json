@@ -1,5 +1,5 @@
 {
- "_about": "What each state page says to the person who lands on it (owner direction, November 23, 2026: every landing page speaks to who is there). h1, title (starts with the state name and \"Bingo\", ends \"| FindBingo.org\"), description and welcome (the opening under the heading). {towns}, {days} and {kinds} are filled from the state's own listings by scripts/findbingo_site.py, so the words stay true as the lists change. No counts. Ohio's entry is used by the Ohio finder (scripts/bingo_site.py).",
+ "_about": "What each state page says to the person who lands on it (owner direction, November 23, 2026: every landing page speaks to who is there). h1, title (starts with the state name and \"Bingo\", ends \"| FindBingo.org\"), description and welcome (the opening under the heading). {towns}, {days} and {kinds} are filled from the state's own listings by scripts/findbingo_site.py, so the words stay true as the lists change. No counts. Ohio's entry is used by the Ohio finder (scripts/bingo_site.py). The Ohio, Minnesota, Iowa and Michigan titles say \"Bingo Near Me\" and their descriptions open \"Bingo near you in\" (November 28, 2026): Search Console showed those pages for \"bingo near me\" with almost no clicks.",
  "states": {
   "AL": {
    "h1": "Charity bingo in Alabama",
@@ -93,8 +93,8 @@
   },
   "IA": {
    "h1": "Iowa bingo near you",
-   "title": "Iowa Bingo: Where to Play, Days and Times | FindBingo.org",
-   "description": "Iowa bingo in places like {towns}, with days, times and phone numbers from places that post their own schedules. Type your ZIP to search.",
+   "title": "Iowa Bingo Near Me: Where to Play, Days and Times | FindBingo.org",
+   "description": "Bingo near you in Iowa: type your ZIP to see games closest first, at places like {towns} that post their own days and times.",
    "welcome": "Looking for a game in Iowa? Bingo here needs a charitable gambling license from the state, but nobody posts a statewide schedule, so we list {kinds} that publish their own, in places like {towns}, with games {days}."
   },
   "KS": {
@@ -135,14 +135,14 @@
   },
   "MI": {
    "h1": "Weekly bingo in Michigan",
-   "title": "Michigan Bingo Near You: Weekly Games, Days and Hours | FindBingo.org",
-   "description": "Michigan’s licensed weekly bingo by county, with days and licensed hours, in places like {towns}. Type your ZIP code to see games near you.",
+   "title": "Michigan Bingo Near Me: Weekly Games, Days and Hours | FindBingo.org",
+   "description": "Bingo near you in Michigan: licensed weekly games by ZIP, closest first, with days and licensed hours, in places like {towns}.",
    "welcome": "Looking for a game this week in Michigan? This is the state Charitable Gaming Division’s list of licensed weekly bingo, with games {days} in places like {towns}. The hours shown are licensed hours, so call ahead to ask when the first game starts."
   },
   "MN": {
    "h1": "Minnesota bingo near you",
-   "title": "Minnesota Bingo: Where to Play, Days and Times | FindBingo.org",
-   "description": "Minnesota bingo in places like {towns}, with days, times and phone numbers from each organizer. Type your ZIP code to see games near you.",
+   "title": "Minnesota Bingo Near Me: Where to Play, Days and Times | FindBingo.org",
+   "description": "Bingo near you in Minnesota: type your ZIP to see games closest first, in places like {towns}, with days, times and phone numbers.",
    "welcome": "Looking for a game in Minnesota? Bingo here is part of lawful gambling, run by nonprofits licensed by the Gambling Control Board, which doesn’t post game times. So we list {kinds} that publish their own, in places like {towns}, with games {days}."
   },
   "MS": {
@@ -213,8 +213,8 @@
   },
   "OH": {
    "h1": "Ohio Bingo & Senior Centers",
-   "title": "Ohio Bingo Finder: Games and Senior Centers Near You | FindBingo.org",
-   "description": "Free Ohio bingo finder: type your ZIP code to see bingo games and senior centers near you, closest first, with days and start times where halls post them.",
+   "title": "Ohio Bingo Near Me: Games and Senior Centers by ZIP | FindBingo.org",
+   "description": "Bingo near you in Ohio: type your ZIP code to see bingo games and senior centers closest first, with days and start times where halls post them. Free.",
    "welcome": "Looking for a game near you in Ohio? Type your ZIP code to see bingo games and senior centers close by, with days and start times where halls post them. It’s free, from Veteran Home Guardians, the Ohio nonprofit that visits veterans in nursing homes."
   },
   "OK": {
