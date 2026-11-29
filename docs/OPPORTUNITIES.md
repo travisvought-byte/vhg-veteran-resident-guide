@@ -6,8 +6,8 @@ November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
 and South Carolina, Missouri, Colorado and Alabama, Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
-Louisiana, Massachusetts, Nevada and Arkansas, and Iowa, Connecticut and Kansas the same day (see "Next states"
-below).
+Louisiana, Massachusetts, Nevada and Arkansas, Iowa, Connecticut and Kansas, and Mississippi, New Mexico and Utah
+the same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -105,7 +105,8 @@ populations), Arizona, Washington and South Carolina (done November 29, 2026: 31
 Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings), Maryland, Wisconsin, Minnesota, Oklahoma,
 Oregon and Louisiana (done November 29, 2026: 41, 41, 45, 40, 42 and 38 listings), Massachusetts, Nevada and
 Arkansas (done November 29, 2026: 37, 41 and 35 listings), Iowa, Connecticut and Kansas (done November 29, 2026: 25,
-35 and 24 listings). Next: the remaining states, largest veteran populations first.
+35 and 24 listings), Mississippi, New Mexico and Utah (done November 29, 2026: 39, 45 and 44 listings). Next: the
+remaining states, largest veteran populations first.
 
 ## Still to check
 
@@ -162,6 +163,11 @@ Arkansas (done November 29, 2026: 37, 41 and 35 listings), Iowa, Connecticut and
   listed from its facility directory only (no eligibility or cost), and the license designation, military retirement
   exemption and park discounts were not reached. Connecticut: the Soldiers', Sailors' and Marines' Fund site would
   not load, and state job veterans' preference had only a staging page.
+- Mississippi: six listings rest on MSVA's 2024-2025 benefits guidebook, MDWFP's license and season PDFs refused
+  automated reads, and the homestead exemption age follows the 2026 law (85) where Revenue's main page still says 90.
+  New Mexico: the NMDVS event pages would not load, and the 2026 property tax exemption for 10 to 90% ratings was
+  not on a page that could be read, so that listing says to ask. Utah: the disabled veteran property tax maximum
+  follows the Tax Commission's Pub 36 ($535,459) where UDVMA's pages give older figures.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
