@@ -1069,6 +1069,12 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
   for (const id of ids) assert(play.getElementById(id), 'the play page has #' + id);
   assert.equal(new Set([...play.querySelectorAll('[id]')].map(e => e.id)).size, play.querySelectorAll('[id]').length, 'ids are unique');
   assert.equal(play.querySelector('#live-ball').childNodes.length, 2, 'the ball holds its letter and number, nothing else');
+  // The caller ball is .ball, like the state pages' week chart marks: those rules stay under .week, so the ball keeps
+  // its full size here (a bare .ball{width:22px} later in the page shrank it to a dot on November 29, 2026).
+  const playCss = [...play.querySelectorAll('style')].map(s => s.textContent).join('').replace(/\/\*[\s\S]*?\*\//g, '');
+  const bareBalls = [...playCss.matchAll(/(?:^|[{},])\s*\.ball\{([^}]*)\}/g)].map(m => m[1]);
+  assert(bareBalls.length && bareBalls.every(r => !/inline-block/.test(r)), 'only the caller ball styles a bare .ball on the play page');
+  assert(/width:64px;height:64px/.test(bareBalls[0]), 'the caller ball is full size');
   assert.deepEqual([...play.querySelectorAll('#live-hellos button')].map(b => +b.dataset.p), [0, 1, 2, 3, 4, 5, 6, 7], 'eight set hellos, in the server\'s order');
   assert.deepEqual([...play.querySelectorAll('#set-cards option')].map(o => o.value), ['1', '2', '3', '4'], 'up to four cards');
   assert.deepEqual([...play.querySelectorAll('#set-size button')].map(b => b.textContent), ['Normal', 'Large', 'Largest'], 'text size in words');

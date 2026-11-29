@@ -1563,18 +1563,19 @@ STATE_CSS = ('header a{color:#fff}.intro{font-size:20px;max-width:860px}'
              '#listings>section>h2{font-size:28px;margin:28px 0 10px;scroll-margin-top:12px}.top{font-size:17px;margin:10px 0 0}.top a{display:inline-flex;align-items:center;min-height:44px}'
              '@media print{.counties,.top,#run-a-game,#partner{display:none!important}}'
              # The week chart (week_chart): a ball where listed games begin, a dash where none do; never a count.
+             # Every rule here stays under .week, because the live game's caller ball (play page) is also .ball.
              '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}'
              '.week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 12px;margin:18px 0}'
              '.week h2{font-size:24px;margin:10px 0 6px;display:flex;align-items:center;gap:10px}.week h2 .ic{color:var(--accent)}.week>p{margin:6px 0}'
              '.week-wrap{overflow-x:auto}.week table{border-collapse:collapse;width:100%;max-width:640px;margin:8px 0;font-size:17px}'
              '.week th,.week td{text-align:center;padding:6px 2px;border-bottom:1px solid var(--line)}.week thead th{font-weight:700;color:var(--head)}'
              '.week tbody th{text-align:left;font-weight:700;padding-right:8px;color:var(--head);line-height:1.2}.week tbody th small{display:block;font-weight:400;font-size:14px;color:inherit;opacity:.85}'
-             '.week .off{color:#5b6b64}.ball{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--accent);'
+             '.week .off{color:#5b6b64}.week .ball{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--accent);'
              'box-shadow:inset 0 0 0 3px var(--card);vertical-align:middle}.week p.small .ball{width:16px;height:16px;border-width:2px;box-shadow:inset 0 0 0 2px var(--card)}'
              '@media (prefers-color-scheme:dark){.week .off{color:#a9b8b1}}'
-             '@media (forced-colors:active){.ball{forced-color-adjust:none;background:CanvasText;border-color:CanvasText;box-shadow:inset 0 0 0 3px Canvas}}'
-             '@media(max-width:420px){.week{padding:6px 12px 10px}.week table{font-size:15px}.ball{width:18px;height:18px}}'
-             '@media print{.week{border:1px solid #999}.ball{-webkit-print-color-adjust:exact;print-color-adjust:exact}}')
+             '@media (forced-colors:active){.week .ball{forced-color-adjust:none;background:CanvasText;border-color:CanvasText;box-shadow:inset 0 0 0 3px Canvas}}'
+             '@media(max-width:420px){.week{padding:6px 12px 10px}.week table{font-size:15px}.week .ball{width:18px;height:18px}}'
+             '@media print{.week{border:1px solid #999}.week .ball{-webkit-print-color-adjust:exact;print-color-adjust:exact}}')
 
 
 # ---- Ads (owner direction, November 19, 2026: Find Bingo may carry advertising) -----------------------
