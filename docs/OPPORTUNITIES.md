@@ -4,8 +4,8 @@ https://guide.vethomeguard.org/opportunities/ puts in one place the programs, gr
 retreats and state benefits open to veterans and their families, one page per state, local ones first. Started
 November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely,
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
-Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, and Arizona, Washington
-and South Carolina the same day (see "Next states" below).
+Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
+and South Carolina, and Missouri, Colorado and Alabama the same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -99,8 +99,9 @@ Pennsylvania and Michigan (done), New Jersey, Georgia and Florida (done November
 read on the program's own official page), West Virginia, Kentucky, Tennessee, Illinois and Indiana (done November 29,
 2026: 39, 45, 42, 44 and 43 listings, each read on the program's own official page), Texas, California, Virginia, North
 Carolina and New York (done November 29, 2026: 40, 35, 33, 32 and 42 listings, chosen next for their large veteran
-populations), Arizona, Washington and South Carolina (done November 29, 2026: 31, 45 and 43 listings). Next:
-Missouri, Colorado and Alabama, then the remaining states, largest veteran populations first.
+populations), Arizona, Washington and South Carolina (done November 29, 2026: 31, 45 and 43 listings), Missouri,
+Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings). Next: Maryland, Wisconsin and Minnesota, then
+the remaining states, largest veteran populations first.
 
 ## Still to check
 
@@ -126,6 +127,13 @@ Missouri, Colorado and Alabama, then the remaining states, largest veteran popul
   South Carolina: Greenville and Charleston county veterans pages and SCDOR's military page would not load; the
   military retirement income exemption rests on SCDVA's benefits booklet, and the booklet's home phones differ from
   SCDVA's live homes page (the live page is used).
+- Missouri: the state's service-disabled veteran business page would not load, so there is no business listing, and
+  MVC's events calendar is an embedded calendar with nothing readable. Colorado: Dependents Tuition Assistance and
+  in-state tuition for veterans wait for a readable Higher Education page; the county listings come from the Division's
+  FY2027 Veterans Assistance Grant list, and the nonprofit grantees on it wait until their own sites are read.
+  Alabama: about 18 listings (plates, tax items, licenses, tuition waivers, job preference) rest on ADVA's 2026
+  "Alabama Laws Affecting Veterans" booklet because the Revenue, ALEA and Outdoor Alabama pages do not describe them;
+  the Adkins home reopened to residents September 30, 2026 after its April 2025 fire, so call before applying.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
