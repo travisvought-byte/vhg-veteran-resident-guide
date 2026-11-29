@@ -13,6 +13,7 @@ from datetime import date
 from html import escape
 from urllib.parse import quote
 import place_map
+import bingo_local_causes
 from visuals import locator
 from bingo_edition import ohio_records
 
@@ -980,6 +981,16 @@ def _towns_nav(s, towns, up):
             + ''.join(f'<li><a href="{up}{_slug(t)}/">{escape(t)}</a></li>' for t in towns) + '</ul></nav>')
 
 
+_CAUSES = {}
+
+
+def _local_causes():
+    """Local causes by (state code, town lower case), read once (scripts/bingo_local_causes.py)."""
+    if 'all' not in _CAUSES:
+        _CAUSES['all'] = bingo_local_causes.load()
+    return _CAUSES['all']
+
+
 def _city_page(s, town, rows, towns, style, analytics, generated_on, ohio=False, day_pages=()):
     """A town's page. ohio=True builds an Ohio town page (findbingo.org/ohio/columbus/) from ohio_venues(): the same
     layout, with each Ohio card (_ohio_card), the days on a hall's state license where it has posted no times, and the
@@ -1036,6 +1047,8 @@ def _city_page(s, town, rows, towns, style, analytics, generated_on, ohio=False,
         body += _map_box('../../', f'the {town} bingo listed below', *(('Licensed, game times not posted',) if ohio else ()))
     body += (f'<div id="listings"><h2 id="list-title">Every bingo listing in {escape(town)}</h2><div class="grid">'
              + ''.join((_ohio_card if ohio else _venue_html)(r, s) for r in rows) + '</div></div>')
+    if ohio:  # a local cause halls and players can back, where one is listed (owner direction, November 29, 2026)
+        body += bingo_local_causes.block(_local_causes().get((code, town.lower())), town, bingo_local_causes.LEAF)
     body += _days_nav(s, day_pages, '../')
     body += _towns_nav(s, [t for t in towns if t != town], '../')
     body += (f'<p class="small-links"><a href="../">All bingo in {escape(name)}</a> · <a href="../../">Search every state by ZIP code</a></p>'
