@@ -2351,7 +2351,7 @@ PRIVACY = (
     'count page views: without cookies and without personal information.</p>'
     '<h2 id="games">Solitaire and the word search</h2>'
     '<p><a href="../solitaire/">Solitaire</a> and <a href="../word-search/">the daily word search</a> run entirely in your browser. '
-    'Your game in progress, your settings and how many games you have won are kept on your device, and nothing about them is sent to us. '
+    'Your game in progress, your settings, the games you have won and the puzzles you have finished are kept on your device, and nothing about them is sent to us. '
     'We count a finished game the same way we count page views: without cookies and without personal information.</p>'
     '<h2>The map and “Use my location”</h2>'
     '<p>' + place_map.TILE_PRIVACY + 'Read ' + _ext(place_map.TILE_PRIVACY_URL, 'the OpenStreetMap Foundation’s privacy policy') + '. '
@@ -2846,9 +2846,11 @@ def _game_facts(facts, summary):
 
 GAMES_MORE = ('<h2 id="more">More to play</h2><div class="game-links"><a href="../play/">Live bingo with everyone online</a>'
               '<a href="../solitaire/">Solitaire</a><a href="../word-search/">Today’s word search</a><a href="../#play">Practice bingo on your own</a></div>')
-GAMES_KEPT = ('<h2 id="kept">What we keep</h2><p>Nothing about your game leaves your device. Your game in progress, your settings and how many '
-              'you have won are kept in your browser, so you can close the page and pick up where you left off. We count finished games the '
-              'way we count page views, without cookies or personal information. <a href="../privacy/#games">More on our privacy page</a>.</p>')
+def _games_kept(what):
+    """The "What we keep" note under each game; `what` names the record it keeps, like how many games you have won."""
+    return ('<h2 id="kept">What we keep</h2><p>Nothing about your game leaves your device. Your game in progress, your settings and '
+            + what + ' are kept in your browser, so you can close the page and pick up where you left off. We count finished games the '
+            'way we count page views, without cookies or personal information. <a href="../privacy/#games">More on our privacy page</a>.</p>')
 
 
 def solitaire_page(root, facts):
@@ -2891,7 +2893,7 @@ def solitaire_page(root, facts):
         '<li>When every card is face up, the game puts the rest away for you.</li></ol>'
         '<p>Not every deal can be won, just like with real cards. If you get stuck, try Undo or a hint, or start a new deal. '
         'The deal of the day is the same for everyone who plays that day.</p>'
-        + GAMES_KEPT + GAMES_MORE + _game_facts(facts['solitaire'], 'Solitaire facts') + '</section>')
+        + _games_kept('how many games you have won') + GAMES_MORE + _game_facts(facts['solitaire'], 'Solitaire facts') + '</section>')
     body = game + about + _game_script(root, SOLITAIRE_SCRIPTS, 'sol-facts', {'solitaire': [{k: h[k] for k in ('text', 'source_url', 'source_label')} for h in facts['solitaire']]})
     title = 'Free Solitaire with Big, Easy-to-Read Cards | FindBingo.org'
     description = ('Play classic Klondike solitaire free, with big cards, one tap to move, undo, hints and a new deal of the day. '
@@ -2922,7 +2924,7 @@ def wordsearch_page(root, facts):
         '<p class="game-stats" id="ws-stats"></p></div>'
         '<noscript><p class="empty">The word search needs JavaScript. You can still read about it below, or '
         '<a href="../">find a bingo game near you</a>.</p></noscript>')
-    themes = ', '.join(t.lower() if i else t for i, t in enumerate(_ws_themes(root)))
+    themes = ', '.join(t[0].lower() + t[1:] if i else t for i, t in enumerate(_ws_themes(root)))  # keeps the Great Lakes capitalized
     about = (
         '<section class="info game-about" aria-labelledby="ws-how"><h2 id="ws-how">How it works</h2>'
         '<ul><li>There is one puzzle a day, and everyone gets the same one. A new one starts at midnight, your time.</li>'
@@ -2931,7 +2933,7 @@ def wordsearch_page(root, facts):
         'Big letters has six words in a smaller grid, running only across and down.</li>'
         '<li>Words always read forward, never backward, and each word is in the grid just once.</li>'
         '<li>Stuck? A hint shows where a word starts. You can also show all the words.</li></ul>'
-        + GAMES_KEPT + GAMES_MORE + _game_facts(facts['word_search'], 'Word puzzle facts') + '</section>')
+        + _games_kept('the puzzles you have finished') + GAMES_MORE + _game_facts(facts['word_search'], 'Word puzzle facts') + '</section>')
     body = game + about + _game_script(root, WORDSEARCH_SCRIPTS, 'ws-facts', {'word_search': [{k: h[k] for k in ('text', 'source_url', 'source_label')} for h in facts['word_search']]})
     title = 'Free Daily Word Search in Big Letters | FindBingo.org'
     description = ('A free word search every day, the same puzzle for everyone, in big easy-to-read letters. '
