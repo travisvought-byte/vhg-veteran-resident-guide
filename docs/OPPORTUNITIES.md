@@ -4,7 +4,8 @@ https://guide.vethomeguard.org/opportunities/ puts in one place the programs, gr
 retreats and state benefits open to veterans and their families, one page per state, local ones first. Started
 November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely,
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
-Indiana on November 29, 2026 (see "Next states" below).
+Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York the same day (see "Next
+states" below).
 
 ## What a reader sees
 
@@ -96,8 +97,9 @@ programs, rebuild. Its guide page then links to its own page instead of the nati
 Ranked November 27, 2026 by how completely each state publishes its own programs on one official page or guide:
 Pennsylvania and Michigan (done), New Jersey, Georgia and Florida (done November 28, 2026: 45, 40 and 45 listings, each
 read on the program's own official page), West Virginia, Kentucky, Tennessee, Illinois and Indiana (done November 29,
-2026: 39, 45, 42, 44 and 43 listings, each read on the program's own official page). Next: the remaining states, in
-order of how completely each publishes its programs on one official page or guide.
+2026: 39, 45, 42, 44 and 43 listings, each read on the program's own official page), Texas, California, Virginia, North
+Carolina and New York (done November 29, 2026: 40, 35, 33, 32 and 42 listings, chosen next for their large veteran
+populations). Next: the remaining states, largest veteran populations first.
 
 ## Still to check
 
@@ -108,8 +110,18 @@ order of how completely each publishes its programs on one official page or guid
   Bowl spouse scholarship, and 75th Ranger Adaptive Sports. The Semper Fi Buckeye Foundation is held until it runs its
   first experience (planned for 2027).
 - Ohio programs rarely publish how many they serve; only 3 of 77 Ohio listings carry a figure.
-- Texas has a page only for the TWU Veteran Entrepreneur Grant so far; its own programs are not gathered yet. Whether
-  that grant is open to men needs TWU's answer (its FAQ and guidelines disagree).
+- Texas: the Texas Veterans Commission site (tvc.texas.gov) refused every automated read, so the Hazlewood Act
+  tuition exemption, TVC claims help, employment services, the Veteran Entrepreneur Program and the Military Veteran
+  Peer Network are not listed yet; the Fund for Veterans' Assistance dates come from the Governor's release. Whether
+  the TWU Veteran Entrepreneur Grant is open to men needs TWU's answer (its FAQ and guidelines disagree).
+- California: almost every calvet.ca.gov page failed its robots check, so the eight Veterans Homes share one listing
+  and the CalVet cemeteries, transition and women veterans programs wait for a readable page. Virginia: most DVS
+  program pages would not load, so seven listings rest on DVS's own service overview (revised September 2024).
+- Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
+  military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
+  (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
+  Kernersville home phone (two numbers on NCDMVA pages); California's property tax amounts (BOE shows 2018 examples,
+  the 2026 figures come from San Mateo County's assessor).
 - New Jersey, Georgia and Florida sources that disagree are noted on each listing. The main ones: New Jersey's $250
   property tax deduction (Division of Taxation needs only honorable active service; NJ DVA's Gold Star page still says
   wartime service) and the Veterans Tuition Credit residency rule (two years on the benefits page, one on the form);
