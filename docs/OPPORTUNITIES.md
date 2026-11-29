@@ -5,8 +5,8 @@ retreats and state benefits open to veterans and their families, one page per st
 November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely,
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
 Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, Arizona, Washington
-and South Carolina, Missouri, Colorado and Alabama, and Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
-Louisiana the same day (see "Next states" below).
+and South Carolina, Missouri, Colorado and Alabama, Maryland, Wisconsin, Minnesota, Oklahoma, Oregon and
+Louisiana, and Massachusetts, Nevada and Arkansas the same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -102,8 +102,9 @@ read on the program's own official page), West Virginia, Kentucky, Tennessee, Il
 Carolina and New York (done November 29, 2026: 40, 35, 33, 32 and 42 listings, chosen next for their large veteran
 populations), Arizona, Washington and South Carolina (done November 29, 2026: 31, 45 and 43 listings), Missouri,
 Colorado and Alabama (done November 29, 2026: 43, 38 and 44 listings), Maryland, Wisconsin, Minnesota, Oklahoma,
-Oregon and Louisiana (done November 29, 2026: 41, 41, 45, 40, 42 and 38 listings). Next: the remaining states,
-largest veteran populations first.
+Oregon and Louisiana (done November 29, 2026: 41, 41, 45, 40, 42 and 38 listings), Massachusetts, Nevada and
+Arkansas (done November 29, 2026: 37, 41 and 35 listings). Next: the remaining states, largest veteran populations
+first.
 
 ## Still to check
 
@@ -147,6 +148,12 @@ largest veteran populations first.
   certification page refused automated reads; the veterans homes' daily rates are dated January 1, 2023. Louisiana:
   LaVetCorps rests on LDVA's 2026-2027 guidebook (no web page), and Title 29 follows LDVA's eligibility sheet (90 to
   100% rating) where its main page reads more broadly.
+- Massachusetts runs veterans services by city and town, so county scope is used only for local providers; the
+  property tax residency rule follows the Revenue guide (2 years) where the veterans office page says 5, and the
+  North Shore Veterans Outreach Center site would not load. Nevada: the Wildlife, DMV and Office of the Military
+  sites refused automated reads, so license terms come from NDVS pages and the Guard's state programs are not listed.
+  Arkansas: the dependents' scholarship follows ADHE's current name and rules (Arkansas Heroes Scholarship), and the
+  disabled veteran camping discount rests on ADVA's state benefits page.
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
