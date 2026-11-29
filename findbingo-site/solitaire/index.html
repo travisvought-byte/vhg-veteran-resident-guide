@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Solitaire with Big, Easy-to-Read Cards | FindBingo.org</title>
+<meta name="description" content="Play classic Klondike solitaire free, with big cards, one tap to move, undo, hints and a new deal of the day. No sign-up and nothing to download.">
+<link rel="canonical" href="https://www.findbingo.org/solitaire/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Find Bingo"><meta property="og:title" content="Free solitaire with big cards"><meta property="og:description" content="Play classic Klondike solitaire free, with big cards, one tap to move, undo, hints and a new deal of the day. No sign-up and nothing to download."><meta property="og:url" content="https://www.findbingo.org/solitaire/"><meta property="og:image" content="https://www.findbingo.org/ohio/assets/vhg-logo.png">
+<style>
+:root{--navy:#183449;--green:#2f5a45;--paper:#f6f3ec;--line:#cfd8d2;--ink:#1f2f38;--gold:#7a5712;--card:#fff;--head:#183449;--accent:#2f5a45;--link:#1d5672;--today:#fff1c2}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:3px}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--head);line-height:1.2}
+.skip{position:absolute;left:12px;top:-100px;background:var(--card);padding:12px 16px;border-radius:8px;z-index:9}.skip:focus{top:12px}
+:focus-visible{outline:3px solid #b8862b;outline-offset:3px}
+header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100vw - 1080px)/2)) 26px}header h1{color:#fff;font-size:clamp(34px,7vw,50px);margin:6px 0}
+header .brand{margin:0;font-size:16px;letter-spacing:.05em;text-transform:uppercase;opacity:.9}header .lead{font-size:22px;margin:4px 0 0;max-width:760px}
+main{max-width:1120px;margin:0 auto;padding:20px 18px 10px}
+.zip-box{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:18px 20px 20px;margin:4px 0 8px;box-shadow:0 2px 10px rgba(24,52,73,.08)}
+.tools{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:16px;align-items:end}
+label{display:block;font-weight:700;font-size:20px;color:var(--head);margin-bottom:6px}
+input,select,button{font:inherit;color:inherit;border-radius:10px}
+#zip{width:100%;font-size:28px;min-height:64px;letter-spacing:.08em;padding:8px 14px;border:2px solid #6f8279;background:#fff}#zip::placeholder{letter-spacing:0;font-size:21px;color:#5b6b64}
+select{width:100%;min-height:64px;font-size:20px;padding:8px 12px;border:2px solid #6f8279;background:#fff}
+button.primary,a.primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;font-size:22px;font-weight:700;border:0;background:var(--green);color:#fff;cursor:pointer;text-decoration:none;border-radius:10px;padding:0 18px}
+#zip-status{font-size:17px;margin:8px 0 0}#zip-status.bad{color:#8f1d1d;font-weight:700;font-size:19px}
+.states{margin:22px 0 8px}.states h2{font-size:24px;margin:0 0 8px}.state-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.state-buttons a{display:inline-flex;align-items:center;min-height:54px;padding:0 20px;border:2px solid var(--accent);border-radius:28px;background:var(--card);color:var(--accent);font-weight:700;font-size:19px;text-decoration:none}
+.state-buttons a[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}
+.more-states{flex-basis:100%;margin-top:4px}.more-states summary{cursor:pointer;font-size:19px;font-weight:700;color:var(--accent);min-height:48px;display:flex;align-items:center}.more-states div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.more-states a{min-height:46px;padding:0 14px;font-size:17px}
+.narrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 16px;margin:18px 0}.narrow h2{font-size:22px;margin:12px 0 4px}.narrow .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.narrow label{font-size:18px}.narrow select{min-height:54px;font-size:19px}.narrow button{min-height:54px;font-size:18px;padding:0 18px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;cursor:pointer}
+#count{font-family:Georgia,serif;font-size:clamp(24px,5vw,30px);color:var(--head);line-height:1.25;margin:26px 0 4px;scroll-margin-top:12px}
+#change-search{margin:0 0 6px}#change-search a{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:650}
+#more-note{font-size:18px}#more-note button{min-height:48px;padding:0 16px;font-size:17px;border-radius:8px;border:0;background:var(--green);color:#fff;cursor:pointer;margin-left:4px}
+#results>section>h2{font-size:28px;margin:24px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{background:var(--card);border:1px solid #c9d3cd;border-top:6px solid var(--accent);border-radius:14px;padding:16px 20px 18px;overflow-wrap:anywhere;box-shadow:0 1px 4px rgba(24,52,73,.07)}article h3{font-size:26px;margin:8px 0 4px}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;background:#e7eee9;font-size:15px;font-weight:650}.badge.state{background:#eef1f6;color:#23415a}.badge.muted{background:#f3eee2;color:#5a4410}
+.where{font-size:19px;margin:2px 0 10px}.where strong{color:var(--head)}
+.when{background:#eef4f0;border-left:6px solid var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:19px}.when p{margin:4px 0}
+.sessions{list-style:none;padding:0;margin:6px 0}.sessions li{padding:3px 0;border-bottom:1px dashed #cdd9d1}.sessions li:last-child{border-bottom:0}.sessions .org{font-size:16px;color:#3c4d55}.sessions strong{color:var(--head)}
+.note{font-size:16px;color:#3b2f12;background:#fff6dc;border:1px solid #e2c98a;border-radius:8px;padding:8px 10px;margin:10px 0 4px}
+.big-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}.big-actions a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:10px;font-size:19px;font-weight:700;text-decoration:none;text-align:center}
+.big-actions .solid{background:var(--green);color:#fff}.big-actions .outline{background:var(--card);color:var(--accent);border:2px solid var(--accent)}
+.address{font-size:17px;color:#33444c;margin:6px 0}details.sources{font-size:16px;border-top:1px solid var(--line);margin-top:8px}details.sources summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.small-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;margin:4px 0 0}.small-links a{display:inline-flex;align-items:center;min-height:44px}
+.small{font-size:16px}.state-card{border:2px solid var(--accent);border-top-width:6px}.state-card h3{margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px 16px;margin:28px 0 0}.panel h2{font-size:26px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;grid-column:1/-1}
+footer{max-width:1120px;margin:0 auto;padding:10px 18px 40px;font-size:16px}footer p{margin:8px 0}
+/* Ads sit apart from the listings: a grey, dashed box with the word Advertisement on top. Hidden until a dated ad starts. */
+.ad-slot{background:#eceef2;border:2px dashed #7d8592;border-radius:14px;padding:10px 20px 16px;margin:28px 0 0;max-width:760px}.ad-slot[hidden]{display:none}
+.ad-label{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#454c57}
+.ad-body{display:block;color:var(--ink);text-decoration:none;font-size:19px;overflow-wrap:anywhere}.ad-body img{display:block;max-width:100%;height:auto;max-height:220px;margin:0 0 10px;border-radius:8px}
+.ad-sponsor{display:block;font-size:21px;color:var(--link);text-decoration:underline;text-underline-offset:3px}.ad-text{display:block;margin-top:4px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px 18px;margin:18px 0 0;max-width:860px}.info h2{font-size:26px;margin:22px 0 6px}.info p,.info li{max-width:760px}.info li{margin:6px 0}.info dt{font-size:20px;color:var(--head);margin:18px 0 2px}.info dd{margin:0;max-width:760px}.info ol{padding-left:28px}
+/* Find a game in three steps (November 24, 2026): numbered steps joined by an arrow, stacked on phones. */.how{margin:14px 0 4px}.how h2{font-size:22px;margin:0 0 8px}.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:how}.how li{position:relative;counter-increment:how;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.35}.how li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:10px solid #5d7068;border-right:0;z-index:1}.how li>.ic{grid-row:1/3;width:52px;height:52px;padding:10px;border:3px solid var(--accent);border-radius:50%;color:var(--accent);box-sizing:border-box;vertical-align:top}.how li::before{content:counter(how);content:counter(how) / "";position:absolute;left:6px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:15px;font-weight:700;line-height:24px;text-align:center}.how strong{font-size:19px;color:var(--head)}.how li>span:last-child{font-size:16px}@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr);gap:14px}.how li:not(:last-child)::after{right:auto;left:38px;top:auto;bottom:-14px;margin:0;border:8px solid transparent;border-top:10px solid #5d7068;border-bottom:0}}@media (prefers-color-scheme:dark){.how li:not(:last-child)::after{border-left-color:#a9b8b1}}@media (prefers-color-scheme:dark) and (max-width:760px){.how li:not(:last-child)::after{border-left-color:transparent;border-top-color:#a9b8b1}}@media (forced-colors:active){.how li::before{forced-color-adjust:none;background:CanvasText;color:Canvas}}@media print{.how{display:none}}.chooser{margin:16px 0 0;max-width:900px}.chooser p{margin:0 0 8px;font-size:19px;font-weight:700}.chooser ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.chooser a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;height:100%;padding:6px 12px;border:2px solid #fff;border-radius:12px;color:#fff;font-size:19px;font-weight:700;line-height:1.25;text-decoration:none}.chooser li:first-child a{background:#fff;color:#183449}.chooser a:hover{text-decoration:underline}@media(max-width:760px){.chooser ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chooser a{min-height:56px;font-size:17px;padding:6px 8px}}
+/* Practice bingo, hall style (November 28, 2026): faces three across like hall paper, this game's pattern on top, and a caller bar that stays in view while you scroll the sheet. Daubs are round, called-but-not-daubed squares get a thick ring, hint squares a dashed outline: shapes, never color alone. */
+#play{background:#fffdf6;border:2px solid #e3d6b4}#play h2{margin-bottom:4px}
+.pattern-box{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--navy);border-radius:12px;padding:12px 16px;margin:12px 0;max-width:860px}
+.pattern-box svg{flex:none;width:96px;height:96px}.pt-grid rect{fill:var(--card);stroke:#5b6b64;stroke-width:1.5}.pt-daub circle{fill:#b52a1f}
+.pattern-kicker{margin:0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a4410}
+.pattern-name{margin:0;font:700 clamp(26px,5vw,34px)/1.15 Georgia,"Times New Roman",serif;color:var(--head)}.pattern-words{margin:2px 0 0;font-size:18px}.pattern-words a{display:inline-flex;align-items:center;min-height:44px}
+.play-set{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:end;margin:4px 0 12px}.play-set>div{min-width:200px}.play-set label[for=faces]{font-size:18px}.play-set select{min-height:52px;font-size:19px}
+.play-check{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:400;color:var(--ink);min-height:48px;margin:0}.play-check input{width:26px;height:26px;flex:none}
+#new-card{min-height:52px;padding:0 20px;font-size:19px;font-weight:700;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
+.caller{z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 8px;max-width:860px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+@media(min-height:560px){.caller{position:sticky;top:0}}
+.caller-text{flex:1 1 150px;min-width:0}#call-line{margin:0;font-size:22px;font-weight:700;line-height:1.2}#call-count{margin:2px 0 0;font-size:16px}
+.caller .mini{flex:none;width:52px;height:52px}.caller-buttons{display:flex;gap:10px}
+.caller button{min-height:52px;padding:0 16px;font-size:19px;font-weight:700;border-radius:10px;cursor:pointer;border:2px solid #fff;background:transparent;color:#fff;white-space:nowrap}
+.caller button.go{background:#f3c74f;border-color:#f3c74f;color:#1d1606}.caller button:disabled{opacity:.5;cursor:default}
+#pace::before{content:"\25B6\FE0E";display:inline-block;width:1.1em}#pace[aria-pressed=true]{background:#fff;color:var(--navy)}#pace[aria-pressed=true]::before{content:"\25A0"}
+#next-game{display:none}#play.win #next-game{display:inline-block}#play.win #call-ball,#play.win #pace{display:none}
+.ball{--c:#f3c74f;flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#fff 0 54%,var(--c) 55% 100%);border:2px solid rgba(0,0,0,.25);color:#183449;font-weight:800;box-shadow:inset -5px -6px 0 rgba(0,0,0,.12)}.ball.b-B{--c:#2f6fb5}.ball.b-I{--c:#c8382c}.ball.b-N{--c:#8a8f96}.ball.b-G{--c:#2f8a4d}.ball.b-O{--c:#e08a1e}
+.ball .bl{font-size:14px;line-height:1}.ball .bn{font-size:24px;line-height:1}.ball.idle{--c:#ccc;color:#555}.ball.pop{animation:pop .45s ease-out}@keyframes pop{0%{transform:scale(.5) rotate(-40deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+#play-msg{font-size:19px;min-height:1.4em;margin:6px 0 0;max-width:860px}
+#play-win{display:none;margin:10px 0;padding:14px 16px;border-radius:12px;background:#e7f2ea;border:2px solid var(--accent);max-width:860px}#play.win #play-win{display:block}#play-win p{font-size:22px;font-weight:700;margin:0 0 10px;color:var(--accent)}
+.sheet-help{font-size:17px;margin:10px 0 8px;max-width:860px}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;max-width:860px}.sheet.big{grid-template-columns:minmax(0,420px)}
+.face{background:var(--card);border:2px solid #8b9891;border-radius:8px;padding:3px}
+.face table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.face caption{caption-side:top;text-align:left;font-size:clamp(12px,2.4vw,16px);font-weight:700;padding:0 3px 2px;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.face-need{font-weight:600;color:var(--ink)}.face.near{border:3px dashed #8a5d00}.face.near .face-need{font-weight:800}
+.face.won{border:4px solid #2f6a3f;box-shadow:0 0 0 3px #bfe0c9}.face.won .face-need{background:#2f6a3f;color:#fff;padding:0 6px;border-radius:4px}.face.won .face-need::after{content:" \2713"}
+.face th{background:var(--navy);color:#fff;font:800 clamp(11px,2.5vw,19px)/1.5 system-ui,sans-serif;border-radius:4px;padding:0}
+.face td{padding:0}
+.face button{display:block;width:100%;aspect-ratio:1;padding:0;margin:0;font:700 clamp(12px,2.7vw,21px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid #8b9891;background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer}
+.face button.free{font-size:clamp(8px,1.6vw,13px);letter-spacing:.02em;background:#e8edf4;color:#183449;cursor:default}
+.face button[aria-pressed=true]:not(.free){background:radial-gradient(circle closest-side,#b52a1f 0 88%,transparent 92%);color:#fff}
+.face button.cl{box-shadow:inset 0 0 0 3px #b8862b;font-weight:900}
+.face button.in-pat{border:2px dashed #8a5d00}
+.face.won button.win-sq:not(.free){background:radial-gradient(circle closest-side,#226b3a 0 88%,transparent 92%);border:2px solid #226b3a}.face.won button.win-sq.free{border:2px solid #226b3a}
+.sheet.big .face button{font-size:22px}.sheet.big .face th{font-size:20px}.sheet.big .face button.free{font-size:14px}.sheet.big .face caption{font-size:17px}
+.called{margin:12px 0 0;font-size:17px;color:#454c57;max-width:860px}.called summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.called-list{margin:4px 0 0;overflow-wrap:anywhere}
+.board{display:grid;gap:3px;margin:6px 0 8px}.brow{display:grid;grid-template-columns:2em repeat(15,minmax(0,1fr));gap:2px}.brow b{background:var(--navy);color:#fff;text-align:center;border-radius:4px}
+.brow span{text-align:center;font-size:clamp(10px,2.1vw,15px);border:1px solid var(--line);border-radius:4px;color:#56636b;background:var(--card)}.brow span.lit{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800}
+.teaser{font-size:19px;margin:10px 0 0}.teaser a{font-weight:700;color:#fff}
+@media(max-width:600px){#play{margin-left:-12px;margin-right:-12px;padding:6px 8px 14px}.pattern-box{padding:10px;gap:12px}.pattern-box svg{width:72px;height:72px}.caller{padding:6px 8px;gap:6px 10px}.caller .mini{display:none}
+ .ball{width:50px;height:50px}.ball .bl{font-size:12px}.ball .bn{font-size:19px}#call-line{font-size:18px}#call-count{font-size:15px}.caller-buttons{flex:1 1 100%}.caller-buttons button{flex:1;min-height:48px;padding:0 10px;font-size:18px}
+ .sheet{gap:8px 4px}.face{padding:1px;border-width:1px}.face table{border-spacing:1px}.face button{border-radius:3px}}
+@media(max-width:339px){.sheet{grid-template-columns:minmax(0,1fr)}.face button{font-size:20px}.face th{font-size:18px}.face button.free{font-size:12px}.face caption{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ball.pop{animation:none}}
+@media(forced-colors:active){.face button,.pattern-box svg,.caller .mini,.ball,.brow span{forced-color-adjust:none}}
+@media(max-width:760px){.tools,.narrow .tools,.grid{grid-template-columns:1fr}header{padding-top:16px}.zip-box{padding:16px}.big-actions a{flex-basis:100%}}
+/* Small line icons beside words (never instead of them), a gentle mark on today's games, and five bingo balls in the header. */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.when .ic,.where .ic{color:var(--accent);margin-right:6px}.big-actions .ic{width:1.25em;height:1.25em}button.primary .ic{margin-right:10px}
+.sessions li.today{background:var(--today);box-shadow:inset 5px 0 0 var(--gold);border-radius:6px;padding-left:12px;padding-right:8px}
+.today-tag{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
+.balls{display:flex;gap:6px;margin:0 0 8px}.balls i{--c:#2f6fb5;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 15px/1 system-ui,sans-serif;font-style:normal;color:#183449;background:radial-gradient(circle,#fff 0 50%,var(--c) 52% 100%);box-shadow:inset -3px -4px 0 rgba(0,0,0,.15)}
+.balls i:nth-child(2){--c:#c8382c}.balls i:nth-child(3){--c:#8a8f96}.balls i:nth-child(4){--c:#2f8a4d}.balls i:nth-child(5){--c:#e08a1e}
+/* The Veteran Home Guardians logo leads every page (November 28, 2026): a white tile, since the logo is drawn on white. */.htop{display:flex;align-items:center;gap:14px;margin:0 0 10px}.htop .balls{margin:0}.vhg-logo{display:inline-flex;flex:none;background:#fff;border-radius:12px;padding:3px;line-height:0}.vhg-logo img{display:block;width:64px;height:64px}@media(max-width:600px){.vhg-logo img{width:54px;height:54px}.htop{gap:10px}}
+/* Dark mode follows the visitor's device setting. Printing always uses the light colors. */
+@media screen and (prefers-color-scheme:dark){
+:root{color-scheme:dark;--paper:#10181d;--card:#1a242b;--ink:#e4ecef;--line:#3d4d55;--head:#dce9f2;--accent:#93d6b1;--green:#2e6a51;--link:#9fd0ef;--gold:#e3b75e;--navy:#0d2333;--today:#3a3116}
+#zip,select{background:#0f171c;border-color:#83988f}#zip::placeholder{color:#9fb1aa}#zip-status.bad{color:#ffb4ab}
+article{border-color:#3d4d55;border-top-color:var(--accent);box-shadow:none}.state-card{border-color:var(--accent)}.zip-box{box-shadow:none}
+.badge{background:#25372e;color:#d7eee1}.badge.state{background:#22313f;color:#d3e3f2}.badge.muted{background:#382d17;color:#f2dfb2}
+.when,#play-win{background:#1d2e27}.sessions li{border-bottom-color:#3d5047}.sessions .org,.address,.called{color:#c3d0d6}
+.note{color:#f4e6bf;background:#2c2614;border-color:#7d6630}.today-tag{background:var(--gold);color:#1d1606}
+.ad-slot{background:#1f242b;border-color:#8b94a1}.ad-label{color:#c9d0da}
+#play{background:#1d1b14;border-color:#5c5032}.pattern-kicker{color:#ecd28c}.pt-grid rect{stroke:#9fb1aa}.face,.face button{border-color:#6f8279}.face button.free{background:#22313f;color:#dce9f2}.face button.in-pat,.face.near{border-color:#e3b75e}.brow span{color:#b9c7cc}.face.won{box-shadow:0 0 0 3px #2f6a3f}
+/* The featured-events styles come later in the page, so these carry :root to win. */
+:root .featured-events{background:#2a2414;border-color:#a88a3f}:root .featured-events .ad-label{color:#ecd28c}:root .featured-events article{background:var(--card);border-color:#6b5a2c}
+}
+@media print{#play,.ad-slot,header,.zip-box,.states,.narrow,#change-search,#more-note button,.small-links,.panel,footer .noprint,.skip{display:none!important}body{background:#fff;font-size:12pt}
+ main{padding:0}.grid{display:block}article{break-inside:avoid;margin:0 0 10px;padding:8px 10px;border:1px solid #999}.when{background:none;border:0;padding:0}.big-actions{display:none}#count{font-size:16pt;margin:0 0 8px}details.sources{display:none}.sessions li.today{background:none;box-shadow:none;padding:3px 0}.today-tag{background:none;color:#000;border:1px solid #000}.ic{display:none}}
+.featured-events{background:#fff8e6;border:2px solid #d9b45a;border-radius:14px;padding:8px 20px 16px;margin:18px 0}.featured-events[hidden]{display:none}.featured-events h2{font-size:26px;margin:6px 0 10px}.featured-events .ad-label{margin:6px 0 0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b5414}.featured-events article{background:#fff;border:1px solid #e2c98a;border-radius:12px;padding:14px 16px;margin:0 0 12px}.featured-events article[hidden]{display:none}.featured-events h3{font-size:23px;margin:4px 0}.featured-events p{margin:6px 0}header a{color:#fff}.intro{font-size:20px;max-width:860px}.newbie{display:flex;gap:10px;align-items:flex-start;font-size:18px;max-width:860px;margin:0 0 14px}.newbie .ic{color:var(--accent);margin-top:.15em}@media print{.newbie{display:none}}.where{margin:4px 0 16px;max-width:300px}.where svg{display:block;width:100%;height:auto}.where figcaption{font-size:17px;margin-top:6px}@media (prefers-color-scheme:dark){.vz-loc rect{fill:#26343c;stroke:#8fa39a}.vz-loc .vz-loc-cur{fill:#9fd0ef}.vz-loc-ring{stroke:#10181d}}@media (forced-colors:active){.where svg{forced-color-adjust:none}.vz-loc rect{fill:Canvas;stroke:CanvasText}.vz-loc .vz-loc-cur{fill:CanvasText}.vz-loc-ring{stroke:Canvas}}@media print{.where{display:none}}.counties{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.counties h2{font-size:24px;margin:10px 0 8px}.counties ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.counties a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--accent);border-radius:24px;color:var(--accent);font-weight:700;text-decoration:none}#listings>section>h2{font-size:28px;margin:28px 0 10px;scroll-margin-top:12px}.top{font-size:17px;margin:10px 0 0}.top a{display:inline-flex;align-items:center;min-height:44px}@media print{.counties,.top,#run-a-game,#partner{display:none!important}}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 12px;margin:18px 0}.week h2{font-size:24px;margin:10px 0 6px;display:flex;align-items:center;gap:10px}.week h2 .ic{color:var(--accent)}.week>p{margin:6px 0}.week-wrap{overflow-x:auto}.week table{border-collapse:collapse;width:100%;max-width:640px;margin:8px 0;font-size:17px}.week th,.week td{text-align:center;padding:6px 2px;border-bottom:1px solid var(--line)}.week thead th{font-weight:700;color:var(--head)}.week tbody th{text-align:left;font-weight:700;padding-right:8px;color:var(--head);line-height:1.2}.week tbody th small{display:block;font-weight:400;font-size:14px;color:inherit;opacity:.85}.week .off{color:#5b6b64}.week .ball{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--accent);box-shadow:inset 0 0 0 3px var(--card);vertical-align:middle}.week p.small .ball{width:16px;height:16px;border-width:2px;box-shadow:inset 0 0 0 2px var(--card)}@media (prefers-color-scheme:dark){.week .off{color:#a9b8b1}}@media (forced-colors:active){.week .ball{forced-color-adjust:none;background:CanvasText;border-color:CanvasText;box-shadow:inset 0 0 0 3px Canvas}}@media(max-width:420px){.week{padding:6px 12px 10px}.week table{font-size:15px}.week .ball{width:18px;height:18px}}@media print{.week{border:1px solid #999}.week .ball{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.by-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.by-day h2{font-size:24px;margin:10px 0 6px}.by-day h3{font-size:21px;margin:16px 0 4px;color:var(--head)}.by-day ul{margin:0;padding-left:22px}.by-day li{margin:6px 0;font-size:18px}.by-day li a{font-weight:700}.towns{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.towns h2{font-size:24px;margin:10px 0 8px}.towns ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.towns a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--accent);border-radius:24px;color:var(--accent);font-weight:700;text-decoration:none}@media print{.towns{display:none!important}}.weekdays{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}.weekdays h2{font-size:24px;margin:10px 0 8px}.weekdays ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.weekdays a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--accent);border-radius:24px;color:var(--accent);font-weight:700;text-decoration:none}.weekdays a[aria-current]{background:var(--accent);color:var(--card)}@media (forced-colors:active){.weekdays a[aria-current]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}@media print{.weekdays,.jump{display:none!important}}/* Solitaire and the daily word search (findbingo.org/solitaire/ and /word-search/, November 29, 2026). Big print, big tap
+   targets, and every state shown by shape or words as well as color: a picked card or letter gets a thick ring, a hint a
+   dashed ring, a found word a rounded band, a found word in the list a line through it and a check mark. */
+.game{background:#fffdf6;border:2px solid #e3d6b4;border-radius:14px;padding:12px 16px 18px;margin:0 0 18px}
+.game-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.game-title{margin:0;font:700 clamp(21px,4vw,27px)/1.25 Georgia,"Times New Roman",serif;color:var(--head)}
+.game-sub{margin:2px 0 0;font-size:17px}
+.game-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.game button.act{min-height:50px;padding:0 16px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-size:18px;font-weight:800;border-radius:10px;cursor:pointer}
+.game button.act:hover,.game button.act:focus-visible{background:var(--accent);color:#fff}
+.game button.act:disabled{opacity:.45;cursor:default;background:var(--card);color:var(--accent)}
+.game button.act[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.game-msg{font-size:20px;font-weight:700;line-height:1.35;min-height:2.7em;margin:10px 0 8px;color:var(--head)}
+.game-done{background:#e7f2ea;border:2px solid var(--accent);border-radius:12px;padding:8px 16px 12px;margin:10px 0}
+.game-done p{margin:6px 0;font-size:19px}.game-done .won{font-size:23px;font-weight:800;color:var(--accent)}
+.game-done a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.game-settings{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 12px;margin:16px 0 0}
+.game-settings h2{font-size:22px;margin:10px 0 4px}
+.game-settings fieldset{border:0;padding:0;margin:4px 0 8px}.game-settings legend{font-weight:700;font-size:19px;color:var(--head);padding:0}
+.game-settings .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 20px}
+.game-stats{font-size:17px;margin:10px 0 0}
+.game-tip{display:none;font-size:17px;margin:4px 0}
+@media (max-width:520px) and (orientation:portrait){.game-tip{display:block}}
+.game-about .facts-list li{margin:8px 0}.game-about .src{font-size:16px}
+.game-links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.game-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--accent);border-radius:10px;font-weight:700;text-decoration:none}
+
+/* ---- Solitaire: seven columns that fill the table's width; --cw is one card's width. ---- */
+#sol{--gap:6px;--red:#c0262d;--black:#1b1f24;--club:#1b1f24;--diamond:#c0262d}
+#sol.four{--club:#1d6b34;--diamond:#1f56b0}
+.sol-table{--cw:calc((min(100vw,900px) - 64px - 6 * var(--gap)) / 7);max-width:780px;margin:0 auto;padding:4px 0 10px;user-select:none;-webkit-user-select:none}
+@supports (width:1cqi){.sol-table{container-type:inline-size;--cw:calc((100cqi - 6 * var(--gap)) / 7)}}
+.sol-top,.sol-tab{display:grid;grid-template-columns:repeat(7,var(--cw));gap:var(--gap);justify-content:center}
+.sol-top{margin-bottom:calc(var(--gap) * 3)}
+.sol-top .waste{grid-column:span 2;position:relative;height:calc(var(--cw) * 1.4)}
+.sol-tab .col{display:flex;flex-direction:column;min-height:calc(var(--cw) * 1.4)}
+.card,.slot,.pile.stock{position:relative;display:block;width:var(--cw);height:calc(var(--cw) * 1.4);margin:0;padding:0;border-radius:calc(var(--cw) * .1);
+  font:800 calc(var(--cw) * .3)/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;flex:none}
+.card{background:#fff;border:1px solid #6b7480;color:var(--black);box-shadow:0 1px 2px rgba(0,0,0,.25);cursor:pointer}
+.card.s1{color:var(--red)}.card.s2{color:var(--diamond)}.card.s3{color:var(--club)}
+.card .cr{position:absolute;top:calc(var(--cw) * .05);left:calc(var(--cw) * .07);white-space:nowrap;letter-spacing:-.04em}
+.card .cr i{font-style:normal;margin-left:.05em}
+.card .cs{position:absolute;right:0;bottom:calc(var(--cw) * .1);left:0;text-align:center;font-size:calc(var(--cw) * .62);line-height:1}
+.card.back{background:#183449 repeating-linear-gradient(45deg,#24506d 0 5px,#183449 5px 10px);border:2px solid #fff;outline:1px solid #183449;cursor:default}
+.sol-tab .on-down{margin-top:calc(var(--cw) * -1.26)}
+.sol-tab .on-up{margin-top:calc(var(--cw) * -0.98)}
+#sol.big .card{font-size:calc(var(--cw) * .38)}#sol.big .sol-tab .on-up{margin-top:calc(var(--cw) * -0.88)}
+.slot{background:transparent;border:3px dashed #a99c78;color:#8a7d58;text-align:center;font-size:calc(var(--cw) * .42);cursor:pointer}
+span.slot{cursor:default}
+.slot .fs{display:block;font-size:calc(var(--cw) * .6);line-height:calc(var(--cw) * 1.3)}
+.sol-tab .slot{line-height:calc(var(--cw) * 1.3)}
+.pile.stock{background:transparent;border:0;cursor:pointer}
+.pile.stock .card.back{position:absolute;inset:0;width:100%;height:100%}
+.pile.stock .left{position:absolute;right:4px;bottom:4px;background:#fff;color:#183449;border-radius:8px;padding:1px 5px;font-size:max(13px,calc(var(--cw) * .2))}
+.pile.stock.empty{border:3px dashed #a99c78;border-radius:calc(var(--cw) * .1)}
+.pile.stock .redo{display:block;text-align:center;line-height:calc(var(--cw) * 1.3);font-size:calc(var(--cw) * .6);color:#5c5032}
+.waste .card,.waste .slot{position:absolute;top:0;left:0}
+.waste .w1{left:calc(var(--cw) * .42)}.waste .w2{left:calc(var(--cw) * .84)}
+.card.sel{outline:5px solid #183449;outline-offset:1px;box-shadow:0 0 0 8px #f3c74f;transform:translateY(-3px);z-index:2}
+.card.hint,.pile.hint,.slot.target,.card.target{outline:4px dashed #b8862b;outline-offset:2px;z-index:2}
+@media (prefers-reduced-motion:no-preference){.card.hint,.pile.hint,.card.target,.slot.target{animation:solpulse 1s ease-in-out 3}}
+@keyframes solpulse{50%{outline-offset:6px}}
+.sol-moves{font-size:17px;margin:0}
+
+/* ---- Word search: a square grid of big letters, the word list beside it on wide screens. ---- */
+.ws-play{display:grid;gap:14px 24px;align-items:start}
+@media (min-width:860px){.ws-play{grid-template-columns:minmax(0,560px) minmax(220px,1fr)}}
+#ws-grid{display:grid;gap:3px;max-width:560px;width:100%;user-select:none;-webkit-user-select:none}
+#ws-grid [role=row]{display:grid;grid-template-columns:repeat(var(--n,10),1fr);gap:3px}
+.ws-cell{aspect-ratio:1;min-height:30px;padding:0;border:1px solid #d8ccab;background:#fff;color:var(--ink);font:800 clamp(17px,5vw,30px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;border-radius:8px}
+#ws.big .ws-cell{font-size:clamp(22px,7vw,40px)}
+.ws-cell.got{border-radius:999px;border:2px solid currentColor}
+.ws-cell.g0{background:#fde7a6}.ws-cell.g1{background:#cfe6f7}.ws-cell.g2{background:#d5ecd8}.ws-cell.g3{background:#f6d6de}
+.ws-cell.start{outline:5px solid #183449;outline-offset:1px;background:#f3c74f;z-index:1;position:relative}
+.ws-cell.hint{outline:4px dashed #b8862b;outline-offset:1px}
+.ws-side h2{font-size:23px;margin:0 0 6px}
+#ws-words{list-style:none;padding:0;margin:0 0 10px;columns:2 140px;column-gap:18px}
+#ws-words li{font-size:21px;font-weight:700;letter-spacing:.06em;padding:4px 0;break-inside:avoid}
+#ws-words li.found{text-decoration:line-through;text-decoration-thickness:3px;color:#5d6a64}
+#ws-words li.found::before{content:"\2713\00a0";text-decoration:none;display:inline-block;color:var(--accent)}
+#ws-words li.shown{font-style:italic}
+.ws-progress{font-size:18px;font-weight:700;margin:0 0 8px}
+.ws-help{font-size:17px;margin:8px 0 0}
+
+@media (forced-colors:active){
+ .card,.slot,.ws-cell{border:2px solid CanvasText;forced-color-adjust:none;background:Canvas;color:CanvasText}
+ .card.back{background:CanvasText}.card.sel,.ws-cell.start{outline-color:Highlight}.ws-cell.got{border-width:4px}
+ .game-done,.game-settings{border:2px solid CanvasText}}
+@media screen and (prefers-color-scheme:dark){
+ .game{background:#1d1b14;border-color:#5c5032}.game-done{background:#1d2e27}
+ .card{background:#f7f5ef}.slot,.pile.stock.empty{border-color:#8f8460;color:#c9bd95}.pile.stock .redo{color:#e7dbb4}
+ .ws-cell{background:#f7f5ef;color:#141a1e;border-color:#8f8460}#ws-words li.found{color:#9fb0a8}
+ .card.sel,.ws-cell.start{outline-color:#fff}}
+@media print{.game,.game-settings{display:none!important}}
+/* a11y-base */.a11y-skip{position:absolute;left:8px;top:-200px;z-index:10000;background:#fff;color:#14303f;padding:10px 14px;border:2px solid #14303f;border-radius:6px;font:700 17px/1.3 system-ui,sans-serif;text-decoration:underline}.a11y-skip:focus{top:8px;outline:3px solid #a07014;outline-offset:2px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}main a[href^="tel:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before,main a[href^="sms:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before,main a[href^="mailto:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.3em;vertical-align:-.13em;background:currentColor;-webkit-mask:var(--a11y-icon) center/contain no-repeat;mask:var(--a11y-icon) center/contain no-repeat}main a[href^="tel:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{--a11y-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384'/%3E%3C/svg%3E")}main a[href^="sms:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{--a11y-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z'/%3E%3C/svg%3E")}main a[href^="mailto:"]:not(.phone):not(.button):not(.btn):not(:has(svg,img))::before{--a11y-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'/%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3C/svg%3E")}@media print{.a11y-skip{display:none!important}main a[href^="tel:"]::before,main a[href^="sms:"]::before,main a[href^="mailto:"]::before{display:none!important}}@media (forced-colors:active){main a[href^="tel:"]::before,main a[href^="sms:"]::before,main a[href^="mailto:"]::before{background:LinkText;forced-color-adjust:none}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Find Bingo", "item": "https://www.findbingo.org/"}, {"@type": "ListItem", "position": 2, "name": "Free solitaire", "item": "https://www.findbingo.org/solitaire/"}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"></head><body id="top"><a class="skip" href="#main">Skip to the page</a><header><div class="htop"><a class="vhg-logo" href="https://www.vethomeguard.org/"><img src="/assets/vhg-logo.png" alt="Veteran Home Guardians" width="64" height="64"></a><div class="balls" aria-hidden="true"><i>B</i><i>I</i><i>N</i><i>G</i><i>O</i></div></div><p class="brand"><a href="../">FindBingo.org</a> · free from Veteran Home Guardians</p><h1>Free solitaire with big cards</h1><p class="lead">Classic solitaire with big cards. Tap a card and it moves where it fits. Undo as often as you like, and ask for a hint when you’re stuck.</p></header><main id="main"><div id="sol" class="game"><div class="game-bar"><div><h2 class="game-title" id="sol-title">Solitaire</h2><p class="sol-moves" id="sol-moves"></p></div><div class="game-buttons"><button type="button" class="act" id="sol-undo" disabled>Undo</button><button type="button" class="act" id="sol-hint">Hint</button><button type="button" class="act" id="sol-new">New deal</button><button type="button" class="act" id="sol-daily" hidden>Deal of the day</button><button type="button" class="act" id="sol-restart">Start this deal over</button></div></div><p class="game-msg" id="sol-msg" role="status">Dealing the cards…</p><div class="game-done" id="sol-done" hidden><p class="won" id="sol-done-line"></p><p><strong>Did you know?</strong> <span id="sol-fact-text"></span><a id="sol-fact-src" href="#facts" target="_blank" rel="noopener" hidden></a></p><div class="game-buttons"><button type="button" class="act" id="sol-next">Deal again</button></div></div><p class="game-tip">Turn your phone sideways for bigger cards.</p><div class="sol-table" id="sol-table" role="group" aria-label="The cards" aria-describedby="sol-help"></div><p class="small" id="sol-help">Tap a card and it moves to the best place it fits. Tap the deck in the top left corner to turn over cards. On a keyboard, Tab to a card and press Enter.</p><section class="game-settings" aria-labelledby="sol-set-title"><h2 id="sol-set-title">Settings</h2><fieldset><legend>Turn over from the deck</legend><div class="grid2"><label class="play-check"><input type="radio" name="sol-draw" id="sol-draw1" checked> One card at a time (easier)</label><label class="play-check"><input type="radio" name="sol-draw" id="sol-draw3"> Three cards at a time (the classic way)</label></div></fieldset><div class="grid2"><label class="play-check"><input type="checkbox" id="sol-tap"> Move a card with one tap</label><label class="play-check"><input type="checkbox" id="sol-big"> Large print on the cards</label><label class="play-check"><input type="checkbox" id="sol-four"> Four suit colors (clubs green, diamonds blue)</label></div><p class="small">With one-tap moves turned off, tap a card to pick it up, then tap where it goes. Your settings stay on this device.</p></section><p class="game-stats" id="sol-stats"></p></div><noscript><p class="empty">Solitaire needs JavaScript. You can still read how to play below, or <a href="../">find a bingo game near you</a>.</p></noscript><section class="info game-about" aria-labelledby="sol-how"><h2 id="sol-how">How to play</h2><p>The goal is to build four piles, one for each suit, from the ace up to the king. These piles go in the four spaces at the top right.</p><ol class="steps"><li>Below them are seven columns. You can put a card on a card one higher in rank and the other color: a red 6 on a black 7, or a black jack on a red queen.</li><li>You can move a run of cards together, as long as they go down in order and the colors take turns.</li><li>When a face-down card is left on top of a column, it turns over.</li><li>Only a king, or a run that starts with a king, can go in an empty column.</li><li>When you’re out of moves, tap the deck to turn over a card. When the deck runs out, tap it again to start back through the turned cards, as many times as you like.</li><li>When every card is face up, the game puts the rest away for you.</li></ol><p>Not every deal can be won, just like with real cards. If you get stuck, try Undo or a hint, or start a new deal. The deal of the day is the same for everyone who plays that day.</p><h2 id="kept">What we keep</h2><p>Nothing about your game leaves your device. Your game in progress, your settings and how many you have won are kept in your browser, so you can close the page and pick up where you left off. We count finished games the way we count page views, without cookies or personal information. <a href="../privacy/#games">More on our privacy page</a>.</p><h2 id="more">More to play</h2><div class="game-links"><a href="../play/">Live bingo with everyone online</a><a href="../solitaire/">Solitaire</a><a href="../word-search/">Today’s word search</a><a href="../#play">Practice bingo on your own</a></div><h2 id="facts">Solitaire facts</h2><p>After each game, the page shows one of these. Here they all are, with where each one comes from.</p><ul class="facts-list"><li>Solitaire has come with Windows since Windows 3.0 in 1990. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Microsoft_Solitaire" target="_blank" rel="noopener noreferrer">Wikipedia: Microsoft Solitaire ↗</a></span></li><li>A summer intern, Wes Cherry, wrote Microsoft’s Solitaire in 1988. The cards were drawn by Susan Kare, one of the pioneers of the first Macintosh. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Microsoft_Solitaire" target="_blank" rel="noopener noreferrer">Wikipedia: Microsoft Solitaire ↗</a></span></li><li>Microsoft wanted Solitaire to put people at ease with Windows. Dragging the cards turned out to be a handy way to learn the mouse. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Microsoft_Solitaire" target="_blank" rel="noopener noreferrer">Wikipedia: Microsoft Solitaire ↗</a></span></li><li>Wes Cherry’s first version had a “boss key” that swapped the game for a fake Excel spreadsheet. Microsoft had him take it out. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Microsoft_Solitaire" target="_blank" rel="noopener noreferrer">Wikipedia: Microsoft Solitaire ↗</a></span></li><li>In 2019, Microsoft Solitaire joined the World Video Game Hall of Fame at The Strong National Museum of Play. <span class="src">Source: <a href="https://news.xbox.com/en-us/?p=115283" target="_blank" rel="noopener noreferrer">Xbox Wire, May 2, 2019 ↗</a></span></li><li>By 2019, Microsoft Solitaire had been put on more than a billion computers, in 65 languages. <span class="src">Source: <a href="https://news.xbox.com/en-us/?p=115283" target="_blank" rel="noopener noreferrer">Xbox Wire, May 2, 2019 ↗</a></span></li><li>Nobody knows where the name Klondike came from. The earliest known rules for the game are in the 1907 edition of Hoyle’s Games. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Klondike_(solitaire)" target="_blank" rel="noopener noreferrer">Wikipedia: Klondike (solitaire) ↗</a></span></li><li>In the U.S. and Canada, plain “solitaire” usually means Klondike, the game on this page. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Klondike_(solitaire)" target="_blank" rel="noopener noreferrer">Wikipedia: Klondike (solitaire) ↗</a></span></li><li>Not every deal can be won. Even if you could see every card, about 82 out of 100 draw-three deals could be won, at best. <span class="src">Source: <a href="https://en.wikipedia.org/wiki/Klondike_(solitaire)" target="_blank" rel="noopener noreferrer">Wikipedia: Klondike (solitaire) ↗</a></span></li><li>In England, solitaire is still called patience. The oldest known book of patience games was printed in Russia in 1826. <span class="src">Source: <a href="https://britannica.com/topic/solitaire-card-game" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica: Solitaire ↗</a></span></li><li>A deck of 52 cards can be put in order about 8 followed by 67 zeros ways, so a well-shuffled deck is almost surely in an order nobody has ever held. <span class="src">Source: <a href="https://math.ucr.edu/home/baez/games/games_10.html" target="_blank" rel="noopener noreferrer">John Baez, UC Riverside: Game Theory, part 10 ↗</a></span></li><li>That number of shuffles is far bigger than the number of stars in the observable universe, which is roughly a 1 followed by 22 zeros. <span class="src">Source: <a href="https://math.ucr.edu/home/baez/games/games_10.html" target="_blank" rel="noopener noreferrer">John Baez, UC Riverside: Game Theory, part 10 ↗</a></span></li></ul><p>Spot a wrong fact? <a href="mailto:travis@vethomeguard.org?subject=A%20fact%20on%20a%20Find%20Bingo%20game&amp;body=Which%20fact%3A%0AWhat%20is%20wrong%3A%0AA%20source%2C%20if%20you%20have%20one%3A%0A">Tell us</a> and we’ll fix it.</p></section><script type="application/json" id="sol-facts">{"solitaire":[{"text":"Solitaire has come with Windows since Windows 3.0 in 1990.","source_url":"https://en.wikipedia.org/wiki/Microsoft_Solitaire","source_label":"Wikipedia: Microsoft Solitaire"},{"text":"A summer intern, Wes Cherry, wrote Microsoft’s Solitaire in 1988. The cards were drawn by Susan Kare, one of the pioneers of the first Macintosh.","source_url":"https://en.wikipedia.org/wiki/Microsoft_Solitaire","source_label":"Wikipedia: Microsoft Solitaire"},{"text":"Microsoft wanted Solitaire to put people at ease with Windows. Dragging the cards turned out to be a handy way to learn the mouse.","source_url":"https://en.wikipedia.org/wiki/Microsoft_Solitaire","source_label":"Wikipedia: Microsoft Solitaire"},{"text":"Wes Cherry’s first version had a “boss key” that swapped the game for a fake Excel spreadsheet. Microsoft had him take it out.","source_url":"https://en.wikipedia.org/wiki/Microsoft_Solitaire","source_label":"Wikipedia: Microsoft Solitaire"},{"text":"In 2019, Microsoft Solitaire joined the World Video Game Hall of Fame at The Strong National Museum of Play.","source_url":"https://news.xbox.com/en-us/?p=115283","source_label":"Xbox Wire, May 2, 2019"},{"text":"By 2019, Microsoft Solitaire had been put on more than a billion computers, in 65 languages.","source_url":"https://news.xbox.com/en-us/?p=115283","source_label":"Xbox Wire, May 2, 2019"},{"text":"Nobody knows where the name Klondike came from. The earliest known rules for the game are in the 1907 edition of Hoyle’s Games.","source_url":"https://en.wikipedia.org/wiki/Klondike_(solitaire)","source_label":"Wikipedia: Klondike (solitaire)"},{"text":"In the U.S. and Canada, plain “solitaire” usually means Klondike, the game on this page.","source_url":"https://en.wikipedia.org/wiki/Klondike_(solitaire)","source_label":"Wikipedia: Klondike (solitaire)"},{"text":"Not every deal can be won. Even if you could see every card, about 82 out of 100 draw-three deals could be won, at best.","source_url":"https://en.wikipedia.org/wiki/Klondike_(solitaire)","source_label":"Wikipedia: Klondike (solitaire)"},{"text":"In England, solitaire is still called patience. The oldest known book of patience games was printed in Russia in 1826.","source_url":"https://britannica.com/topic/solitaire-card-game","source_label":"Encyclopaedia Britannica: Solitaire"},{"text":"A deck of 52 cards can be put in order about 8 followed by 67 zeros ways, so a well-shuffled deck is almost surely in an order nobody has ever held.","source_url":"https://math.ucr.edu/home/baez/games/games_10.html","source_label":"John Baez, UC Riverside: Game Theory, part 10"},{"text":"That number of shuffles is far bigger than the number of stars in the observable universe, which is roughly a 1 followed by 22 zeros.","source_url":"https://math.ucr.edu/home/baez/games/games_10.html","source_label":"John Baez, UC Riverside: Game Theory, part 10"}]}</script><script>/* FindBingo.org solitaire (findbingo.org/solitaire/, November 29, 2026): Klondike's rules as plain functions with no
+   page code, so tests/findbingo-games.cjs can deal and play whole games. solitaire.js draws the table and handles taps.
+   A game is plain data, saved on the device as it is:
+     stock, waste: card lists, the top card last. found: four piles, one for each suit, in SUITS order.
+     tab: seven piles, top card last; down[i]: how many of pile i's cards (from the bottom) are face down.
+   A card is a number 0-51: suit = floor(card / 13), rank = card % 13 + 1 (1 ace ... 13 king).
+   A place is {k: 'w'} the waste's top card, {k: 'f', i} a foundation, or {k: 't', i, at} pile i from card `at` up. */
+const SOL=(function(){
+const SUITS = ['spades', 'hearts', 'diamonds', 'clubs'];
+const SYMBOLS = ['♠', '♥', '♦', '♣'];
+const RANKS = ['', 'ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'jack', 'queen', 'king'];
+const SHORT = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const suit = c => Math.floor(c / 13), rank = c => c % 13 + 1, red = c => suit(c) === 1 || suit(c) === 2;
+const name = c => RANKS[rank(c)] + ' of ' + SUITS[suit(c)];
+const top = a => a[a.length - 1];
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+// The local calendar day as a number (days since January 1, 1970), so the deal of the day changes at the player's midnight.
+function dayNumber(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+// The deal of the day's shuffle number: the same for everyone on the same date.
+function dailySeed(day) { return Math.imul(day + 7919, 2654435761) >>> 0; }
+
+function deal(seed, draw) {
+  const rnd = mulberry32(seed >>> 0), deck = Array.from({length: 52}, (_, i) => i);
+  for (let i = 51; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+  const tab = [], down = [];
+  for (let i = 0; i < 7; i++) { tab.push(deck.splice(0, i + 1)); down.push(i); }
+  return {seed: seed >>> 0, draw: draw === 3 ? 3 : 1, stock: deck, waste: [], found: [[], [], [], []], tab, down, moves: 0, passes: 0};
+}
+
+const copy = g => JSON.parse(JSON.stringify(g));
+
+// A saved game is checked before it is used, so a damaged save starts a fresh deal instead of a broken table.
+function valid(g) {
+  try {
+    if (!g || (g.draw !== 1 && g.draw !== 3) || !Array.isArray(g.stock) || !Array.isArray(g.waste)) return false;
+    if (!Array.isArray(g.found) || g.found.length !== 4 || !Array.isArray(g.tab) || g.tab.length !== 7 || !Array.isArray(g.down) || g.down.length !== 7) return false;
+    const all = [...g.stock, ...g.waste, ...g.found.flat(), ...g.tab.flat()];
+    if (all.length !== 52 || new Set(all).size !== 52 || !all.every(c => Number.isInteger(c) && c >= 0 && c < 52)) return false;
+    for (let s = 0; s < 4; s++) if (!g.found[s].every((c, k) => suit(c) === s && rank(c) === k + 1)) return false;
+    for (let i = 0; i < 7; i++) {
+      const p = g.tab[i], d = g.down[i];
+      if (!Number.isInteger(d) || d < 0 || (p.length ? d >= p.length : d !== 0)) return false;
+      for (let k = d + 1; k < p.length; k++) if (red(p[k]) === red(p[k - 1]) || rank(p[k]) !== rank(p[k - 1]) - 1) return false;
+    }
+    return Number.isInteger(g.moves) && Number.isInteger(g.passes);
+  } catch (e) { return false; }
+}
+
+function fitsFound(g, c) { return g.found[suit(c)].length === rank(c) - 1; }
+function fitsTab(g, c, i) {
+  const p = g.tab[i];
+  if (!p.length) return rank(c) === 13;
+  const t = top(p);
+  return red(t) !== red(c) && rank(t) === rank(c) + 1;
+}
+
+// The cards a place holds: one card from the waste or a foundation, or a face-up run from a pile.
+function cards(g, from) {
+  if (!from) return [];
+  if (from.k === 'w') return g.waste.length ? [top(g.waste)] : [];
+  if (from.k === 'f') { const f = g.found[from.i]; return f && f.length ? [top(f)] : []; }
+  if (from.k === 't') {
+    const p = g.tab[from.i];
+    return p && from.at >= g.down[from.i] && from.at < p.length ? p.slice(from.at) : [];
+  }
+  return [];
+}
+
+function legal(g, from, to) {
+  const cs = cards(g, from);
+  if (!cs.length || !to) return false;
+  if (to.k === 'f') return cs.length === 1 && from.k !== 'f' && fitsFound(g, cs[0]) && (to.i === undefined || to.i === suit(cs[0]));
+  if (to.k === 't') return to.i >= 0 && to.i < 7 && !(from.k === 't' && from.i === to.i) && fitsTab(g, cs[0], to.i);
+  return false;
+}
+
+// Turn over the top card of pile i when the cards on it have gone. Returns that card, or -1.
+function flip(n, i) {
+  const p = n.tab[i];
+  if (p.length && n.down[i] >= p.length) { n.down[i] = p.length - 1; return top(p); }
+  if (!p.length) n.down[i] = 0;
+  return -1;
+}
+
+// Move cards; returns {game, cards, flipped} for the new game, or null when the move is not allowed.
+function move(g, from, to) {
+  if (!legal(g, from, to)) return null;
+  const n = copy(g), cs = cards(n, from);
+  if (from.k === 'w') n.waste.pop(); else if (from.k === 'f') n.found[from.i].pop(); else n.tab[from.i].splice(from.at);
+  if (to.k === 'f') n.found[suit(cs[0])].push(cs[0]); else n.tab[to.i].push(...cs);
+  const flipped = from.k === 't' ? flip(n, from.i) : -1;
+  n.moves++;
+  return {game: n, cards: cs, flipped};
+}
+
+// The stock: turn over one card (or three), or put the waste back when the stock is empty. As many times through as you like.
+function turn(g) {
+  if (!g.stock.length && !g.waste.length) return null;
+  const n = copy(g);
+  if (!n.stock.length) { n.stock = n.waste.reverse(); n.waste = []; n.passes++; }
+  else for (let k = 0; k < n.draw && n.stock.length; k++) n.waste.push(n.stock.pop());
+  n.moves++;
+  return n;
+}
+
+// Where a tapped card goes: up to its foundation first, then onto a pile, looking rightward from its own pile.
+// A pile with cards comes before an empty one, and a king that already starts its pile stays put.
+function best(g, from) {
+  const cs = cards(g, from);
+  if (!cs.length) return null;
+  if (cs.length === 1 && from.k !== 'f' && fitsFound(g, cs[0])) return {k: 'f', i: suit(cs[0])};
+  let empty = null;
+  for (let d = 1; d <= 7; d++) {
+    const i = from.k === 't' ? (from.i + d) % 7 : d - 1;
+    if (from.k === 't' && i === from.i) continue;
+    if (!fitsTab(g, cs[0], i)) continue;
+    if (g.tab[i].length) return {k: 't', i};
+    if (empty === null) empty = i;
+  }
+  if (empty !== null && !(from.k === 't' && from.at === 0)) return {k: 't', i: empty};
+  return null;
+}
+
+// A suggestion: a card up to its foundation, a run that frees a face-down card, a king to an empty pile,
+// the waste's card onto a pile, or else turn the stock. null when there is nothing left to try.
+function hint(g) {
+  const tops = [{k: 'w'}];
+  for (let i = 0; i < 7; i++) if (g.tab[i].length) tops.push({k: 't', i, at: g.tab[i].length - 1});
+  for (const f of tops) { const cs = cards(g, f); if (cs.length && fitsFound(g, cs[0])) return {from: f, to: {k: 'f', i: suit(cs[0])}}; }
+  for (let i = 0; i < 7; i++) {
+    const at = g.down[i], p = g.tab[i];
+    if (!p.length || at === 0) continue;
+    for (let j = 0; j < 7; j++) if (j !== i && fitsTab(g, p[at], j) && (g.tab[j].length || rank(p[at]) === 13)) return {from: {k: 't', i, at}, to: {k: 't', i: j}};
+  }
+  if (g.waste.length) { const to = best(g, {k: 'w'}); if (to) return {from: {k: 'w'}, to}; }
+  if (g.stock.length || g.waste.length) return {turn: true};
+  return null;
+}
+
+// True when no card can go anywhere useful, even after going all the way through the stock.
+function stuck(g) {
+  const h = hint(g);
+  if (!h) return true;
+  if (!h.turn) return false;
+  let n = g;
+  const turns = Math.ceil((g.stock.length + g.waste.length) / g.draw) + 2;
+  for (let k = 0; k < turns * 2; k++) {
+    n = turn(n);
+    if (!n) return true;
+    if (n.waste.length && best(n, {k: 'w'})) return false;
+  }
+  return true;
+}
+
+function won(g) { return g.found.every(f => f.length === 13); }
+// Every card is face up and the stock is used up, so the rest can go up by itself.
+function canFinish(g) { return !won(g) && !g.stock.length && !g.waste.length && g.down.every(d => d === 0); }
+// One step of finishing: the lowest card that can go up to its foundation (it is always on top of a pile).
+function finishStep(g) {
+  let from = null;
+  for (let i = 0; i < 7; i++) {
+    const p = g.tab[i];
+    if (p.length && fitsFound(g, top(p)) && (!from || rank(top(p)) < rank(top(g.tab[from.i])))) from = {k: 't', i, at: p.length - 1};
+  }
+  return from ? move(g, from, {k: 'f'}) : null;
+}
+
+return {SUITS, SYMBOLS, RANKS, SHORT, suit, rank, red, name, top, dayNumber, dailySeed, deal, valid, cards, legal, move, turn, best, hint, stuck, won, canFinish, finishStep, fitsFound, fitsTab};
+})();
+if (typeof module !== 'undefined') module.exports = SOL;
+
+// FindBingo.org solitaire (findbingo.org/solitaire/, owner direction November 29, 2026: "go ahead and add stuff").
+// Klondike with big cards: tap a card and it goes where it fits, or turn that off to pick a card and then its place.
+// Everything runs on this page; nothing is sent anywhere. Kept on this device: the game in progress, settings and win counts.
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const root = $('sol');
+if (!root || typeof SOL === 'undefined') return;
+const S = SOL;
+const FACTS = JSON.parse($('sol-facts').textContent);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('fb-sol-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('fb-sol-' + k, JSON.stringify(v)); } catch (e) { /* private mode: the game still works */ } }
+};
+const prefs = Object.assign({draw: 1, tap: true, four: false, big: false}, store.get('prefs', {}));
+const stats = Object.assign({played: 0, won: 0, daily: []}, store.get('stats', {}));
+const today = () => S.dayNumber(new Date());
+const quiet = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const name = c => S.name(c);
+const dateLabel = day => new Date(day * 864e5).toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'});
+function count(path, title) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'games/solitaire-' + path, title: title, event: true}); } catch (e) { /* counting is optional */ }
+}
+
+let g = null, hist = [], meta = null, sel = null, hinted = null, finishing = false;
+
+function say(text) { $('sol-msg').textContent = text; }
+function save() { store.set('game', {g, meta, hist: hist.slice(-40)}); }
+function randomSeed() {
+  try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { return Math.floor(Math.random() * 4294967296); }
+}
+
+function start(seed, daily) {
+  g = S.deal(seed, prefs.draw); hist = []; sel = hinted = null; finishing = false;
+  meta = {daily: daily, counted: false, done: false};
+  $('sol-done').hidden = true;
+  save(); render();
+  say(daily !== null ? 'Here is the deal of the day. Everyone playing today gets these same cards.' : 'Here is a new deal. Good luck!');
+}
+
+/* ---------- drawing the table ---------- */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  if (tag === 'button') e.type = 'button';
+  return e;
+}
+function face(c, tag) {
+  const e = el(tag || 'button', 'card s' + S.suit(c) + (S.red(c) ? ' red' : ''));
+  const corner = el('span', 'cr', S.SHORT[S.rank(c)]);
+  corner.appendChild(el('i', '', S.SYMBOLS[S.suit(c)]));
+  e.append(corner, el('span', 'cs', S.SYMBOLS[S.suit(c)]));
+  if (tag === 'span') e.setAttribute('aria-hidden', 'true'); else e.setAttribute('aria-label', cap(name(c)));
+  return e;
+}
+function back(cls) { const e = el('span', 'card back' + (cls ? ' ' + cls : '')); e.setAttribute('aria-hidden', 'true'); return e; }
+function same(a, b) { return a && b && a.k === b.k && a.i === b.i && (a.k !== 't' || a.at === b.at); }
+function marked(e, place) {
+  if (sel && sel.k === place.k && sel.i === place.i && (place.k !== 't' || place.at >= sel.at)) { e.classList.add('sel'); }
+  if (hinted && hinted.from && hinted.from.k === place.k && hinted.from.i === place.i && (place.k !== 't' || place.at >= hinted.from.at)) e.classList.add('hint');
+}
+
+function render() {
+  const t = $('sol-table');
+  const fk = t.contains(document.activeElement) ? document.activeElement.dataset.key : '';
+  t.textContent = '';
+  const topRow = el('div', 'sol-top'), tabRow = el('div', 'sol-tab');
+
+  const st = el('button', 'pile stock' + (g.stock.length ? '' : ' empty'));
+  st.dataset.k = 's'; st.dataset.key = 's';
+  if (g.stock.length) { st.appendChild(back()); st.appendChild(el('span', 'left', String(g.stock.length))); }
+  else st.appendChild(el('span', 'redo', g.waste.length ? '↻' : ''));
+  st.setAttribute('aria-label', g.stock.length ? `Stock: ${g.stock.length} cards. Turn over ${g.draw === 3 ? 'three cards' : 'a card'}.`
+    : g.waste.length ? 'The stock is empty. Put the turned cards back.' : 'The stock is empty.');
+  if (hinted && hinted.turn) st.classList.add('hint');
+  topRow.appendChild(st);
+
+  const w = el('div', 'pile waste');
+  const shown = g.waste.slice(-(g.draw === 3 ? 3 : 1));
+  if (!shown.length) w.appendChild(el('span', 'slot'));
+  shown.forEach((c, k) => {
+    const last = k === shown.length - 1, e = face(c, last ? 'button' : 'span');
+    e.classList.add('w' + k);
+    if (last) { e.dataset.k = 'w'; e.dataset.key = 'w'; e.setAttribute('aria-label', cap(name(c)) + ', turned over from the stock'); marked(e, {k: 'w'}); }
+    w.appendChild(e);
+  });
+  topRow.appendChild(w);
+
+  for (let s = 0; s < 4; s++) {
+    const f = g.found[s], c = S.top(f);
+    const e = c === undefined ? el('button', 'pile found slot') : face(c);
+    if (c === undefined) { e.appendChild(el('span', 'fs', S.SYMBOLS[s])); e.setAttribute('aria-label', cap(S.SUITS[s]) + ' foundation, empty. The ace of ' + S.SUITS[s] + ' starts it.'); }
+    else { e.classList.add('pile', 'found'); e.setAttribute('aria-label', cap(name(c)) + (S.rank(c) === 13 ? ': the ' + S.SUITS[s] + ' are all up.' : ', on the ' + S.SUITS[s] + ' foundation')); }
+    e.classList.add('f' + s);
+    e.dataset.k = 'f'; e.dataset.i = s; e.dataset.key = 'f' + s;
+    marked(e, {k: 'f', i: s});
+    if (hinted && hinted.to && hinted.to.k === 'f' && hinted.to.i === s) e.classList.add('target');
+    topRow.appendChild(e);
+  }
+
+  for (let i = 0; i < 7; i++) {
+    const p = g.tab[i], down = g.down[i], col = el('div', 'col');
+    col.setAttribute('role', 'group');
+    col.setAttribute('aria-label', `Column ${i + 1}` + (down ? `, ${down} card${down > 1 ? 's' : ''} face down` : ''));
+    if (!p.length) {
+      const e = el('button', 'slot', 'K');
+      e.dataset.k = 't'; e.dataset.i = i; e.dataset.key = 't' + i;
+      e.setAttribute('aria-label', `Column ${i + 1} is empty. Only a king can go here.`);
+      if (hinted && hinted.to && hinted.to.k === 't' && hinted.to.i === i) e.classList.add('target');
+      col.appendChild(e);
+    }
+    p.forEach((c, k) => {
+      const stack = k === 0 ? 'first' : k <= down ? 'on-down' : 'on-up';
+      if (k < down) { col.appendChild(back(stack)); return; }
+      const e = face(c), last = k === p.length - 1;
+      e.classList.add(stack);
+      e.dataset.k = 't'; e.dataset.i = i; e.dataset.at = k; e.dataset.key = last ? 't' + i : `t${i}-${k}`;
+      e.setAttribute('aria-label', cap(name(c)) + `, column ${i + 1}` + (last ? '' : `, with ${p.length - 1 - k} more on it`));
+      marked(e, {k: 't', i, at: k});
+      if (last && hinted && hinted.to && hinted.to.k === 't' && hinted.to.i === i) e.classList.add('target');
+      col.appendChild(e);
+    });
+    tabRow.appendChild(col);
+  }
+  t.append(topRow, tabRow);
+  // Picking a card, then its place: the cards are toggle buttons, and the picked one reads as pressed.
+  if (!prefs.tap) for (const e of t.querySelectorAll('button')) if (e.dataset.k !== 's') e.setAttribute('aria-pressed', e.classList.contains('sel') ? 'true' : 'false');
+
+  if (fk) {
+    const back_ = t.querySelector(`[data-key="${fk}"]`) || (/^t\d/.test(fk) && t.querySelector(`[data-key="t${fk[1]}"]`));
+    if (back_) back_.focus();
+  }
+  const day = meta.daily;
+  $('sol-title').textContent = day !== null ? 'Deal of the day: ' + dateLabel(day) : 'Your own deal';
+  $('sol-undo').disabled = !hist.length || meta.done || finishing;
+  $('sol-hint').disabled = meta.done || finishing;
+  $('sol-daily').hidden = day === today() && !meta.done;
+  $('sol-moves').textContent = g.moves ? `${g.moves} move${g.moves > 1 ? 's' : ''}` : '';
+  showStats();
+}
+
+function showStats() {
+  const wins = stats.daily.length;
+  $('sol-stats').textContent = stats.played ? `Games won on this device: ${stats.won} of ${stats.played}.` + (wins ? ` Deals of the day won: ${wins}.` : '') : '';
+}
+
+/* ---------- playing ---------- */
+function counted() {
+  if (meta.counted) return;
+  meta.counted = true; stats.played++; store.set('stats', stats);
+  count('played', 'Played a game of solitaire');
+}
+
+function apply(from, to) {
+  const under = to.k === 't' ? S.top(g.tab[to.i]) : undefined;
+  const r = S.move(g, from, to);
+  if (!r) return false;
+  hist.push(g); if (hist.length > 300) hist.shift();
+  g = r.game; sel = hinted = null; counted();
+  const c = r.cards[0], more = r.cards.length - 1;
+  const extra = more ? ` and the ${more === 1 ? 'card' : more + ' cards'} on it` : '';
+  let text = to.k === 'f' ? `Put the ${name(c)} up on its foundation.`
+    : under !== undefined ? `Moved the ${name(c)}${extra} onto the ${name(under)}.` : `Moved the ${name(c)}${extra} to empty column ${to.i + 1}.`;
+  if (r.flipped >= 0) text += ` Turned up the ${name(r.flipped)}.`;
+  after(text);
+  return true;
+}
+
+function turnStock() {
+  const n = S.turn(g);
+  if (!n) { say('The stock and the turned cards are all used up.'); return; }
+  hist.push(g); if (hist.length > 300) hist.shift();
+  g = n; sel = hinted = null; counted();
+  after(g.waste.length ? `Turned over the ${name(S.top(g.waste))}.` : 'Put the turned cards back on the stock. Tap the stock to go through them again.');
+}
+
+function after(text) {
+  save(); render();
+  if (S.won(g)) return win();
+  if (S.canFinish(g)) return autoFinish();
+  say(S.stuck(g) ? text + ' I can’t find a move that helps now. You can undo, or start a new deal.' : text);
+}
+
+function autoFinish() {
+  finishing = true;
+  say('Every card is face up, so I’m putting them away for you.');
+  const step = () => {
+    const r = S.finishStep(g);
+    if (!r) { finishing = false; render(); return; }
+    hist.push(g); g = r.game;
+    if (S.won(g)) { finishing = false; save(); render(); win(); return; }
+    if (quiet()) step(); else { render(); setTimeout(step, 140); }
+  };
+  step();
+}
+
+function win() {
+  meta.done = true;
+  stats.won++;
+  const day = today();
+  if (meta.daily === day && !stats.daily.includes(day)) stats.daily = stats.daily.concat(day).slice(-400);
+  store.set('stats', stats); save(); render();
+  const line = `You won in ${g.moves} moves!` + (meta.daily === day ? ' That’s today’s deal done.' : '');
+  say(line);
+  $('sol-done-line').textContent = line;
+  const list = FACTS.solitaire, f = list[(stats.won - 1) % list.length];
+  $('sol-fact-text').textContent = f.text + ' ';
+  const src = $('sol-fact-src');
+  src.hidden = !f.source_url;
+  if (f.source_url) { src.href = f.source_url; src.textContent = 'Source: ' + f.source_label; }
+  $('sol-done').hidden = false;
+  count('won', 'Won a game of solitaire');
+}
+
+$('sol-table').addEventListener('click', e => {
+  const t = e.target.closest('[data-k]');
+  if (!t || finishing || meta.done) return;
+  const k = t.dataset.k;
+  if (k === 's') return turnStock();
+  const place = k === 'w' ? {k: 'w'} : k === 'f' ? {k: 'f', i: +t.dataset.i} : {k: 't', i: +t.dataset.i, at: t.dataset.at === undefined ? -1 : +t.dataset.at};
+  if (sel) {
+    if (same(sel, place)) { sel = null; render(); say('Put it back. Pick any card.'); return; }
+    const to = place.k === 'f' ? {k: 'f'} : place.k === 't' ? {k: 't', i: place.i} : null;
+    if (to && apply(sel, to)) return;
+    say(`The ${name(S.cards(g, sel)[0])} can’t go there. Pick another place, or tap it again to put it back.`);
+    return;
+  }
+  const cs = S.cards(g, place);
+  if (!cs.length) return;
+  if (prefs.tap) {
+    const to = S.best(g, place);
+    if (!to || !apply(place, to)) say(`There’s no place for the ${name(cs[0])} right now.`);
+    return;
+  }
+  sel = place; hinted = null; render();
+  say(`Picked up the ${name(cs[0])}${cs.length > 1 ? ' and the cards on it' : ''}. Now tap where it goes.`);
+});
+root.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sel) { sel = null; render(); say('Put it back.'); }
+});
+
+$('sol-undo').addEventListener('click', () => {
+  if (!hist.length || finishing || meta.done) return;
+  g = hist.pop(); sel = hinted = null; save(); render(); say('Took back the last move.');
+});
+$('sol-hint').addEventListener('click', () => {
+  if (finishing || meta.done) return;
+  sel = null;
+  const h = S.hint(g);
+  if (!h || (h.turn && S.stuck(g))) { hinted = null; render(); say('I can’t find a move that helps now. You can undo, or start a new deal.'); return; }
+  hinted = h; render();
+  if (h.turn) { say(g.stock.length ? 'Try turning over the next card from the stock.' : 'Try putting the turned cards back on the stock and going through them again.'); return; }
+  const c = S.cards(g, h.from)[0], under = h.to.k === 't' ? S.top(g.tab[h.to.i]) : undefined;
+  say(`Try moving the ${name(c)} ` + (h.to.k === 'f' ? 'up to its foundation.' : under !== undefined ? `onto the ${name(under)}.` : `to empty column ${h.to.i + 1}.`));
+});
+$('sol-new').addEventListener('click', () => start(randomSeed(), null));
+$('sol-daily').addEventListener('click', () => start(S.dailySeed(today()), today()));
+$('sol-restart').addEventListener('click', () => { start(g.seed, meta.daily); say('Same cards, back to the start.'); });
+$('sol-next').addEventListener('click', () => start(randomSeed(), null));
+
+/* ---------- settings ---------- */
+function applyPrefs() {
+  root.classList.toggle('four', prefs.four);
+  root.classList.toggle('big', prefs.big);
+  $('sol-draw1').checked = prefs.draw === 1; $('sol-draw3').checked = prefs.draw === 3;
+  $('sol-tap').checked = prefs.tap; $('sol-four').checked = prefs.four; $('sol-big').checked = prefs.big;
+}
+function setPref(k, v) { prefs[k] = v; store.set('prefs', prefs); applyPrefs(); }
+for (const [id, n] of [['sol-draw1', 1], ['sol-draw3', 3]]) $(id).addEventListener('change', () => {
+  setPref('draw', n);
+  if (!g.moves && !meta.done) { start(g.seed, meta.daily); say(`Dealt again, turning over ${n === 3 ? 'three cards' : 'one card'} at a time.`); }
+  else say(`Your next deal will turn over ${n === 3 ? 'three cards' : 'one card'} at a time.`);
+});
+$('sol-tap').addEventListener('change', e => { setPref('tap', e.target.checked); sel = null; render(); });
+$('sol-four').addEventListener('change', e => setPref('four', e.target.checked));
+$('sol-big').addEventListener('change', e => setPref('big', e.target.checked));
+
+/* ---------- start: carry on with a saved game, or deal the deal of the day ---------- */
+applyPrefs();
+const saved = store.get('game', null);
+if (saved && saved.meta && !saved.meta.done && S.valid(saved.g)) {
+  g = saved.g; meta = saved.meta; hist = Array.isArray(saved.hist) ? saved.hist.filter(S.valid) : [];
+  render(); say(g.moves ? 'Welcome back. Here is the game you were playing.' : 'Here are your cards.');
+} else if (!stats.daily.includes(today())) start(S.dailySeed(today()), today());
+else start(randomSeed(), null);
+root.classList.add('ready');
+})();
+</script><p class="small-links"><a href="../">Find bingo near you</a></p></main><footer><p>FindBingo.org is a free community resource from <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>. Listings are free. Ads, when shown, are labeled and never decide which games are listed.</p><p class="noprint">Giving Tuesday is December 1: <a href="https://www.zeffy.com/en-US/donation-form/giving-tuesday-no-veteran-left-isolated">give to Veteran Home Guardians</a>.</p><p class="noprint">Need help getting to the game? <a href="https://mobilitytalk.org/states/">Mobility Talk</a> lists mobility and disability resources in every state.</p><p class="noprint">Free live bingo with everyone online, a new game every 15 minutes: <a href="../play/">play Find Bingo Live</a>. Or play <a href="../solitaire/">solitaire</a> or <a href="../word-search/">today’s word search</a>.</p><p class="noprint">Questions or corrections: <a href="mailto:travis@vethomeguard.org?subject=FindBingo.org">travis@vethomeguard.org</a> · Made by <a href="https://travisvought.com/">Travis Vought</a></p><p class="noprint">New to bingo? <a href="../how-to-play-bingo/">How to play bingo</a> · <a href="../bingo-terms/">Bingo terms, A to Z</a> · <a href="../pull-tabs/">Pull tabs explained</a> · <a href="../bingo-age-by-state/">Bingo age by state</a></p><p class="noprint"><a href="../about/">About and contact</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms of use</a> · <a href="../advertise/">Advertise on Find Bingo</a> · <a href="../halls/">For bingo halls</a> · <a href="../shop/">Bingo gear and gifts</a></p><p class="noprint">Lists updated November 27, 2026.</p><!--related--><p class="related noprint">More free guides: <a href="https://guide.vethomeguard.org/">Veteran Resource Guide</a> (veterans and their families) · <a href="https://mobilitytalk.org/">Mobility Talk</a> (disability and mobility help) · <a href="https://www.yogamomtalk.com/">Yoga Mom Talk</a> (moms, parents and families) · <a href="https://ninas-map.com/">Nina's Map</a> (Native and Indigenous people) · <a href="https://abuseofoffice.org/">Abuse of Office</a> (rights with police, jails and courts in Ohio) · <a href="https://the-reefer.com/">The Reefer</a> (cannabis laws and help in every state) · <a href="https://earthrules.org/">Earth Rules</a> (everyday adult know-how)</p><!--/related--></footer><script>// Page views only. Never send directory filters, ZIPs, searches or form values.
+(function () {
+  'use strict';
+  if (window.vhgAnalyticsLoaded) return;
+  window.vhgAnalyticsLoaded = true;
+  // Google Tag Manager for VHG's Google Ads account (container GTM-PGHMBBZK, owner direction Nov 24, 2026), guide only.
+  // Conversions are not sent from here: assets/ads-measure.js sends the one call conversion, so nothing counts twice.
+  if (location.hostname === 'guide.vethomeguard.org') {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PGHMBBZK';
+    document.head.appendChild(gtm);
+  }
+  // Ad visits on the guide itself: assets/ads-measure.js loads Google's ad tag only for people who came from our ad.
+  if (location.hostname === 'guide.vethomeguard.org' && document.currentScript && document.currentScript.src) {
+    var ads = document.createElement('script');
+    ads.defer = true;
+    ads.src = new URL('ads-measure.js', document.currentScript.src).href;
+    document.head.appendChild(ads);
+  }
+  window.goatcounter = {no_onload: true, no_events: true};
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://gc.zgo.at/count.js';
+  script.dataset.goatcounter = 'https://vhg-guide.goatcounter.com/count';
+  script.onload = function () {
+    var counter = window.goatcounter;
+    var getData = counter.get_data;
+    if (typeof getData !== 'function' || typeof counter.count !== 'function') return;
+    counter.get_data = function (vars) {
+      var data = getData(vars);
+      // One dashboard counts every site (guide.vethomeguard.org, findbingo.org, ohiobingo.org and the rest).
+      // Paths start with the site name, so each site's home page gets its own row instead of sharing "/".
+      var host = location.hostname.replace(/^www\./, '');
+      var site = '/' + host;
+      // A state switch on a page arrives as an event named state/xx, kept under the same site name.
+      data.p = vars && vars.event && vars.path ? site + '/' + String(vars.path).replace(/^\//, '')
+        : site + location.pathname.replace(/\/index\.html$/, '/');
+      // Only ad and campaign tags survive from the query (utm_source, utm_medium, utm_campaign), so a paid
+      // Facebook visit shows as its campaign instead of blending into ordinary Facebook visits. Nothing typed is kept.
+      data.q = '';
+      try {
+        var params = new URLSearchParams(location.search), kept = [];
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+          var v = (params.get(k) || '').replace(/[^\w.-]/g, '').slice(0, 40);
+          if (v) kept.push(k + '=' + v);
+        });
+        if (kept.length) data.q = '?' + kept.join('&');
+      } catch (_) { data.q = ''; }
+      // Retain referral attribution without query strings or fragments.
+      try {
+        var referrer = new URL(document.referrer);
+        data.r = referrer.origin + referrer.pathname;
+      } catch (_) { data.r = ''; }
+      return data;
+    };
+    counter.count();
+    // Donation clicks: one event each time someone taps a link to a donation page, so ads can be judged by gifts started.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || !/zeffy\.com|\/donate(\.html)?(\b|$)|givebutter|paypal\.com\/donate/i.test(a.href)) return;
+      counter.count({path: 'click/donate', title: 'Donate click', event: true});
+    }, true);
+    // Weekly win count: a hall or reader starting a listing claim or a correction email to us.
+    // Only the kind of action is sent, never the listing, the address or anything typed.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '', kind = '';
+      if (/^mailto:(travis@vethomeguard\.org|veteranhomeguardians@gmail\.com)/i.test(href)) {
+        kind = /subject=[^&]*correction/i.test(href) ? 'email-correction' : 'email-us';
+      } else if (/ohiobingo\.org\/claim(\.html)?|[?&#\/]claim\b/i.test(a.href)) {
+        kind = 'claim';
+      }
+      if (kind) counter.count({path: 'click/' + kind, title: 'Win: ' + kind, event: true});
+    }, true);
+    // Which state's guide people read: the page marks the state it shows on <html data-edition>.
+    var root = document.documentElement, shown = root.dataset.edition || '';
+    if (window.MutationObserver) new MutationObserver(function () {
+      var state = root.dataset.edition || '';
+      if (!/^[A-Z]{2}$/.test(state) || state === shown) return;
+      shown = state;
+      counter.count({path: 'state/' + state.toLowerCase(), title: document.title, event: true});
+    }).observe(root, {attributes: true, attributeFilter: ['data-edition']});
+  };
+  document.head.appendChild(script);
+}());</script></body></html>

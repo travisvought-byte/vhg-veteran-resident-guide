@@ -1116,6 +1116,160 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
   sdom.window.close();
 }
 
+// Solitaire and the daily word search (owner direction, November 29, 2026): findbingo.org/solitaire/ and /word-search/.
+// The rules are played in tests/findbingo-games.cjs; here, the pages, and the games played on them with clicks and keys.
+{
+  const gameFacts = JSON.parse(fs.readFileSync(path.join(root, 'data/findbingo-games-facts.json'), 'utf8'));
+  for (const [slug, prefix, js, facts] of [['solitaire', 'sol', 'solitaire.js', gameFacts.solitaire], ['word-search', 'ws', 'wordsearch.js', gameFacts.word_search]]) {
+    const text = fs.readFileSync(path.join(site, slug, 'index.html'), 'utf8');
+    assert.equal(text, unAd(fs.readFileSync(path.join(findbingo, slug, 'index.html'), 'utf8')), slug + ' copies match');
+    const d = new JSDOM(text).window.document;
+    assert.equal(d.querySelector('link[rel=canonical]').href, `https://www.findbingo.org/${slug}/`);
+    const used = new Set([...fs.readFileSync(path.join(root, 'templates/findbingo', js), 'utf8').matchAll(/\$\('([\w-]+)'\)/g)].map(m => m[1]));
+    assert(used.size > 8);
+    for (const id of used) if (!/^ws-mode-$/.test(id)) assert(d.getElementById(id), `the ${slug} page has #${id}`);
+    assert.equal(new Set([...d.querySelectorAll('[id]')].map(e => e.id)).size, d.querySelectorAll('[id]').length, slug + ': ids are unique');
+    assert.equal(d.getElementById(prefix + '-msg').getAttribute('role'), 'status', slug + ': news reaches screen readers');
+    assert.equal(d.querySelectorAll('.facts-list li').length, facts.length, slug + ': every fact is written out');
+    assert.equal(d.querySelectorAll('.facts-list a').length, facts.length, slug + ': each with its source');
+    assert(facts.every(f => f.source_url.startsWith('https://') && f.checked_on));
+    assert(d.querySelector('a[href="../privacy/#games"]') && d.querySelector('.game-links a[href="../play/"]'), slug + ': privacy and the other games');
+    const main = d.querySelector('main').textContent;
+    assert(!/\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties)\b/i.test(main), slug + ': no counts of halls or places');
+    assert(sitemap.includes(`<loc>https://www.findbingo.org/${slug}/</loc>`), slug + ' is in the sitemap');
+    assert(home.querySelector(`footer a[href="${slug}/"]`) && d.querySelector(`footer a[href="../${slug}/"]`), 'footers link ' + slug);
+    for (const f of ['ohio/index.html', 'texas/houston/index.html']) {
+      const up = '../'.repeat(f.split('/').length - 1);
+      assert(new JSDOM(fs.readFileSync(path.join(findbingo, f), 'utf8')).window.document.querySelector(`footer a[href="${up}${slug}/"]`), f + ': footer links ' + slug);
+    }
+  }
+  const playDoc = new JSDOM(fs.readFileSync(path.join(site, 'play/index.html'), 'utf8')).window.document;
+  for (const slug of ['solitaire', 'word-search']) {
+    const a = playDoc.querySelector(`.live-side a[href="../${slug}/"]`);
+    assert(a && a.target === '_blank' && a.rel === 'noopener', 'live bingo offers ' + slug + ' in a new tab, so the game keeps going');
+  }
+  const privDoc = new JSDOM(fs.readFileSync(path.join(site, 'privacy/index.html'), 'utf8')).window.document;
+  assert(privDoc.getElementById('games') && privDoc.querySelector('main').textContent.includes('nothing about them is sent to us'), 'privacy explains the games');
+
+  // Play them: the page's own scripts, in a window that saves to its own storage and skips animation.
+  const open = (slug, saved = {}) => {
+    const dom = new JSDOM(fs.readFileSync(path.join(site, slug, 'index.html'), 'utf8'), {url: `https://www.findbingo.org/${slug}/`, runScripts: 'dangerously', beforeParse(w) {
+      for (const [k, v] of Object.entries(saved)) w.localStorage.setItem(k, JSON.stringify(v));
+      w.matchMedia = q => ({matches: /reduce/.test(q), addEventListener() {}, removeEventListener() {}});
+    }});
+    return dom.window;
+  };
+  {
+    let w = open('solitaire'), d = w.document;
+    const S = w.eval('SOL'), today = S.dayNumber(new w.Date());
+    const deal = S.deal(S.dailySeed(today), 1);
+    assert.match(d.getElementById('sol-title').textContent, /^Deal of the day: /, 'a first visit gets the deal of the day');
+    assert.equal(d.querySelectorAll('#sol-table .col').length, 7);
+    assert.deepEqual([...d.querySelectorAll('#sol-table .col')].map(c => c.querySelectorAll('.card').length), [1, 2, 3, 4, 5, 6, 7]);
+    assert.equal(d.querySelector('#sol-table .col:nth-child(7) button.card').getAttribute('aria-label').split(',')[0].toLowerCase(), S.name(deal.tab[6][6]));
+    assert.equal(d.querySelectorAll('#sol-table .found').length, 4);
+    d.querySelector('#sol-table .stock').click();
+    const turned = S.name(deal.stock[23]);
+    assert.equal(d.getElementById('sol-msg').textContent.split('.')[0], 'Turned over the ' + turned);
+    assert(d.querySelector('#sol-table button[data-k="w"]').getAttribute('aria-label').toLowerCase().startsWith(turned));
+    assert(!d.getElementById('sol-undo').disabled);
+    assert.equal(JSON.parse(w.localStorage.getItem('fb-sol-game')).g.waste.length, 1, 'the game is saved as you go');
+    d.getElementById('sol-undo').click();
+    assert(!d.querySelector('#sol-table button[data-k="w"]') && /Took back/.test(d.getElementById('sol-msg').textContent));
+    w.close();
+
+    // Hand-made tables: one tap sends an ace up; with one-tap moves off, pick a card and then its place.
+    const c = (r, s) => s * 13 + r - 1;
+    const rest = used => Array.from({length: 52}, (_, i) => i).filter(i => !used.includes(i));
+    const table = (tab, over = {}) => Object.assign({seed: 7, draw: 1, stock: rest(tab.flat()), waste: [], found: [[], [], [], []],
+      tab: tab.concat(Array(7 - tab.length).fill([])), down: Array(7).fill(0), moves: 0, passes: 0}, over);
+    const game = g => ({'fb-sol-game': {g, meta: {daily: null, counted: false, done: false}, hist: []}});
+    w = open('solitaire', game(table([[c(7, 0)], [c(6, 1)], [c(1, 2)]]))); d = w.document;
+    assert.equal(d.getElementById('sol-title').textContent, 'Your own deal', 'a saved game comes back');
+    d.querySelector('#sol-table button[data-i="2"][data-k="t"]').click();
+    assert.equal(d.getElementById('sol-msg').textContent, 'Put the ace of diamonds up on its foundation.');
+    assert.equal(d.querySelector('#sol-table .f2').getAttribute('aria-label'), 'Ace of diamonds, on the diamonds foundation');
+    d.querySelector('#sol-table button[data-i="1"][data-k="t"]').click();
+    assert.equal(d.getElementById('sol-msg').textContent, 'Moved the 6 of hearts onto the 7 of spades.', 'one tap finds the place');
+    d.querySelector('#sol-table button[data-i="0"][data-at="0"]').click();
+    assert.match(d.getElementById('sol-msg').textContent, /^There’s no place for the 7 of spades/);
+    w.close();
+    w = open('solitaire', Object.assign(game(table([[c(7, 0)], [c(6, 1)]])), {'fb-sol-prefs': {draw: 1, tap: false, four: true, big: true}})); d = w.document;
+    assert(d.getElementById('sol').classList.contains('four') && d.getElementById('sol').classList.contains('big') && !d.getElementById('sol-tap').checked);
+    d.querySelector('#sol-table button[data-i="1"][data-k="t"]').click();
+    const picked = d.querySelector('#sol-table button[data-i="1"][data-k="t"]');
+    assert(picked.classList.contains('sel') && picked.getAttribute('aria-pressed') === 'true', 'the picked card shows, by shape and to screen readers');
+    assert.match(d.getElementById('sol-msg').textContent, /^Picked up the 6 of hearts\. Now tap where it goes\./);
+    d.querySelector('#sol-table button[data-i="3"][data-k="t"]').click();
+    assert.match(d.getElementById('sol-msg').textContent, /^The 6 of hearts can’t go there/, 'only a king goes in an empty column');
+    d.querySelector('#sol-table button[data-i="0"][data-k="t"]').click();
+    assert.equal(d.getElementById('sol-msg').textContent, 'Moved the 6 of hearts onto the 7 of spades.');
+    w.close();
+
+    // A win: two kings left; one goes up, the last goes up by itself, and the win shows a fact with its source.
+    const found = [0, 1, 2, 3].map(s => Array.from({length: 12}, (_, k) => s * 13 + k));
+    found[2].push(c(13, 2)); found[3].push(c(13, 3));
+    w = open('solitaire', game(table([[c(13, 0)], [c(13, 1)]], {stock: [], found, moves: 140}))); d = w.document;
+    d.querySelector('#sol-table button[data-i="0"][data-k="t"]').click();
+    assert(!d.getElementById('sol-done').hidden, 'the win shows');
+    assert.equal(d.getElementById('sol-done-line').textContent, 'You won in 142 moves!');
+    assert(d.getElementById('sol-fact-text').textContent.length > 20 && d.getElementById('sol-fact-src').href.startsWith('https://'));
+    assert.equal(JSON.parse(w.localStorage.getItem('fb-sol-stats')).won, 1);
+    assert(d.getElementById('sol-undo').disabled && d.getElementById('sol-hint').disabled);
+    d.getElementById('sol-next').click();
+    assert(d.getElementById('sol-done').hidden && d.getElementById('sol-title').textContent === 'Your own deal', 'deal again');
+    w.close();
+  }
+  {
+    let w = open('word-search'), d = w.document;
+    const W = w.eval('WS'), day = W.dayNumber(new w.Date()), p = W.make(day, 'regular');
+    assert.equal(d.querySelectorAll('#ws-grid .ws-cell').length, 100);
+    assert.equal([...d.querySelectorAll('#ws-grid .ws-cell')].map(b => b.textContent).join(''), p.grid, 'the grid is the day’s puzzle');
+    assert(d.getElementById('ws-title').textContent.startsWith(p.theme + ': '));
+    assert.deepEqual([...d.querySelectorAll('#ws-words li')].map(li => li.textContent), p.words.map(x => x.w));
+    const cell = i => d.querySelector(`#ws-grid [data-i="${i}"]`);
+    const ends = x => { const cs = W.cells(p, x); return [cs[0], cs[cs.length - 1]]; };
+    const [a, b] = ends(p.words[0]);
+    cell(a).click();
+    assert(cell(a).classList.contains('start') && /, picked$/.test(cell(a).getAttribute('aria-label')));
+    cell(b).click();
+    assert.equal(d.getElementById('ws-msg').textContent, `Found ${p.words[0].w}! 1 of 8.`);
+    assert(d.querySelector('#ws-words li').classList.contains('found') && W.cells(p, p.words[0]).every(i => cell(i).classList.contains('got')));
+    assert.equal(d.getElementById('ws-progress').textContent, '1 of 8 found');
+    const taken = new Set(p.words.flatMap(ends));
+    const free = [...Array(100).keys()].filter(i => !taken.has(i));
+    cell(free[0]).click(); cell(free[1]).click();
+    assert.match(d.getElementById('ws-msg').textContent, /^No word runs between those two letters/);
+    // Keys: the arrows move around the grid, one cell at a time.
+    cell(0).focus();
+    cell(0).dispatchEvent(new w.KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
+    assert(cell(1).tabIndex === 0 && cell(0).tabIndex === -1 && d.activeElement === cell(1));
+    d.getElementById('ws-hint').click();
+    assert(d.querySelector('#ws-grid .hint') && /^Look for [A-Z]+\. It starts with the [A-Z] at row \d+, column \d+\.$/.test(d.getElementById('ws-msg').textContent));
+    for (const x of p.words.slice(1)) { const [s, e] = ends(x); cell(e).click(); cell(s).click(); }
+    assert(!d.getElementById('ws-done').hidden, 'finishing shows');
+    assert.equal(d.getElementById('ws-msg').textContent, 'You found all 8 words!');
+    assert(d.getElementById('ws-fact-src').href.startsWith('https://'));
+    assert.deepEqual(JSON.parse(w.localStorage.getItem('fb-ws-done')), [day]);
+    assert.equal(d.getElementById('ws-stats').textContent, 'Puzzles finished on this device: 1.');
+    w.close();
+    // Coming back: the day stays done. Big letters is a smaller puzzle of its own.
+    w = open('word-search', {'fb-ws-progress': {[day + '-regular']: {found: p.words.map(x => x.w), revealed: false}}, 'fb-ws-done': [day - 1]}); d = w.document;
+    assert(!d.getElementById('ws-done').hidden && d.getElementById('ws-stats').textContent === 'Puzzles finished on this device: 1.');
+    d.getElementById('ws-mode-big').click();
+    assert.equal(d.getElementById('ws-mode-big').getAttribute('aria-pressed'), 'true');
+    assert.equal(d.querySelectorAll('#ws-grid .ws-cell').length, 64);
+    assert.equal(d.querySelectorAll('#ws-words li').length, 6);
+    assert(d.getElementById('ws-done').hidden);
+    d.getElementById('ws-reveal').click();
+    assert.equal(d.querySelectorAll('#ws-words li.shown').length, 0, 'the first tap only asks');
+    d.getElementById('ws-reveal').click();
+    assert.equal(d.querySelectorAll('#ws-words li.shown').length, 6, 'the second shows every word');
+    assert(d.getElementById('ws-hint').disabled && JSON.parse(w.localStorage.getItem('fb-ws-prefs')).mode === 'big');
+    w.close();
+  }
+}
+
 // Day pages (findbingo.org/texas/monday/) share the state folders with the town pages: a folder named for a weekday is a
 // day page, never a town (the builder refuses a town that would take a weekday's address).
 const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

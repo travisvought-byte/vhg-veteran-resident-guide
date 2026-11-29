@@ -1,0 +1,94 @@
+/* Solitaire and the daily word search (findbingo.org/solitaire/ and /word-search/, November 29, 2026). Big print, big tap
+   targets, and every state shown by shape or words as well as color: a picked card or letter gets a thick ring, a hint a
+   dashed ring, a found word a rounded band, a found word in the list a line through it and a check mark. */
+.game{background:#fffdf6;border:2px solid #e3d6b4;border-radius:14px;padding:12px 16px 18px;margin:0 0 18px}
+.game-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.game-title{margin:0;font:700 clamp(21px,4vw,27px)/1.25 Georgia,"Times New Roman",serif;color:var(--head)}
+.game-sub{margin:2px 0 0;font-size:17px}
+.game-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.game button.act{min-height:50px;padding:0 16px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-size:18px;font-weight:800;border-radius:10px;cursor:pointer}
+.game button.act:hover,.game button.act:focus-visible{background:var(--accent);color:#fff}
+.game button.act:disabled{opacity:.45;cursor:default;background:var(--card);color:var(--accent)}
+.game button.act[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.game-msg{font-size:20px;font-weight:700;line-height:1.35;min-height:2.7em;margin:10px 0 8px;color:var(--head)}
+.game-done{background:#e7f2ea;border:2px solid var(--accent);border-radius:12px;padding:8px 16px 12px;margin:10px 0}
+.game-done p{margin:6px 0;font-size:19px}.game-done .won{font-size:23px;font-weight:800;color:var(--accent)}
+.game-done a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.game-settings{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 12px;margin:16px 0 0}
+.game-settings h2{font-size:22px;margin:10px 0 4px}
+.game-settings fieldset{border:0;padding:0;margin:4px 0 8px}.game-settings legend{font-weight:700;font-size:19px;color:var(--head);padding:0}
+.game-settings .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 20px}
+.game-stats{font-size:17px;margin:10px 0 0}
+.game-tip{display:none;font-size:17px;margin:4px 0}
+@media (max-width:520px) and (orientation:portrait){.game-tip{display:block}}
+.game-about .facts-list li{margin:8px 0}.game-about .src{font-size:16px}
+.game-links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.game-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--accent);border-radius:10px;font-weight:700;text-decoration:none}
+
+/* ---- Solitaire: seven columns that fill the table's width; --cw is one card's width. ---- */
+#sol{--gap:6px;--red:#c0262d;--black:#1b1f24;--club:#1b1f24;--diamond:#c0262d}
+#sol.four{--club:#1d6b34;--diamond:#1f56b0}
+.sol-table{--cw:calc((min(100vw,900px) - 64px - 6 * var(--gap)) / 7);max-width:780px;margin:0 auto;padding:4px 0 10px;user-select:none;-webkit-user-select:none}
+@supports (width:1cqi){.sol-table{container-type:inline-size;--cw:calc((100cqi - 6 * var(--gap)) / 7)}}
+.sol-top,.sol-tab{display:grid;grid-template-columns:repeat(7,var(--cw));gap:var(--gap);justify-content:center}
+.sol-top{margin-bottom:calc(var(--gap) * 3)}
+.sol-top .waste{grid-column:span 2;position:relative;height:calc(var(--cw) * 1.4)}
+.sol-tab .col{display:flex;flex-direction:column;min-height:calc(var(--cw) * 1.4)}
+.card,.slot,.pile.stock{position:relative;display:block;width:var(--cw);height:calc(var(--cw) * 1.4);margin:0;padding:0;border-radius:calc(var(--cw) * .1);
+  font:800 calc(var(--cw) * .3)/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;flex:none}
+.card{background:#fff;border:1px solid #6b7480;color:var(--black);box-shadow:0 1px 2px rgba(0,0,0,.25);cursor:pointer}
+.card.s1{color:var(--red)}.card.s2{color:var(--diamond)}.card.s3{color:var(--club)}
+.card .cr{position:absolute;top:calc(var(--cw) * .05);left:calc(var(--cw) * .07);white-space:nowrap;letter-spacing:-.04em}
+.card .cr i{font-style:normal;margin-left:.05em}
+.card .cs{position:absolute;right:0;bottom:calc(var(--cw) * .1);left:0;text-align:center;font-size:calc(var(--cw) * .62);line-height:1}
+.card.back{background:#183449 repeating-linear-gradient(45deg,#24506d 0 5px,#183449 5px 10px);border:2px solid #fff;outline:1px solid #183449;cursor:default}
+.sol-tab .on-down{margin-top:calc(var(--cw) * -1.26)}
+.sol-tab .on-up{margin-top:calc(var(--cw) * -0.98)}
+#sol.big .card{font-size:calc(var(--cw) * .38)}#sol.big .sol-tab .on-up{margin-top:calc(var(--cw) * -0.88)}
+.slot{background:transparent;border:3px dashed #a99c78;color:#8a7d58;text-align:center;font-size:calc(var(--cw) * .42);cursor:pointer}
+span.slot{cursor:default}
+.slot .fs{display:block;font-size:calc(var(--cw) * .6);line-height:calc(var(--cw) * 1.3)}
+.sol-tab .slot{line-height:calc(var(--cw) * 1.3)}
+.pile.stock{background:transparent;border:0;cursor:pointer}
+.pile.stock .card.back{position:absolute;inset:0;width:100%;height:100%}
+.pile.stock .left{position:absolute;right:4px;bottom:4px;background:#fff;color:#183449;border-radius:8px;padding:1px 5px;font-size:max(13px,calc(var(--cw) * .2))}
+.pile.stock.empty{border:3px dashed #a99c78;border-radius:calc(var(--cw) * .1)}
+.pile.stock .redo{display:block;text-align:center;line-height:calc(var(--cw) * 1.3);font-size:calc(var(--cw) * .6);color:#5c5032}
+.waste .card,.waste .slot{position:absolute;top:0;left:0}
+.waste .w1{left:calc(var(--cw) * .42)}.waste .w2{left:calc(var(--cw) * .84)}
+.card.sel{outline:5px solid #183449;outline-offset:1px;box-shadow:0 0 0 8px #f3c74f;transform:translateY(-3px);z-index:2}
+.card.hint,.pile.hint,.slot.target,.card.target{outline:4px dashed #b8862b;outline-offset:2px;z-index:2}
+@media (prefers-reduced-motion:no-preference){.card.hint,.pile.hint,.card.target,.slot.target{animation:solpulse 1s ease-in-out 3}}
+@keyframes solpulse{50%{outline-offset:6px}}
+.sol-moves{font-size:17px;margin:0}
+
+/* ---- Word search: a square grid of big letters, the word list beside it on wide screens. ---- */
+.ws-play{display:grid;gap:14px 24px;align-items:start}
+@media (min-width:860px){.ws-play{grid-template-columns:minmax(0,560px) minmax(220px,1fr)}}
+#ws-grid{display:grid;gap:3px;max-width:560px;width:100%;user-select:none;-webkit-user-select:none}
+#ws-grid [role=row]{display:grid;grid-template-columns:repeat(var(--n,10),1fr);gap:3px}
+.ws-cell{aspect-ratio:1;min-height:30px;padding:0;border:1px solid #d8ccab;background:#fff;color:var(--ink);font:800 clamp(17px,5vw,30px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;border-radius:8px}
+#ws.big .ws-cell{font-size:clamp(22px,7vw,40px)}
+.ws-cell.got{border-radius:999px;border:2px solid currentColor}
+.ws-cell.g0{background:#fde7a6}.ws-cell.g1{background:#cfe6f7}.ws-cell.g2{background:#d5ecd8}.ws-cell.g3{background:#f6d6de}
+.ws-cell.start{outline:5px solid #183449;outline-offset:1px;background:#f3c74f;z-index:1;position:relative}
+.ws-cell.hint{outline:4px dashed #b8862b;outline-offset:1px}
+.ws-side h2{font-size:23px;margin:0 0 6px}
+#ws-words{list-style:none;padding:0;margin:0 0 10px;columns:2 140px;column-gap:18px}
+#ws-words li{font-size:21px;font-weight:700;letter-spacing:.06em;padding:4px 0;break-inside:avoid}
+#ws-words li.found{text-decoration:line-through;text-decoration-thickness:3px;color:#5d6a64}
+#ws-words li.found::before{content:"\2713\00a0";text-decoration:none;display:inline-block;color:var(--accent)}
+#ws-words li.shown{font-style:italic}
+.ws-progress{font-size:18px;font-weight:700;margin:0 0 8px}
+.ws-help{font-size:17px;margin:8px 0 0}
+
+@media (forced-colors:active){
+ .card,.slot,.ws-cell{border:2px solid CanvasText;forced-color-adjust:none;background:Canvas;color:CanvasText}
+ .card.back{background:CanvasText}.card.sel,.ws-cell.start{outline-color:Highlight}.ws-cell.got{border-width:4px}
+ .game-done,.game-settings{border:2px solid CanvasText}}
+@media screen and (prefers-color-scheme:dark){
+ .game{background:#1d1b14;border-color:#5c5032}.game-done{background:#1d2e27}
+ .card{background:#f7f5ef}.slot,.pile.stock.empty{border-color:#8f8460;color:#c9bd95}.pile.stock .redo{color:#e7dbb4}
+ .ws-cell{background:#f7f5ef;color:#141a1e;border-color:#8f8460}#ws-words li.found{color:#9fb0a8}
+ .card.sel,.ws-cell.start{outline-color:#fff}}
+@media print{.game,.game-settings{display:none!important}}
