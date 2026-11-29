@@ -21,6 +21,7 @@ from build_world import outputs as world_outputs, pages as world_pages
 from build_world_lite import outputs as world_lite_outputs
 from build_packets import outputs as packet_outputs
 from build_county_pages import outputs as county_outputs
+import featured_nonprofits
 from build_va_pages import outputs as va_outputs
 from build_opportunities import outputs as opportunity_outputs
 from build_core_care import (outputs as core_care_outputs, pages as core_care_pages,
@@ -148,6 +149,14 @@ def outputs():
                 f' · one page per {unit}, with its phone and next steps.</p>')
         assert result[s['page']].count('<section id="county-start"') == 1, s['page']
         result[s['page']] = result[s['page']].replace('<section id="county-start"', link + '<section id="county-start"', 1)
+    # Highlighted local nonprofits (data/featured-nonprofits.json): confirmed state-level 501(c)(3) entries and the line
+    # inviting others to ask, near the bottom of each state guide's main content (scripts/featured_nonprofits.py).
+    nonprofits = featured_nonprofits.load(ROOT)
+    for s in states:
+        marker = '<section id="email-signup"'
+        assert result[s['page']].count(marker) == 1, s['page']
+        slot = featured_nonprofits.block(nonprofits.get((s['code'].upper(), None)), s['name'])
+        result[s['page']] = result[s['page']].replace(marker, slot + marker, 1)
     # One page per state listing its VA locations (va-locations/<st>/), from VA facility data, linked from that state's guide.
     va_pages, va_urls, va_links = va_outputs(ROOT)
     result.update(va_pages)

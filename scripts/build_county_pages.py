@@ -14,6 +14,9 @@ Outputs:
 Featured local partners (data/local-partners.json) show on their county's page only once their status is
 "featured", which means the nonprofit has agreed to it. "proposed" entries never show. Pages with no featured
 partner are byte-for-byte what they were before partners existed.
+
+Every county page ends with the highlighted local nonprofits slot (scripts/featured_nonprofits.py): confirmed
+registered 501(c)(3) entries for that county from data/featured-nonprofits.json, then one line inviting others to ask.
 """
 import html
 import json
@@ -23,6 +26,7 @@ from pathlib import Path
 from urllib.parse import quote, urljoin
 
 from visuals import icon, stylesheet
+import featured_nonprofits
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://guide.vethomeguard.org/'
@@ -246,6 +250,7 @@ def outputs(root=ROOT):
     states = json.loads((root / 'states/registry.json').read_text())
     bingo = {s['code'] for s in json.loads((root / 'data/public/bingo-states.json').read_text()) if s['coverage'] in BINGO_LISTED}
     partners = load_partners(root)
+    nonprofits = featured_nonprofits.load(root)
     out, urls, state_rows = {}, [], []
     for state in sorted(states, key=lambda s: s['name']):
         code, sname = state['code'].lower(), state['name']
@@ -284,7 +289,8 @@ def outputs(root=ROOT):
                     'aging and caregiver support, long-term care and housing help, with this county already chosen.</p>'
                     f'<p><a class="button" href="../../{e(guide_link(state, r["county"]))}">Open the {e(sname)} guide for {e(name)}</a></p>'
                     + nearby(code, sname, s, name, state['code'] in bingo)
-                    + f'<p><a href="./">Every county in {e(sname)}</a></p>')
+                    + f'<p><a href="./">Every county in {e(sname)}</a></p>'
+                    + featured_nonprofits.block(nonprofits.get((state['code'].upper(), featured_nonprofits.county_key(r['county']))), name))
             crumbs = [('Veteran Resource Guide', '../../'), ('All states', '../'), (sname, './'), (name, None)]
             own = shared[r['phone']] == 1
             org = r.get('organization') or f'{name} veterans service office'
