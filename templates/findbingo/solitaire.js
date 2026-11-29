@@ -47,11 +47,28 @@ function el(tag, cls, text) {
   if (tag === 'button') e.type = 'button';
   return e;
 }
+// The suits are drawn, not typed: the ♥ character comes out bigger than the others in some phone and computer fonts.
+const SUIT_SHAPES = [
+  'M50 5C78 31 95 45 95 63a20 20 0 0 1-37 11l7 21H35l7-21A20 20 0 0 1 5 63C5 45 22 31 50 5z',
+  'M50 92C22 69 5 53 5 33a22 22 0 0 1 45-10 22 22 0 0 1 45 10c0 20-17 36-45 59z',
+  'M50 3l38 47-38 47-38-47z',
+  'M50 9a19 19 0 0 1 17 28 19 19 0 1 1-12 31l8 27H37l8-27a19 19 0 1 1-12-31A19 19 0 0 1 50 9z'
+];
+function sym(s, cls) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+  svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+  svg.setAttribute('class', 'sym');
+  path.setAttribute('d', SUIT_SHAPES[s]);
+  svg.appendChild(path);
+  const box = el(cls === 'i' ? 'i' : 'span', cls === 'i' ? '' : cls);
+  box.appendChild(svg);
+  return box;
+}
 function face(c, tag) {
   const e = el(tag || 'button', 'card s' + S.suit(c) + (S.red(c) ? ' red' : ''));
   const corner = el('span', 'cr', S.SHORT[S.rank(c)]);
-  corner.appendChild(el('i', '', S.SYMBOLS[S.suit(c)]));
-  e.append(corner, el('span', 'cs', S.SYMBOLS[S.suit(c)]));
+  corner.appendChild(sym(S.suit(c), 'i'));
+  e.append(corner, sym(S.suit(c), 'cs'));
   if (tag === 'span') e.setAttribute('aria-hidden', 'true'); else e.setAttribute('aria-label', cap(name(c)));
   return e;
 }
@@ -91,7 +108,7 @@ function render() {
   for (let s = 0; s < 4; s++) {
     const f = g.found[s], c = S.top(f);
     const e = c === undefined ? el('button', 'pile found slot') : face(c);
-    if (c === undefined) { e.appendChild(el('span', 'fs', S.SYMBOLS[s])); e.setAttribute('aria-label', cap(S.SUITS[s]) + ' foundation, empty. The ace of ' + S.SUITS[s] + ' starts it.'); }
+    if (c === undefined) { e.appendChild(sym(s, 'fs')); e.setAttribute('aria-label', cap(S.SUITS[s]) + ' foundation, empty. The ace of ' + S.SUITS[s] + ' starts it.'); }
     else { e.classList.add('pile', 'found'); e.setAttribute('aria-label', cap(name(c)) + (S.rank(c) === 13 ? ': the ' + S.SUITS[s] + ' are all up.' : ', on the ' + S.SUITS[s] + ' foundation')); }
     e.classList.add('f' + s);
     e.dataset.k = 'f'; e.dataset.i = s; e.dataset.key = 'f' + s;

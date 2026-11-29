@@ -1138,6 +1138,8 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
     assert(!/\b\d[\d,]* (bingo )?(halls?|venues?|locations?|places?|counties)\b/i.test(main), slug + ': no counts of halls or places');
     assert(sitemap.includes(`<loc>https://www.findbingo.org/${slug}/</loc>`), slug + ' is in the sitemap');
     assert(home.querySelector(`footer a[href="${slug}/"]`) && d.querySelector(`footer a[href="../${slug}/"]`), 'footers link ' + slug);
+    assert.match(d.getElementById('kept').nextElementSibling.textContent, slug === 'solitaire' ? /how many games you have won/ : /the puzzles you have finished/, slug + ': says what it keeps');
+    if (slug === 'word-search') assert(main.includes('the Great Lakes'), 'theme names keep their capitals');
     for (const f of ['ohio/index.html', 'texas/houston/index.html']) {
       const up = '../'.repeat(f.split('/').length - 1);
       assert(new JSDOM(fs.readFileSync(path.join(findbingo, f), 'utf8')).window.document.querySelector(`footer a[href="${up}${slug}/"]`), f + ': footer links ' + slug);
@@ -1168,6 +1170,8 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
     assert.deepEqual([...d.querySelectorAll('#sol-table .col')].map(c => c.querySelectorAll('.card').length), [1, 2, 3, 4, 5, 6, 7]);
     assert.equal(d.querySelector('#sol-table .col:nth-child(7) button.card').getAttribute('aria-label').split(',')[0].toLowerCase(), S.name(deal.tab[6][6]));
     assert.equal(d.querySelectorAll('#sol-table .found').length, 4);
+    assert(d.querySelector('#sol-table .col button.card .cs svg.sym path') && d.querySelector('#sol-table .found .fs svg.sym'), 'the suits are drawn, so a heart is the same size as the rest');
+    assert(!/[♠♥♦♣]/.test(d.getElementById('sol-table').textContent), 'no suit characters left to come out in odd sizes');
     d.querySelector('#sol-table .stock').click();
     const turned = S.name(deal.stock[23]);
     assert.equal(d.getElementById('sol-msg').textContent.split('.')[0], 'Turned over the ' + turned);
