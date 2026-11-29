@@ -4,8 +4,8 @@ https://guide.vethomeguard.org/opportunities/ puts in one place the programs, gr
 retreats and state benefits open to veterans and their families, one page per state, local ones first. Started
 November 27, 2026 with Ohio, then Pennsylvania and Michigan, the two states that publish their programs most completely,
 then New Jersey, Georgia and Florida on November 28, 2026, and West Virginia, Kentucky, Tennessee, Illinois and
-Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York the same day (see "Next
-states" below).
+Indiana on November 29, 2026, then Texas, California, Virginia, North Carolina and New York, and Arizona, Washington
+and South Carolina the same day (see "Next states" below).
 
 ## What a reader sees
 
@@ -99,7 +99,8 @@ Pennsylvania and Michigan (done), New Jersey, Georgia and Florida (done November
 read on the program's own official page), West Virginia, Kentucky, Tennessee, Illinois and Indiana (done November 29,
 2026: 39, 45, 42, 44 and 43 listings, each read on the program's own official page), Texas, California, Virginia, North
 Carolina and New York (done November 29, 2026: 40, 35, 33, 32 and 42 listings, chosen next for their large veteran
-populations). Next: the remaining states, largest veteran populations first.
+populations), Arizona, Washington and South Carolina (done November 29, 2026: 31, 45 and 43 listings). Next:
+Missouri, Colorado and Alabama, then the remaining states, largest veteran populations first.
 
 ## Still to check
 
@@ -117,6 +118,14 @@ populations). Next: the remaining states, largest veteran populations first.
 - California: almost every calvet.ca.gov page failed its robots check, so the eight Veterans Homes share one listing
   and the CalVet cemeteries, transition and women veterans programs wait for a readable page. Virginia: most DVS
   program pages would not load, so seven listings rest on DVS's own service overview (revised September 2024).
+- Arizona: the ADVS home pages, Game and Fish veteran licenses and ADOT veteran plates and license designation could
+  not be read, so they are not listed yet; the four veterans homes share one listing (no rates or admission rules),
+  and the Military Family Relief Fund and Veterans' Donation Fund pages are dated (2018 and 2015), so both say to
+  confirm with ADVS. Washington: the King, Thurston and Pierce county veterans program pages would not load, and
+  Revenue's two pages disagree on the rating needed for the disabled veteran property tax exemption (80% and 40%).
+  South Carolina: Greenville and Charleston county veterans pages and SCDOR's military page would not load; the
+  military retirement income exemption rests on SCDVA's benefits booklet, and the booklet's home phones differ from
+  SCDVA's live homes page (the live page is used).
 - Texas, California, Virginia, North Carolina and New York conflicts are noted on each listing. Examples: Virginia's
   military retirement subtraction (Tax Tips page $30,000, FAQ $40,000 for 2025 on); New York's Veterans Tuition Award
   (DVS lists only combat and expeditionary service, HESC also accepts four years of active duty); North Carolina's
