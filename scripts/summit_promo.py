@@ -69,10 +69,17 @@ PAGES = {
     'bingo-site/findbingo/index.html': BINGO,
     'bingo-site/findbingo/ohio/index.html': BINGO,
 }
+# Owner direction (November 30, 2026): the finder comes first on every page; the card sits below it.
+BEFORE = {
+    'index.html': r'<section id="support-vhg"',
+    'findbingo-site/index.html': r'<section class="live-strip"',
+    'bingo-site/findbingo/index.html': r'<section class="live-strip"',
+    'bingo-site/findbingo/ohio/index.html': r'<section class="help-box"',
+}
 
 
 def add(name, html):
     snippet = PAGES.get(name)
     if snippet is None or not isinstance(html, str):
         return html
-    return place(html, snippet, after=r'<main\b[^>]*>')
+    return place(html, snippet, before=BEFORE[name])
