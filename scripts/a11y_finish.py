@@ -19,6 +19,7 @@ from urllib.parse import quote
 import related_guides
 import summit_promo
 import review_date
+import static_list
 
 # Lucide icon drawings (24x24, 2px round strokes), ISC license.
 ICONS = {
@@ -110,9 +111,10 @@ def finish_named(name, text):
     call this too, so their --check agrees with build_public.py. Every finished page also gets the
     "More free guides" line in its footer (scripts/related_guides.py; November 28, 2026), and the home pages
     get the High Ground summit card until the event ends (scripts/summit_promo.py). State pages get their
-    review date written in (scripts/review_date.py; November 30, 2026)."""
+    review date and a plain list of every resource written in (scripts/review_date.py,
+    scripts/static_list.py; November 30, 2026)."""
     if name.endswith('.html') and isinstance(text, str) and not name.startswith(('tests/', 'flyers/')):
-        return finish(review_date.add(name, related_guides.add(name, summit_promo.add(name, text))))
+        return finish(static_list.add(name, review_date.add(name, related_guides.add(name, summit_promo.add(name, text)))))
     return text
 
 
