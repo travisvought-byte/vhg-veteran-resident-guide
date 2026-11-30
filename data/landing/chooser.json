@@ -1,5 +1,5 @@
 {
- "_about": "The \"I'm here as...\" chooser on the home page and every state page. Each option points at a part of the guide that exists: a view (checked against every state's routes by tests/landing.cjs), an anchor on the page, or a page in this repository. An option with states shows only in those states.",
+ "_about": "The \"I'm here as...\" chooser on the home page and every state page. Each option points at a part of the guide that exists: a view (checked against every state's routes by tests/landing.cjs), an anchor on the page, or a page in this repository. An option with states shows only in those states; one with not_states shows in every other state. lang marks an option written in another language (the Spanish pages, scripts/build_topic_pages.py).",
  "title": "I'm here as…",
  "options": [
   {
@@ -112,8 +112,19 @@
    "id": "spanish",
    "label": "En español",
    "hint": "Lo esencial para veteranos de Ohio y sus familias",
-   "href": "es/",
+   "href": "es/ohio.html",
+   "lang": "es",
    "states": [
+    "OH"
+   ]
+  },
+  {
+   "id": "spanish-us",
+   "label": "En español",
+   "hint": "Lo esencial para veteranos y sus familias en todo el país",
+   "href": "es/",
+   "lang": "es",
+   "not_states": [
     "OH"
    ]
   }

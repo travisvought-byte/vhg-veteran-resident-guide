@@ -71,6 +71,10 @@ def states_codes(root=ROOT):
     return set(_load('states.json', root)['states'])
 
 
+def registry_codes(root=ROOT):
+    return [s['code'] for s in json.loads((root / 'states/registry.json').read_text(encoding='utf-8'))]
+
+
 def chooser(code, root=ROOT):
     """The "I'm here as..." chooser. Options for other states are kept in the page, hidden, so switching
     state in place shows the right ones (assets/guide-runtime.js)."""
@@ -91,10 +95,16 @@ def chooser(code, root=ROOT):
                 assert (root / target).is_file(), o['id'] + ': chooser points at a missing page ' + href
         if o.get('family'):
             attrs += ' data-family-route'
+        if o.get('lang'):
+            attrs += f' hreflang="{e(o["lang"])}" lang="{e(o["lang"])}"'
         hidden = ''
-        if o.get('states'):
-            attrs += ' data-states="' + e(' '.join(o['states'])) + '"'
-            hidden = '' if code in o['states'] else ' hidden'
+        shown = o.get('states')
+        if o.get('not_states'):
+            # Every other state, written out, so switching state in place (assets/guide-runtime.js) needs no change.
+            shown = [c for c in registry_codes(root) if c not in o['not_states']]
+        if shown:
+            attrs += ' data-states="' + e(' '.join(shown)) + '"'
+            hidden = '' if code in shown else ' hidden'
         items.append(f'<li{hidden}><a href="{e(href)}" data-who="{e(o["id"])}"{attrs}><strong>{text_html(o["label"])}</strong>'
                      f'<span>{text_html(o["hint"])}</span></a></li>')
     return ('<section id="who-start" class="who-start" aria-labelledby="who-title"><h2 id="who-title">' + text_html(c['title']) + '</h2>'
