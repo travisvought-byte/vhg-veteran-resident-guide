@@ -23,6 +23,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from build_county_pages import BASE_URL, STYLE, e, label, slug, tel, urgent, when
+import sister_routes
 from visuals import ICONS, count_bars, icon, stylesheet
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -395,6 +396,8 @@ def detail_page(r, state, siblings, folder):
     else:
         body.append('<p><a class="button" href="./">Every program open in every state</a> '
                     '<a href="../">Find your state’s programs</a></p>')
+    # The sister guide built for who the reader is, matched to this state (scripts/sister_routes.py).
+    body.append(sister_routes.program_block(r, state))
     body.append(urgent(sname))
     place = sname or 'every state'
     hero = (f'<small>Veteran Resource Guide · {e(sname or "Nationwide")}</small><h1>{e(r["name"])}</h1>'
