@@ -7,6 +7,11 @@
 # Jekyll's own default exclusions are listed too, because setting exclude replaces them.
 exclude:
   - bingo-site
+  # Build inputs and internal notes, not pages: templates/ holds partial pages with links that only work once
+  # assembled, and docs/ and tests/ are the maintainers' notes and checks.
+  - templates
+  - docs
+  - tests
   - Gemfile
   - Gemfile.lock
   - node_modules
