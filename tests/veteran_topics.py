@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Five topic pages for every veteran (scripts/build_veteran_topics.py): VA travel pay, community care, women veterans,
+LGBTQ+ veterans and homelessness. Each page carries the facts a veteran comes for as the official pages state them;
+every source is an official https page (VA, DoD, HUD, eCFR), listed with the date read; every outside link is official
+or a sister guide; the crisis lines sit low on the page, never as a banner at the top; every link inside the guide
+resolves; each page is in the sitemap, on every state guide's "What help do you need?" list with its symbol, and
+linked from the related pages. The homeless page links every state guide's housing list. The toxic exposure page has
+its Gulf War illness, K2 and Red Hill section with VA sources read November 30, 2026.
+
+Run: python3 tests/veteran_topics.py
+"""
+import json
+import re
+import sys
+from html import unescape
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_veteran_topics as b  # noqa: E402
+
+
+def official(url):
+    host = urlsplit(url).netloc
+    return urlsplit(url).scheme == 'https' and any(host == d or host.endswith('.' + d) for d in b.OFFICIAL)
+
+
+def words_of(html):
+    return unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html)))
+
+
+def links_resolve(html, slug):
+    for href in set(re.findall(r'href="([^"]+)"', html)):
+        href = unescape(href)
+        if re.match(r'(https?:|mailto:|tel:|sms:)', href):
+            continue
+        target, _, anchor = href.partition('#')
+        target = target.split('?')[0]
+        if target in ('', './'):
+            file = slug if target == '' else 'index.html'
+        else:
+            file = target + ('index.html' if target.endswith('/') else '')
+        assert (ROOT / file).is_file(), f'{slug}: missing page {href}'
+        if anchor:
+            assert f'id="{anchor}"' in (ROOT / file).read_text(encoding='utf-8'), f'{slug}: missing anchor {href}'
+
+
+# The facts each page is for, as the official pages state them (checked November 30, 2026).
+FACTS = {
+    'beneficiary-travel.html': ['41.5 cents ($0.415) per mile', '$3 one-way or $6 round-trip', 'up to $18 total each month',
+                                'VA disability rating of 30% or higher', 'File your claim within 30 days of your appointment',
+                                '30 calendar days after you complete the travel', 'Beneficiary Travel Self-Service System (BTSSS)',
+                                'VA Form 10-3542', 'travel pay needs its own direct deposit', 'up to 50% of the local government employee rate',
+                                'like an ambulance or wheelchair van', 'VA approved the travel in advance, unless it was an emergency',
+                                'scheduled compensation and pension exam'],
+    'community-care.html': ['June 6, 2019', 'VA MISSION Act', 'Veterans Choice Program', 'qualified under the 40-mile distance requirement as of June 6, 2018',
+                            '30-minute average drive time', '20-day wait time', '60-minute average drive time', '28-day wait time',
+                            'Ask your VA health care team for a referral', 'tell your VA team within 14 days', 'without a referral',
+                            'in the past 24 months (2 years)', 'Family members can’t use it', '800-698-2411', '$30 in some cases',
+                            'by law VA can’t pay claims for out-of-network providers'],
+    'women-veterans.html': ['1-855-VA-WOMEN (855-829-6636)', 'Monday through Friday, 8:00 a.m. to 10:00 p.m. ET', 'Saturday, 8:00 a.m. to 6:30 p.m. ET',
+                            'every representative is a woman', 'Women Veterans Program Managers (WVPMs)', 'every VA offers maternity care coordination',
+                            'Maternity Care Coordinator', 'newborn care on the date of birth plus 7 days', 'at least two weeks before your due date',
+                            'from 159,810 to more than 600,000', 'you don’t need to have reported what happened'],
+    'lgbtq-veterans.html': ['Veteran Care Coordinator (VCC)', 'every VA facility has a local Veteran Care Coordinator',
+                            'from February 28, 1994, to September 20, 2011', 'more than 13,000', 'nearly 2,000', 'more than 96 percent',
+                            '84% of DADT veterans', 'Discharged less than 15 years ago', 'DD Form 293', 'DD Form 149',
+                            'may result in additional benefits through VA', 'October 13, 2022', 'not retroactive',
+                            'homosexual acts involving aggravating circumstances or other factors affecting the performance of duty'],
+    'homeless-veterans.html': ['1-877-4AID-VET (877-424-3838)', 'open 24/7', 'Homeless Coordinator', 'HUD-VASH', 'Housing Choice Voucher',
+                               'Supportive Services for Veteran Families', 'rapid re-housing', 'Grant and Per Diem (GPD)',
+                               'Health Care for Homeless Veterans (HCHV)', 'Contract Residential Services', 'one- to three-day events',
+                               'Veterans Justice Outreach'],
+}
+SECTIONS = {
+    'beneficiary-travel.html': ['who', 'caregivers', 'what', 'deductible', 'file', 'special-mode', 'rides'],
+    'community-care.html': ['what', 'eligible', 'standards', 'referral', 'urgent', 'travel'],
+    'women-veterans.html': ['call-center', 'program-managers', 'maternity', 'mst', 'housing'],
+    'lgbtq-veterans.html': ['care', 'dadt', 'apply', 'benefits', 'mst'],
+    'homeless-veterans.html': ['call', 'programs', 'hud-vash', 'ssvf', 'hchv', 'stand-downs', 'your-state', 'more'],
+}
+# Links the page must carry: the guide's own pages and the sister guides that fit the reader (PR #275's routing).
+MUST_LINK = {
+    'beneficiary-travel.html': ['community-care.html', b.MOBILITY_TRAVEL, b.MOBILITY_LOCAL],
+    'community-care.html': ['beneficiary-travel.html', b.MOBILITY_LOCAL],
+    'women-veterans.html': ['mst.html', 'homeless-veterans.html', b.YMT_PREGNANCY, b.YMT_HOUSING, b.YMT_STATES],
+    'lgbtq-veterans.html': ['bad-paper/boards.html', 'bad-paper/free-help.html', 'bad-paper/va-without-upgrade.html', 'va-claims-appeals.html', 'mst.html'],
+    'homeless-veterans.html': ['women-veterans.html#housing', 'justice.html', b.YMT_HOUSING, b.MOBILITY_HOUSING],
+}
+
+registry = json.loads((ROOT / 'states/registry.json').read_text())
+sitemap = (ROOT / 'sitemap.xml').read_text()
+css = (ROOT / 'assets/unified.css').read_text()
+assert set(FACTS) == set(b.PAGES), 'every page is tested'
+
+for slug, p in b.PAGES.items():
+    html = (ROOT / slug).read_text(encoding='utf-8')
+    main = html[html.index('<main'):html.index('</main>')]
+    words = words_of(main)
+
+    # One page, findable: its own title, description, canonical address and one heading, headings in order.
+    assert html.count('<h1>') == 1, slug + ': one heading'
+    assert f'<link rel="canonical" href="https://guide.vethomeguard.org/{slug}">' in html, slug + ': canonical'
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)[1]
+    assert 50 <= len(unescape(desc)) <= 170, f'{slug}: description length {len(unescape(desc))}'
+    levels = [int(h) for h in re.findall(r'<h([1-6])\b', html)]
+    assert all(b2 - a2 <= 1 for a2, b2 in zip(levels, levels[1:])), slug + ': no skipped heading levels'
+    assert 'assets/analytics.js' in html, slug + ': counts visits'
+    assert 'Report a problem with this page' in html, slug + ': report path'
+    assert '<html lang="en">' in html, slug + ': language'
+
+    for fact in FACTS[slug]:
+        assert fact in words, f'{slug}: the page says {fact!r}'
+    for section in SECTIONS[slug] + ['related', 'sources']:
+        assert f'id="{section}"' in main, f'{slug}: section {section}'
+    # A symbol on each section heading, hidden from screen readers (scripts/page_visuals.py), and one figure with a caption.
+    for h2 in re.findall(r'<h2 id="(?!related|sources|urgent-lines)[^"]*">(.*?)</h2>', main):
+        assert h2.startswith('<svg class="vi"') and 'aria-hidden="true"' in h2, f'{slug}: heading symbol on {words_of(h2)!r}'
+    assert re.search(r'<figure class="vz[^"]*" aria-labelledby="[^"]+"><figcaption id=', main), slug + ': one captioned figure'
+    assert all(re.search(r'\balt="[^"]+"', img) for img in re.findall(r'<img\b[^>]*>', html)), slug + ': images have alt text'
+
+    # Every source is an official https page, listed under Sources with the date it was read.
+    srcs = main[main.index('id="sources"'):]
+    assert b.CHECKED in srcs, slug + ': sources give the date read'
+    assert f'Facts checked against official sources on {b.CHECKED}' in html, slug + ': checked date in the header'
+    for label, url in p['sources']:
+        assert official(url), f'{slug}: unofficial source {url}'
+        assert f'href="{url}"' in srcs.replace('&amp;', '&'), f'{slug}: cites {url}'
+    # Every outside link in the body is official or a sister guide's page.
+    for url in re.findall(r'href="(https?://[^"]+)"', main):
+        url = unescape(url)
+        assert official(url) or url in b.SISTER, f'{slug}: outside link {url}'
+    for href in MUST_LINK[slug]:
+        assert f'href="{href}"' in main, f'{slug}: links to {href}'
+
+    # No crisis or help banner at the top; where the page carries the crisis lines they sit low, with its resources.
+    assert 'id="urgent-help"' not in html, slug + ': no crisis banner'
+    assert not re.search(r'<(section|div)[^>]*class="[^"]*\b(notice|alert|banner)\b', html[:html.index('<main')]), slug + ': no banner in the header'
+    if p['urgent']:
+        assert 'id="urgent-lines"' in main and 'tel:988' in main and main.index('id="urgent-lines"') > len(main) // 2, slug + ': crisis lines low'
+
+    links_resolve(html, slug)
+
+    # Listed: the sitemap, every state guide's needs list with its symbol, and the related lists of the other new pages.
+    assert f'<loc>https://guide.vethomeguard.org/{slug}</loc>' in sitemap, slug + ': in the sitemap'
+    for s in registry:
+        page = 'index.html' if s.get('base') else s['page']
+        assert f'<a class="bingo-card" href="{slug}">' in (ROOT / page).read_text(encoding='utf-8'), f'{page} lists {slug}'
+    assert f'.quick-links .bingo-card[href="{slug}"] strong::before{{--icon:' in css, slug + ': card symbol'
+    for other in b.PAGES:
+        if other != slug:
+            assert f'href="{slug}"' in (ROOT / other).read_text(encoding='utf-8'), f'{other} links to {slug}'
+
+# Specific numbers left out because no official page confirmed them: the BTSSS help line's phone number (VA's travel
+# pay page names the call center without a number) and a count of free urgent care visits.
+travel = words_of((ROOT / 'beneficiary-travel.html').read_text())
+assert not re.search(r'BTSSS[^.]*\d{3}-\d{3}-\d{4}', travel), 'no unconfirmed BTSSS phone number'
+assert not re.search(r'first (three|3) (urgent care )?visits', words_of((ROOT / 'community-care.html').read_text())), 'no unconfirmed free-visit count'
+
+# The homeless page links every state guide's housing list.
+homeless = (ROOT / 'homeless-veterans.html').read_text()
+for s in registry:
+    page = './' if s.get('base') else s['page']
+    assert f'href="{page}?view=housing#directory"' in homeless, 'homeless page links the housing list for ' + s['name']
+    text = (ROOT / ('index.html' if s.get('base') else s['page'])).read_text(encoding='utf-8')
+    assert 'data-route="housing"' in text and 'id="directory"' in text, s['name'] + ' keeps its housing view and directory'
+
+# Related pages link in.
+for page, href in [('mst.html', 'women-veterans.html'), ('mst.html', 'lgbtq-veterans.html'),
+                   ('bad-paper/index.html', '../lgbtq-veterans.html#dadt'), ('va-claims-appeals.html', 'beneficiary-travel.html'),
+                   ('va-claims-appeals.html', 'lgbtq-veterans.html')]:
+    assert f'href="{href}"' in (ROOT / page).read_text(encoding='utf-8'), page + ' links to ' + href
+
+# Toxic exposure: the Gulf War illness, K2 and Red Hill section, with VA sources read November 30, 2026.
+toxic = (ROOT / 'toxic-exposure.html').read_text(encoding='utf-8')
+tmain = toxic[toxic.index('<main'):toxic.index('</main>')]
+section = tmain[tmain.index('id="gulf-k2-red-hill"'):tmain.index('id="screening"')]
+twords = words_of(section)
+for fact in ['on or after August 2, 1990', 'at least 6 months', 'chronic multisymptom illness', 'from 2001 to 2005',
+             'fully covered under the PACT Act', 'Airborne Hazards and Open Burn Pit Registry', 'about 16,000 known K2 veterans',
+             'In November 2021', 'Red Hill Bulk Fuel Storage Facility', 'About 93,000 people', 'case by case',
+             'read November 30, 2026']:
+    assert fact in twords, 'toxic exposure section says ' + fact
+for url in re.findall(r'href="(https?://[^"]+)"', section):
+    assert official(unescape(url)), 'toxic section source ' + url
+    assert f'href="{url}"' in tmain[tmain.index('id="sources"'):], 'toxic section source listed: ' + url
+for anchor in ['gulf-k2-red-hill', 'gulf-war-illness', 'k2', 'red-hill']:
+    assert toxic.count(f'id="{anchor}"') == 1, 'toxic anchor ' + anchor
+assert 'href="#gulf-k2-red-hill"' in toxic, 'toxic table of contents lists the new section'
+
+print(f'PASS veteran topics: {len(b.PAGES)} pages, {sum(len(p["sources"]) for p in b.PAGES.values())} official sources, '
+      f'listed on {len(registry)} state guides and in the sitemap; homeless page links {len(registry)} state housing lists; '
+      'toxic exposure has its Gulf War, K2 and Red Hill section.')

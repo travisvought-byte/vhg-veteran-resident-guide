@@ -43,6 +43,8 @@ jobs:
         run: python3 tests/justice.py
       - name: Check the VA claims and appeals page (official sources, forms and deadlines, listed and linked)
         run: python3 tests/claims_appeals.py
+      - name: Check the travel pay, community care, women, LGBTQ+ and homeless veterans pages (official sources, listed and linked)
+        run: python3 tests/veteran_topics.py
       - name: Check featured local partners on county pages
         run: python3 tests/local_partners.py
       - name: Check highlighted local nonprofits on county and state pages (confirmed 501(c)(3) only, one ask line)

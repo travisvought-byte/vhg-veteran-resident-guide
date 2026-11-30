@@ -542,6 +542,17 @@ def end_of_life_page():
 
 
 # ---------------------------------------------------------------- Toxic exposure
+# The Gulf War illness, K2 and Red Hill section was added and its sources read on November 30, 2026, after the rest of
+# the page (CHECKED); its own source line gives that date.
+SECTION_CHECKED = 'November 30, 2026'
+TOXIC_SECTION_SOURCES = [
+    ('VA: Gulf War illnesses linked to Southwest Asia service (read November 30, 2026)', 'https://www.va.gov/disability/eligibility/hazardous-materials-exposure/gulf-war-illness-southwest-asia/'),
+    ('VA Public Health: Karshi-Khanabad (K2) Air Base (read November 30, 2026)', 'https://www.publichealth.va.gov/exposures/karshi-khanabad.asp'),
+    ('VA News, August 9, 2024: VA takes steps to expand access to benefits for Veterans who served at K2 and their survivors (read November 30, 2026)', 'https://news.va.gov/press-room/va-takes-steps-to-expand-access-to-benefits-for-veterans-who-served-at-k2-and-their-survivors/'),
+    ('VA Public Health: Red Hill (read November 30, 2026)', 'https://www.publichealth.va.gov/exposures/petroleum/red-hill.asp'),
+]
+
+
 def toxic_page():
     t = TOPICS[4]
     body = f'''
@@ -569,6 +580,21 @@ def toxic_page():
 <p>The PACT Act expanded VA health care and benefits for veterans exposed to burn pits, Agent Orange and other toxic substances. It added more than 20 presumptive conditions, including many cancers and breathing conditions, for veterans who served in the Gulf War or after September 11, 2001, in the countries VA lists, and added radiation cleanup and response efforts to VA's radiation list. Veterans who served in the Vietnam War, the Gulf War, Iraq, Afghanistan or another post-9/11 combat zone, or who were exposed to toxins in service, can enroll in VA health care without first applying for disability benefits.</p>
 <p>PACT Act questions: {tel('800-698-2411')}.</p>
 
+<h2 id="gulf-k2-red-hill">Gulf War illness, K2 and Red Hill</h2>
+<h3 id="gulf-war-illness">Gulf War illness</h3>
+<p>VA presumes certain illnesses are linked to service in the Southwest Asia theater on or after August 2, 1990, in the places VA recognizes, including Iraq, Kuwait, Saudi Arabia and Afghanistan. Undiagnosed illnesses must have lasted at least 6 months. They include:</p>
+<ul><li>Chronic fatigue syndrome, fibromyalgia, functional gastrointestinal disorders and medically unexplained chronic multisymptom illness</li>
+<li>Other undiagnosed illnesses, such as cardiovascular signs and symptoms, muscle and joint pain, and headaches</li>
+<li>Certain infectious diseases: brucellosis, Campylobacter jejuni, Coxiella burnetii (Q fever), malaria, nontyphoid salmonella, shigella and West Nile virus if diagnosed within 1 year of separation (malaria sooner in some cases), and tuberculosis and visceral leishmaniasis at any time after separation</li></ul>
+<h3 id="k2">Karshi-Khanabad (K2), Uzbekistan</h3>
+<p>The U.S. military occupied K2 from 2001 to 2005. VA lists possible exposures there to jet fuel from a leaking Soviet-era underground fuel system, dust and particulate matter, low-level depleted uranium in some surface dirt, asbestos in roof tiles and dirt, and lead-based paint in one building. VA says K2 veterans are fully covered under the PACT Act and its respiratory disease presumption.</p>
+<ul><li>K2 veterans are automatically enrolled in VA’s Airborne Hazards and Open Burn Pit Registry.</li>
+<li>Eligible K2 veterans can get a free urine test for depleted uranium through the VA Environmental Health Coordinator.</li>
+<li>In August 2024, VA announced steps for about 16,000 known K2 veterans and their survivors, including plans to make Gulf War illness (undiagnosed illness and medically unexplained chronic multisymptom illness) presumptive for veterans who served at K2 after September 11, 2001.</li></ul>
+<h3 id="red-hill">Red Hill fuel leak, Oahu, Hawaii</h3>
+<p>In November 2021, an underground tank at the Red Hill Bulk Fuel Storage Facility on Oahu began leaking jet fuel into the water system. About 93,000 people were affected, including service members and their families. VA has named no presumptive conditions for Red Hill: VA encourages you to file a claim if your health was affected, and decides these claims case by case. Talk to your health care provider or your local VA Environmental Health Coordinator. DoD is building a roster of people who were at Joint Base Pearl Harbor-Hickam during the leak, which VA and DoD providers can see when caring for them.</p>
+<p class="small source">Sources for this section, read {SECTION_CHECKED}: {a('https://www.va.gov/disability/eligibility/hazardous-materials-exposure/gulf-war-illness-southwest-asia/', 'VA: Gulf War illnesses linked to Southwest Asia service')}; {a('https://www.publichealth.va.gov/exposures/karshi-khanabad.asp', 'VA Public Health: Karshi-Khanabad (K2) Air Base')}; {a('https://news.va.gov/press-room/va-takes-steps-to-expand-access-to-benefits-for-veterans-who-served-at-k2-and-their-survivors/', 'VA News, August 9, 2024: VA takes steps to expand access to benefits for veterans who served at K2')}; {a('https://www.publichealth.va.gov/exposures/petroleum/red-hill.asp', 'VA Public Health: Red Hill')}.</p>
+
 <h2 id="screening">The toxic exposure screening</h2>
 <p>Every veteran enrolled in VA health care gets an initial toxic exposure screening and a follow-up at least once every 5 years. It asks about burn pits and other airborne hazards, Gulf War exposures, Agent Orange, radiation, Camp Lejeune water and other exposures, then points to benefits, registry exams and care. Ask for it at the next VA appointment, or ask the VA medical center for the toxic exposure screening navigator.</p>
 <p>VA also offers a free Agent Orange Registry health exam for veterans who meet the service requirements. It is not a claim exam and is not needed to get benefits.</p>
@@ -587,9 +613,9 @@ def toxic_page():
     ('VA: The PACT Act and your VA benefits (including toxic exposure screenings)', 'https://www.va.gov/resources/the-pact-act-and-your-va-benefits/'),
     ('Public Law 116-23, Blue Water Navy Vietnam Veterans Act of 2019', 'https://www.congress.gov/bill/116th-congress/house-bill/299'),
     ('VA: Find a VA-accredited representative', 'https://www.va.gov/get-help-from-accredited-representative/find-rep/'),
-])}'''
+] + TOXIC_SECTION_SOURCES)}'''
     toc = [('why', 'Why it matters in nursing homes'), ('agent-orange', 'Agent Orange conditions'), ('where', 'Where exposure is presumed'),
-           ('pact', 'The PACT Act'), ('screening', 'Toxic exposure screening'), ('how', 'How to file'), ('next-steps', 'What to do next'), ('sources', 'Sources')]
+           ('pact', 'The PACT Act'), ('gulf-k2-red-hill', 'Gulf War illness, K2 and Red Hill'), ('screening', 'Toxic exposure screening'), ('how', 'How to file'), ('next-steps', 'What to do next'), ('sources', 'Sources')]
     return page(t, 'Agent Orange, Blue Water Navy and PACT Act Help for Veterans and Survivors | VHG',
                 'Agent Orange presumptive conditions and locations, Blue Water Navy, the PACT Act and VA’s toxic exposure screening, written for Vietnam-era veterans in nursing homes and their families.',
                 'Agent Orange, the PACT Act and toxic exposure',
