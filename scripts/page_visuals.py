@@ -251,7 +251,8 @@ def add(result):
         j = html.index('<ul>', i)
         html = html[:j] + item_icons(html[j:], path, '<ul>', ['folder', 'calendar', 'user'])
         return h2_icons(html, path, [('Why this matters', 'building'), ('Agent Orange: conditions', 'medical'), ('Where VA presumes', 'pin'),
-                                     ('The PACT Act', 'flag'), ('The toxic exposure screening', 'review'), ('How to file', 'doc')])
+                                     ('The PACT Act', 'flag'), ('Gulf War illness, K2 and Red Hill', 'drop'),
+                                     ('The toxic exposure screening', 'review'), ('How to file', 'doc')])
     page('toxic-exposure.html', toxic)
 
     # Hospice and burial.
@@ -287,6 +288,75 @@ def add(result):
                                      ('Higher-Level Review', 'review'), ('Board Appeal', 'scale'), ('After a Board decision', 'court'),
                                      ('Keep your effective date', 'calendar'), ('If your discharge is the problem', 'flag')])
     page('va-claims-appeals.html', claims)
+
+    # Travel pay, community care, women veterans, LGBTQ+ veterans and homelessness (scripts/build_veteran_topics.py,
+    # November 30, 2026): an at-a-glance figure from each page's own facts, and symbols on the section headings.
+    def travel(html, path):
+        _check(html, path, ['VA pays 41.5 cents ($0.415) per mile', '$3 one-way or $6 round-trip', 'up to $18 total each month',
+                            'After you pay $18 within 1 month, VA pays the full cost', 'File your claim within 30 days of your appointment',
+                            'VA Form 10-3542'])
+        up = _up(path)
+        fig = tiles('travel-cap', 'Travel pay at a glance', 'The figures VA’s travel pay pages give.', [
+            ('dollar', '41.5 cents a mile', 'For approved, health-related travel'),
+            ('receipt', '$3 one-way, $6 round-trip', 'The deductible for each appointment'),
+            ('calendar', '$18 a month at most', 'Then VA pays the full cost for the rest of the month'),
+            ('clipboard', 'File within 30 days', 'In BTSSS, or on VA Form 10-3542')], up)
+        html = _before(html, '<h2 id="who">', fig, path)
+        return h2_icons(html, path, [('Who can get travel pay', 'people'), ('What VA pays', 'dollar'), ('The deductible', 'receipt'),
+                                     ('File within 30 days', 'calendar'), ('Ambulance or wheelchair van', 'medical'), ('Need a ride', 'signpost')])
+    page('beneficiary-travel.html', travel)
+
+    def community(html, path):
+        _check(html, path, ['Primary care, mental health and extended outpatient care 30-minute average drive time 20-day wait time',
+                            'Specialty care 60-minute average drive time 28-day wait time'])
+        up = _up(path)
+        fig = tiles('standards-cap', 'Too far or too long a wait?', 'VA’s standards for community care; the table below gives the same figures.', [
+            ('medical', 'Primary care, mental health, extended outpatient', '30-minute average drive or 20-day wait'),
+            ('review', 'Specialty care', '60-minute average drive or 28-day wait')], up)
+        html = _before(html, '<div class="table-wrap"><table><caption>VA’s access standards for community care</caption>', fig, path)
+        return h2_icons(html, path, [('What community care is', 'medical'), ('Who is eligible', 'check'), ('How to get a referral', 'doc'),
+                                     ('The urgent care benefit', 'alert'), ('Getting there', 'pin')])
+    page('community-care.html', community)
+
+    def women(html, path):
+        _check(html, path, ['1-855-VA-WOMEN (855-829-6636)', 'Monday through Friday, 8:00 a.m. to 10:00 p.m. ET, and Saturday, 8:00 a.m. to 6:30 p.m. ET',
+                            'every representative is a woman, and some are veterans themselves',
+                            'newborn care on the date of birth plus 7 days', 'every VA offers maternity care coordination'])
+        up = _up(path)
+        fig = tiles('women-cap', 'Who to reach', 'Free help, from the call center to your own VA.', [
+            ('phone', '855-829-6636', 'Call or text the Women Veterans Call Center'),
+            ('user', 'Women Veterans Program Manager', 'Ask for yours at your VA medical center'),
+            ('heart', 'Maternity Care Coordinator', 'Every VA offers maternity care coordination'),
+            ('calendar', 'Newborn care', 'The date of birth plus 7 days')], up)
+        html = _before(html, '<h2 id="program-managers">', fig, path)
+        return h2_icons(html, path, [('The Women Veterans Call Center', 'phone'), ('Women Veteran Program Managers', 'user'),
+                                     ('Pregnancy and maternity care', 'heart'), ('After military sexual trauma', 'shield'), ('Housing help for women', 'home')])
+    page('women-veterans.html', women)
+
+    def lgbtq(html, path):
+        _check(html, path, ['Discharged less than 15 years ago', 'DD Form 293', 'DD Form 149', 'from February 28, 1994, to September 20, 2011'])
+        up = _up(path)
+        fig = tiles('boards-cap', 'Which board?', 'It depends on how long ago you were discharged; the table below says what each can change.', [
+            ('doc', 'Less than 15 years ago', 'Discharge Review Board, DD Form 293'),
+            ('scale', '15 years or more', 'Board for Correction, DD Form 149')], up)
+        html = _before(html, '<div class="table-wrap"><table><caption>Which board, which form</caption>', fig, path)
+        return h2_icons(html, path, [('VA health care', 'medical'), ('Discharged under Don', 'flag'), ('How to ask for an upgrade', 'doc'),
+                                     ('VA benefits, with or without', 'dollar'), ('After military sexual trauma', 'shield')])
+    page('lgbtq-veterans.html', lgbtq)
+
+    def homeless(html, path):
+        _check(html, path, ['open 24/7: call 1-877-4AID-VET (877-424-3838)', 'HUD-VASH combines HUD’s Housing Choice Voucher rental assistance',
+                            'Stand downs are typically one- to three-day events'])
+        up = _up(path)
+        fig = flow('homeless-cap', 'Three steps to housing help', 'Each step opens its part of the page.', [
+            ('phone', '1. Call 877-424-3838', 'Any hour; a trained VA counselor answers', '#call'),
+            ('people', '2. Get matched to a program', 'HUD-VASH, SSVF, Grant and Per Diem, HCHV and more', '#programs'),
+            ('pin', '3. Help in your state', 'Your state guide’s housing list', '#your-state')], up)
+        html = _before(html, '<h2 id="call">', fig, path)
+        return h2_icons(html, path, [('Start with one call', 'phone'), ('VA’s homeless programs', 'home'), ('HUD-VASH', 'building'),
+                                     ('SSVF', 'wallet'), ('Health Care for Homeless Veterans', 'medical'), ('Stand downs', 'calendar'),
+                                     ('Housing help in your state', 'pin'), ('More help for some veterans', 'people')])
+    page('homeless-veterans.html', homeless)
 
     # Families: autism, ADHD and disabilities (headings the language switcher does not rewrite).
     page('family-guide.html', lambda html, path: h2_icons(html, path, [

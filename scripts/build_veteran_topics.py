@@ -1,0 +1,500 @@
+"""Build five topic pages for every veteran (November 30, 2026), laid out like va-claims-appeals.html:
+
+  beneficiary-travel.html  VA travel pay: who qualifies, mileage and the deductible, filing in BTSSS within 30 days,
+                           special mode transportation (ambulance, wheelchair van)
+  community-care.html      VA community care: the eligibility standards, getting a referral, the urgent care benefit,
+                           the MISSION Act
+  women-veterans.html      Women veterans: the Women Veterans Call Center, Women Veteran Program Managers, maternity
+                           care coordination, MST (links to mst.html)
+  lgbtq-veterans.html      LGBTQ+ veterans: VA care coordinators, Don't Ask, Don't Tell discharge upgrades (DoD's
+                           review, the Discharge Review Boards and Boards for Correction), VA benefits after an upgrade
+  homeless-veterans.html   Homeless or about to be: the National Call Center for Homeless Veterans, HUD-VASH, SSVF,
+                           Grant and Per Diem, Health Care for Homeless Veterans, stand downs, and each state guide's
+                           housing list
+
+Run by scripts/build_public.py. Every fact on a page comes from a page in that page's sources (VA, DoD, HUD and the
+Code of Federal Regulations on eCFR), read on CHECKED. A figure no official page stated was left out. VA changes the
+mileage rate, the deductible and the call center hours: recheck them with the sources. The pages' symbols and figures
+are added by scripts/page_visuals.py like the other topic pages; the crisis lines sit near the end of each page, never
+as a banner at the top (Travis, November 28, 2026).
+"""
+import json
+from html import escape
+from pathlib import Path
+
+import visuals
+from build_core_care import CSS, report_link
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE_URL = 'https://guide.vethomeguard.org/'
+CHECKED = 'November 30, 2026'
+
+# The sister guides' pages these topics route to (owner direction, November 28, 2026: guides link to each other by
+# how visitors identify). Checked against the sister repositories on CHECKED.
+MOBILITY = 'https://mobilitytalk.org/'
+MOBILITY_TRAVEL = MOBILITY + 'accessible-travel.html'
+MOBILITY_LOCAL = MOBILITY + 'local-help.html'
+MOBILITY_HOUSING = MOBILITY + 'disability-housing.html'
+YMT = 'https://www.yogamomtalk.com/'
+YMT_PREGNANCY = YMT + 'help.html#pregnancy-baby'
+YMT_HOUSING = YMT + 'help.html#housing'
+YMT_MILITARY = YMT + 'help.html#military'
+YMT_STATES = YMT + 'states.html'
+SISTER = {MOBILITY_TRAVEL, MOBILITY_LOCAL, MOBILITY_HOUSING, YMT_PREGNANCY, YMT_HOUSING, YMT_MILITARY, YMT_STATES}
+
+# Official domains every outside link and source must sit on (tests/veteran_topics.py checks them).
+OFFICIAL = ('va.gov', 'defense.gov', 'hud.gov', 'ecfr.gov', 'congress.gov', 'federalregister.gov')
+
+
+def tel(display, digits=None):
+    digits = digits or ''.join(c for c in display if c.isdigit())
+    return f'<a href="tel:{digits}">{escape(display)}</a>'
+
+
+def a(url, label):
+    return f'<a href="{escape(url)}" rel="noopener">{escape(label)}</a>'
+
+
+def states():
+    return json.loads((ROOT / 'states/registry.json').read_text())
+
+
+# ---------------------------------------------------------------- VA travel pay
+TRAVEL_SOURCES = [
+    ('VA: Reimbursed VA travel expenses and mileage rate', 'https://www.va.gov/resources/reimbursed-va-travel-expenses-and-mileage-rate/'),
+    ('VA: File and manage travel reimbursement claims (who is eligible, special mode transportation)', 'https://www.va.gov/health-care/file-travel-pay-reimbursement/'),
+    ('VA: How to file a VA travel reimbursement claim online', 'https://www.va.gov/resources/how-to-file-a-va-travel-reimbursement-claim-online/'),
+    ('38 CFR Part 70, Veterans Transportation Programs (the 30-day limit, deductible exemptions, special mode)', 'https://www.ecfr.gov/current/title-38/chapter-I/part-70'),
+]
+
+
+def travel_body():
+    return f'''
+<h2 id="who">Who can get travel pay</h2>
+<p>Travel pay covers getting to <strong>care at a VA health facility</strong>, or to <strong>VA-approved care at a non-VA facility in your community</strong>. That is the first condition. At least one of these must also be true:</p>
+<ul>
+<li>You have a VA disability rating of 30% or higher.</li>
+<li>You’re traveling for treatment of a service-connected condition, even if your rating is less than 30%.</li>
+<li>You receive a VA pension.</li>
+<li>Your income is below the maximum annual VA pension rate.</li>
+<li>You can’t afford to pay for your travel, as VA’s guidelines define it.</li>
+<li>You’re traveling for a scheduled VA claim exam (a compensation and pension, or C&amp;P, exam), to get a service dog, or for VA-approved transplant care.</li>
+</ul>
+<h3 id="caregivers">Caregivers and attendants</h3>
+<p>VA may also pay travel, and related lodging and meals, for someone who is not a veteran when that person is your family caregiver under the National Caregiver Program (traveling for caregiver training or to support your care), your medically required attendant traveling with you, or your transplant care donor or support person.</p>
+
+<h2 id="what">What VA pays</h2>
+<ul>
+<li><strong>Mileage:</strong> VA pays 41.5 cents ($0.415) per mile for approved, health-related travel.</li>
+<li><strong>Tolls and parking:</strong> bridge, road and tunnel tolls, and parking.</li>
+<li><strong>Only if approved before you go:</strong> taxi and plane fares, and meals and lodging. Meals and lodging are paid up to 50% of the local government employee rate.</li>
+</ul>
+
+<h2 id="deductible">The deductible</h2>
+<p>VA takes a deductible from each trip: <strong>$3 one-way or $6 round-trip</strong> for each appointment, up to <strong>$18 total each month</strong>. After you pay $18 within 1 month, VA pays the full cost of your approved travel for the rest of that month.</p>
+<ul>
+<li><strong>No deductible at all</strong> on travel by special mode (an ambulance or wheelchair van), travel to a VA facility for a scheduled compensation and pension exam, and travel by someone who is not a veteran, such as a caregiver (38 CFR 70.31(b)).</li>
+<li><strong>Waived for hardship:</strong> VA waives the deductible when it would cause severe financial hardship, for example when you receive a VA pension or your income is below VA’s threshold. If VA decides you qualify for a waiver, it waives the deductible automatically.</li>
+</ul>
+
+<h2 id="file">File within 30 days</h2>
+<p>File your claim within <strong>30 days of your appointment</strong>. The regulation counts 30 calendar days after you complete the travel, and VA says claims filed after the 30-day limit are usually denied.</p>
+<ol class="steps-list">
+<li id="step-btsss"><strong>Online, in BTSSS.</strong> Sign in to VA’s Beneficiary Travel Self-Service System (BTSSS), choose your appointment, confirm your address, add any expenses and receipts, and submit. You must use BTSSS when the trip was one-way, when you started from an address other than the one VA has on file, or when you are an eligible caregiver.</li>
+<li id="step-form"><strong>On paper.</strong> Fill out VA Form 10-3542, Veteran/Beneficiary Claim for Reimbursement of Travel Expenses, and mail it or take it, with your receipts, to the VA facility where you got care.</li>
+<li id="step-deposit"><strong>Set up direct deposit for travel pay.</strong> Even if your other VA benefits already come by direct deposit, travel pay needs its own direct deposit set up.</li>
+</ol>
+<p>Questions about a claim? Ask the Beneficiary Travel office at your VA health care facility.</p>
+
+<h2 id="special-mode">Ambulance or wheelchair van: special mode transportation</h2>
+<p>Special mode means VA-initiated or preapproved transportation in a specially equipped vehicle, like an ambulance or wheelchair van. A private car fitted with adaptive equipment doesn’t count. All of these must be true:</p>
+<ul>
+<li>You’re a veteran traveling to a VA health facility or to approved care in your community.</li>
+<li>You’re eligible for travel pay.</li>
+<li>A VA provider decides your medical condition requires an ambulance or specially equipped vehicle.</li>
+<li>VA approved the travel in advance, unless it was an emergency. Under the regulation you apply and get VA’s approval before the trip.</li>
+</ul>
+<div class="box"><h3>For families and facility staff</h3><p>If a veteran in a nursing home needs a wheelchair van or an ambulance to reach a VA appointment, ask the VA care team to approve special mode transportation before the appointment. Special mode trips carry no deductible.</p></div>
+
+<h2 id="rides">Need a ride, not just the money back?</h2>
+<p>Travel pay pays you back after the trip. For accessible rides, flying with a wheelchair, Amtrak and buses, see our sister guide Mobility Talk: <a href="{MOBILITY_TRAVEL}">accessible travel, step by step</a>, and <a href="{MOBILITY_LOCAL}">disability programs near you, by state and county</a>, including local transportation. Care in your community instead of a long drive? See <a href="community-care.html">VA community care</a>.</p>
+'''
+
+
+# ---------------------------------------------------------------- VA community care
+COMMUNITY_SOURCES = [
+    ('VA: Eligibility for community care outside VA', 'https://www.va.gov/resources/eligibility-for-community-care-outside-va/'),
+    ('VA: How to get community care referrals and schedule appointments', 'https://www.va.gov/resources/how-to-get-community-care-referrals-and-schedule-appointments/'),
+    ('VA: Getting urgent care at VA or in-network community providers', 'https://www.va.gov/resources/getting-urgent-care-at-va-or-in-network-community-providers/'),
+    ('VA News: VA launches new health care options under MISSION Act', 'https://news.va.gov/press-room/va-launches-new-health-care-options-under-mission-act/'),
+    ('VA: File and manage travel reimbursement claims (travel to approved community care)', 'https://www.va.gov/health-care/file-travel-pay-reimbursement/'),
+]
+
+
+def standards_table():
+    rows = [('Primary care, mental health and extended outpatient care', '30-minute average drive time', '20-day wait time'),
+            ('Specialty care', '60-minute average drive time', '28-day wait time')]
+    body = ''.join(f'<tr><th scope="row">{escape(k)}</th><td>{escape(d)}</td><td>{escape(w)}</td></tr>' for k, d, w in rows)
+    return ('<div class="table-wrap"><table><caption>VA’s access standards for community care</caption><thead><tr>'
+            '<th scope="col">Kind of care</th><th scope="col">Drive time</th><th scope="col">Or wait time</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>')
+
+
+def community_body():
+    return f'''
+<h2 id="what">What community care is</h2>
+<p>Community care is care from a provider in VA’s community care network, outside VA, that VA approves and pays for. VA launched its Veterans Community Care Program on June 6, 2019, under the VA MISSION Act, which ended the Veterans Choice Program and set up a new urgent care benefit. Being eligible doesn’t require you to get your care in the community.</p>
+
+<h2 id="eligible">Who is eligible</h2>
+<p>Two things must be true first: you are enrolled in VA health care or eligible for it, and you have approval from your VA health care team before you get care from a community provider (urgent and emergency care are exceptions). Then at least one of these six must apply:</p>
+<ol class="steps-list">
+<li>You need a service that VA doesn’t provide at any VA health facility.</li>
+<li>You live in a state or territory without a full-service VA health facility.</li>
+<li>You qualified under the 40-mile distance requirement as of June 6, 2018.</li>
+<li>You and your VA provider agree that care from an in-network community provider is in your best medical interest.</li>
+<li>VA can’t provide the service you need in a way that meets its quality standards.</li>
+<li>VA can’t provide the care you need within its standards for drive and wait times (below).</li>
+</ol>
+<h3 id="standards">The drive time and wait time standards</h3>
+{standards_table()}
+<p class="small">An average drive time or a wait time beyond these can make you eligible. Ask your VA care team to check.</p>
+
+<h2 id="referral">How to get a referral</h2>
+<ol class="steps-list">
+<li id="step-ask"><strong>Ask your VA health care team for a referral</strong> to the community provider.</li>
+<li id="step-provider"><strong>Choose a provider.</strong> You can search for an in-network provider yourself, or your VA team can help, including when you can’t find a suitable one.</li>
+<li id="step-schedule"><strong>Schedule the appointment.</strong> Schedule it yourself, or ask your VA team to schedule it for you. If you schedule it yourself, tell your VA team within 14 days.</li>
+<li id="step-letter"><strong>Read your authorization letter.</strong> It says what care is approved and how long you can keep getting care without another referral. VA won’t cover services your authorization letter doesn’t include.</li>
+</ol>
+
+<h2 id="urgent">The urgent care benefit</h2>
+<p>You can go to an urgent care clinic in VA’s network <strong>without a referral</strong>.</p>
+<ul>
+<li><strong>Who can use it:</strong> a veteran enrolled in VA health care who has received care at VA or from an in-network provider in the past 24 months (2 years). Family members can’t use it. To check your eligibility, call {tel('800-698-2411')} (TTY: 711).</li>
+<li><strong>At the clinic:</strong> check that it is in VA’s network (look for a posted sign or ask the staff). Say you want to use your VA urgent care benefit, and bring a government-issued photo ID.</li>
+<li><strong>Don’t pay at the visit.</strong> If you owe a copay, VA bills you. Urgent care copays are $30 in some cases, depending on your priority group and how many urgent care visits you make in a year.</li>
+<li><strong>Prescriptions</strong> from the visit can be filled at an in-network community pharmacy.</li>
+<li><strong>Not covered:</strong> the preventive services your primary care provider offers, and care at an out-of-network clinic: by law VA can’t pay claims for out-of-network providers.</li>
+</ul>
+<div class="box warn"><h3>In an emergency</h3><p>If you think your life or health is in danger, call {tel('911')} or go to the nearest emergency room. VA’s prior-approval rule has exceptions for urgent and emergency care.</p></div>
+
+<h2 id="travel">Getting there</h2>
+<p>VA travel pay can cover trips to VA-approved care at a non-VA facility in your community, if you qualify: see <a href="beneficiary-travel.html">VA travel pay, step by step</a>. For accessible rides and local programs, see Mobility Talk’s <a href="{MOBILITY_LOCAL}">disability programs near you</a>.</p>
+'''
+
+
+# ---------------------------------------------------------------- Women veterans
+WOMEN_SOURCES = [
+    ('VA Women Veterans Health Care: Women Veterans Call Center', 'https://www.womenshealth.va.gov/wvcc.asp'),
+    ('VA: Women’s health care needs', 'https://www.va.gov/health-care/health-needs-conditions/womens-health-needs/'),
+    ('VA Women Veterans Health Care: Maternity care', 'https://womenshealth.va.gov/WOMENSHEALTH/topics/maternity-care.asp'),
+    ('VA Women Veterans Health Care: About us (Women Veterans Program Managers)', 'https://www.womenshealth.va.gov/about-us.asp'),
+    ('VA Homeless Programs: National Call Center for Homeless Veterans', 'https://www.va.gov/homeless/nationalcallcenter.asp'),
+]
+
+
+def women_body():
+    return f'''
+<h2 id="call-center">The Women Veterans Call Center</h2>
+<p>Call or text <strong>{tel('1-855-VA-WOMEN (855-829-6636)', '8558296636')}</strong>, or use the online chat on VA’s Women Veterans Health Care site. It is free and confidential.</p>
+<ul>
+<li><strong>Hours:</strong> Monday through Friday, 8:00 a.m. to 10:00 p.m. ET, and Saturday, 8:00 a.m. to 6:30 p.m. ET. Closed on federal holidays. If you call after hours, you get a call back the next day the center is open.</li>
+<li><strong>Who answers:</strong> every representative is a woman, and some are veterans themselves.</li>
+<li><strong>Who can call:</strong> any woman veteran, even if you aren’t enrolled in VA health care. A friend, relative or caregiver may call for you.</li>
+<li><strong>What they help with:</strong> reconnecting with VA health care, finding the women’s health contacts near you, eligibility (including disability ratings), refilling prescriptions and scheduling appointments.</li>
+</ul>
+
+<h2 id="program-managers">Women Veteran Program Managers</h2>
+<p>VA says designated women’s health staff are available at every VA, including <strong>Women Veterans Program Managers (WVPMs)</strong>, whose job is to help you get benefits and health care. Ask for the WVPM at your local VA medical center. Women’s Health Primary Care Providers give primary care, women-specific care and referrals for specialty care.</p>
+<p>The number of women veterans using VA health care has tripled since 2001, from 159,810 to more than 600,000.</p>
+<h3 id="services">Care you can ask for</h3>
+<ul>
+<li>Primary care, including cervical cancer screening (Pap smears) and breast cancer screening (mammograms).</li>
+<li>Maternity care and other reproductive health services.</li>
+<li>Care for conditions related to military sexual trauma (below).</li>
+</ul>
+
+<h2 id="maternity">Pregnancy and maternity care coordination</h2>
+<p>Maternity care is covered by VA, and <strong>every VA offers maternity care coordination</strong>. A Maternity Care Coordinator answers questions about services and coverage through your pregnancy, helps you navigate care inside and outside VA, connects you with community resources, helps with billing questions, and helps you connect to care after delivery.</p>
+<ul>
+<li><strong>Covered:</strong> prenatal exams and lab tests, ultrasounds, genetic testing, labor and delivery, and mental health and social work support.</li>
+<li><strong>Your newborn:</strong> VA covers newborn care on the date of birth plus 7 days immediately after birth.</li>
+<li><strong>Supplies:</strong> VA covers nursing bras, breast and chest pumps, and maternity belts. Ask your Maternity Care Coordinator for them at least two weeks before your due date. Other supplies come through the VA pharmacy.</li>
+<li><strong>After the birth:</strong> VA lists postpartum help with lactation, pelvic floor problems, postpartum depression and contraception.</li>
+<li><strong>Ask first:</strong> VA benefits may not cover home deliveries, doulas or experimental procedures.</li>
+</ul>
+<p>For moms and families, our sister guide Yoga Mom Talk lists <a href="{YMT_PREGNANCY}">pregnancy and baby help</a>, such as WIC, health centers and diaper banks, and <a href="{YMT_STATES}">help for moms and families in your state</a>.</p>
+
+<h2 id="mst">After military sexual trauma</h2>
+<p>If you experienced military sexual trauma (MST), you can get help through VA. You don’t need a service-connected disability rating to get MST-related care, and you don’t need to have reported what happened. The guide’s page <a href="mst.html">Help after military sexual trauma</a> covers free VA care, MST coordinators, Vet Centers, claims and discharge help.</p>
+
+<h2 id="housing">Housing help for women veterans</h2>
+<p>Women veterans who are homeless or at risk can call VA’s National Call Center for Homeless Veterans at {tel('877-424-3838')}, any hour. The guide’s <a href="homeless-veterans.html">homeless veterans page</a> explains VA’s housing programs. Yoga Mom Talk lists <a href="{YMT_HOUSING}">shelters, housing and support for women and families</a>, and <a href="{YMT_MILITARY}">help for military and veteran families</a>.</p>
+'''
+
+
+# ---------------------------------------------------------------- LGBTQ+ veterans
+LGBTQ_SOURCES = [
+    ('VA Durham Health Care: Veteran Care Coordinators', 'https://www.va.gov/durham-health-care/health-services/lgbtq-veteran-care/'),
+    ('U.S. Department of Defense: DOD finishes ‘Don’t Ask, Don’t Tell’ discharge reviews', 'https://www.defense.gov/News/News-Stories/Article/Article/3934894/dod-finishes-dont-ask-dont-tell-discharge-reviews/'),
+    ('U.S. Department of Defense: Don’t Ask Don’t Tell resources', 'https://www.defense.gov/Spotlights/Dont-Ask-Dont-Tell-Resources/'),
+    ('U.S. Department of Defense: Veterans have options to upgrade discharge characterization', 'https://www.defense.gov/News/News-Stories/Article/Article/3796077/veterans-have-options-to-upgrade-discharge-characterization/'),
+    ('VA: Request a discharge upgrade or correction', 'https://www.va.gov/resources/request-a-discharge-upgrade-or-correction/'),
+    ('VA News, October 13, 2022: VA closes gap in benefits for LGBTQ+ Veterans and their survivors', 'https://news.va.gov/press-room/va-closes-gap-in-benefits-for-lgbtq-veterans-and-their-survivors/'),
+    ('VA News, April 25, 2024: VA expands access to care and benefits for some former service members who did not receive an honorable or general discharge', 'https://news.va.gov/press-room/va-rule-amending-regulations-discharge-determinations/'),
+]
+
+
+def lgbtq_body():
+    return f'''
+<h2 id="care">VA health care</h2>
+<p>VA’s facility pages for LGBTQ+ veteran care now name a <strong>Veteran Care Coordinator (VCC)</strong>, backed by staff trained in care that responds to veterans’ own needs. VA Durham’s page says every VA facility has a local Veteran Care Coordinator who can connect you with services and help you navigate specialized resources. Ask your VA medical center for yours.</p>
+<p>VA facility pages also say:</p>
+<ul>
+<li><strong>Family.</strong> “Family” may include people not legally related to you, such as a domestic partner or significant other. A partner or friend can be with you for support during a hospital stay.</li>
+<li><strong>Who decides for you.</strong> In an advance directive you can name a decision-maker who isn’t a relative.</li>
+<li><strong>Privacy.</strong> Information about sexual orientation is kept confidential like your other health information.</li>
+<li><strong>Your name in your record.</strong> Records show your legal name; changes go through the facility’s VA Privacy Officer.</li>
+</ul>
+
+<h2 id="dadt">Discharged under Don’t Ask, Don’t Tell</h2>
+<p>Don’t Ask, Don’t Tell was in effect from February 28, 1994, to September 20, 2011. DoD says more than 13,000 service members were separated under it, nearly 2,000 of them with a less than fully honorable characterization of service.</p>
+<ul>
+<li><strong>DoD’s own review:</strong> DoD looked at the records of all eligible former service members separated under the policy, without waiting for them to apply. When it announced the review was finished, DoD said more than 96 percent of the eligible individuals now have an honorable characterization of service.</li>
+<li><strong>You can still apply.</strong> DoD urges anyone who believes their record still contains an error or injustice to come forward and request relief through the boards. DoD’s resources page says the only requirement to start a case is submitting the DD Form application, and that 84% of DADT veterans who applied to the review boards were granted some form of relief.</li>
+</ul>
+
+<h2 id="apply">How to ask for an upgrade or correction</h2>
+<div class="table-wrap"><table><caption>Which board, which form</caption>
+<thead><tr><th scope="col">Your situation</th><th scope="col">Board</th><th scope="col">Form</th></tr></thead>
+<tbody><tr><th scope="row">Discharged less than 15 years ago</th><td>Your branch’s Discharge Review Board. It can change the basis for discharge, the characterization and the reentry code.</td><td>DD Form 293</td></tr>
+<tr><th scope="row">Discharged 15 or more years ago, or you need another kind of record change</th><td>Your branch’s Board for Correction of Military Records or of Naval Records (BCMR or BCNR). It can make the same changes and others.</td><td>DD Form 149</td></tr></tbody></table></div>
+<ul>
+<li><strong>Get the right form and address:</strong> answer VA’s online discharge upgrade questions, or ask a VA regional office or a Veterans Service Organization. Use the address VA gives you, so your application goes to the right board.</li>
+<li><strong>Each branch’s boards, step by step:</strong> the guide’s <a href="bad-paper/boards.html">discharge upgrade boards and forms</a> page.</li>
+<li><strong>Free help:</strong> <a href="bad-paper/free-help.html">free legal and veterans service help</a> with an upgrade.</li>
+</ul>
+
+<h2 id="benefits">VA benefits, with or without an upgrade</h2>
+<ul>
+<li><strong>After an upgrade:</strong> DoD says changes to discharge characterizations may result in additional benefits through VA. File for the benefits you now qualify for: <a href="va-claims-appeals.html">VA claims and appeals, step by step</a>.</li>
+<li><strong>Without an upgrade:</strong> VA said in 2022 that, the year before, it began providing benefits to veterans who were given other than honorable discharges because of their sexual orientation. In April 2024 VA removed a regulation that had barred benefits for “homosexual acts involving aggravating circumstances or other factors affecting the performance of duty.” VA encourages former service members with other than honorable or bad conduct discharges to apply, and those denied before may reapply. See <a href="bad-paper/va-without-upgrade.html">what VA can do without an upgrade</a>.</li>
+<li><strong>Surviving spouses:</strong> since October 13, 2022, VA counts the length of a marriage for survivor benefits from when the surviving spouse can establish a “marriage-type” relationship, closing a gap for surviving spouses of LGBTQ+ veterans. The change is not retroactive.</li>
+</ul>
+
+<h2 id="mst">After military sexual trauma</h2>
+<p>VA’s free MST-related care is for every veteran who experienced MST, men and women alike: see <a href="mst.html">Help after military sexual trauma</a>. Women veterans: <a href="women-veterans.html">care and help for women veterans</a>.</p>
+'''
+
+
+# ---------------------------------------------------------------- Homeless veterans
+HOMELESS_SOURCES = [
+    ('VA Homeless Programs: National Call Center for Homeless Veterans', 'https://www.va.gov/homeless/nationalcallcenter.asp'),
+    ('VA Homeless Programs: Quick guide to VA programs and services for homeless and at-risk veterans', 'https://department.va.gov/homeless/quick-guide-va-programs-and-services-for-homeless-and-at-risk-veterans/'),
+    ('HUD: HUD-Veterans Affairs Supportive Housing (HUD-VASH)', 'https://www.hud.gov/helping-americans/housing-choice-vouchers-homeless-veterans'),
+    ('VA Homeless Programs: Supportive Services for Veteran Families', 'https://department.va.gov/homeless/supportive-services-for-veteran-families/'),
+    ('VA Homeless Programs: Health Care for Homeless Veterans', 'https://department.va.gov/homeless/hchv/'),
+    ('VA Homeless Programs: Stand down events', 'https://department.va.gov/homeless/stand-down-events/'),
+]
+
+# (program, what VA's quick guide says it gives). The anchor names the detail section below, where there is one.
+PROGRAMS = [
+    ('HUD-VASH', 'Intensive case management and long-term rental assistance', 'hud-vash'),
+    ('Supportive Services for Veteran Families (SSVF)', 'Short-term rental assistance and supportive services', 'ssvf'),
+    ('Grant and Per Diem (GPD)', 'Mid- to long-term transitional housing and supportive services', ''),
+    ('Health Care for Homeless Veterans (HCHV)', 'Outreach to veterans not getting services, engaging them in treatment and rehabilitative programs', 'hchv'),
+    ('Domiciliary care', 'Residential treatment for homeless veterans', ''),
+    ('Homeless Patient Aligned Care Teams (H-PACT)', 'Primary care built around the barriers homeless veterans face', ''),
+    ('Veterans Justice Outreach', 'Outreach to veterans in jails', ''),
+    ('Compensated Work Therapy, Transitional Residence (CWT-TR)', 'Job development and counseling with transitional housing', ''),
+    ('Community Resource and Referral Centers (CRRC)', 'One-stop access to community and VA services for housing, health and mental health care', ''),
+]
+
+
+def programs_table():
+    def name(n, anc):
+        return f'<a href="#{anc}">{escape(n)}</a>' if anc else escape(n)
+    rows = ''.join(f'<tr><th scope="row">{name(n, anc)}</th><td>{escape(w)}</td></tr>' for n, w, anc in PROGRAMS)
+    return ('<div class="table-wrap"><table><caption>VA’s homeless programs and what each gives</caption><thead><tr>'
+            '<th scope="col">Program</th><th scope="col">What it gives</th></tr></thead>' f'<tbody>{rows}</tbody></table></div>')
+
+
+def state_housing_links():
+    """Each state guide's housing and homelessness list (the guide's housing view on that state's page)."""
+    items = []
+    for s in sorted(states(), key=lambda s: s['name']):
+        page = './' if s.get('base') else s['page']
+        items.append(f'<li><a href="{page}?view=housing#directory">{escape(s["name"])}</a></li>')
+    return f'<ul class="state-links">{"".join(items)}</ul>'
+
+
+def homeless_body():
+    return f'''
+<h2 id="call">Start with one call</h2>
+<p>The <strong>National Call Center for Homeless Veterans</strong> is open 24/7: call {tel('1-877-4AID-VET (877-424-3838)', '8774243838')}. A trained VA counselor asks a few questions about your situation and connects you with local VA staff if you need ongoing help. You can also chat online with a counselor any time, free and confidential.</p>
+<ul>
+<li>Family members or friends helping a veteran, and community providers, can call too.</li>
+<li>Or call or visit your local VA medical center and ask for the <strong>Homeless Coordinator</strong>.</li>
+</ul>
+
+<h2 id="programs">VA’s homeless programs</h2>
+<p>Which program fits depends on your situation. The call center counselor or your VA’s Homeless Coordinator can connect you with the right one.</p>
+{programs_table()}
+
+<h2 id="hud-vash">HUD-VASH: a housing voucher with a VA case manager</h2>
+<p>HUD-VASH combines HUD’s Housing Choice Voucher rental assistance for homeless veterans with case management and clinical services from VA. To start, contact a VA medical center near you and say you are interested in HUD-VASH, or call the National Call Center for Homeless Veterans. VA’s part is delivered through VA medical centers, community-based outpatient clinics and other VA-designated providers. HUD awards the vouchers to local public housing agencies that have the support of a partnering VA facility.</p>
+
+<h2 id="ssvf">SSVF: help to keep or quickly get housing</h2>
+<p>Supportive Services for Veteran Families gives housing stability services to low-income veteran families who are homeless or at imminent risk of becoming homeless. It combines rapid re-housing (getting back into housing quickly) with homelessness prevention (keeping the housing you have). The services come from organizations awarded SSVF grants; VA publishes a list of them so you can find one near you.</p>
+
+<h2 id="hchv">Health Care for Homeless Veterans: outreach and a place to stay</h2>
+<p>Outreach is the core of HCHV: VA staff go to the veterans who are not getting services. Its Contract Residential Services place veterans with serious mental health diagnoses in community-based supportive housing.</p>
+
+<h2 id="stand-downs">Stand downs</h2>
+<p>Stand downs are typically one- to three-day events where VA staff and volunteers give homeless and at-risk veterans food, clothing and health screenings, with referrals for health care, housing, employment, substance use treatment and mental health counseling. VA lists upcoming stand downs by date and place, and adds new ones regularly; to take part, contact the VA point of contact listed for the event.</p>
+
+<h2 id="your-state">Housing help in your state</h2>
+<p>Each state guide lists housing and homelessness help for that state: VA programs, local housing providers where we have mapped them, and the county veterans office. Choose a state:</p>
+{state_housing_links()}
+
+<h2 id="more">More help for some veterans</h2>
+<ul>
+<li><strong>Women veterans and moms:</strong> <a href="women-veterans.html#housing">housing help for women veterans</a>, and Yoga Mom Talk’s <a href="{YMT_HOUSING}">shelters, housing and support for women and families</a>.</li>
+<li><strong>Veterans with disabilities:</strong> Mobility Talk’s <a href="{MOBILITY_HOUSING}">disability housing help</a>: Section 8, Mainstream vouchers and Section 811.</li>
+<li><strong>Leaving jail or prison:</strong> <a href="justice.html">veterans in jail, prison or court</a>, including VA’s justice outreach.</li>
+<li><strong>Other than honorable discharge:</strong> VA may still help. See <a href="bad-paper/">what VA can do and how upgrades work</a>.</li>
+</ul>
+'''
+
+
+# ---------------------------------------------------------------- the pages
+PAGES = {
+    'beneficiary-travel.html': {
+        'title': 'VA Travel Pay: Who Qualifies, Mileage, Deductible and Filing in BTSSS | VHG',
+        'description': 'VA travel pay in plain words: who qualifies, the mileage rate and deductible, filing in BTSSS within 30 days, and ambulance or wheelchair van rides.',
+        'eyebrow': 'FOR EVERY VETERAN', 'h1': 'VA travel pay, step by step',
+        'intro': 'Getting to VA appointments costs money. If you qualify, VA pays mileage and some other costs back. Here is who qualifies, what VA pays, and how to file in time.',
+        'nav': [('#file', 'How to file'), ('#related', 'Other topics')],
+        'toc': [('who', 'Who can get travel pay'), ('what', 'What VA pays'), ('deductible', 'The deductible'), ('file', 'File within 30 days'),
+                ('special-mode', 'Ambulance or wheelchair van'), ('rides', 'Need a ride?'), ('sources', 'Sources')],
+        'body': travel_body, 'sources': TRAVEL_SOURCES, 'urgent': False,
+        'card': ('VA travel pay', 'Mileage to VA appointments, the deductible, and filing within 30 days'),
+    },
+    'community-care.html': {
+        'title': 'VA Community Care: Eligibility, Referrals and the Urgent Care Benefit | VHG',
+        'description': 'When VA pays for care outside VA: the six eligibility rules, drive and wait time standards, getting a referral, and urgent care without one.',
+        'eyebrow': 'FOR EVERY VETERAN', 'h1': 'VA community care, step by step',
+        'intro': 'Sometimes VA pays for care from a provider near you instead of at a VA facility. Here is who is eligible, how to get a referral, and how the urgent care benefit works.',
+        'nav': [('#referral', 'Get a referral'), ('#related', 'Other topics')],
+        'toc': [('what', 'What community care is'), ('eligible', 'Who is eligible'), ('standards', 'Drive and wait time standards'),
+                ('referral', 'How to get a referral'), ('urgent', 'Urgent care benefit'), ('travel', 'Getting there'), ('sources', 'Sources')],
+        'body': community_body, 'sources': COMMUNITY_SOURCES, 'urgent': False,
+        'card': ('VA community care', 'Care outside VA: who qualifies, referrals, and urgent care without one'),
+    },
+    'women-veterans.html': {
+        'title': 'Women Veterans: VA Call Center, Program Managers and Maternity Care | VHG',
+        'description': 'For women veterans: the Women Veterans Call Center, Women Veteran Program Managers, VA maternity care coordination, newborn care and MST help.',
+        'eyebrow': 'FOR WOMEN VETERANS', 'h1': 'Help for women veterans',
+        'intro': 'The number of women veterans using VA health care has tripled since 2001. Here is who to call, who to ask for at your VA, and how VA covers pregnancy and a new baby.',
+        'nav': [('#call-center', 'Call center'), ('#related', 'Other topics')],
+        'toc': [('call-center', 'Women Veterans Call Center'), ('program-managers', 'Women Veteran Program Managers'), ('maternity', 'Pregnancy and maternity care'),
+                ('mst', 'After military sexual trauma'), ('housing', 'Housing help'), ('sources', 'Sources')],
+        'body': women_body, 'sources': WOMEN_SOURCES, 'urgent': True,
+        'card': ('Women veterans', 'Call center, Women Veteran Program Managers, maternity care and newborn coverage'),
+    },
+    'lgbtq-veterans.html': {
+        'title': 'LGBTQ+ Veterans: VA Care, Don’t Ask Don’t Tell Discharge Upgrades | VHG',
+        'description': 'For LGBTQ+ veterans: VA care coordinators, upgrading a Don’t Ask, Don’t Tell discharge (DoD boards and forms), and VA benefits after an upgrade.',
+        'eyebrow': 'FOR LGBTQ+ VETERANS', 'h1': 'Help for LGBTQ+ veterans',
+        'intro': 'VA care that respects who you are, and how to correct a discharge given under Don’t Ask, Don’t Tell, with the VA benefits that can follow.',
+        'nav': [('#dadt', 'DADT upgrades'), ('#related', 'Other topics')],
+        'toc': [('care', 'VA health care'), ('dadt', 'Don’t Ask, Don’t Tell'), ('apply', 'Upgrade or correction'),
+                ('benefits', 'VA benefits'), ('mst', 'After military sexual trauma'), ('sources', 'Sources')],
+        'body': lgbtq_body, 'sources': LGBTQ_SOURCES, 'urgent': True,
+        'card': ('LGBTQ+ veterans', 'VA care coordinators, Don’t Ask, Don’t Tell discharge upgrades and VA benefits'),
+    },
+    'homeless-veterans.html': {
+        'title': 'Homeless Veterans: VA Call Center, HUD-VASH, SSVF and Stand Downs | VHG',
+        'description': 'Homeless or about to lose housing? The 24/7 VA call center, HUD-VASH vouchers, SSVF, Grant and Per Diem, HCHV outreach, stand downs and help in your state.',
+        'eyebrow': 'FOR EVERY VETERAN', 'h1': 'Homeless or about to be: VA housing help',
+        'intro': 'No veteran should be without a safe place to sleep. One call starts the help; here are the programs behind it and the housing list for your state.',
+        'nav': [('#call', 'Start with one call'), ('#related', 'Other topics')],
+        'toc': [('call', 'Start with one call'), ('programs', 'VA’s homeless programs'), ('hud-vash', 'HUD-VASH'), ('ssvf', 'SSVF'),
+                ('hchv', 'Health Care for Homeless Veterans'), ('stand-downs', 'Stand downs'), ('your-state', 'Help in your state'),
+                ('more', 'More help'), ('sources', 'Sources')],
+        'body': homeless_body, 'sources': HOMELESS_SOURCES, 'urgent': True,
+        'card': ('Homeless or about to be', '24/7 VA call center, HUD-VASH, SSVF, stand downs and your state’s housing list'),
+    },
+}
+
+# Other pages of the guide a reader of these pages may need. Each page lists the others, and these.
+RELATED_MORE = [
+    ('va-claims-appeals.html', 'VA claims and appeals, step by step', 'Intent to file, free help and the three decision reviews'),
+    ('mst.html', 'Help after military sexual trauma', 'Free VA care, Vet Centers, claims and discharge help'),
+    ('bad-paper/', 'Other-than-honorable or bad-conduct discharge', 'What VA can still do, how upgrades work and free help'),
+    ('toxic-exposure.html', 'Agent Orange, the PACT Act and toxic exposure', 'Conditions VA presumes, screening and survivor benefits'),
+]
+
+
+def related(current):
+    mine = [(slug, p['card'][0], p['card'][1]) for slug, p in PAGES.items() if slug != current]
+    items = ''.join(f'<li><a href="{escape(h)}"><strong>{escape(t)}</strong></a> · {escape(line)}</li>'
+                    for h, t, line in mine + [r for r in RELATED_MORE if r[0] != current])
+    return f'<h2 id="related">More help in this guide</h2><ul class="related">{items}</ul>'
+
+
+def sources(items):
+    lis = ''.join(f'<li>{a(u, label)}</li>' for label, u in items)
+    return (f'<h2 id="sources">Sources</h2><p class="small">Each fact on this page comes from one of these official pages, read on {CHECKED}. '
+            'Agencies change their rates, hours and programs; the linked page is the final word.</p><ul class="sources">' + lis + '</ul>')
+
+
+def page(slug):
+    p = PAGES[slug]
+    toc_html = '<nav class="toc" aria-label="On this page"><strong>On this page</strong><ul>' + ''.join(
+        f'<li><a href="#{i}">{escape(label)}</a></li>' for i, label in p['toc']) + '</ul></nav>'
+    # Crisis and urgent lines sit with the page's resources, just before its sources, never at the top
+    # (Travis, November 28, 2026: the guide reads as a normal resource guide anyone can use).
+    urgent = ''
+    if p['urgent']:
+        urgent = (f'<h2 id="urgent-lines">Crisis and urgent lines</h2><p>Veterans Crisis Line: call {tel("988")} and press 1, '
+                  f'or text <a href="sms:838255">838255</a>. If someone is in danger right now, call {tel("911")}.</p>\n')
+    content = p['body']() + related(slug) + urgent + sources(p['sources'])
+    nav = ''.join(f'<a href="{h}">{escape(t)}</a>' for h, t in p['nav'])
+    extra = '.steps-list li{margin:10px 0;scroll-margin-top:12px}.state-links{columns:3 12em;padding-left:20px}.state-links li{break-inside:avoid}'
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(p['title'])}</title>
+<meta name="description" content="{escape(p['description'])}">
+<link rel="canonical" href="{BASE_URL}{slug}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{escape(p['h1'])}">
+<meta property="og:description" content="{escape(p['description'])}">
+<meta property="og:url" content="{BASE_URL}{slug}">
+<meta property="og:image" content="{BASE_URL}assets/vhg-logo.png">
+<link rel="stylesheet" href="assets/family-guide.css">
+{visuals.stylesheet()}
+<style>{CSS}{extra}</style>
+<script src="assets/analytics.js" defer></script></head><body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><nav aria-label="Main"><a href="./">Veteran Resource Guide</a>{nav}</nav>
+<div class="hero"><p class="eyebrow">{escape(p['eyebrow'])}</p><h1>{escape(p['h1'])}</h1><p>{escape(p['intro'])}</p><p class="checked">Facts checked against official sources on {CHECKED}.</p></div></header>
+<main class="topic" id="main">
+{toc_html}
+{content}
+{report_link(p['h1'])}
+</main>
+<footer class="topic"><p>Free from <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, an independent 501(c)(3) nonprofit (EIN 33-4637180) that visits veterans in Ohio nursing homes. We are not the U.S. Department of Veterans Affairs. This page gives general information and referral routes. It does not decide eligibility, give legal advice or represent anyone in a claim. Nothing you read or click here is saved.</p>
+<p><a href="./">Veteran Resource Guide</a> · <a href="counties/">County veterans offices</a> · <a href="privacy.html">Privacy</a></p></footer>
+</body></html>
+'''
+
+
+def pages():
+    return list(PAGES)
+
+
+def outputs():
+    # Full Open Graph and Twitter tags for shared links (scripts/landing.py); the title stays as written here.
+    import landing
+    return {slug: landing.complete_social(page(slug)) for slug in PAGES}

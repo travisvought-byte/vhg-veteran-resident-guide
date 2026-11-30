@@ -64,6 +64,8 @@ RELATED = [
     ('toxic-exposure.html', 'Agent Orange and the PACT Act', 'Conditions VA presumes, screening and survivor benefits'),
     ('survivors.html', 'Gold Star and surviving families', 'Grief support, survivor payments, help from the branch'),
     ('va-pension-aid-attendance.html', 'VA pension and Aid and Attendance', 'Monthly help paying for care'),
+    ('beneficiary-travel.html', 'VA travel pay', 'Mileage to a claim exam or VA appointment, and filing within 30 days'),
+    ('lgbtq-veterans.html', 'LGBTQ+ veterans', 'Don’t Ask, Don’t Tell discharge upgrades and VA benefits'),
     (MOBILITY_SSDI, 'Social Security disability, step by step', 'SSDI and SSI on Mobility Talk, our sister guide for people with disabilities'),
 ]
 
