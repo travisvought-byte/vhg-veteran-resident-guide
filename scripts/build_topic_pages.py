@@ -3,8 +3,16 @@
 - mst.html: help after military sexual trauma (MST), written to the survivor.
 - survivors.html: Gold Star and surviving families. DIC and Survivors Pension are already in the guide's
   surviving-spouse view, so this page links there instead of repeating them.
-- es/index.html: the Ohio front page's essentials in Spanish, with hreflang links both ways and a language
-  switch on the English front page (add_language_links).
+- es/index.html: the guide in Spanish for veterans and families in every state (national_spanish_page): VA health
+  care, disability claims and reviews, pension and Aid and Attendance, Vet Centers, homelessness, the crisis line low
+  on the page, and every state's veterans agency with a link to its state guide. It and the English front page point
+  to each other with hreflang links, and the front page has a small "Español" link (add_language_links). Every state
+  guide's "En español" option opens it, except Ohio's (data/landing/chooser.json).
+- es/ohio.html: the Ohio front page's essentials in Spanish, linked from the Ohio guide's "En español" option. It
+  links the national Spanish page and carries no hreflang pair, since its English counterpart is the whole front page.
+
+Spanish sources are the official Spanish pages where VA, VBA or SSA publish one, each read on the date shown;
+where none exists the English page is linked and marked "(en inglés)".
 
 Every number and rule on these pages was read on the official page named under it, on the date shown.
 Names of agencies and programs stay in English on the Spanish page, with a Spanish gloss where it helps.
@@ -50,6 +58,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;
 .jumps{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none}.jumps a{display:inline-block;min-height:44px;line-height:44px}
 .lang-switch{margin:0 0 6px;font-size:15px}.lang-switch a{color:#fff}
 .fix{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 18px;font-size:16px}
+.table-wrap{overflow-x:auto;margin:0 0 12px}caption{text-align:left;font-weight:700;padding:6px 0}
 @media(max-width:700px){.topic{padding:16px}th,td{padding:6px}}
 </style>'''
 
@@ -349,7 +358,7 @@ def es_card(title, body, phone=None, sources=(), checked=CHECKED_ES):
     return out + '</div>'
 
 
-def spanish_page():
+def ohio_spanish_page():
     title = 'Guía de recursos para veteranos de Ohio, en español | Veteran Home Guardians'
     desc = ('Ayuda gratis para veteranos de Ohio y sus familias: línea de crisis, intérprete gratis del VA, oficina de veteranos '
             'del condado, reclamos, atención médica, vivienda y cuidado a largo plazo.')
@@ -359,13 +368,14 @@ def spanish_page():
             f'<li><a href="../index.html?view={k}" hreflang="en"><strong>{e(t)}</strong></a><br><span class="small">{e(s)}</span></li>'
             for k, t, s in items) + '</ul>'
     fix = ('mailto:' + EMAIL + '?subject=' + quote('Guía para veteranos en español: corrección') +
-           '&body=' + quote('Página: guide.vethomeguard.org/es/\nQué debe corregirse:\n\n(Por favor, no incluya datos personales ni de salud.)'))
+           '&body=' + quote('Página: guide.vethomeguard.org/es/ohio.html\nQué debe corregirse:\n\n(Por favor, no incluya datos personales ni de salud.)'))
     va_lang = ('https://www.va.gov/resources/how-to-get-free-language-assistance-from-va/', 'VA: How to get free language assistance')
     va_es = ('https://www.va.gov/asistencia-y-recursos-en-espanol/', 'VA: Asistencia y recursos del VA en español')
-    return f'''{head(title, desc, 'es/index.html', 'es', spanish_alternates())}<header><nav aria-label="Principal"><a href="./">Guía en español</a><a href="../" hreflang="en" lang="en">English</a><a href="../mst.html" hreflang="en">Trauma sexual militar (MST)</a><a href="../survivors.html" hreflang="en">Familias Gold Star y sobrevivientes</a></nav>
+    return f'''{head(title, desc, 'es/ohio.html', 'es')}<header><nav aria-label="Principal"><a href="./">Guía en español (todo el país)</a><a href="ohio.html" aria-current="page">Ohio</a><a href="../" hreflang="en" lang="en">English</a><a href="../mst.html" hreflang="en">Trauma sexual militar (MST)</a><a href="../survivors.html" hreflang="en">Familias Gold Star y sobrevivientes</a></nav>
 <div class="hero"><p class="lang-switch">Idioma: <strong>Español</strong> · <a href="../" hreflang="en" lang="en">English</a></p><p class="eyebrow">VETERAN HOME GUARDIANS</p><h1>Guía de recursos para veteranos de Ohio</h1>
 <p>Ayuda gratis para veteranos, cónyuges sobrevivientes, personas mayores y sus familias en Ohio. Aquí está lo esencial en español. Las guías detalladas están en inglés; puede pedir un intérprete gratis en cada llamada.</p></div></header>
 <main class="topic" id="main">
+<p class="calm">¿No vive en Ohio? La <a href="./">guía en español para todo el país</a> tiene la atención médica, los reclamos, la pensión y la oficina de veteranos de cada estado.</p>
 <section aria-labelledby="interprete"><h2 id="interprete">{icon('chat', '../')}Pida un intérprete gratis</h2>
 {es_card('El VA ofrece intérpretes sin costo', '<p>El VA ofrece intérpretes y otra ayuda con el idioma, gratis, a veteranos y familiares. Llame a MyVA411, la línea principal de información del VA, oprima 0 y diga al agente que desea un intérprete de español. En un centro médico del VA, solo dígale a un empleado que desea un intérprete.</p>', f'MyVA411: {tel("800-698-2411")}, las 24 horas, todos los días', [va_lang, va_es])}</section>
 
@@ -395,19 +405,208 @@ def spanish_page():
 {src([VA_MST, ('https://www.va.gov/homeless/nationalcallcenter.asp', 'VA: National Call Center for Homeless Veterans')], CHECKED_ES, 'Fuente', 'Revisado el')}</div></section>
 
 <section aria-labelledby="mas"><h2 id="mas">{icon('book', '../')}Más en español</h2>
-<p><a href="{va_es[0]}" rel="noopener">Asistencia y recursos del VA en español</a>: formularios, beneficios para sobrevivientes y derechos civiles, del propio VA.</p></section>
+<p><a href="{va_es[0]}" rel="noopener">Asistencia y recursos del VA en español</a>: formularios, beneficios para sobrevivientes y derechos civiles, del propio VA.</p>
+<p><a href="./">Guía en español para todo el país</a>: reclamos y apelaciones, pensión y Aid and Attendance, y la oficina de veteranos de cada estado.</p></section>
 
 <p class="fix">¿Ve algo que deba corregirse, en la traducción o en un dato? <a href="{e(fix)}">Escríbanos</a> a {EMAIL} y lo arreglaremos.</p>
 </main>
 <footer class="topic" style="margin:auto;padding:18px 24px"><p>Gratis, de parte de <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, una organización sin fines de lucro de Ohio. Esta página indica a dónde acudir; no decide quién califica. Los números vienen de las páginas oficiales indicadas en cada tarjeta.</p>
-<p><a href="../" hreflang="en" lang="en">English</a> · <a href="../privacy.html" hreflang="en">Privacidad (en inglés)</a></p></footer>
+<p><a href="./">Guía en español (todo el país)</a> · <a href="../" hreflang="en" lang="en">English</a> · <a href="../privacy.html" hreflang="en">Privacidad (en inglés)</a></p></footer>
+</body></html>
+'''
+
+
+# ---------------------------------------------------------------- Spanish: the guide for every state
+
+# Read on CHECKED_NATIONAL_ES. Official Spanish pages first; an English page only where no Spanish one exists, shown
+# with "(en inglés)" after its link (tests/spanish.py checks both lists).
+CHECKED_NATIONAL_ES = '30 de noviembre de 2026'
+ES_SOURCES = {
+    'va_es': ('https://www.va.gov/asistencia-y-recursos-en-espanol/', 'VA: Asistencia y recursos del VA en español'),
+    'hc_elig': ('https://www.va.gov/health-care/eligibility-esp/', 'VA: Elegibilidad para el cuidado de la salud de VA'),
+    'hc_after': ('https://www.va.gov/health-care/after-you-apply-esp/', 'VA: Después de presentar la solicitud de atención médica'),
+    'dis_elig': ('https://www.va.gov/disability/eligibility-esp/', 'VA: Elegibilidad para beneficios por discapacidad de VA'),
+    'dis_file': ('https://www.va.gov/disability/how-to-file-claim-esp/', 'VA: Cómo presentar una reclamación de discapacidad de VA'),
+    'supplemental': ('https://www.va.gov/decision-reviews/supplemental-claim-esp/', 'VA: Reclamación complementaria (Supplemental Claim)'),
+    'board': ('https://www.va.gov/decision-reviews/board-appeal-esp/', 'VA: Apelación ante la Junta (Board Appeal)'),
+    'after_review': ('https://www.va.gov/decision-reviews/after-you-request-review-esp/', 'VA: Después de solicitar una revisión de decisión'),
+    'pension_elig': ('https://www.va.gov/pension/eligibility-esp/', 'VA: Elegibilidad para la pensión de veteranos'),
+    'aid_attendance': ('https://benefits.va.gov/Benefits/espanol/pension_aid_attendance_housebound.asp',
+                       'VA: Ayuda y Asistencia y Confinamiento (Aid and Attendance y Housebound)'),
+    'crisis': ('https://www.ptsd.va.gov/spanish/gethelp/crisis_help_sp.asp', 'VA, Centro Nacional para el TEPT: Obtenga ayuda en una crisis'),
+    'ssa': ('https://www.ssa.gov/espanol/beneficios/jubilacion/planificador/veteranos.html',
+            'Seguro Social: Beneficios por jubilación militar y de Seguro Social'),
+    'ssa_wounded': ('https://www.ssa.gov/faqs/es/questions/KA-01825.html', 'Seguro Social: Beneficios para militares heridos'),
+}
+EN_SOURCES = {
+    'language': ('https://www.va.gov/resources/how-to-get-free-language-assistance-from-va/', 'VA: How to get free language assistance'),
+    'hc_apply': ('https://www.va.gov/health-care/how-to-apply/', 'VA: How to apply for VA health care'),
+    'hlr': ('https://www.va.gov/decision-reviews/higher-level-review/', 'VA: Higher-Level Review'),
+    'homeless': ('https://www.va.gov/homeless/nationalcallcenter.asp', 'VA: National Call Center for Homeless Veterans'),
+    # The Spanish Vet Center page (vetcenter.va.gov/Inicio.asp) did not load on CHECKED_NATIONAL_ES.
+    'vet_center': ('https://www.vetcenter.va.gov/', 'Vet Centers (Readjustment Counseling)'),
+}
+# The domains every source and outside link on the page sits on.
+ES_OFFICIAL = ('va.gov', 'ssa.gov')
+
+# State names in Spanish, where they differ (the guide's state pages keep the English name).
+ES_STATE_NAMES = {
+    'DC': 'Distrito de Columbia', 'HI': 'Hawái', 'LA': 'Luisiana', 'MI': 'Míchigan', 'MN': 'Minesota', 'MS': 'Misisipi',
+    'MO': 'Misuri', 'NC': 'Carolina del Norte', 'ND': 'Dakota del Norte', 'NH': 'Nuevo Hampshire', 'NJ': 'Nueva Jersey',
+    'NM': 'Nuevo México', 'NY': 'Nueva York', 'OR': 'Oregón', 'PA': 'Pensilvania', 'SC': 'Carolina del Sur',
+    'SD': 'Dakota del Sur', 'TN': 'Tennessee', 'VA': 'Virginia', 'WV': 'Virginia Occidental',
+}
+ES_MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
+             'noviembre', 'diciembre']
+
+
+def es_date(iso):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{d} de {ES_MONTHS[m - 1]} de {y}'
+
+
+def es_src(keys):
+    """A source line for the national Spanish page: Spanish pages as they are, English ones marked."""
+    parts = []
+    for k in keys:
+        if k in ES_SOURCES:
+            u, t = ES_SOURCES[k]
+            parts.append(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>')
+        else:
+            u, t = EN_SOURCES[k]
+            parts.append(f'<a href="{e(u)}" rel="noopener" hreflang="en">{e(t)}</a> (en inglés)')
+    return f'<p class="small source">Fuente: {"; ".join(parts)}. Revisado el {CHECKED_NATIONAL_ES}.</p>'
+
+
+def es_link(key, label):
+    if key in ES_SOURCES:
+        return f'<a href="{e(ES_SOURCES[key][0])}" rel="noopener">{label}</a>'
+    return f'<a href="{e(EN_SOURCES[key][0])}" rel="noopener" hreflang="en">{label}</a> (en inglés)'
+
+
+def es_tel(display):
+    """A phone link; an extension ("800-446-4926 ext. 6450") is dialed after a pause."""
+    number, _, ext = display.partition(' ext. ')
+    digits = ''.join(c for c in number if c.isdigit())
+    href = 'tel:' + digits + (',' + ext if ext else '')
+    return f'<a href="{href}">{e(number + (", ext. " + ext if ext else ""))}</a>'
+
+
+def es_state_rows():
+    """Every state's veterans agency as its English state guide lists it (scripts/build_bad_paper.py), sorted by
+    the Spanish name, with the date the guide last read the agency's own page."""
+    from build_bad_paper import state_agencies
+    import unicodedata
+    rows = []
+    for a in state_agencies():
+        name = ES_STATE_NAMES.get(a['code'], a['name'])
+        key = unicodedata.normalize('NFD', name).encode('ascii', 'ignore').decode()
+        page = '../' if a['page'] == '../' else a['page']
+        guide = (f'<a href="ohio.html">Ohio, en español</a><br><a href="../" hreflang="en">Guía de Ohio</a> (en inglés)'
+                 if a['code'] == 'OH' else f'<a href="{e(page)}" hreflang="en">Guía de {e(name)}</a> (en inglés)')
+        if a.get('org'):
+            org = f'<a href="{e(a["url"])}" rel="noopener" hreflang="en">{e(a["org"])}</a>' if a.get('url') else e(a['org'])
+            if a.get('reviewed'):
+                org += f'<br><span class="small">Revisado el {es_date(a["reviewed"])}</span>'
+            phone = es_tel(a['phone']) if a.get('phone') else 'Vea la guía del estado'
+        else:
+            org, phone = 'Las oficinas de cada condado están en la guía del estado.', ''
+        rows.append((key, f'<tr id="estado-{a["code"].lower()}"><th scope="row">{e(name)}</th><td>{org}</td><td>{phone}</td><td>{guide}</td></tr>'))
+    return ''.join(r for _, r in sorted(rows))
+
+
+def national_spanish_page():
+    title = 'Guía de recursos para veteranos, en español | Veteran Home Guardians'
+    desc = ('Ayuda gratis para veteranos y sus familias en todo el país: atención médica del VA, reclamos por discapacidad, '
+            'pensión, Vet Centers, vivienda y la oficina de veteranos de su estado.')
+    fix = ('mailto:' + EMAIL + '?subject=' + quote('Guía para veteranos en español: corrección') +
+           '&body=' + quote('Página: guide.vethomeguard.org/es/\nQué debe corregirse:\n\n(Por favor, no incluya datos personales ni de salud.)'))
+    jumps = [('interprete', 'Intérprete gratis'), ('salud', 'Atención médica'), ('discapacidad', 'Discapacidad y reclamos'),
+             ('pension', 'Pensión y Aid and Attendance'), ('consejeria', 'Vet Centers'), ('vivienda', 'Sin hogar o a punto de perderlo'),
+             ('crisis', 'Línea de crisis'), ('estados', 'La oficina de su estado'), ('seguro-social', 'Seguro Social')]
+    jump_list = ''.join(f'<li><a href="#{k}">{e(t)}</a></li>' for k, t in jumps)
+    return f'''{head(title, desc, 'es/index.html', 'es', spanish_alternates())}<header><nav aria-label="Principal"><a href="./" aria-current="page">Guía en español</a><a href="ohio.html">Ohio, en español</a><a href="../" hreflang="en" lang="en">English</a><a href="../va-claims-appeals.html" hreflang="en">Reclamos y apelaciones (en inglés)</a></nav>
+<div class="hero"><p class="lang-switch">Idioma: <strong>Español</strong> · <a href="../" hreflang="en" lang="en">English</a></p><p class="eyebrow">VETERAN HOME GUARDIANS</p><h1>Guía de recursos para veteranos, en español</h1>
+<p>Ayuda gratis para veteranos, cónyuges sobrevivientes y sus familias en todos los estados. Aquí está lo esencial en español, con las páginas oficiales en español donde existen. Las guías de cada estado están en inglés; puede pedir un intérprete gratis en cada llamada al VA.</p></div></header>
+<main class="topic" id="main">
+<nav aria-label="En esta página"><h2 id="indice">En esta página</h2><ul class="jumps">{jump_list}</ul></nav>
+
+<section aria-labelledby="interprete"><h2 id="interprete">{icon('chat', '../')}Pida un intérprete gratis</h2>
+<div class="card"><h3>El VA ofrece intérpretes sin costo</h3><p>El VA ofrece intérpretes y otra ayuda con el idioma, gratis, a veteranos y familiares. Llame a MyVA411, la línea principal de información del VA, oprima 0 y diga al agente que desea un intérprete de español. En un centro médico del VA, solo dígale a un empleado que desea un intérprete.</p>
+<p class="phone-line">MyVA411: {tel("800-698-2411")}, oprima 0; las 24 horas, todos los días</p>
+{es_src(['va_es', 'hc_after', 'language'])}</div></section>
+
+<section aria-labelledby="salud"><h2 id="salud">{icon('medical', '../')}Atención médica del VA: cómo inscribirse</h2>
+<div class="card"><h3>VA health care (atención médica del VA)</h3><p>Si sirvió en el servicio militar activo, o en la Reserva o la Guardia Nacional llamado a servicio federal, y su baja no fue deshonrosa, es posible que califique. Revise los requisitos en español y luego presente su solicitud en línea, por teléfono, por correo o en persona.</p>
+<ul><li>{es_link('hc_elig', 'Quién califica para la atención médica del VA')}</li>
+<li>{es_link('hc_after', 'Qué pasa después de presentar la solicitud')}</li>
+<li>{es_link('hc_apply', 'Cómo presentar la solicitud')}</li></ul>
+<p>Si pasó más de una semana desde que presentó su solicitud y el VA no se ha comunicado con usted, llame; no presente una solicitud nueva.</p>
+<p class="phone-line">Línea gratuita de atención médica del VA: {tel("877-222-8387")} (TTY: 711)</p>
+<p>Ya inscrito: <a href="../community-care.html" hreflang="en">atención en su comunidad (community care)</a> y <a href="../beneficiary-travel.html" hreflang="en">pago de viaje a sus citas</a>, en inglés.</p>
+{es_src(['hc_elig', 'hc_after', 'hc_apply'])}</div></section>
+
+<section aria-labelledby="discapacidad"><h2 id="discapacidad">{icon('doc-check', '../')}Pagos por discapacidad, reclamos y apelaciones</h2>
+<div class="card"><h3>Disability compensation (compensación por discapacidad)</h3><p>Es un pago mensual, libre de impuestos, para veteranos con una enfermedad o lesión causada o empeorada por el servicio militar.</p>
+<ul><li>{es_link('dis_elig', 'Quién califica')}</li><li>{es_link('dis_file', 'Cómo presentar una reclamación')}</li></ul>
+<p><strong>Empiece con una intención de presentar (intent to file).</strong> Fija una posible fecha de inicio de sus beneficios. Después tiene 1 año para presentar la reclamación completa.</p>
+<p><strong>Ayuda gratis.</strong> Los representantes acreditados de las organizaciones de veteranos (VSO) y la oficina de veteranos de su condado o estado le ayudan sin costo. No debería pagar por presentar su primera reclamación. Vea <a href="#estados">la oficina de su estado</a>.</p></div>
+<div class="card"><h3>Si no está de acuerdo con una decisión</h3><p>Guarde la carta de decisión: su fecha inicia el plazo de 1 año para pedir una Higher-Level Review o una apelación ante la Junta (Board Appeal). Hay tres caminos:</p>
+<ul><li>{es_link('supplemental', 'Reclamación complementaria (Supplemental Claim)')}: si tiene evidencia nueva y pertinente.</li>
+<li>{es_link('hlr', 'Higher-Level Review')}: un revisor de mayor nivel hace una nueva revisión de su caso. Con esta opción no puede presentar pruebas nuevas.</li>
+<li>{es_link('board', 'Apelación ante la Junta (Board Appeal)')}: un juez experto en derecho de los veteranos revisa su caso.</li></ul>
+<p>{es_link('after_review', 'Qué pasa después de pedir una revisión')}. La guía completa de reclamos, las tres revisiones y cómo conservar su fecha de inicio: <a href="../va-claims-appeals.html" hreflang="en">VA disability claims and appeals</a> (en inglés).</p>
+{es_src(['dis_elig', 'dis_file', 'supplemental', 'hlr', 'board', 'after_review'])}</div></section>
+
+<section aria-labelledby="pension"><h2 id="pension">{icon('wallet', '../')}Pensión del VA y Aid and Attendance</h2>
+<div class="card"><h3>Veterans Pension (pensión para veteranos)</h3><p>Es un pago mensual para veteranos que sirvieron en tiempo de guerra, y para sus cónyuges sobrevivientes, con ingresos y ahorros limitados. Aid and Attendance (ayuda y asistencia) y Housebound (confinado en casa) son cantidades adicionales que se suman a la pensión para quien necesita ayuda con la vida diaria o no puede salir de casa.</p>
+<p>Para alguien en un hogar de ancianos o una residencia asistida, el costo del cuidado a menudo se resta de los ingresos. Por eso muchas familias que creen ganar demasiado sí califican. El VA cambia sus límites y cantidades cada 1 de diciembre.</p>
+<ul><li>{es_link('pension_elig', 'Quién califica para la pensión')}</li><li>{es_link('aid_attendance', 'Aid and Attendance y Housebound')}</li></ul>
+<p>Límites, la regla de los 3 años y cuidado con los “asesores” que cobran: <a href="../va-pension-aid-attendance.html" hreflang="en">VA pension and Aid and Attendance</a> (en inglés).</p>
+{es_src(['pension_elig', 'aid_attendance'])}</div></section>
+
+<section aria-labelledby="consejeria"><h2 id="consejeria">{icon('people', '../')}Vet Centers: consejería cerca de usted</h2>
+<div class="card"><h3>Vet Centers (centros comunitarios de consejería)</h3><p>Consejería sin costo para veteranos y miembros del servicio que califican, incluidos la Guardia Nacional y la Reserva, y sus familias. El centro de llamadas es gratis, confidencial y atiende a cualquier hora.</p>
+<p class="phone-line">Vet Center Call Center: {tel("877-927-8387")}, a cualquier hora</p>
+<p>{es_link('vet_center', 'Busque un Vet Center')}</p>
+{es_src(['vet_center'])}</div></section>
+
+<section aria-labelledby="vivienda"><h2 id="vivienda">{icon('home', '../')}Sin hogar o a punto de perder su vivienda</h2>
+<div class="card"><h3>National Call Center for Homeless Veterans (centro nacional de llamadas para veteranos sin hogar)</h3><p>Abierto las 24 horas, todos los días. Un consejero capacitado del VA le hace unas preguntas y lo conecta con el personal local del VA. Familiares y amigos que ayudan a un veterano también pueden pedir ayuda. O llame o visite su centro médico del VA y pida hablar con el Homeless Coordinator (coordinador para personas sin hogar).</p>
+<p class="phone-line">{tel("877-424-3838")} (1-877-4AID-VET)</p>
+<p>Programas del VA: HUD-VASH (un vale de vivienda con un administrador de casos del VA) y SSVF (Supportive Services for Veteran Families: ayuda para conservar su vivienda o conseguir otra pronto). Todos los programas y la lista de vivienda de cada estado: <a href="../homeless-veterans.html" hreflang="en">Homeless veterans</a> (en inglés).</p>
+{es_src(['homeless'])}</div></section>
+
+<section aria-labelledby="crisis"><h2 id="crisis">{icon('lifebuoy', '../')}Línea de crisis para veteranos</h2>
+<div class="card"><h3>Veterans Crisis Line (línea de crisis para veteranos)</h3><p>Si usted o un veterano que conoce está en crisis, llame al {tel("988")} y oprima 1, envíe un mensaje de texto al 838255 o use el chat en línea. Si hay peligro inmediato, llame al 911.</p>
+<p>{es_link('crisis', 'Obtenga ayuda en una crisis')}</p>
+{es_src(['crisis'])}</div></section>
+
+<section aria-labelledby="estados"><h2 id="estados">{icon('pin', '../')}La oficina de veteranos de su estado y la guía de su estado</h2>
+<p>Cada estado tiene una oficina de asuntos de veteranos que ayuda gratis con los reclamos del VA y con los beneficios del estado. La guía de cada estado (en inglés) tiene además la oficina de veteranos de cada condado. Busque su estado en la tabla. Los sitios de las oficinas están en inglés; al llamar puede pedir un intérprete.</p>
+<div class="table-wrap"><table><caption>Oficinas estatales de veteranos</caption><thead><tr><th scope="col">Estado</th><th scope="col">Oficina estatal de veteranos</th><th scope="col">Teléfono</th><th scope="col">Guía del estado</th></tr></thead><tbody>{es_state_rows()}</tbody></table></div>
+<p class="small">Cada oficina se tomó de su página oficial, enlazada en la tabla, en la fecha que se indica. <a href="../counties/" hreflang="en">Oficinas de veteranos de cada condado</a> (en inglés).</p></section>
+
+<section aria-labelledby="seguro-social"><h2 id="seguro-social">{icon('shield', '../')}Seguro Social para militares y veteranos</h2>
+<div class="card"><p>El Seguro Social explica en español que la jubilación militar no reduce sus beneficios del Seguro Social, y que tramita de forma acelerada las solicitudes de beneficios por discapacidad de militares heridos.</p>
+<ul><li>{es_link('ssa', 'Jubilación militar y Seguro Social')}</li><li>{es_link('ssa_wounded', 'Beneficios para militares heridos')}</li></ul>
+{es_src(['ssa', 'ssa_wounded'])}</div></section>
+
+<section aria-labelledby="mas"><h2 id="mas">{icon('book', '../')}Más en español</h2>
+<p>{es_link('va_es', 'Asistencia y recursos del VA en español')}: formularios, beneficios para sobrevivientes y derechos civiles, del propio VA.</p>
+<p><a href="ohio.html">Ohio, en español</a>: la oficina de veteranos del condado, cuidado a largo plazo y los contactos de Ohio.</p></section>
+
+<p class="fix">¿Ve algo que deba corregirse, en la traducción o en un dato? <a href="{e(fix)}">Escríbanos</a> a {EMAIL} y lo arreglaremos.</p>
+</main>
+<footer class="topic" style="margin:auto;padding:18px 24px"><p>Gratis, de parte de <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, una organización sin fines de lucro de Ohio. Esta página indica a dónde acudir; no decide quién califica. Los números vienen de las páginas oficiales indicadas en cada tarjeta.</p>
+<p><a href="ohio.html">Ohio, en español</a> · <a href="../" hreflang="en" lang="en">English</a> · <a href="../privacy.html" hreflang="en">Privacidad (en inglés)</a></p></footer>
 </body></html>
 '''
 
 
 def add_language_links(index_html):
     """The English front page: hreflang links in the head and a small language switch in the header."""
-    if 'hreflang="es"' not in index_html:
+    if '<link rel="alternate" hreflang="es"' not in index_html:
         index_html = index_html.replace(f'<link rel="canonical" href="{BASE}">',
                                         f'<link rel="canonical" href="{BASE}">' + spanish_alternates(), 1)
     switch = ('<p class="lang-link" style="margin:0 0 10px;text-align:right;font-size:15px">'
@@ -419,9 +618,10 @@ def add_language_links(index_html):
 
 def outputs(discharge_page='bad-paper/liberal-consideration.html'):
     # The Spanish page's section headings carry a small symbol each (scripts/visuals.py), so it needs their stylesheet.
-    es = spanish_page().replace('</head>', stylesheet('../') + '</head>', 1)
-    return {'mst.html': mst_page(discharge_page), 'survivors.html': survivors_page(), 'es/index.html': es}
+    es = national_spanish_page().replace('</head>', stylesheet('../') + '</head>', 1)
+    es_ohio = ohio_spanish_page().replace('</head>', stylesheet('../') + '</head>', 1)
+    return {'mst.html': mst_page(discharge_page), 'survivors.html': survivors_page(), 'es/index.html': es, 'es/ohio.html': es_ohio}
 
 
 def pages():
-    return ['mst.html', 'survivors.html', 'es/']
+    return ['mst.html', 'survivors.html', 'es/', 'es/ohio.html']
