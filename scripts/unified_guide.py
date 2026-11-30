@@ -73,6 +73,7 @@ def unified_outputs(root, editions, states):
     assert set(landings)-{states[0]['code']}==landing.states_codes(root),'every state has landing text, and only registered states'
     script=re.search(r'<script>(.*?)</script>',base,re.S).group(1)
     configs=[]
+    markups={}
     override_names=['officeCard','renderCounty','renderOfficeList','audience','renderAccessibility','renderSeniorGuide']
     for state,page in pages.items():
         html=editions[page]; js=re.search(r'<script>(.*?)</script>',html,re.S).group(1)
@@ -84,6 +85,7 @@ def unified_outputs(root, editions, states):
             m=re.search(r'^function '+name+r'\(.*$',js,re.M)
             if m:functions.append(re.sub(r'function (\w+)\(',lambda match: match[1]+':function(',m.group()).replace(' function', ',function').replace('} countyContactsHTML:', '},countyContactsHTML:'))
         markup={k:section(html,k) for k in ['seniors-guide','community-guide','accessibility-guide','staff-guide']}
+        markups[state]=markup
         land=landings[state]
         # Switching state in place shows that state's own heading and opening (assets/guide-runtime.js).
         land_js={'title':land['title'],'h1':land['h1'],'eyebrow':land['eyebrow'],'intro':land['intro']}
@@ -204,5 +206,12 @@ def unified_outputs(root, editions, states):
         text=unified.replace('<html lang="en">','<html lang="en" data-home-state="'+state+'">',1)
         # Its own title, description and canonical, and Open Graph tags so a shared link previews as this state.
         text=landing.set_head(with_map(text,state,False),land['title'],land['description'],url,land['og_title'])
+        # The page as served, before any script runs, is this state's own: its seniors, community, ramps and staff
+        # sections (the same markup assets/guide-runtime.js swaps in), and Ohio-only cards (nursing home finder,
+        # bingo finder, Ohio survivor benefits) hidden, as the runtime hides them. Search engines and readers without
+        # scripts then never see Ohio's waiver rule or Ohio finders on another state's page.
+        for key,own in markups[state].items():
+            text=text.replace(section(text,key),own,1)
+        text=re.sub(r'(<(?:a|span)\b[^>]*\bclass="[^"]*\bohio-only\b[^"]*")(?![^>]*\bhidden\b)',r'\1 hidden',text)
         result[page]=text+scripts(state)
     return result
