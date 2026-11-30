@@ -265,6 +265,29 @@ def add(result):
                                      ('Plan ahead', 'calendar'), ('When no family claims', 'stone')])
     page('end-of-life-burial.html', burial)
 
+    # VA disability claims and appeals (scripts/build_claims_appeals.py): the five filing steps as a diagram, symbols on
+    # the "which review fits" list and on the section headings.
+    def claims(html, path):
+        _check(html, path, ['Start with an intent to file.', 'you have 1 year to complete and file the claim', 'Gather your evidence.',
+                            'File the claim.', 'VA Form 21-526EZ', 'Go to the claim exam if VA asks.', 'Read the decision letter.',
+                            'starts the 1-year clock for a Higher-Level Review or a Board Appeal'])
+        up = _up(path)
+        steps = flow('claim-steps-cap', 'Filing a claim, from start to decision', 'Each step opens its part of the list below.', [
+            ('calendar', '1. Intent to file', 'Sets a possible start date; then you have 1 year to file', '#step-itf'),
+            ('folder', '2. Gather evidence', 'Service, medical and supporting statements', '#step-evidence'),
+            ('doc', '3. File the claim', 'VA Form 21-526EZ, online, by mail, fax or in person', '#step-file'),
+            ('medical', '4. Claim exam, if VA asks', 'Don’t miss it; reschedule 48 hours ahead', '#step-exam'),
+            ('doc-check', '5. Decision letter', 'Its date starts the 1-year clock for a review', '#step-letter')], up)
+        html = _before(html, '<ol class="steps-list">', steps, path)
+        i = html.index('<h3 id="which">')
+        j = html.index('<ul', i)
+        html = html[:j] + item_icons(html[j:], path, '<ul>', ['folder', 'review', 'scale', 'court'])
+        return h2_icons(html, path, [('Filing a VA disability claim', 'doc'), ('Free help with a claim', 'people'),
+                                     ('If you disagree with the decision', 'signpost'), ('Supplemental Claim', 'folder'),
+                                     ('Higher-Level Review', 'review'), ('Board Appeal', 'scale'), ('After a Board decision', 'court'),
+                                     ('Keep your effective date', 'calendar'), ('If your discharge is the problem', 'flag')])
+    page('va-claims-appeals.html', claims)
+
     # Families: autism, ADHD and disabilities (headings the language switcher does not rewrite).
     page('family-guide.html', lambda html, path: h2_icons(html, path, [
         ('Military and veteran families', 'flag'), ('Words you', 'book'), ('What\'s changing', 'calendar'),

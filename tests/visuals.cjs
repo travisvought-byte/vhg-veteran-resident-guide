@@ -68,7 +68,7 @@ const words = el => el.textContent.replace(/\s+/g, ' ').trim();
 const checked = ['bad-paper/index.html', 'bad-paper/boards.html', 'va-pension-aid-attendance.html', 'elder-abuse.html', 'guardianship.html',
   'end-of-life-burial.html', 'family-guide.html', 'es/index.html', 'va-locations/ky/index.html', 'va-locations/oh/index.html', 'counties/oh/morrow-county.html',
   'index.html', 'ak.html', 'dc.html', 'va.html', 'mst.html', 'survivors.html', 'toxic-exposure.html', 'justice.html', 'mobility-rights.html', 'privacy.html',
-  'counties/index.html', 'va-locations/index.html', 'packets.html', 'bad-paper/records.html', 'share-ak.html'];
+  'counties/index.html', 'va-locations/index.html', 'packets.html', 'bad-paper/records.html', 'share-ak.html', 'va-claims-appeals.html'];
 for (const rel of checked) {
   const d = dom(rel);
   const ids = [...d.querySelectorAll('[id]')].map(e => e.id);

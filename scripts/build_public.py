@@ -33,6 +33,7 @@ from build_justice import outputs as justice_outputs
 from build_contractors import outputs as contractor_outputs, pages as contractor_pages
 from build_help_at_home import outputs as help_at_home_outputs, pages as help_at_home_pages, county_blocks as help_at_home_counties
 from build_topic_pages import outputs as topic_outputs, pages as topic_pages, add_language_links
+from build_claims_appeals import outputs as claims_outputs, pages as claims_pages
 import visuals
 import state_visuals
 import page_visuals
@@ -195,6 +196,8 @@ def outputs():
     # Help after military sexual trauma, Gold Star and surviving families, and the Ohio essentials in Spanish
     # (scripts/build_topic_pages.py). The English front page links to the Spanish one, both ways, with hreflang.
     result.update(topic_outputs())
+    # VA disability claims and the three decision reviews (scripts/build_claims_appeals.py).
+    result.update(claims_outputs())
     result.update(landing.apply_pages(result))
     result['index.html'] = add_language_links(result['index.html'])
     # Track public landing/sharing pages once, including each state's own guide page.
@@ -224,6 +227,8 @@ def outputs():
     urls += [BASE_URL + page for page in bad_paper_pages()]
     # Help after MST, Gold Star and surviving families, and the guide in Spanish.
     urls += [BASE_URL + page for page in topic_pages()]
+    # VA disability claims, decision reviews and appeals.
+    urls += [BASE_URL + page for page in claims_pages()]
     # Veteran-owned Ohio contractors: the directory, fair prices and the free-profile page.
     urls += [BASE_URL + page for page in contractor_pages()]
     # Help at home: find help, who pays, provider signup.

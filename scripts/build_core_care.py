@@ -563,7 +563,7 @@ def toxic_page():
 <li>Johnston Atoll, or a ship that called there, January 1, 1972, to September 30, 1977.</li>
 <li>In or near the Korean Demilitarized Zone, September 1, 1967, to August 31, 1971.</li>
 <li>Certain Air Force units with C-123 aircraft, and anyone who transported, tested or stored Agent Orange.</li></ul>
-<div class="box"><h3>Denied before?</h3><p>A Blue Water Navy veteran denied in the past can file a Supplemental Claim based on the change in law. Anyone denied for a condition VA now presumes can also file a Supplemental Claim. A survivor can submit a new DIC application.</p></div>
+<div class="box"><h3>Denied before?</h3><p>A Blue Water Navy veteran denied in the past can file a Supplemental Claim based on the change in law. Anyone denied for a condition VA now presumes can also file a Supplemental Claim. A survivor can submit a new DIC application.</p><p><a href="va-claims-appeals.html#supplemental">How a Supplemental Claim and the other decision reviews work</a>.</p></div>
 
 <h2 id="pact">The PACT Act, burn pits and Gulf War service</h2>
 <p>The PACT Act expanded VA health care and benefits for veterans exposed to burn pits, Agent Orange and other toxic substances. It added more than 20 presumptive conditions, including many cancers and breathing conditions, for veterans who served in the Gulf War or after September 11, 2001, in the countries VA lists, and added radiation cleanup and response efforts to VA's radiation list. Veterans who served in the Vietnam War, the Gulf War, Iraq, Afghanistan or another post-9/11 combat zone, or who were exposed to toxins in service, can enroll in VA health care without first applying for disability benefits.</p>
