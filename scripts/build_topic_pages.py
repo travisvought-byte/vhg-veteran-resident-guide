@@ -161,7 +161,7 @@ def mst_page(discharge_page=None):
 <ul><li>Every VA regional office has a male and a female MST outreach coordinator who can help you file, and claim processors get specialized training.</li>
 <li>You can ask for a male or a female examiner for your claim exam.</li>
 <li>A free accredited representative, such as a county veterans service officer, can file with you. <a href="index.html?view=claims">Find claims help in your state</a>.</li>
-<li>If a claim was denied before, you can ask for a decision review.</li></ul>
+<li>If a claim was denied before, you can ask for a decision review: <a href="va-claims-appeals.html">VA decision reviews and appeals, step by step</a>.</li></ul>
 {src([VA_MST_CLAIMS, CFR_3304])}</div></section>
 
 <section id="discharge"><h2>If MST affected your discharge</h2>
@@ -255,7 +255,8 @@ def survivors_page():
 {src([MOS_HONOR, NAVY])}</div></section>
 
 <section id="money"><h2>Monthly payments: DIC and Survivors Pension</h2>
-<div class="card"><p>Two VA payments may help a surviving spouse, children or parents: Dependency and Indemnity Compensation (DIC) and Survivors Pension. The guide’s <a href="index.html?view=survivors">surviving spouse section</a> explains them and how to get free help applying.</p></div></section>
+<div class="card"><p>Two VA payments may help a surviving spouse, children or parents: Dependency and Indemnity Compensation (DIC) and Survivors Pension. The guide’s <a href="index.html?view=survivors">surviving spouse section</a> explains them and how to get free help applying.</p>
+<p>Disagree with a VA decision on survivor benefits? <a href="va-claims-appeals.html#reviews">How VA decision reviews and appeals work</a>.</p></div></section>
 
 <section id="branch"><h2>Help from the service branch, for as long as you need it</h2>
 <div class="card"><p>Each branch has people whose job is to support surviving families long after the funeral, whatever the cause and wherever the death happened. They can help with benefits questions, and they are also the people to call if you are not satisfied with the casualty assistance you received.</p>
