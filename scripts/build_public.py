@@ -28,6 +28,7 @@ from build_core_care import (outputs as core_care_outputs, pages as core_care_pa
                              add_cards as core_care_cards, add_facilities_links)
 from build_bad_paper import outputs as bad_paper_outputs, pages as bad_paper_pages
 import landing
+import sister_routes
 from build_justice import outputs as justice_outputs
 from build_contractors import outputs as contractor_outputs, pages as contractor_pages
 from build_help_at_home import outputs as help_at_home_outputs, pages as help_at_home_pages, county_blocks as help_at_home_counties
@@ -172,6 +173,10 @@ def outputs():
         link = opp_links.get(s['code'], opp_links.get('*'))
         if link:
             result[s['page']] = result[s['page']].replace('<section id="county-start"', link + '<section id="county-start"', 1)
+    # The same state on the sister guides built for who the reader is: Mobility Talk, Nina's Map and Yoga Mom Talk
+    # (scripts/sister_routes.py), in the page body next to the state's other "every ..." links.
+    for s in states:
+        result[s['page']] = result[s['page']].replace('<section id="county-start"', sister_routes.state_line(s['code'], s['name']) + '<section id="county-start"', 1)
     for page, block in opp_county.items():
         marker = '<section class="notice" aria-labelledby="now">'
         assert result[page].count(marker) == 1, page
