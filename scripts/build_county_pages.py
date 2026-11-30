@@ -16,11 +16,19 @@ Featured local partners (data/local-partners.json) show on their county's page o
 "proposed" entries never show. Pages with no featured
 partner are byte-for-byte what they were before partners existed.
 
+Every county page also lists the VA medical center, clinics, Vet Center, benefits office and veterans cemetery
+nearest the county (data/public/va-facilities/, measured in straight-line miles from the county's approximate middle
+in data/public/us-county-points.json), the area agency on aging that names the county in its service area (the
+state's regional referrals), and, outside the states whose programs page sorts by county (Ohio), the published
+programs in data/opportunities/ that name the county. A county page is kept out of search (noindex, no sitemap) only
+when it has none of that and its office phone is shared with other counties.
+
 Every county page ends with the highlighted local nonprofits slot (scripts/featured_nonprofits.py): confirmed
 registered 501(c)(3) entries for that county from data/featured-nonprofits.json, then one line inviting others to ask.
 """
 import html
 import json
+import math
 import re
 from collections import Counter
 from pathlib import Path
@@ -171,10 +179,18 @@ def urgent(state_name):
             'National Call Center for Homeless Veterans, any time, day or night.</p></section>')
 
 
-def office_card(r, name):
+def office_card(r, name, sharing=1, in_state=0, unit='counties', sname=''):
+    """sharing: how many of the state's offices list this phone; in_state: how many the state has."""
     org = r.get('organization') or f'{name} veterans service office'
     parts = [f'<article class="office"><h2 style="margin-top:0">{e(org)}</h2>']
     parts.append(f'<p class="phone">{tel(r["phone"])}</p>')
+    # Said plainly, so nobody calls expecting a desk in their own county.
+    if sharing > 1 and sharing == in_state:
+        parts.append(f'<p class="small"><strong>This is a statewide number, not a local {e(name)} office.</strong> '
+                     f'The same line answers for all {in_state} {e(sname)} {unit}.</p>')
+    elif sharing > 1:
+        parts.append(f'<p class="small"><strong>This number is shared:</strong> it serves {sharing} {e(sname)} {unit}, '
+                     f'{e(name)} among them, so it is not a desk for {e(name)} alone.</p>')
     for other in r.get('other_phones') or []:
         parts.append(f'<p>Also: {tel(other)}</p>')
     if r.get('address'):
@@ -227,6 +243,111 @@ def nearby(code, sname, s, name, bingo):
     return f'<h2>More free help near {e(name)}</h2><ul>{"".join(items)}</ul>'
 
 
+# Nearest VA locations: what each county page lists, nearest first. Mobile Vet Centers are left out: their listed
+# address is where the van is kept, not a place to walk in.
+CLINICS = {'Primary Care CBOC', 'Multi-Specialty CBOC', 'Health Care Center (HCC)'}
+NEAREST = [
+    ('VA medical center', 'medical', lambda r: r['classification'] == 'VA Medical Center (VAMC)', 1),
+    ('VA clinic', 'medical', lambda r: r['kind'] == 'health' and r['classification'] in CLINICS, 2),
+    ('Vet Center', 'chat', lambda r: r['kind'] == 'vet_center' and 'Mobile' not in r['name'], 1),
+    # Regional offices only: many satellite desks sit on military bases or inside hospitals and are not walk-in offices.
+    ('VA regional benefits office', 'doc', lambda r: r['kind'] == 'benefits' and r['classification'] == 'Regional Benefit Office', 1),
+    ('Veterans cemetery', 'flag', lambda r: r['kind'] == 'cemetery'
+     and r['classification'] in ('National Cemetery', 'State Cemetery'), 1),
+]
+
+
+def miles(a, b):
+    """Straight-line (great-circle) miles between two (lat, lon) points."""
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2
+    return 2 * 3958.8 * math.asin(math.sqrt(h))
+
+
+def load_points(root=ROOT):
+    path = root / 'data/public/us-county-points.json'
+    return json.loads(path.read_text())['points'] if path.is_file() else {}
+
+
+def load_va(root=ROOT):
+    """Every VA location in every state file, each with the folder of its state's page, and the newest retrieval date."""
+    rows, dates = [], []
+    for path in sorted((root / 'data/public/va-facilities').glob('*.json')):
+        data = json.loads(path.read_text())
+        dates.append(data['source']['retrieved_on'])
+        rows += [dict(r, folder=data['state'].lower()) for r in data['rows'] if r.get('lat') is not None]
+    return rows, max(dates, default='')
+
+
+def nearest_va(point, facilities):
+    picks = []
+    for what, ic, test, n in NEAREST:
+        ranked = sorted((miles(point, (r['lat'], r['long'])), r['id'], r) for r in facilities if test(r))
+        picks += [(what, ic, d, r) for d, _, r in ranked[:n]]
+    return picks
+
+
+def distance(d):
+    return 'under 1 mile' if d < 1 else f'about {round(d)} mile{"" if round(d) == 1 else "s"}'
+
+
+def va_section(name, sname, code, picks, retrieved):
+    items = ''.join(
+        f'<li>{icon(ic, "../../")}<strong>{e(what)}:</strong> <a href="../../va-locations/{r["folder"]}/#{e(r["id"])}">'
+        f'{e(r["name"])}</a>, {e(r["city"])}, {e(r["state"])} · {distance(d)} · {tel(r["phone"])}</li>'
+        for what, ic, d, r in picks)
+    return (f'<section aria-labelledby="va-near"><h2 id="va-near">VA locations nearest {e(name)}</h2>'
+            f'<ul class="vz-ilist">{items}</ul>'
+            f'<p class="small">Straight-line miles from the approximate middle of {e(name)}, not driving miles; the nearest '
+            f'one can be across a state line. From VA’s facility data, retrieved {when(retrieved)}. Hours and services '
+            f'change, so call before you go. <a href="../../va-locations/{code}/">Every VA location in {e(sname)}</a>.</p></section>')
+
+
+def load_aging(root, states):
+    """Area agencies on aging by state code: the regional referrals the state guides use (Ohio's are in prototype-data.json)."""
+    out = {}
+    for state in states:
+        path = root / f'data/public/{state["code"].lower()}-regional-referrals.json'
+        rows = json.loads(path.read_text()) if path.is_file() else (
+            json.loads((root / state['resources']).read_text()) if state.get('base') else [])
+        out[state['code']] = [r for r in rows if r.get('regional_role') == 'aging_agency']
+    return out
+
+
+def aging_section(name, agencies):
+    items = []
+    for r in agencies:
+        contact = r.get('public_contact') or {}
+        line = f'<li><strong>{e(r.get("organization") or r["name"])}</strong>'
+        if contact.get('phone'):
+            line += f' · {tel(contact["phone"])}'
+        if r.get('official_url'):
+            line += f' · <a href="{e(r["official_url"])}" rel="noopener">Official listing</a>'
+        if r.get('next_step'):
+            line += f'<br><span class="small">{e(r["next_step"])}</span>'
+        checked = (r.get('verification') or {}).get('last_reviewed_on')
+        items.append(line + (f' <span class="small">Checked {when(checked)}.</span>' if checked else '') + '</li>')
+    return (f'<section aria-labelledby="aging-h"><h2 id="aging-h">Aging and disability help for {e(name)}</h2>'
+            f'<p>The area agency on aging that lists {e(name)} in its service area: meals, rides, caregiver support, '
+            'help at home and Medicaid waiver screening for older and disabled people, veterans and spouses included. '
+            'It serves a wider region, so say where you live when you call.</p>'
+            f'<ul>{"".join(items)}</ul></section>')
+
+
+def programs_section(name, county, code, sname, rows):
+    """Published programs (scripts/build_opportunities.py) that name this county, and the state's full list."""
+    from build_opportunities import FOLDER as OPP, short_id, where
+    mine = [r for r in rows if r['scope'] in ('county', 'region') and county in (r.get('counties') or [])]
+    more = (f'<p><a href="../../{OPP}/{code}/">Every veteran program, grant and event open in {e(sname)}</a>, '
+            'with who can apply, deadlines and how to apply.</p>')
+    if not mine:
+        return more
+    li = ''.join(f'<li><a href="../../{OPP}/{code}/{e(short_id(r))}.html">{e(r["name"])}</a> '
+                 f'<span class="small">· {e(where(r, sname))}</span></li>' for r in mine)
+    return (f'<section aria-labelledby="opps"><h2 id="opps">Programs, grants and events for {e(name)} veterans</h2>'
+            f'<p>These name {e(name)}:</p><ul class="opp-rows">{li}</ul>{more}</section>')
+
+
 def structured(crumbs, path, org, r, place):
     """Breadcrumb and office details for search engines, from the same record the page shows."""
     here = BASE_URL + path
@@ -253,14 +374,21 @@ def outputs(root=ROOT):
     bingo = {s['code'] for s in json.loads((root / 'data/public/bingo-states.json').read_text()) if s['coverage'] in BINGO_LISTED}
     partners = load_partners(root)
     nonprofits = featured_nonprofits.load(root)
+    points = load_points(root)
+    facilities, va_retrieved = load_va(root)
+    aging = load_aging(root, states)
+    from build_opportunities import REGIONS, load as load_programs
+    programs = load_programs()
     out, urls, state_rows = {}, [], []
     for state in sorted(states, key=lambda s: s['name']):
         code, sname = state['code'].lower(), state['name']
         records = json.loads((root / state['offices']).read_text())
         rows, used = [], set()
-        # A number several counties share is a regional or statewide office: those pages say the same thing with a
-        # different county name, so they stay up for visitors and ads but are kept out of search (noindex, no sitemap).
+        # A number several counties share is a regional or statewide office. Such a page is kept out of search
+        # (noindex, no sitemap) only when nothing else on it is the county's own; the nearest VA locations, measured
+        # from the county's own point, are.
         shared = Counter(r['phone'] for r in records)
+        kind = 'parishes' if code == 'la' else 'counties and areas' if code in ('ak', 'va') else 'counties'
         for r in sorted(records, key=lambda r: label(r)):
             name = label(r)
             s = slug(name)
@@ -270,14 +398,18 @@ def outputs(root=ROOT):
             path = f'{FOLDER}/{code}/{s}.html'
             place = name if r.get('county_type') == 'statewide' else f'{name}, {sname}'
             title = county_title(place, r)
-            desc = (f'Free help for veterans and families in {place}: the local veterans service office phone'
+            point = (points.get(state['code']) or {}).get(r['county'])
+            picks = nearest_va(point[:2], facilities) if point and facilities else []
+            desc = (f'Free help for veterans and families in {place}: the veterans service office phone'
                     + (', address' if r.get('address') else '') + (' and hours' if r.get('hours') else '')
-                    + ', plus help with VA claims, pension and Aid and Attendance for care at home, survivor benefits, health care and housing.')
+                    + (', the nearest VA medical center, clinics and Vet Center' if picks else '')
+                    + ', and help with VA claims, pension, Aid and Attendance, survivor benefits and housing.')
             hero = (f'<small>Veteran Resource Guide · {e(sname)}</small><h1>Veterans help in {e(place)}</h1>'
                     f'<p>The veterans service office for {e(name)} helps veterans, survivors and families apply for the benefits '
                     'they have earned, at no charge.</p>')
             featured = partners.get((state['code'].upper(), r['county'].strip().lower()), [])
-            body = (office_card(r, name)
+            agencies = [a for a in aging.get(state['code'], []) if r['county'] in (a.get('service_area') or [])]
+            body = (office_card(r, name, shared[r['phone']], len(records), kind, sname)
                     + (partner_section(featured, name) if featured else '')
                     + '<h2>What the office can help with</h2><ul class="vz-ilist">'
                     f'<li>{icon("doc-check", "../../")}Filing a VA disability compensation claim, or an increase, and gathering the records it needs</li>'
@@ -286,22 +418,26 @@ def outputs(root=ROOT):
                     f'<li>{icon("folder", "../../")}Getting military records, including a copy of the DD214</li>'
                     f'<li>{icon("medical", "../../")}Signing up for VA health care and finding local veterans programs</li></ul>'
                     '<p>Call ahead to confirm hours and what to bring. A veterans service office will never charge you to file a VA claim.</p>'
+                    + (va_section(name, sname, code, picks, va_retrieved) if picks else '')
+                    + (aging_section(name, agencies) if agencies else '')
                     + urgent(sname)
                     + f'<h2>More help in {e(sname)}</h2><p>The full guide for {e(sname)} lists state veterans programs, VA health care, '
                     'aging and caregiver support, long-term care and housing help, with this county already chosen.</p>'
                     f'<p><a class="button" href="../../{e(guide_link(state, r["county"]))}">Open the {e(sname)} guide for {e(name)}</a></p>'
+                    # Ohio's county pages get their programs block from scripts/build_opportunities.py (sorted by region).
+                    + (programs_section(name, r['county'], code, sname, programs[state['code']])
+                       if state['code'] in programs and state['code'] not in REGIONS else '')
                     + nearby(code, sname, s, name, state['code'] in bingo)
                     + f'<p><a href="./">Every county in {e(sname)}</a></p>'
                     + featured_nonprofits.block(nonprofits.get((state['code'].upper(), featured_nonprofits.county_key(r['county']))), name))
             crumbs = [('Veteran Resource Guide', '../../'), ('All states', '../'), (sname, './'), (name, None)]
-            own = shared[r['phone']] == 1
+            own = shared[r['phone']] == 1 or bool(picks)
             org = r.get('organization') or f'{name} veterans service office'
             out[path] = page(title, desc, path, crumbs, hero, body, 2, robots='' if own else 'noindex,follow',
                              head=structured(crumbs, path, org, r, place), style=PARTNER_STYLE if featured else '')
             if own:
                 urls.append(BASE_URL + path)
             rows.append(f'<li><a href="{e(s)}.html">{e(name)}</a></li>')
-        kind = 'parishes' if code == 'la' else 'counties and areas' if code in ('ak', 'va') else 'counties'
         path = f'{FOLDER}/{code}/index.html'
         hero = (f'<small>Veteran Resource Guide</small><h1>Veterans service offices in {e(sname)}</h1>'
                 f'<p>Choose your {"parish" if code == "la" else "county"} for its local veterans office phone and next steps.</p>')

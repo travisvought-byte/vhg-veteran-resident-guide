@@ -19,6 +19,9 @@ BASE = 'https://guide.vethomeguard.org/'
 EMAIL = 'travis@vethomeguard.org'
 CHECKED = 'November 23, 2026'
 CHECKED_ES = '23 de noviembre de 2026'
+# Yoga Mom Talk, the sister guide for moms, parents and families (scripts/related_guides.py); linked in the body of the
+# MST and survivors pages (owner direction, November 28, 2026: guides link to each other by how visitors identify).
+YMT = 'https://www.yogamomtalk.com/'
 
 
 def e(text):
@@ -119,7 +122,7 @@ def mst_page(discharge_page=None):
 <div class="hero"><p class="eyebrow">MILITARY SEXUAL TRAUMA</p><h1>Help after military sexual trauma</h1>
 <p>If something happened to you while you served, you are not alone, and it is not too late to get help. This page lays out your options in plain words. You choose what to do, and when.</p></div></header>
 <main class="topic" id="main">
-<ul class="jumps" aria-label="On this page"><li><a href="#care">Free VA care</a></li><li><a href="#coordinator">MST coordinators</a></li><li><a href="#vet-center">Vet Centers</a></li><li><a href="#claims">Disability claims</a></li><li><a href="#discharge">Your discharge</a></li><li><a href="#men">For men</a></li><li><a href="#serving">Still serving</a></li></ul>
+<ul class="jumps" aria-label="On this page"><li><a href="#care">Free VA care</a></li><li><a href="#coordinator">MST coordinators</a></li><li><a href="#vet-center">Vet Centers</a></li><li><a href="#claims">Disability claims</a></li><li><a href="#discharge">Your discharge</a></li><li><a href="#men">For men</a></li><li><a href="#serving">Still serving</a></li><li><a href="#women">Women and moms</a></li></ul>
 
 <section id="care"><h2>Free care from VA, even without a rating or a report</h2>
 <div class="card"><h3>What VA says about MST-related care</h3><ul>
@@ -182,6 +185,12 @@ def mst_page(discharge_page=None):
 <div class="card"><p><strong>Women Veterans Call Center</strong>: {tel('855-829-6636')}. Women veterans can call, text or chat with a trained woman about VA care and benefits.</p>
 {src([('https://www.womenshealth.va.gov/wvcc.asp', 'VA: Women Veterans Call Center')], 'November 17, 2026')}</div></section>
 
+<section id="women"><h2>For women veterans and moms</h2>
+<div class="card"><p>Our sister guide Yoga Mom Talk is built for moms and families. It lists help near you, in every state:</p>
+<ul><li><a href="{YMT}help.html#housing">Shelters, housing and support for women</a></li>
+<li><a href="{YMT}help.html#take-care">Care and support for yourself</a></li>
+<li><a href="{YMT}states.html">Help for moms and families in your state</a>: food, child care, health care and baby supplies</li></ul></div></section>
+
 <section id="urgent-lines"><h2>Crisis and urgent lines</h2>
 <div class="card"><p><strong>Veterans Crisis Line</strong>: call {tel('988')} and press 1, or text <a href="sms:838255">838255</a>, any time. If you are in danger right now, call 911.</p></div></section>
 
@@ -234,7 +243,7 @@ def survivors_page():
 <div class="hero"><p class="eyebrow">GOLD STAR AND SURVIVING FAMILIES</p><h1>For families who have lost a service member or veteran</h1>
 <p>We are so sorry for your loss. Here is the help that exists for you, starting with people who understand. Take what you need, when you need it.</p></div></header>
 <main class="topic" id="main">
-<ul class="jumps" aria-label="On this page"><li><a href="#talk">Someone to talk to</a></li><li><a href="#money">Monthly payments</a></li><li><a href="#branch">Help from the branch</a></li><li><a href="#buttons">Gold Star lapel buttons</a></li><li><a href="#school">School</a></li><li><a href="#ohio">Ohio survivor benefits</a></li><li><a href="#states">Other states</a></li></ul>
+<ul class="jumps" aria-label="On this page"><li><a href="#talk">Someone to talk to</a></li><li><a href="#money">Monthly payments</a></li><li><a href="#branch">Help from the branch</a></li><li><a href="#buttons">Gold Star lapel buttons</a></li><li><a href="#school">School</a></li><li><a href="#ohio">Ohio survivor benefits</a></li><li><a href="#parents">Raising children</a></li><li><a href="#states">Other states</a></li></ul>
 
 <section id="talk"><h2>Someone to talk to, any hour</h2>
 <div class="card"><h3>TAPS (Tragedy Assistance Program for Survivors)</h3>
@@ -285,6 +294,13 @@ def survivors_page():
 <li>If your late spouse was a veteran with a total disability rating from VA, you may qualify for Ohio’s homestead exemption on the home you own and live in. Apply with your county auditor.</li>
 <li>Immediate family of a service member who died in a combat zone (spouse, parents and stepparents, brothers and sisters, children and stepchildren, and grandparents) can get Gold Star Family license plates from the Ohio BMV, free of the usual registration taxes and fees.</li></ul>
 {src([ORC_HOMESTEAD, ORC_PLATES, ODVS_GUIDE])}</div></section>
+
+<section id="parents"><h2>Raising children after a loss</h2>
+<div class="card"><p>If you are now raising children on your own, or raising a grandchild, our sister guide Yoga Mom Talk lists help for parents and families in every state:</p>
+<ul><li><a href="{YMT}help.html#military">Help for military and veteran families</a></li>
+<li><a href="{YMT}help.html#single-parent">Help for parenting on your own</a></li>
+<li><a href="{YMT}kinship.html">Help for grandparents and relatives raising a child</a></li>
+<li><a href="{YMT}states.html">Help for moms and families in your state</a>: food, child care, health care and baby supplies</li></ul></div></section>
 
 <section id="states"><h2>Other states</h2>
 <div class="card"><p>Every state has its own survivor benefits, such as college tuition help, property tax relief and license plates. Open your state in this guide and choose <strong>Help for a surviving spouse</strong>, or call your county or state veterans office and ask, “What survivor benefits does our state offer?”</p>
