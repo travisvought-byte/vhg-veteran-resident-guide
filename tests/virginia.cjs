@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {JSDOM}=require('jsdom'),root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const offices=JSON.parse(read('data/public/virginia-county-veterans-offices.json')),resources=JSON.parse(read('data/public/virginia-resources.json'));
 assert.equal(offices.filter(c=>c.county_type==='county').length,95);assert.equal(offices.filter(c=>c.county_type==='independent_city').length,38);
-assert.equal(resources.filter(r=>r.state==='VA').length,89);assert.equal(offices.filter(c=>c.office_type==='state').length,2);
+assert.equal(resources.filter(r=>r.state==='VA').length,89);assert.equal(offices.filter(c=>c.office_type==='state').length,1);
 const dom=new JSDOM(read('index.html'),{url:'https://example.org/?state=VA&county=Fairfax%20City&help=1',runScripts:'outside-only',pretendToBeVisual:true});
 dom.window.HTMLElement.prototype.scrollIntoView=function(){};let printed=0;dom.window.print=()=>printed++;
 dom.window.eval(fs.readdirSync(path.join(root,'assets/editions')).filter(x=>x.endsWith('.js')).map(x=>read('assets/editions/'+x)).join('\n')+'\n'+read('assets/guide.js')+'\nwindow.__handoff=helperHandoffText;');
@@ -11,7 +11,7 @@ assert.equal(d.querySelectorAll('#county option').length,134);assert.equal(d.que
 change('helper-person','veteran');assert(text('helper-next').includes('703-805-0177'));assert(text('helper-next').includes('703-359-1210'));assert(!text('helper-next').includes('Fairfax City County'));assert(dom.window.__handoff().includes('Fairfax City'));assert(!dom.window.__handoff().includes('Fairfax City County'));d.getElementById('helper-print').click();assert.equal(printed,1);
 d.getElementById('helper-close').click();change('county','Prince William');assert(text('county-panel').includes('Older indexed phone'));assert(text('county-panel').includes('703-805-0177'));
 for(const [city,county] of [['Fairfax City','Fairfax'],['Franklin City','Franklin'],['Richmond City','Richmond'],['Roanoke City','Roanoke']]){change('county',city);assert(!text('county-panel').includes(city+' County'));assert(text('county-panel').includes(city));change('county',county);assert(text('county-panel').includes(county+' County'))}
-change('county','Alexandria City');assert(text('county-panel').includes('Statewide referral fallback'));assert(text('county-panel').includes('804-786-0286'));
+change('county','Alexandria City');assert(text('county-panel').includes('703-417-9090'));change('county','Falls Church City');assert(text('county-panel').includes('Statewide referral fallback'));assert(text('county-panel').includes('804-786-0286'));
 change('county','Culpeper');assert(d.querySelector('#county-panel a[href="tel:5716975915;ext=75915"]'));assert(text('county-panel').includes('military installation'));
 change('county','Amherst');assert(text('county-panel').includes('804-565-1600'));assert(text('county-panel').includes('statewide ombudsman routing'));
 d.getElementById('helper-open').click();change('helper-person','other');change('helper-need','benefits');assert(!text('helper-next').includes('regional veterans contact'));
