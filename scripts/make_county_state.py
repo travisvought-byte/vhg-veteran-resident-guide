@@ -85,7 +85,8 @@ def build_offices(sheet):
         }
         if o.get('other_phones'):
             record['other_phones'] = o['other_phones']
-        record['address'] = o['address']
+        if o.get('address'):  # a territory office whose page prints no street address leaves it out
+            record['address'] = o['address']
         if o.get('hours'):
             record['hours'] = o['hours']
         if o.get('other_offices'):
@@ -276,7 +277,8 @@ def edition(sheet, programs, regional):
             if op.get('new', '').startswith('Veterans Service Office phones come from'):
                 op['new'] = sheet['phones_sentence']
         ops.append(op)
-    claims, ship, omb, legal, va = s['claims'], s['ship'], s['ombudsman'], s['legal-programs'], s['vahealth-systems']
+    # A territory without a confirmed legal aid line leaves 'legal-programs' out; route lists then skip it.
+    claims, ship, omb, legal, va = s['claims'], s['ship'], s['ombudsman'], s.get('legal-programs'), s['vahealth-systems']
     priority = [claims, senior, ship, omb, legal, 'r02-aid-attendance-housebound', 'r02-va-pension', 'r02-survivors-pension', 'r02-va-health-enrollment', 'va-accredited-help']
     routes = {
         'benefits': [claims, ship, 'r02-va-pension', 'r02-aid-attendance-housebound', 'r02-disability-increase', 'r02-pension-medicaid-rule', 'r02-survivors-pension', 'r02-dic', 'va-accredited-help', senior],
@@ -288,6 +290,12 @@ def edition(sheet, programs, regional):
     }
     topics = {'daily': [senior, *cils], 'accessibility': [senior, *cils], 'vision': [senior], 'hearing': [senior],
               'memory': ['alz-dementia-support', senior], 'costs': [ship, senior, legal], 'rights': [omb, legal]}
+    # A sheet may add its own records to a route (a territory's VA benefits office, Vet Centers, veterans home).
+    for name, extra in sheet.get('extra_routes', {}).items():
+        routes[name] += [i for i in extra if i not in routes[name]]
+    priority = [i for i in priority if i] + [i for i in sheet.get('extra_priority', []) if i not in priority]
+    routes = {k: [i for i in v if i] for k, v in routes.items()}
+    topics = {k: [i for i in v if i] for k, v in topics.items()}
     declared = {'priority': priority, 'routes': routes, 'seniorTopics': topics}
     for op in ops:
         if op['op'] == 'declare':
@@ -358,6 +366,8 @@ def registry_entry(sheet):
         'statewide_area_names': [], 'coverage_scope': sheet['coverage_scope'], 'coverage_note': sheet['coverage_note'],
         'share_description': sheet['share_description'],
         'share_replacements': [['Updated October 8, 2026', 'Updated ' + sheet['month_label']]] + sheet.get('share_replacements', []),
+        # U.S. territories (Puerto Rico, Guam and the rest) are listed beside the states but are not on the state map.
+        **({'territory': True} if sheet.get('territory') else {}),
     }
 
 

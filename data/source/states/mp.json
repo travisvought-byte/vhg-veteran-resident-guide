@@ -1,0 +1,335 @@
+{
+  "about": "Research sheet for the Northern Mariana Islands edition (a U.S. territory). Every contact below was read on the date in reviewed_on from the official page named beside it; VA locations come from the VA Facilities API snapshot the guide already uses. scripts/make_county_state.py turns it into the edition files. Where no official page confirmed a fact, the field is left out.",
+  "code": "MP",
+  "name": "Northern Mariana Islands",
+  "slug": "northern-mariana-islands",
+  "territory": true,
+  "counties": 1,
+  "reviewed_on": "2026-12-01",
+  "month_label": "December 1, 2026",
+  "template_date": "November 4, 2026",
+  "phones_sentence": "The veterans office phone and address come from its FY 2024 citizen-centric report, published by the CNMI Office of the Public Auditor, and VA’s facility data.",
+  "senior_line_id": "mp-adrc",
+  "agency": {
+    "url": "https://opa.cnmi.gov/department/ova/"
+  },
+  "offices": {
+    "source_url": "https://opacnmi.com/oockuvoa/2024/10/CNMI-Office-of-Veterans-Affairs-FY-2024-CCR.pdf",
+    "source_title": "CNMI Office of Veterans Affairs: FY 2024 citizen-centric report (CNMI Office of the Public Auditor)",
+    "review_method": "full_official_page_text",
+    "note": "VA lists a VA Regional Benefit Satellite Office at the same address and phone.",
+    "selection": "Physical address and phone as printed in the FY 2024 report (read in full) and matched to VA’s facility data for the VA satellite office there; staff names omitted. Hours are not listed.",
+    "list": [
+      {
+        "county": "Northern Mariana Islands",
+        "county_type": "statewide",
+        "organization": "CNMI Office of Veterans Affairs",
+        "phone": "670-664-2650",
+        "address": "1364 Anatahan Drive, Capitol Hill, Saipan, MP 96950",
+        "office_type": "state_field_office",
+        "note": "Lines 670-664-2650 through 2652; fax 670-664-2660."
+      }
+    ]
+  },
+  "aging": {
+    "source_url": "https://dcca.gov.mp/office-of-aging",
+    "source_title": "CNMI Department of Community and Cultural Affairs: Office on Aging",
+    "review": "full",
+    "review_method": "full_official_page_text",
+    "source_scope": "Phone (670) 233-1321, mailing and physical address, Man Amko’ centers on Saipan, Tinian and Rota, and services; read in full.",
+    "region_word": "",
+    "agency_label": "Office on Aging",
+    "description": "The CNMI Office on Aging runs the Man Amko’ centers on Saipan, Tinian and Rota: social activities, congregate and home-delivered meals, transportation and health screenings.",
+    "next_step_extra": "The office is in China Town, Saipan.",
+    "regions": [
+      {
+        "id": "mp-ooa",
+        "label": "Northern Mariana Islands",
+        "name": "CNMI Office on Aging",
+        "phone": "670-233-1321",
+        "counties": [
+          "Northern Mariana Islands"
+        ],
+        "notes": [
+          "Mailing address: P.O. Box 5021788, Saipan, MP 96950."
+        ]
+      }
+    ]
+  },
+  "ombudsman": {
+    "state_phone": "800-677-1116",
+    "regions": [
+      {
+        "id": "mp-omb",
+        "name": "Long-term care ombudsman locator (national)",
+        "phone": "800-677-1116",
+        "counties": [
+          "Northern Mariana Islands"
+        ],
+        "source_url": "https://theconsumervoice.org/get_help",
+        "source_title": "National Long-Term Care Ombudsman Resource Center: ombudsman locator",
+        "source_scope": "National locator and the Eldercare Locator line (800-677-1116) printed on the program postcard (https://ltcombudsman.org/wp-content/uploads/2026/04/ltcop-postcard-2.pdf). No Northern Mariana Islands ombudsman office was confirmed on an official territory page on the review date.",
+        "review": "excerpt",
+        "review_method": "official_search_excerpt",
+        "counties_from_source": true,
+        "notes": [
+          "A national referral. Ask whether a long-term care ombudsman serves Northern Mariana Islands and how to reach it."
+        ]
+      }
+    ]
+  },
+  "programs": [
+    {
+      "id": "mp-claims",
+      "name": "Northern Mariana Islands veterans: CNMI Office of Veterans Affairs",
+      "organization": "Commonwealth of the Northern Mariana Islands, Office of Veterans Affairs (OVA)",
+      "url": "https://opacnmi.com/oockuvoa/2024/10/CNMI-Office-of-Veterans-Affairs-FY-2024-CCR.pdf",
+      "needs": [
+        "general_navigation",
+        "benefits_and_funding"
+      ],
+      "description": "The Commonwealth’s veterans office on Capitol Hill, Saipan. It helps returning service members and families find work and health care, arranges military funeral honors, and covers airfare for veterans from Rota or Tinian going to medical appointments. VA keeps a benefits satellite office at the same address.",
+      "next_step": "Call OVA at 670-664-2650 (lines through 2652). Ask about VA claims help at the VA satellite office in the same building.",
+      "constraints": [
+        "Call ahead; the report does not list office hours."
+      ],
+      "phone": "670-664-2650",
+      "phone_label": "CNMI Office of Veterans Affairs (670-664-2650)",
+      "phone_source": "https://opacnmi.com/oockuvoa/2024/10/CNMI-Office-of-Veterans-Affairs-FY-2024-CCR.pdf",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://opacnmi.com/oockuvoa/2024/10/CNMI-Office-of-Veterans-Affairs-FY-2024-CCR.pdf",
+          "title": "CNMI Office of Veterans Affairs: FY 2024 citizen-centric report",
+          "scope": "Address, phones, services, funeral honors and airfare help for Rota and Tinian veterans; read in full."
+        },
+        {
+          "url": "https://opa.cnmi.gov/department/ova/",
+          "title": "CNMI Office of the Public Auditor: Office of Veterans Affairs reports",
+          "scope": "Lists the office’s citizen-centric reports; read in full."
+        }
+      ]
+    },
+    {
+      "id": "mp-adrc",
+      "name": "CNMI Office on Aging",
+      "organization": "CNMI Department of Community and Cultural Affairs, Office on Aging",
+      "url": "https://dcca.gov.mp/office-of-aging",
+      "needs": [
+        "general_navigation",
+        "help_at_home"
+      ],
+      "description": "Man Amko’ centers on Saipan, Tinian and Rota with congregate and home-delivered meals, transportation, health screenings and social activities. Military service is not required.",
+      "next_step": "Call 670-233-1321. The page lists no separate adult protective services line; ask the office how to report abuse or neglect. In an emergency, call 911.",
+      "constraints": [
+        "Each program has its own eligibility."
+      ],
+      "phone": "670-233-1321",
+      "phone_label": "CNMI Office on Aging (670-233-1321)",
+      "phone_source": "https://dcca.gov.mp/office-of-aging",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://dcca.gov.mp/office-of-aging",
+          "title": "CNMI DCCA: Office on Aging",
+          "scope": "Phone, address and services; read in full."
+        }
+      ]
+    },
+    {
+      "id": "mp-ship",
+      "name": "Medicare counseling (SHIP) for Northern Mariana Islands",
+      "organization": "SHIP Technical Assistance Center",
+      "url": "https://www.shiphelp.org/",
+      "needs": [
+        "benefits_and_funding"
+      ],
+      "description": "Free, unbiased Medicare counseling from the State Health Insurance Assistance Program (SHIP) network.",
+      "next_step": "Call 877-839-2675 or use the SHIP locator and ask for counseling in Northern Mariana Islands. For Medicare itself, call 800-MEDICARE (800-633-4227).",
+      "constraints": [
+        "A national locator. Ask whether a SHIP counselor serves Northern Mariana Islands."
+      ],
+      "phone": "877-839-2675",
+      "phone_label": "SHIP national locator (877-839-2675)",
+      "phone_source": "https://www.shiphelp.org/",
+      "review": "excerpt",
+      "sources": [
+        {
+          "url": "https://www.shiphelp.org/?p=317",
+          "title": "SHIP Technical Assistance Center: national locator",
+          "scope": "National SHIP locator and phone; search excerpt."
+        }
+      ]
+    },
+    {
+      "id": "mp-ombudsman",
+      "name": "Long-term care ombudsman route for the Northern Mariana Islands",
+      "organization": "National Long-Term Care Ombudsman Resource Center",
+      "url": "https://theconsumervoice.org/get_help",
+      "needs": [
+        "resident_rights",
+        "general_navigation"
+      ],
+      "description": "No Commonwealth ombudsman office was confirmed on an official page on the review date. The national locator and the Eldercare Locator can say who serves the islands.",
+      "next_step": "Call 800-677-1116 and ask who serves the Northern Mariana Islands. To raise abuse or neglect, call the Office on Aging at 670-233-1321. In an emergency, call 911.",
+      "constraints": [
+        "A national referral, not a local intake office."
+      ],
+      "phone": "800-677-1116",
+      "phone_label": "Eldercare Locator (800-677-1116)",
+      "phone_source": "https://theconsumervoice.org/get_help",
+      "review": "excerpt",
+      "sources": [
+        {
+          "url": "https://ltcombudsman.org/wp-content/uploads/2026/04/ltcop-postcard-2.pdf",
+          "title": "National Long-Term Care Ombudsman Resource Center: postcard",
+          "scope": "Locator and phone; search excerpt."
+        }
+      ]
+    },
+    {
+      "id": "mp-vahealth-systems",
+      "name": "VA health care on Saipan (VA Pacific Islands Health Care System)",
+      "organization": "U.S. Department of Veterans Affairs, VA Pacific Islands Health Care System",
+      "url": "https://www.va.gov/pacific-islands-health-care/locations/saipan-va-clinic/",
+      "needs": [
+        "veteran_services",
+        "care_facilities"
+      ],
+      "description": "The Saipan VA Clinic, Marina Heights Business Park, Garapan (Medical Associates of the Pacific, MH-II Building, Suites 100 and 206). Hospital and specialty care is coordinated through the VA Pacific Islands Health Care System in Honolulu.",
+      "next_step": "Call 800-214-1306 (local Honolulu line 808-433-0600). Not enrolled yet? Ask the Office of Veterans Affairs for help applying.",
+      "constraints": [
+        "If a service you need is not offered on Saipan, ask about travel pay and community care."
+      ],
+      "phone": "800-214-1306",
+      "phone_label": "VA Pacific Islands (800-214-1306)",
+      "phone_source": "https://www.va.gov/pacific-islands-health-care/locations/saipan-va-clinic/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/locations/saipan-va-clinic/",
+          "title": "VA: VA health care on Saipan (VA Pacific Islands Health Care System)",
+          "scope": "Saipan VA Clinic name, address and phone (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        },
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/locations/",
+          "title": "VA Pacific Islands health care: Locations",
+          "scope": "Saipan VA Clinic address; read in full."
+        },
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/contact-us/",
+          "title": "VA Pacific Islands health care: Contact us",
+          "scope": "Toll-free 800-214-1306, local 808-433-0600; read in full."
+        }
+      ],
+      "role": "va_health_system"
+    },
+    {
+      "id": "mp-va-benefits-office",
+      "name": "VA benefits office on Saipan",
+      "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+      "url": "https://www.va.gov/find-locations/",
+      "needs": [
+        "benefits_and_funding",
+        "veteran_services"
+      ],
+      "description": "VA’s benefits satellite office at the CNMI Office of Veterans Services, 1364 Anatahan Drive, Saipan. The islands are served by the Honolulu VA Regional Benefit Office (800-827-1000).",
+      "next_step": "Call 670-664-2650, or VA benefits at 800-827-1000.",
+      "constraints": [
+        "Call before you go; hours and services vary by location."
+      ],
+      "phone": "670-664-2650",
+      "phone_label": "VA Regional Benefit Satellite Office at the CNMI Office of Veterans Services (670-664-2650)",
+      "phone_source": "https://www.va.gov/find-locations/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/find-locations/",
+          "title": "VA: VA benefits office on Saipan",
+          "scope": "VA Regional Benefit Satellite Office at the CNMI Office of Veterans Services, 1364 Anatahan Drive, Saipan, 670-664-2650; Honolulu VA Regional Benefit Office, 800-827-1000 (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    }
+  ],
+  "extra_routes": {
+    "benefits": [
+      "mp-va-benefits-office"
+    ],
+    "local": [
+      "mp-va-benefits-office"
+    ],
+    "survivors": [
+      "mp-va-benefits-office"
+    ]
+  },
+  "extra_priority": [
+    "mp-vahealth-systems",
+    "mp-va-benefits-office"
+  ],
+  "adapter": {
+    "badge_county": "CNMI Office of Veterans Affairs",
+    "badge_state": "CNMI Office of Veterans Affairs",
+    "badge_statewide": "Territory line",
+    "published_in": "Published in the CNMI Office of Veterans Affairs citizen-centric report",
+    "agency_link": "CNMI Office of Veterans Affairs reports",
+    "officers_can": "Office of Veterans Affairs staff can",
+    "abuse_phone": "670-233-1321",
+    "abuse_label": "CNMI Office on Aging; ask how to report abuse or neglect",
+    "aging_term": "Office on Aging",
+    "extra_swaps": [
+      [
+        "Choose a county for its County Veterans Service Office, matched Area Agency on Aging, regional ombudsman",
+        "Choose the Northern Mariana Islands for its veterans office, aging help, the long-term care ombudsman route"
+      ],
+      [
+        "Choose a county above for the county veterans office.",
+        "Choose the Northern Mariana Islands above for its veterans office."
+      ]
+    ],
+    "post_swaps": [
+      [
+        "+' County'",
+        "+''"
+      ],
+      [
+        "?'':' County'",
+        "?'':''"
+      ],
+      [
+        "Choose your Northern Mariana Islands county",
+        "Choose the Northern Mariana Islands"
+      ],
+      [
+        "Choose a Northern Mariana Islands county for veterans",
+        "Choose the Northern Mariana Islands for veterans"
+      ],
+      [
+        "Choose a county above for its Area Agency on Aging.",
+        "Choose the Northern Mariana Islands above for aging help."
+      ],
+      [
+        "c.county+'')+', Northern Mariana Islands'",
+        "c.county+'')"
+      ]
+    ]
+  },
+  "share_replacements": [
+    [
+      "county veterans offices, benefits and care referrals",
+      "the Commonwealth veterans office, benefits and care referrals"
+    ],
+    [
+      "County veterans offices",
+      "The Commonwealth veterans office"
+    ]
+  ],
+  "coverage_scope": "Territory edition. The Northern Mariana Islands show the CNMI Office of Veterans Affairs, the Saipan VA Clinic, the VA benefits office on Saipan and the CNMI Office on Aging.",
+  "coverage_note": "The veterans office comes from its FY 2024 citizen-centric report and VA’s facility data. VA locations come from VA’s facility data and the VA Pacific Islands Health Care System pages. Aging help comes from the Office on Aging. The ombudsman routes through a national locator. Reviewed December 1, 2026. Contacts are not telephone-confirmed.",
+  "share_description": "the CNMI veterans office, the Saipan VA Clinic and benefits office, and aging help on Saipan, Tinian and Rota",
+  "cils": {
+    "source_url": "https://ilru.org/projects/cil-net/cil-center-and-association-directory",
+    "source_title": "ILRU directory of Centers for Independent Living",
+    "scope": "Not reviewed for this territory.",
+    "list": []
+  }
+}

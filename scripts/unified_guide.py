@@ -41,6 +41,10 @@ US_MAP=json.loads((Path(__file__).resolve().parent.parent/'data/map/us-states.js
 
 def place_map(states, current, world_count, open_map):
     """The guide's starting point: a map of every state, a list of the same states by name, then the world pages."""
+    # U.S. territories (Puerto Rico, Guam and the rest) are not drawn on the state map; they get their own list
+    # under it, in the same link style, so they are one tap away like any state.
+    territories=[s for s in states if s.get('territory')]
+    states=[s for s in states if not s.get('territory')]
     by_code={s['code']:s for s in states}
     assert set(by_code)=={m['code'] for m in US_MAP['states']},'the map and the guide cover the same states'
     def href(s):return './' if s['page']=='index.html' else s['page']
@@ -51,10 +55,14 @@ def place_map(states, current, world_count, open_map):
          '<g>'+shapes+'</g></svg>')
     names=''.join('<li><a href="'+href(s)+'" data-state="'+s['code']+'"'+cur(s['code'])+'>'+escape(s['name'])+'</a></li>' for s in sorted(states,key=lambda s:s['name']))
     listing='<details class="state-list"><summary>All states by name</summary><ul class="state-tiles" aria-label="States">'+names+'</ul></details>'
+    terr=''
+    if territories:
+        items=''.join('<li><a href="'+href(s)+'" data-state="'+s['code']+'"'+cur(s['code'])+'>'+escape(s['name'])+'</a></li>' for s in sorted(territories,key=lambda s:s['name']))
+        terr='<div class="territory-start"><h3 id="territory-title">U.S. territories</h3><ul class="territory-tiles" aria-labelledby="territory-title">'+items+'</ul></div>'
     world='<p class="world-start"><a href="world/"><strong>Outside the United States</strong><span>Emergency numbers and veterans contacts in '+str(world_count)+' countries, and VA help for U.S. veterans abroad</span></a></p>'
-    body=svg+listing+world
+    body=svg+listing+terr+world
     if open_map:
-        return '<section id="place-start" class="place-start" aria-labelledby="place-title"><h2 id="place-title">Where do you need help?</h2><p>Choose your state on the map, or open the list of states by name.</p>'+body+'</section>'
+        return '<section id="place-start" class="place-start" aria-labelledby="place-title"><h2 id="place-title">Where do you need help?</h2><p>Choose your state on the map, or open the list of states by name. U.S. territories are listed under the map.</p>'+body+'</section>'
     return '<details id="place-start" class="place-start"><summary>Show the map of states and countries</summary>'+body+'</details>'
 
 def unified_outputs(root, editions, states):

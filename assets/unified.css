@@ -61,6 +61,8 @@ a.phone::before{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 .state-tiles{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 12px}
 .state-tiles li{margin:0}.state-tiles a{display:flex;align-items:center;min-height:44px;font-size:16px;color:var(--navy)}
 .state-tiles a[aria-current=page]{font-weight:700}
+.territory-start{max-width:880px;margin:4px auto 0}.territory-start h3{margin:0;font-size:16px;color:var(--navy)}
+.territory-tiles{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 12px}.territory-tiles li{margin:0}.territory-tiles a{display:flex;align-items:center;min-height:44px;font-size:16px;color:var(--navy)}.territory-tiles a[aria-current=page]{font-weight:700}
 .world-start{margin:16px 0 0}.world-start a{display:block;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:7px;padding:12px 14px;text-decoration:none;color:inherit}
 .world-start strong{display:block;color:var(--navy)}.world-start span{display:block;font-size:15px;color:#4a5d66}.world-start a:hover strong{text-decoration:underline}
 .place-start+.edition-picker,#place-start~.edition-picker{margin-top:0}
@@ -84,7 +86,7 @@ article,.empty,.handoff,.office-directory,.skip,.edition-picker,.quick-links but
 .badge{background:#25372e;color:#d7eee1}.pending{background:#382d17;color:#f2dfb2}.recommended-label{color:#ecd28c}
 .notice{background:#2c2614}.november-campaign{background:#2c2614;color:#e4ecef}.november-campaign a{color:#9fd0ef}
 .view-row button[aria-pressed=true]{background:#2a4a63;color:#fff}
-.place-start,.world-start a{background:#1a242b;border-color:#3d4d55}.place-start summary,.world-start strong,.state-tiles a,.state-list summary{color:#dce9f2}.world-start span{color:#b6c4ca}.usmap path{fill:#5b707b;stroke:#1a242b}.usmap a[aria-current=page] path{fill:#9fd0ef}.usmap a:focus-visible path{stroke:#fff}
+.place-start,.world-start a{background:#1a242b;border-color:#3d4d55}.place-start summary,.world-start strong,.state-tiles a,.state-list summary,.territory-start h3,.territory-tiles a{color:#dce9f2}.world-start span{color:#b6c4ca}.usmap path{fill:#5b707b;stroke:#1a242b}.usmap a[aria-current=page] path{fill:#9fd0ef}.usmap a:focus-visible path{stroke:#fff}
 }
 /* Who-are-you chooser and source-status symbols (November 24, 2026): line drawings from Lucide (ISC license), drawn in the text color with CSS masks like the need icons above. Decoration only: the words beside them carry the meaning, and screen readers skip them. */
 .who-options [data-who] strong::before,.who-options [data-guide] strong::before,.source-status>strong:first-child::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}

@@ -1,0 +1,362 @@
+{
+  "about": "Research sheet for the American Samoa edition (a U.S. territory). Every contact below was read on the date in reviewed_on from the official page named beside it; VA locations come from the VA Facilities API snapshot the guide already uses. scripts/make_county_state.py turns it into the edition files. Where no official page confirmed a fact, the field is left out.",
+  "code": "AS",
+  "name": "American Samoa",
+  "slug": "american-samoa",
+  "territory": true,
+  "counties": 1,
+  "reviewed_on": "2026-12-01",
+  "month_label": "December 1, 2026",
+  "template_date": "November 4, 2026",
+  "phones_sentence": "The veterans office phone comes from the American Samoa Government’s department directory.",
+  "senior_line_id": "as-adrc",
+  "agency": {
+    "url": "https://www.americansamoa.gov/asg-departments"
+  },
+  "offices": {
+    "source_url": "https://www.americansamoa.gov/asg-departments",
+    "source_title": "American Samoa Government: Departments and offices",
+    "review_method": "full_official_page_text",
+    "note": "The directory lists a phone but no street address; ask where to go when you call.",
+    "selection": "Name and phone as printed in the government directory (read in full).",
+    "list": [
+      {
+        "county": "American Samoa",
+        "county_type": "statewide",
+        "organization": "American Samoa Government Office of Veterans Affairs",
+        "phone": "684-699-2910",
+        "office_type": "state_field_office",
+        "note": "The territory veterans office."
+      }
+    ]
+  },
+  "aging": {
+    "source_url": "https://www.americansamoa.gov/asg-departments",
+    "source_title": "American Samoa Government: Departments and offices",
+    "review": "full",
+    "review_method": "full_official_page_text",
+    "source_scope": "Territorial Administration on Aging (TAOA), (684) 699-2531; read in full.",
+    "region_word": "",
+    "agency_label": "Territorial Administration on Aging",
+    "description": "American Samoa’s government office for aging services. The directory lists its phone only; ask what help it offers for older adults and caregivers.",
+    "next_step_extra": "Ask what services it offers and how to reach them.",
+    "regions": [
+      {
+        "id": "as-taoa",
+        "label": "American Samoa",
+        "name": "Territorial Administration on Aging (TAOA)",
+        "phone": "684-699-2531",
+        "counties": [
+          "American Samoa"
+        ]
+      }
+    ]
+  },
+  "ombudsman": {
+    "state_phone": "800-677-1116",
+    "regions": [
+      {
+        "id": "as-omb",
+        "name": "Long-term care ombudsman locator (national)",
+        "phone": "800-677-1116",
+        "counties": [
+          "American Samoa"
+        ],
+        "source_url": "https://theconsumervoice.org/get_help",
+        "source_title": "National Long-Term Care Ombudsman Resource Center: ombudsman locator",
+        "source_scope": "National locator and the Eldercare Locator line (800-677-1116) printed on the program postcard (https://ltcombudsman.org/wp-content/uploads/2026/04/ltcop-postcard-2.pdf). No American Samoa ombudsman office was confirmed on an official territory page on the review date.",
+        "review": "excerpt",
+        "review_method": "official_search_excerpt",
+        "counties_from_source": true,
+        "notes": [
+          "A national referral. Ask whether a long-term care ombudsman serves American Samoa and how to reach it."
+        ]
+      }
+    ]
+  },
+  "programs": [
+    {
+      "id": "as-claims",
+      "name": "American Samoa veterans: Office of Veterans Affairs",
+      "organization": "American Samoa Government, Office of Veterans Affairs",
+      "url": "https://www.americansamoa.gov/asg-departments",
+      "needs": [
+        "general_navigation",
+        "benefits_and_funding"
+      ],
+      "description": "The American Samoa Government’s veterans office.",
+      "next_step": "Call 684-699-2910. For VA benefits in person, VA keeps a benefits satellite office at the American Samoa Vet Center (684-699-3730).",
+      "constraints": [
+        "The government directory lists a phone only; confirm hours and location when you call."
+      ],
+      "phone": "684-699-2910",
+      "phone_label": "Office of Veterans Affairs (684-699-2910)",
+      "phone_source": "https://www.americansamoa.gov/asg-departments",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.americansamoa.gov/asg-departments",
+          "title": "American Samoa Government: Departments and offices",
+          "scope": "Office of Veterans Affairs, (684) 699-2910; read in full."
+        }
+      ]
+    },
+    {
+      "id": "as-adrc",
+      "name": "Territorial Administration on Aging (TAOA)",
+      "organization": "American Samoa Government, Territorial Administration on Aging",
+      "url": "https://www.americansamoa.gov/asg-departments",
+      "needs": [
+        "general_navigation",
+        "help_at_home"
+      ],
+      "description": "American Samoa’s government office for aging services. Military service is not required.",
+      "next_step": "Call 684-699-2531 and ask what help it offers for older adults and caregivers, and how to report abuse or neglect. In an emergency, call 911.",
+      "constraints": [
+        "The directory lists a phone only."
+      ],
+      "phone": "684-699-2531",
+      "phone_label": "Territorial Administration on Aging (684-699-2531)",
+      "phone_source": "https://www.americansamoa.gov/asg-departments",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.americansamoa.gov/asg-departments",
+          "title": "American Samoa Government: Departments and offices",
+          "scope": "Territorial Administration on Aging (TAOA), (684) 699-2531; read in full."
+        }
+      ]
+    },
+    {
+      "id": "as-ship",
+      "name": "Medicare counseling (SHIP) for American Samoa",
+      "organization": "SHIP Technical Assistance Center",
+      "url": "https://www.shiphelp.org/",
+      "needs": [
+        "benefits_and_funding"
+      ],
+      "description": "Free, unbiased Medicare counseling from the State Health Insurance Assistance Program (SHIP) network.",
+      "next_step": "Call 877-839-2675 or use the SHIP locator and ask for counseling in American Samoa. For Medicare itself, call 800-MEDICARE (800-633-4227).",
+      "constraints": [
+        "A national locator. Ask whether a SHIP counselor serves American Samoa."
+      ],
+      "phone": "877-839-2675",
+      "phone_label": "SHIP national locator (877-839-2675)",
+      "phone_source": "https://www.shiphelp.org/",
+      "review": "excerpt",
+      "sources": [
+        {
+          "url": "https://www.shiphelp.org/?p=317",
+          "title": "SHIP Technical Assistance Center: national locator",
+          "scope": "National SHIP locator and phone; search excerpt."
+        }
+      ]
+    },
+    {
+      "id": "as-ombudsman",
+      "name": "Long-term care ombudsman route for American Samoa",
+      "organization": "National Long-Term Care Ombudsman Resource Center",
+      "url": "https://theconsumervoice.org/get_help",
+      "needs": [
+        "resident_rights",
+        "general_navigation"
+      ],
+      "description": "No territory ombudsman office was confirmed on an official page on the review date. The national locator and the Eldercare Locator can say who serves American Samoa.",
+      "next_step": "Call 800-677-1116 and ask who serves American Samoa. To raise abuse or neglect, call the Territorial Administration on Aging at 684-699-2531. In an emergency, call 911.",
+      "constraints": [
+        "A national referral, not a local intake office."
+      ],
+      "phone": "800-677-1116",
+      "phone_label": "Eldercare Locator (800-677-1116)",
+      "phone_source": "https://theconsumervoice.org/get_help",
+      "review": "excerpt",
+      "sources": [
+        {
+          "url": "https://ltcombudsman.org/wp-content/uploads/2026/04/ltcop-postcard-2.pdf",
+          "title": "National Long-Term Care Ombudsman Resource Center: postcard",
+          "scope": "Locator and phone; search excerpt."
+        }
+      ]
+    },
+    {
+      "id": "as-vahealth-systems",
+      "name": "VA health care in American Samoa (VA Pacific Islands Health Care System)",
+      "organization": "U.S. Department of Veterans Affairs, VA Pacific Islands Health Care System",
+      "url": "https://www.va.gov/pacific-islands-health-care/locations/faleomavaega-eni-faauaa-hunkin-va-clinic/",
+      "needs": [
+        "veteran_services",
+        "care_facilities"
+      ],
+      "description": "The Faleomavaega Eni Fa’aua’a Hunkin VA Clinic, Fiatele Teo Army Reserve Building, Pago Pago. Hospital and specialty care is coordinated through the VA Pacific Islands Health Care System in Honolulu.",
+      "next_step": "Call 800-214-1306 (local Honolulu line 808-433-0600). Not enrolled yet? Ask the Office of Veterans Affairs for help applying.",
+      "constraints": [
+        "If a service you need is not offered in American Samoa, ask about travel pay and community care."
+      ],
+      "phone": "800-214-1306",
+      "phone_label": "VA Pacific Islands (800-214-1306)",
+      "phone_source": "https://www.va.gov/pacific-islands-health-care/locations/faleomavaega-eni-faauaa-hunkin-va-clinic/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/locations/faleomavaega-eni-faauaa-hunkin-va-clinic/",
+          "title": "VA: VA health care in American Samoa (VA Pacific Islands Health Care System)",
+          "scope": "Faleomavaega Eni Fa’aua’a Hunkin VA Clinic name, address and phone (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        },
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/locations/",
+          "title": "VA Pacific Islands health care: Locations",
+          "scope": "Fiatele Teo Army Reserve Building, Pago Pago; read in full."
+        },
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/contact-us/",
+          "title": "VA Pacific Islands health care: Contact us",
+          "scope": "Toll-free 800-214-1306, local 808-433-0600; read in full."
+        }
+      ],
+      "role": "va_health_system"
+    },
+    {
+      "id": "as-va-benefits-office",
+      "name": "VA benefits office in American Samoa",
+      "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+      "url": "https://www.va.gov/find-locations/",
+      "needs": [
+        "benefits_and_funding",
+        "veteran_services"
+      ],
+      "description": "VA’s benefits satellite office at the American Samoa Vet Center, Ottoville Road, Pago Pago. American Samoa is served by the Honolulu VA Regional Benefit Office (800-827-1000).",
+      "next_step": "Call 684-699-3730, or VA benefits at 800-827-1000.",
+      "constraints": [
+        "Call before you go; hours and services vary by location."
+      ],
+      "phone": "684-699-3730",
+      "phone_label": "VA Regional Benefit Satellite Office at the American Samoa Vet Center (684-699-3730)",
+      "phone_source": "https://www.va.gov/find-locations/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/find-locations/",
+          "title": "VA: VA benefits office in American Samoa",
+          "scope": "VA Regional Benefit Satellite Office at the American Samoa Vet Center, Ottoville Road, Pago Pago, 684-699-3730; Honolulu VA Regional Benefit Office, 800-827-1000 (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    },
+    {
+      "id": "as-vet-centers",
+      "name": "American Samoa Vet Center (free counseling)",
+      "organization": "U.S. Department of Veterans Affairs, Vet Centers",
+      "url": "https://www.va.gov/american-samoa-vet-center/",
+      "needs": [
+        "veteran_services",
+        "caregiver_support"
+      ],
+      "description": "Free, confidential counseling for combat veterans, service members, Guard and Reserve, military sexual trauma survivors and their families, in the Equator Building on Ottoville Road, Pago Pago. Open weekdays 8 a.m. to 4:30 p.m. No VA health enrollment is needed.",
+      "next_step": "Call 684-699-3760. Veterans can also call 877-927-8387 (877-WAR-VETS) any time to talk with another combat veteran.",
+      "constraints": [
+        "Call before you go; hours and services vary by location."
+      ],
+      "phone": "684-699-3760",
+      "phone_label": "American Samoa Vet Center (684-699-3760)",
+      "phone_source": "https://www.va.gov/american-samoa-vet-center/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/american-samoa-vet-center/",
+          "title": "VA: American Samoa Vet Center (free counseling)",
+          "scope": "American Samoa Vet Center, Ottoville Road, Pago Pago, phone 684-699-3760 (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        },
+        {
+          "url": "https://www.va.gov/american-samoa-vet-center/locations/",
+          "title": "VA: American Samoa Vet Center locations",
+          "scope": "Equator Building address and weekday hours; read in full."
+        }
+      ]
+    }
+  ],
+  "extra_routes": {
+    "benefits": [
+      "as-va-benefits-office"
+    ],
+    "care": [
+      "as-vet-centers"
+    ],
+    "local": [
+      "as-va-benefits-office",
+      "as-vet-centers"
+    ],
+    "survivors": [
+      "as-va-benefits-office"
+    ]
+  },
+  "extra_priority": [
+    "as-vahealth-systems",
+    "as-va-benefits-office",
+    "as-vet-centers"
+  ],
+  "adapter": {
+    "badge_county": "Office of Veterans Affairs",
+    "badge_state": "Office of Veterans Affairs",
+    "badge_statewide": "Territory line",
+    "published_in": "Published in the American Samoa Government directory",
+    "agency_link": "American Samoa Government directory",
+    "officers_can": "Office of Veterans Affairs staff can",
+    "abuse_phone": "684-699-2531",
+    "abuse_label": "Territorial Administration on Aging; ask how to report abuse or neglect",
+    "aging_term": "Territorial Administration on Aging",
+    "extra_swaps": [
+      [
+        "Choose a county for its County Veterans Service Office, matched Area Agency on Aging, regional ombudsman",
+        "Choose American Samoa for its veterans office, aging help, the long-term care ombudsman route"
+      ],
+      [
+        "Choose a county above for the county veterans office.",
+        "Choose American Samoa above for its veterans office."
+      ]
+    ],
+    "post_swaps": [
+      [
+        "+' County'",
+        "+''"
+      ],
+      [
+        "?'':' County'",
+        "?'':''"
+      ],
+      [
+        "Choose your American Samoa county",
+        "Choose American Samoa"
+      ],
+      [
+        "Choose a American Samoa county for veterans",
+        "Choose American Samoa for veterans"
+      ],
+      [
+        "Choose a county above for its Area Agency on Aging.",
+        "Choose American Samoa above for aging help."
+      ],
+      [
+        "c.county+'')+', American Samoa'",
+        "c.county+'')"
+      ]
+    ]
+  },
+  "share_replacements": [
+    [
+      "county veterans offices, benefits and care referrals",
+      "the territory veterans office, benefits and care referrals"
+    ],
+    [
+      "County veterans offices",
+      "The territory veterans office"
+    ]
+  ],
+  "coverage_scope": "Territory edition. American Samoa shows the Office of Veterans Affairs, the VA clinic in Pago Pago, the VA benefits office and the American Samoa Vet Center, and the Territorial Administration on Aging.",
+  "coverage_note": "The veterans office and aging office phones come from the American Samoa Government directory. VA locations come from VA’s facility data and the VA Pacific Islands Health Care System pages. The ombudsman routes through a national locator. Reviewed December 1, 2026. Contacts are not telephone-confirmed.",
+  "share_description": "the American Samoa veterans office, the VA clinic, benefits office and Vet Center in Pago Pago, and aging help",
+  "cils": {
+    "source_url": "https://ilru.org/projects/cil-net/cil-center-and-association-directory",
+    "source_title": "ILRU directory of Centers for Independent Living",
+    "scope": "Not reviewed for this territory.",
+    "list": []
+  }
+}

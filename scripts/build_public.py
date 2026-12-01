@@ -146,8 +146,9 @@ def outputs():
     county_pages, county_urls = county_outputs(ROOT)
     result.update(county_pages)
     for s in states:
-        unit = {'LA': 'parish', 'DC': 'District'}.get(s['code'], 'county')
-        text = 'The District of Columbia veterans office' if s['code'] == 'DC' else f'Every {s["name"]} {unit} veterans office'
+        unit = 'territory' if s.get('territory') else {'LA': 'parish', 'DC': 'District'}.get(s['code'], 'county')
+        text = ('The District of Columbia veterans office' if s['code'] == 'DC' else
+                f'The {s["name"]} veterans office' if s.get('territory') else f'Every {s["name"]} {unit} veterans office')
         link = (f'<p id="county-pages-link"><a href="counties/{s["code"].lower()}/">{text}</a>'
                 f' · one page per {unit}, with its phone and next steps.</p>')
         assert result[s['page']].count('<section id="county-start"') == 1, s['page']

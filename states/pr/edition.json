@@ -1,0 +1,196 @@
+{
+  "ops": [
+    {
+      "op": "clear_data"
+    },
+    {
+      "op": "replace",
+      "old": "Ohio",
+      "new": "Puerto Rico"
+    },
+    {
+      "op": "replace",
+      "old": "All 88",
+      "new": "All 1"
+    },
+    {
+      "op": "replace",
+      "old": "all 88",
+      "new": "all 1"
+    },
+    {
+      "op": "replace",
+      "old": "<option value=\"OH\">Puerto Rico</option>",
+      "new": "<option value=\"OH\">Ohio</option>"
+    },
+    {
+      "op": "replace",
+      "old": "const STATE='OH';",
+      "new": "const STATE='PR';"
+    },
+    {
+      "op": "replace",
+      "old": "Statewide edition · Updated October 8, 2026",
+      "new": "Puerto Rico edition · Updated December 1, 2026"
+    },
+    {
+      "op": "replace",
+      "old": "Most phones come from Puerto Rico AMVETS’ 2025–2026 directory.",
+      "new": "The veterans office phone and address come from the Oficina del Procurador del Veterano’s own pages."
+    },
+    {
+      "op": "replace",
+      "old": "Puerto Rico’s waiver rule specifies proposal and approval requirements; VA and other funders have their own processes.",
+      "new": "Ask the local aging agency or state Medicaid agency about waiver assessment and written approval; VA and other funders have their own processes."
+    },
+    {
+      "op": "replace",
+      "old": "https://codes.ohio.gov/ohio-administrative-code/rule-5160-44-13",
+      "new": "https://eldercare.acl.gov/home"
+    },
+    {
+      "op": "replace",
+      "old": "Puerto Rico home modification authorization and provider rules",
+      "new": "Find local aging and disability help (Eldercare Locator)"
+    },
+    {
+      "op": "replace",
+      "old": "href=\"share.html\"",
+      "new": "href=\"share-pr.html\""
+    },
+    {
+      "op": "replace",
+      "old": "href=\"prototype-data.json\"",
+      "new": "href=\"data/public/puerto-rico-resources.json\""
+    },
+    {
+      "op": "replace",
+      "old": "href=\"data/public/ohio-county-veterans-offices.json\"",
+      "new": "href=\"data/public/puerto-rico-county-veterans-offices.json\""
+    },
+    {
+      "op": "declare",
+      "name": "priority",
+      "value": [
+        "pr-claims",
+        "pr-eldercare-line",
+        "pr-ship",
+        "pr-ombudsman",
+        "r02-aid-attendance-housebound",
+        "r02-va-pension",
+        "r02-survivors-pension",
+        "r02-va-health-enrollment",
+        "va-accredited-help",
+        "pr-vahealth-systems",
+        "pr-va-benefits-office",
+        "pr-vet-centers"
+      ]
+    },
+    {
+      "op": "declare",
+      "name": "routes",
+      "value": {
+        "benefits": [
+          "pr-claims",
+          "pr-ship",
+          "r02-va-pension",
+          "r02-aid-attendance-housebound",
+          "r02-disability-increase",
+          "r02-pension-medicaid-rule",
+          "r02-survivors-pension",
+          "r02-dic",
+          "va-accredited-help",
+          "pr-eldercare-line",
+          "pr-va-benefits-office"
+        ],
+        "survivors": [
+          "pr-claims",
+          "r02-survivors-pension",
+          "r02-dic",
+          "r02-aid-attendance-housebound",
+          "r02-va-burial",
+          "va-accredited-help",
+          "nara-discharge-records",
+          "pr-va-benefits-office"
+        ],
+        "care": [
+          "r02-va-health-enrollment",
+          "va-location-finder",
+          "r02-va-cnh",
+          "r02-va-clc",
+          "r02-general-caregiver",
+          "r02-family-caregiver",
+          "r02-hospice",
+          "r02-palliative",
+          "pr-eldercare-line",
+          "pr-vahealth-systems",
+          "pr-veterans-home",
+          "pr-vet-centers"
+        ],
+        "rights": [
+          "pr-ombudsman"
+        ],
+        "local": [
+          "pr-claims",
+          "pr-eldercare-line",
+          "pr-vahealth-systems",
+          "pr-va-benefits-office",
+          "pr-vet-centers"
+        ],
+        "housing": [
+          "va-housing-help",
+          "pr-ssvf-18-pr-132",
+          "va-location-finder",
+          "va-accredited-help",
+          "nara-discharge-records",
+          "pr-veterans-home"
+        ]
+      }
+    },
+    {
+      "op": "declare",
+      "name": "seniorTopics",
+      "value": {
+        "daily": [
+          "pr-eldercare-line"
+        ],
+        "accessibility": [
+          "pr-eldercare-line"
+        ],
+        "vision": [
+          "pr-eldercare-line"
+        ],
+        "hearing": [
+          "pr-eldercare-line"
+        ],
+        "memory": [
+          "alz-dementia-support",
+          "pr-eldercare-line"
+        ],
+        "costs": [
+          "pr-ship",
+          "pr-eldercare-line"
+        ],
+        "rights": [
+          "pr-ombudsman"
+        ]
+      }
+    },
+    {
+      "op": "line",
+      "prefix": "routes.accessibility=",
+      "new": "routes.accessibility=['va-hisa','va-sah','va-sha','va-tra','pr-eldercare-line','va-location-finder',...DATA.filter(x=>x.regional_role==='aging_agency').map(x=>x.program_id)];"
+    },
+    {
+      "op": "line",
+      "prefix": "routes.seniors=",
+      "new": "routes.seniors=[...new Set(Object.values(seniorTopics).flat()),...DATA.filter(x=>x.regional_role).map(x=>x.program_id),'cms-care-compare'];"
+    },
+    {
+      "op": "adapter"
+    },
+    {
+      "op": "embed_data"
+    }
+  ]
+}

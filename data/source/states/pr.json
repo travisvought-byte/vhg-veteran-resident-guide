@@ -1,0 +1,419 @@
+{
+  "about": "Research sheet for the Puerto Rico edition (a U.S. territory). Every contact below was read on the date in reviewed_on from the official page named beside it; VA locations come from the VA Facilities API snapshot the guide already uses. scripts/make_county_state.py turns it into the edition files. Where no official page confirmed a fact, the field is left out.",
+  "code": "PR",
+  "name": "Puerto Rico",
+  "slug": "puerto-rico",
+  "territory": true,
+  "counties": 1,
+  "reviewed_on": "2026-12-01",
+  "month_label": "December 1, 2026",
+  "template_date": "November 4, 2026",
+  "phones_sentence": "The veterans office phone and address come from the Oficina del Procurador del Veterano’s own pages.",
+  "senior_line_id": "pr-eldercare-line",
+  "agency": {
+    "url": "https://www.opv.pr.gov/organizaciones-de-servicios-de-veteranos"
+  },
+  "offices": {
+    "source_url": "https://www.opv.pr.gov/organizaciones-de-servicios-de-veteranos",
+    "source_title": "Oficina del Procurador del Veterano (OPV): Organizaciones de servicios de veteranos",
+    "review_method": "full_official_page_text",
+    "note": "OPV service officers (oficiales de servicios) also work from regional offices in Guaynabo, Ponce, Aguadilla, Arecibo and Juana Díaz.",
+    "selection": "Switchboard phone and physical address as printed on the OPV page (read in full); regional offices from the OPV regional directory (https://www.opv.pr.gov/directorio-de-regionales, read in full); staff names omitted.",
+    "list": [
+      {
+        "county": "Puerto Rico",
+        "county_type": "statewide",
+        "organization": "Oficina del Procurador del Veterano (OPV)",
+        "phone": "787-758-5760",
+        "address": "Edificio Mercantil Plaza, Piso 10, Oficina 1001, Hato Rey, PR 00918",
+        "office_type": "state_field_office",
+        "other_offices": [
+          {
+            "address": "Guaynabo: #50 Carretera 165, Guaynabo, PR 00960 (VA building)",
+            "phone": "787-772-7478"
+          },
+          {
+            "address": "Ponce: Eurípides Rubio VA Clinic, Oficina D143, 1802 Calle Navarra, Ponce, PR 00716",
+            "phone": "787-641-7582"
+          },
+          {
+            "address": "Aguadilla: Atlantic Garden Veterans Cemetery, Carr. 110 km 6.6, Bo. Montaña, Aguadilla, PR 00603",
+            "schedule": "Tuesday and Thursday",
+            "phone": "787-891-1005"
+          },
+          {
+            "address": "Arecibo: Ave. José de Diego 431, Arecibo, PR 00613",
+            "phone": "787-879-4206"
+          },
+          {
+            "address": "Juana Díaz: Casa del Veterano, Carr. 592 km 5.6, Bo. Amuelas, Juana Díaz, PR 00795",
+            "phone": "787-837-6574"
+          }
+        ],
+        "note": "Puerto Rico’s veterans agency. Ask for a service officer (oficial de servicios) at the office nearest you."
+      }
+    ]
+  },
+  "aging": {
+    "source_url": "https://eldercare.acl.gov/home",
+    "source_title": "Eldercare Locator (U.S. Administration for Community Living)",
+    "source_scope": "National public service that connects older adults and caregivers to local aging services; phone 800-677-1116 as listed on ACL’s contact page (https://www.acl.gov/contact).",
+    "review": "excerpt",
+    "review_method": "official_search_excerpt",
+    "region_word": "",
+    "agency_label": "Eldercare Locator",
+    "description": "A national public service of the U.S. Administration for Community Living that connects older adults, people with disabilities and caregivers to local aging services. No Puerto Rico aging office is listed here yet.",
+    "next_step_extra": "Say you are in Puerto Rico and ask for the local aging office, meals, transportation and help at home.",
+    "regions": [
+      {
+        "id": "pr-eldercare",
+        "label": "Puerto Rico",
+        "name": "Eldercare Locator (national line for Puerto Rico)",
+        "phone": "800-677-1116",
+        "counties": [
+          "Puerto Rico"
+        ],
+        "notes": [
+          "A national referral line, not a local intake office. Confirm services and eligibility with the local agency."
+        ]
+      }
+    ]
+  },
+  "ombudsman": {
+    "state_phone": "787-721-6121",
+    "regions": [
+      {
+        "id": "pr-omb",
+        "name": "Long-term care ombudsman, Oficina del Procurador de las Personas de Edad Avanzada (OPPEA)",
+        "phone": "787-721-6121",
+        "counties": [
+          "Puerto Rico"
+        ],
+        "source_url": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf",
+        "source_title": "OPPEA: Ombudsman de cuidado de larga duración (brochure)",
+        "source_scope": "Program description, main phone (787) 721-6121, regional lines San Juan 787-725-1515, Ponce 787-841-1180 and Mayagüez 787-986-7108, and address (Avenida Ponce de León, Parada 16, Edificio 1064, Piso 3, San Juan); read in full.",
+        "review": "full",
+        "review_method": "full_official_page_text",
+        "counties_from_source": true,
+        "notes": [
+          "Regional lines: San Juan 787-725-1515, Ponce 787-841-1180, Mayagüez 787-986-7108."
+        ]
+      }
+    ]
+  },
+  "programs": [
+    {
+      "id": "pr-claims",
+      "name": "Puerto Rico veterans: Oficina del Procurador del Veterano (OPV)",
+      "organization": "Gobierno de Puerto Rico, Oficina del Procurador del Veterano (OPV)",
+      "url": "https://www.opv.pr.gov/directorio-de-regionales",
+      "needs": [
+        "general_navigation",
+        "benefits_and_funding"
+      ],
+      "description": "Puerto Rico’s veterans agency. OPV service officers (oficiales de servicios) work from the central office in Hato Rey and regional offices in Guaynabo, Ponce, Aguadilla, Arecibo and Juana Díaz.",
+      "next_step": "Call OPV at 787-758-5760 and ask for the service officer nearest you. Regional lines: Guaynabo 787-772-7478, Arecibo 787-879-4206, Aguadilla 787-891-1005 (Tuesdays and Thursdays), Juana Díaz 787-837-6574.",
+      "constraints": [
+        "Call ahead; the OPV pages do not list office hours."
+      ],
+      "phone": "787-758-5760",
+      "phone_label": "Oficina del Procurador del Veterano (787-758-5760)",
+      "phone_source": "https://www.opv.pr.gov/directorio-de-regionales",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.opv.pr.gov/directorio-de-regionales",
+          "title": "OPV: Directorio de oficinas regionales",
+          "scope": "Central and regional offices, service officers, addresses and phones; read in full."
+        },
+        {
+          "url": "https://www.opv.pr.gov/organizaciones-de-servicios-de-veteranos",
+          "title": "OPV: Organizaciones de servicios de veteranos",
+          "scope": "Switchboard (787) 758-5760, physical and postal address; read in full."
+        }
+      ]
+    },
+    {
+      "id": "pr-eldercare-line",
+      "name": "Help for older adults and caregivers in Puerto Rico (Eldercare Locator)",
+      "organization": "U.S. Administration for Community Living",
+      "url": "https://eldercare.acl.gov/home",
+      "needs": [
+        "general_navigation",
+        "help_at_home"
+      ],
+      "description": "A national public service that connects older adults, people with disabilities and caregivers to local aging services. Military service is not required.",
+      "next_step": "Call 800-677-1116, say you are in Puerto Rico, and ask for local aging services, meals, transportation and help at home.",
+      "constraints": [
+        "A national referral line, not a local intake office."
+      ],
+      "phone": "800-677-1116",
+      "phone_label": "Eldercare Locator (800-677-1116)",
+      "phone_source": "https://eldercare.acl.gov/home",
+      "review": "excerpt",
+      "sources": [
+        {
+          "url": "https://www.acl.gov/contact",
+          "title": "U.S. Administration for Community Living: contact",
+          "scope": "Eldercare Locator phone; search excerpt."
+        }
+      ]
+    },
+    {
+      "id": "pr-ship",
+      "name": "Medicare counseling (SHIP) for Puerto Rico",
+      "organization": "SHIP Technical Assistance Center",
+      "url": "https://www.shiphelp.org/",
+      "needs": [
+        "benefits_and_funding"
+      ],
+      "description": "Free, unbiased Medicare counseling from the State Health Insurance Assistance Program (SHIP) network.",
+      "next_step": "Call 877-839-2675 or use the SHIP locator and ask for counseling in Puerto Rico. For Medicare itself, call 800-MEDICARE (800-633-4227).",
+      "constraints": [
+        "A national locator. Ask whether a SHIP counselor serves Puerto Rico."
+      ],
+      "phone": "877-839-2675",
+      "phone_label": "SHIP national locator (877-839-2675)",
+      "phone_source": "https://www.shiphelp.org/",
+      "review": "excerpt",
+      "sources": [
+        {
+          "url": "https://www.shiphelp.org/?p=317",
+          "title": "SHIP Technical Assistance Center: national locator",
+          "scope": "National SHIP locator and phone; search excerpt."
+        }
+      ]
+    },
+    {
+      "id": "pr-ombudsman",
+      "name": "Long-term care ombudsman and abuse reporting in Puerto Rico",
+      "organization": "OPPEA long-term care ombudsman; Departamento de la Familia",
+      "url": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf",
+      "needs": [
+        "resident_rights",
+        "general_navigation"
+      ],
+      "description": "The OPPEA ombudsman program protects the rights of older adults living in long-term care facilities: it visits facilities, investigates and resolves complaints and speaks for residents before government agencies. The Departamento de la Familia takes reports of abuse of older adults.",
+      "next_step": "Call the ombudsman at 787-721-6121 (San Juan 787-725-1515, Ponce 787-841-1180, Mayagüez 787-986-7108). To report abuse, call the Departamento de la Familia’s Línea de Orientación at 787-977-8022 or 888-359-7777. In an emergency, call 911.",
+      "constraints": [
+        "The ombudsman acts with the resident’s permission and is not a licensing agency."
+      ],
+      "phone": "787-721-6121",
+      "phone_label": "OPPEA long-term care ombudsman (787-721-6121)",
+      "phone_source": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf",
+          "title": "OPPEA: Ombudsman de cuidado de larga duración (brochure)",
+          "scope": "Program description, phones and address; read in full."
+        },
+        {
+          "url": "https://adfan.pr.gov/AdministracionesAuxiliares/ServiciosEdadAvanzada/Opusculos%20ADFAN/Prevencion%20del%20Maltrato.pdf",
+          "title": "Departamento de la Familia: Prevención del maltrato (brochure)",
+          "scope": "Línea de Orientación 787-977-8022 and 1-888-359-7777; report suspected abuse to the nearest local office; read in full."
+        }
+      ]
+    },
+    {
+      "id": "pr-vahealth-systems",
+      "name": "VA health care in Puerto Rico (VA Caribbean Healthcare System)",
+      "organization": "U.S. Department of Veterans Affairs, VA Caribbean Healthcare System",
+      "url": "https://www.va.gov/caribbean-health-care/contact-us/",
+      "needs": [
+        "veteran_services",
+        "care_facilities"
+      ],
+      "description": "The San Juan VA Medical Center, 10 Calle Casia, San Juan, and VA clinics in Arecibo, Ceiba, Comerío, Guayama, Mayagüez, Ponce (Eurípides Rubio), Utuado and Vieques, plus the Hato Rey domiciliary and recovery center.",
+      "next_step": "Call 787-641-7582 (toll-free 800-449-8729; TTY 711). Not enrolled yet? Ask OPV or the VA for help applying.",
+      "constraints": [
+        "If a service you need is not offered near you, ask about travel pay and community care."
+      ],
+      "phone": "787-641-7582",
+      "phone_label": "San Juan VA Medical Center (787-641-7582)",
+      "phone_source": "https://www.va.gov/caribbean-health-care/contact-us/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/caribbean-health-care/contact-us/",
+          "title": "VA: VA health care in Puerto Rico (VA Caribbean Healthcare System)",
+          "scope": "San Juan VA Medical Center: local 787-641-7582, toll-free 800-449-8729, TTY 711, 10 Casia Street, San Juan, PR 00921; read in full."
+        },
+        {
+          "url": "https://www.va.gov/caribbean-health-care/locations/",
+          "title": "VA Caribbean health care: Locations",
+          "scope": "Medical center and clinic names and addresses in Puerto Rico; read in full."
+        }
+      ],
+      "role": "va_health_system"
+    },
+    {
+      "id": "pr-va-benefits-office",
+      "name": "San Juan VA Regional Benefit Office",
+      "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+      "url": "https://www.va.gov/find-locations/facility/vba_355",
+      "needs": [
+        "benefits_and_funding",
+        "veteran_services"
+      ],
+      "description": "VA’s regional benefits office for Puerto Rico and the U.S. Virgin Islands, at 50 Carretera 165, Guaynabo: disability compensation, pension, education, home loans and Veteran Readiness and Employment. VA also lists benefits desks at the Fort Buchanan, Arecibo, Mayagüez, Ponce and San Juan VA sites.",
+      "next_step": "Call VA benefits at 800-827-1000, or ask OPV to help you file. VA lists weekday hours of 7 a.m. to 4 p.m. at the Guaynabo office.",
+      "constraints": [
+        "Call before you go; hours and services vary by location."
+      ],
+      "phone": "800-827-1000",
+      "phone_label": "VA benefits line (800-827-1000)",
+      "phone_source": "https://www.va.gov/find-locations/facility/vba_355",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/find-locations/facility/vba_355",
+          "title": "VA: San Juan VA Regional Benefit Office",
+          "scope": "San Juan VA Regional Benefit Office, 50 Carr 165, Guaynabo, PR 00968, phone 800-827-1000, weekday hours, and satellite offices (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    },
+    {
+      "id": "pr-vet-centers",
+      "name": "Vet Centers in Puerto Rico (free counseling)",
+      "organization": "U.S. Department of Veterans Affairs, Vet Centers",
+      "url": "https://www.va.gov/san-juan-vet-center/",
+      "needs": [
+        "veteran_services",
+        "caregiver_support"
+      ],
+      "description": "Free, confidential counseling for combat veterans, service members, Guard and Reserve, military sexual trauma survivors and their families. No VA health enrollment is needed. Vet Centers: San Juan (7 Tabonuco Street, Guaynabo, 787-749-4409), Hatillo (140 Carr. 2, 787-879-4510) and Ponce (1046 Hostos Avenue, 787-841-3260), plus mobile Vet Centers out of San Juan and Hatillo.",
+      "next_step": "Call the Vet Center nearest you. Veterans can also call 877-927-8387 (877-WAR-VETS) any time to talk with another combat veteran.",
+      "constraints": [
+        "VA lists the Ponce Vet Center as virtual care: call to set up a visit."
+      ],
+      "phone": "787-749-4409",
+      "phone_label": "San Juan Vet Center (787-749-4409)",
+      "phone_source": "https://www.va.gov/san-juan-vet-center/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/san-juan-vet-center/",
+          "title": "VA: Vet Centers in Puerto Rico (free counseling)",
+          "scope": "San Juan, Hatillo and Ponce Vet Centers and the mobile Vet Centers, with addresses and phones (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    },
+    {
+      "id": "pr-veterans-home",
+      "name": "La Casa del Veterano (veterans long-term care home, Juana Díaz)",
+      "organization": "Gobierno de Puerto Rico, Oficina del Procurador del Veterano",
+      "url": "https://www.opv.pr.gov/la-casa-del-veterano",
+      "needs": [
+        "care_facilities",
+        "veteran_services"
+      ],
+      "description": "A long-term care home for veterans in Barrio Amuelas, Juana Díaz, with domiciliary and nursing home care. The OPV page lists veterans, widows and widowers of veterans, spouses of veterans and Gold Star parents as able to live there; domiciliary applicants must also be U.S. citizens with an honorable discharge, among other criteria.",
+      "next_step": "Call 787-837-6574 or 787-837-6550 and ask for the admission application (solicitud de ingreso) and orientation.",
+      "constraints": [
+        "Admission follows an evaluation; nursing home care is for people who need direct nursing care or supervision with daily activities."
+      ],
+      "phone": "787-837-6574",
+      "phone_label": "La Casa del Veterano (787-837-6574)",
+      "phone_source": "https://www.opv.pr.gov/la-casa-del-veterano",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.opv.pr.gov/la-casa-del-veterano",
+          "title": "OPV: La Casa del Veterano",
+          "scope": "What the home is, care areas, address, phones, who may live there and how to apply; read in full."
+        }
+      ]
+    }
+  ],
+  "extra_routes": {
+    "benefits": [
+      "pr-va-benefits-office"
+    ],
+    "care": [
+      "pr-veterans-home",
+      "pr-vet-centers"
+    ],
+    "local": [
+      "pr-va-benefits-office",
+      "pr-vet-centers"
+    ],
+    "survivors": [
+      "pr-va-benefits-office"
+    ],
+    "housing": [
+      "pr-veterans-home"
+    ]
+  },
+  "extra_priority": [
+    "pr-vahealth-systems",
+    "pr-va-benefits-office",
+    "pr-vet-centers"
+  ],
+  "adapter": {
+    "badge_county": "Oficina del Procurador del Veterano",
+    "badge_state": "Oficina del Procurador del Veterano",
+    "badge_statewide": "Territory line",
+    "published_in": "Published on the Oficina del Procurador del Veterano’s pages",
+    "agency_link": "Puerto Rico Oficina del Procurador del Veterano",
+    "officers_can": "OPV service officers can",
+    "abuse_phone": "787-977-8022",
+    "abuse_label": "Departamento de la Familia, Línea de Orientación; also 888-359-7777",
+    "aging_term": "aging services line",
+    "extra_swaps": [
+      [
+        "Choose a county for its County Veterans Service Office, matched Area Agency on Aging, regional ombudsman",
+        "Choose Puerto Rico for its veterans office, aging help, the long-term care ombudsman route"
+      ],
+      [
+        "Choose a county above for the county veterans office.",
+        "Choose Puerto Rico above for its veterans office."
+      ]
+    ],
+    "post_swaps": [
+      [
+        "+' County'",
+        "+''"
+      ],
+      [
+        "?'':' County'",
+        "?'':''"
+      ],
+      [
+        "Choose your Puerto Rico county",
+        "Choose Puerto Rico"
+      ],
+      [
+        "Choose a Puerto Rico county for veterans",
+        "Choose Puerto Rico for veterans"
+      ],
+      [
+        "Choose a county above for its Area Agency on Aging.",
+        "Choose Puerto Rico above for aging help."
+      ],
+      [
+        "c.county+'')+', Puerto Rico'",
+        "c.county+'')"
+      ]
+    ]
+  },
+  "share_replacements": [
+    [
+      "county veterans offices, benefits and care referrals",
+      "the territory veterans office, benefits and care referrals"
+    ],
+    [
+      "County veterans offices",
+      "The territory veterans office"
+    ]
+  ],
+  "coverage_scope": "Territory edition. Puerto Rico shows the Oficina del Procurador del Veterano and its regional offices, VA health care, the San Juan VA benefits office, Vet Centers, La Casa del Veterano and the OPPEA ombudsman.",
+  "coverage_note": "The veterans office and La Casa del Veterano come from the OPV’s own pages. VA locations come from VA’s facility data and the VA Caribbean Healthcare System pages. The ombudsman comes from OPPEA and abuse reporting from the Departamento de la Familia. Aging help routes through the national Eldercare Locator. Reviewed December 1, 2026. Contacts are not telephone-confirmed.",
+  "share_description": "the Puerto Rico veterans office, VA health care and benefits offices, Vet Centers and long-term care ombudsman help",
+  "cils": {
+    "source_url": "https://ilru.org/projects/cil-net/cil-center-and-association-directory",
+    "source_title": "ILRU directory of Centers for Independent Living",
+    "scope": "Not reviewed for this territory.",
+    "list": []
+  }
+}

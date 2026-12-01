@@ -16,12 +16,21 @@ import sister_routes as sr  # noqa: E402
 
 states = json.loads((ROOT / 'states/registry.json').read_text())
 assert sr.state_slug('District of Columbia') == 'district-of-columbia' and sr.state_slug('New York') == 'new-york'
+assert sr.mobility_state('U.S. Virgin Islands') == 'https://mobilitytalk.org/states/u-s-virgin-islands.html'
 
 # Every state guide page: one line, with the same state on all three sister guides.
 for s in states:
     html = (ROOT / s['page']).read_text()
     assert html.count('id="sister-guides-link"') == 1, s['page']
-    for want in (sr.mobility_state(s['name']), sr.nina_state(s['name']), sr.ymt_state(s['code'])):
+    if s.get('territory'):
+        # A U.S. territory: Mobility Talk only (Nina's Map and Yoga Mom Talk have no territory pages), plus its
+        # Spanish page for Puerto Rico.
+        wants = [sr.mobility_state(s['name'])] + ([sr.MOBILITY_SPANISH[s['code']]] if s['code'] in sr.MOBILITY_SPANISH else [])
+        line = html.split('id="sister-guides-link"')[1].split('</p>')[0]
+        assert 'ninas-map.com' not in line and 'yogamomtalk.com' not in line, s['page']
+    else:
+        wants = [sr.mobility_state(s['name']), sr.nina_state(s['name']), sr.ymt_state(s['code'])]
+    for want in wants:
         assert f'href="{want}"' in html, (s['page'], want)
     line = html.split('id="sister-guides-link"')[1]
     assert line.index('</p>') < line.index('id="county-start"'), (s['page'], 'in the body, before the county picker')

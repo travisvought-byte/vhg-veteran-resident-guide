@@ -1,0 +1,365 @@
+{
+  "about": "Research sheet for the U.S. Virgin Islands edition (a U.S. territory). Every contact below was read on the date in reviewed_on from the official page named beside it; VA locations come from the VA Facilities API snapshot the guide already uses. scripts/make_county_state.py turns it into the edition files. Where no official page confirmed a fact, the field is left out.",
+  "code": "VI",
+  "name": "U.S. Virgin Islands",
+  "slug": "us-virgin-islands",
+  "territory": true,
+  "counties": 1,
+  "reviewed_on": "2026-12-01",
+  "month_label": "December 1, 2026",
+  "template_date": "November 4, 2026",
+  "phones_sentence": "The veterans office phones come from the Virgin Islands Office of Veterans Affairs contact page.",
+  "senior_line_id": "vi-adrc",
+  "agency": {
+    "url": "https://veterans.vi.gov/va-home/"
+  },
+  "offices": {
+    "source_url": "https://veterans.vi.gov/contact-2/",
+    "source_title": "Virgin Islands Office of Veterans Affairs: Contact",
+    "review_method": "full_official_page_text",
+    "note": "The contact page lists offices on St. Thomas and St. Croix, hours of 9 a.m. to 3:30 p.m. and the email info_va@va.vi.gov; it prints no street addresses.",
+    "selection": "Main lines for St. Thomas and St. Croix and office hours as printed on the contact page (read in full); staff names and cell numbers omitted.",
+    "list": [
+      {
+        "county": "U.S. Virgin Islands",
+        "county_type": "statewide",
+        "organization": "Virgin Islands Office of Veterans Affairs",
+        "phone": "340-774-8387",
+        "other_phones": [
+          "340-773-8387"
+        ],
+        "hours": "9 a.m. to 3:30 p.m.",
+        "office_type": "state_field_office",
+        "note": "St. Thomas main line 340-774-8387; St. Croix main line 340-773-8387. Call before coming in."
+      }
+    ]
+  },
+  "aging": {
+    "source_url": "https://dhs.vi.gov/senior-citizen-affairs/",
+    "source_title": "Virgin Islands Department of Human Services: Senior Citizen Affairs",
+    "review": "full",
+    "review_method": "full_official_page_text",
+    "source_scope": "Senior Citizen Affairs units and services, St. Thomas (Project Strive Senior Center, 340-774-0930 ext 4248) and St. Croix (Richmond Senior Center, 340-773-6630, 340-772-7148) contacts and the elder abuse hotline (340) 642-8820; read in full.",
+    "region_word": "",
+    "agency_label": "Division of Senior Citizen Affairs",
+    "description": "The territory’s aging services in the Department of Human Services: information and referral, homemaker services, Meals on Wheels, pharmaceutical assistance for older adults, family caregiver support, senior centers and senior employment and volunteer programs.",
+    "next_step_extra": "On St. Croix, call 340-773-6630 or 340-772-7148. Senior centers are open 10 a.m. to 2 p.m. on weekdays.",
+    "regions": [
+      {
+        "id": "vi-sca",
+        "label": "U.S. Virgin Islands",
+        "name": "DHS Division of Senior Citizen Affairs",
+        "phone": "340-774-0930",
+        "counties": [
+          "U.S. Virgin Islands"
+        ],
+        "notes": [
+          "St. Thomas: 1300 Knud Hansen Complex, 340-774-0930 ext 4248. St. Croix: 17 Richmond, 340-773-6630."
+        ]
+      }
+    ]
+  },
+  "ombudsman": {
+    "state_phone": "800-677-1116",
+    "regions": [
+      {
+        "id": "vi-omb",
+        "name": "Long-term care ombudsman locator (national)",
+        "phone": "800-677-1116",
+        "counties": [
+          "U.S. Virgin Islands"
+        ],
+        "source_url": "https://theconsumervoice.org/get_help",
+        "source_title": "National Long-Term Care Ombudsman Resource Center: ombudsman locator",
+        "source_scope": "National locator and the Eldercare Locator line (800-677-1116) printed on the program postcard (https://ltcombudsman.org/wp-content/uploads/2026/04/ltcop-postcard-2.pdf). No U.S. Virgin Islands ombudsman office was confirmed on an official territory page on the review date.",
+        "review": "excerpt",
+        "review_method": "official_search_excerpt",
+        "counties_from_source": true,
+        "notes": [
+          "A national referral. Ask whether a long-term care ombudsman serves U.S. Virgin Islands and how to reach it."
+        ]
+      }
+    ]
+  },
+  "programs": [
+    {
+      "id": "vi-claims",
+      "name": "U.S. Virgin Islands veterans: Office of Veterans Affairs",
+      "organization": "Government of the U.S. Virgin Islands, Office of Veterans Affairs",
+      "url": "https://veterans.vi.gov/contact-2/",
+      "needs": [
+        "general_navigation",
+        "benefits_and_funding"
+      ],
+      "description": "The territory’s veterans office, with offices on St. Thomas and St. Croix.",
+      "next_step": "Call St. Thomas at 340-774-8387 or St. Croix at 340-773-8387, 9 a.m. to 3:30 p.m., or email info_va@va.vi.gov. Call before coming in.",
+      "constraints": [
+        "The contact page prints no street addresses; ask when you call."
+      ],
+      "phone": "340-774-8387",
+      "phone_label": "Office of Veterans Affairs, St. Thomas (340-774-8387)",
+      "phone_source": "https://veterans.vi.gov/contact-2/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://veterans.vi.gov/contact-2/",
+          "title": "Virgin Islands Office of Veterans Affairs: Contact",
+          "scope": "Main lines, hours and email for St. Thomas and St. Croix; read in full."
+        }
+      ]
+    },
+    {
+      "id": "vi-adrc",
+      "name": "DHS Division of Senior Citizen Affairs",
+      "organization": "Virgin Islands Department of Human Services, Division of Senior Citizen Affairs",
+      "url": "https://dhs.vi.gov/senior-citizen-affairs/",
+      "needs": [
+        "general_navigation",
+        "help_at_home",
+        "equipment_home_accessibility"
+      ],
+      "description": "Information and referral, homemaker services, Meals on Wheels, pharmaceutical assistance for older adults, family caregiver support and senior centers. Military service is not required.",
+      "next_step": "On St. Thomas, call 340-774-0930 ext 4248; on St. Croix, 340-773-6630 or 340-772-7148.",
+      "constraints": [
+        "Each program has its own eligibility."
+      ],
+      "phone": "340-774-0930",
+      "phone_label": "Senior Citizen Affairs, St. Thomas (340-774-0930 ext 4248)",
+      "phone_source": "https://dhs.vi.gov/senior-citizen-affairs/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://dhs.vi.gov/senior-citizen-affairs/",
+          "title": "Virgin Islands DHS: Senior Citizen Affairs",
+          "scope": "Units, services, contacts and hours; read in full."
+        }
+      ]
+    },
+    {
+      "id": "vi-ship",
+      "name": "Medicare counseling (SHIP) for U.S. Virgin Islands",
+      "organization": "SHIP Technical Assistance Center",
+      "url": "https://www.shiphelp.org/",
+      "needs": [
+        "benefits_and_funding"
+      ],
+      "description": "Free, unbiased Medicare counseling from the State Health Insurance Assistance Program (SHIP) network.",
+      "next_step": "Call 877-839-2675 or use the SHIP locator and ask for counseling in U.S. Virgin Islands. For Medicare itself, call 800-MEDICARE (800-633-4227).",
+      "constraints": [
+        "A national locator. Ask whether a SHIP counselor serves U.S. Virgin Islands."
+      ],
+      "phone": "877-839-2675",
+      "phone_label": "SHIP national locator (877-839-2675)",
+      "phone_source": "https://www.shiphelp.org/",
+      "review": "excerpt",
+      "sources": [
+        {
+          "url": "https://www.shiphelp.org/?p=317",
+          "title": "SHIP Technical Assistance Center: national locator",
+          "scope": "National SHIP locator and phone; search excerpt."
+        }
+      ]
+    },
+    {
+      "id": "vi-ombudsman",
+      "name": "Elder abuse reporting and the ombudsman route in the U.S. Virgin Islands",
+      "organization": "Virgin Islands Department of Human Services",
+      "url": "https://dhs.vi.gov/senior-citizen-affairs/",
+      "needs": [
+        "resident_rights",
+        "general_navigation"
+      ],
+      "description": "The Department of Human Services takes reports of elder abuse on its hotline. For long-term care ombudsman help, use the national ombudsman locator.",
+      "next_step": "To report elder abuse, call the DHS hotline at 340-642-8820. For an ombudsman, call 800-677-1116 and ask who serves the U.S. Virgin Islands. In an emergency, call 911.",
+      "constraints": [
+        "No territory ombudsman office was confirmed on an official page on the review date."
+      ],
+      "phone": "340-642-8820",
+      "phone_label": "DHS elder abuse hotline (340-642-8820)",
+      "phone_source": "https://dhs.vi.gov/senior-citizen-affairs/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://dhs.vi.gov/senior-citizen-affairs/",
+          "title": "Virgin Islands DHS: Senior Citizen Affairs",
+          "scope": "Report Elderly Abuse hotline (340) 642-8820; read in full."
+        }
+      ]
+    },
+    {
+      "id": "vi-vahealth-systems",
+      "name": "VA health care in the U.S. Virgin Islands (VA Caribbean Healthcare System)",
+      "organization": "U.S. Department of Veterans Affairs, VA Caribbean Healthcare System",
+      "url": "https://www.va.gov/caribbean-health-care/locations/saint-thomas-va-clinic/",
+      "needs": [
+        "veteran_services",
+        "care_facilities"
+      ],
+      "description": "The Saint Thomas VA Clinic, 50 Estate Thomas (340-774-6674), and the Saint Croix VA Clinic, The Village Mall, Kingshill (340-778-5553), plus VA mobile medical units on both islands. Hospital care is through the San Juan VA Medical Center (787-641-7582).",
+      "next_step": "Call the clinic on your island, or the VA Caribbean Healthcare System toll-free at 800-449-8729. Not enrolled yet? Ask the Office of Veterans Affairs for help applying.",
+      "constraints": [
+        "If a service you need is not offered on your island, ask about travel pay and community care."
+      ],
+      "phone": "340-774-6674",
+      "phone_label": "Saint Thomas VA Clinic (340-774-6674)",
+      "phone_source": "https://www.va.gov/caribbean-health-care/locations/saint-thomas-va-clinic/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/caribbean-health-care/locations/saint-thomas-va-clinic/",
+          "title": "VA: VA health care in the U.S. Virgin Islands (VA Caribbean Healthcare System)",
+          "scope": "Saint Thomas and Saint Croix VA clinics and mobile medical units, addresses and phones (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        },
+        {
+          "url": "https://www.va.gov/caribbean-health-care/locations/",
+          "title": "VA Caribbean health care: Locations",
+          "scope": "St. Croix and St. Thomas clinic addresses; read in full."
+        },
+        {
+          "url": "https://www.va.gov/caribbean-health-care/contact-us/",
+          "title": "VA Caribbean health care: Contact us",
+          "scope": "San Juan VA Medical Center 787-641-7582, toll-free 800-449-8729; read in full."
+        }
+      ],
+      "role": "va_health_system"
+    },
+    {
+      "id": "vi-va-benefits-office",
+      "name": "VA benefits desks in the U.S. Virgin Islands",
+      "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+      "url": "https://www.va.gov/find-locations/",
+      "needs": [
+        "benefits_and_funding",
+        "veteran_services"
+      ],
+      "description": "VA benefits satellite offices at the Saint Thomas VA Clinic (340-776-7072) and the Saint Croix VA Clinic, 113 The Village Mall, Kings Hill (340-778-5553). The islands are served by the San Juan VA Regional Benefit Office (800-827-1000).",
+      "next_step": "Call the desk on your island, or VA benefits at 800-827-1000. The Office of Veterans Affairs can help you file.",
+      "constraints": [
+        "Call before you go; hours and services vary by location."
+      ],
+      "phone": "340-776-7072",
+      "phone_label": "VA benefits satellite office, St. Thomas (340-776-7072)",
+      "phone_source": "https://www.va.gov/find-locations/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/find-locations/",
+          "title": "VA: VA benefits desks in the U.S. Virgin Islands",
+          "scope": "VA Regional Benefit Satellite Offices at the Saint Thomas and Saint Croix VA clinics, with phones; San Juan VA Regional Benefit Office, 800-827-1000 (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    },
+    {
+      "id": "vi-vet-centers",
+      "name": "U.S. Virgin Islands Vet Center (free counseling)",
+      "organization": "U.S. Department of Veterans Affairs, Vet Centers",
+      "url": "https://www.va.gov/us-virgin-islands-vet-center/",
+      "needs": [
+        "veteran_services",
+        "caregiver_support"
+      ],
+      "description": "Free, confidential counseling for combat veterans, service members, Guard and Reserve, military sexual trauma survivors and their families, at 9164 Estate Thomas, St. Thomas. No VA health enrollment is needed.",
+      "next_step": "Call 340-774-5384. Veterans can also call 877-927-8387 (877-WAR-VETS) any time to talk with another combat veteran.",
+      "constraints": [
+        "VA lists the St. Croix Vet Center outstation as closed; St. Croix veterans can call the St. Thomas Vet Center."
+      ],
+      "phone": "340-774-5384",
+      "phone_label": "U.S. Virgin Islands Vet Center (340-774-5384)",
+      "phone_source": "https://www.va.gov/us-virgin-islands-vet-center/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/us-virgin-islands-vet-center/",
+          "title": "VA: U.S. Virgin Islands Vet Center (free counseling)",
+          "scope": "U.S. Virgin Islands Vet Center, St. Thomas, phone 340-774-5384; VA marks the St. Croix outstation closed (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    }
+  ],
+  "extra_routes": {
+    "benefits": [
+      "vi-va-benefits-office"
+    ],
+    "care": [
+      "vi-vet-centers"
+    ],
+    "local": [
+      "vi-va-benefits-office",
+      "vi-vet-centers"
+    ],
+    "survivors": [
+      "vi-va-benefits-office"
+    ]
+  },
+  "extra_priority": [
+    "vi-vahealth-systems",
+    "vi-va-benefits-office",
+    "vi-vet-centers"
+  ],
+  "adapter": {
+    "badge_county": "Office of Veterans Affairs",
+    "badge_state": "Office of Veterans Affairs",
+    "badge_statewide": "Territory line",
+    "published_in": "Published on the Virgin Islands Office of Veterans Affairs contact page",
+    "agency_link": "Virgin Islands Office of Veterans Affairs",
+    "officers_can": "Office of Veterans Affairs staff can",
+    "abuse_phone": "340-642-8820",
+    "abuse_label": "Department of Human Services elder abuse hotline",
+    "aging_term": "Division of Senior Citizen Affairs",
+    "extra_swaps": [
+      [
+        "Choose a county for its County Veterans Service Office, matched Area Agency on Aging, regional ombudsman",
+        "Choose the U.S. Virgin Islands for its veterans office, aging help, the long-term care ombudsman route"
+      ],
+      [
+        "Choose a county above for the county veterans office.",
+        "Choose the U.S. Virgin Islands above for its veterans office."
+      ]
+    ],
+    "post_swaps": [
+      [
+        "+' County'",
+        "+''"
+      ],
+      [
+        "?'':' County'",
+        "?'':''"
+      ],
+      [
+        "Choose your U.S. Virgin Islands county",
+        "Choose the U.S. Virgin Islands"
+      ],
+      [
+        "Choose a U.S. Virgin Islands county for veterans",
+        "Choose the U.S. Virgin Islands for veterans"
+      ],
+      [
+        "Choose a county above for its Area Agency on Aging.",
+        "Choose the U.S. Virgin Islands above for aging help."
+      ],
+      [
+        "c.county+'')+', U.S. Virgin Islands'",
+        "c.county+'')"
+      ]
+    ]
+  },
+  "share_replacements": [
+    [
+      "county veterans offices, benefits and care referrals",
+      "the territory veterans office, benefits and care referrals"
+    ],
+    [
+      "County veterans offices",
+      "The territory veterans office"
+    ]
+  ],
+  "coverage_scope": "Territory edition. The U.S. Virgin Islands show the Office of Veterans Affairs on St. Thomas and St. Croix, VA clinics and benefits desks, the Vet Center and the DHS Division of Senior Citizen Affairs.",
+  "coverage_note": "The veterans office comes from its own contact page. VA locations come from VA’s facility data and the VA Caribbean Healthcare System pages. Aging help and the elder abuse hotline come from the Department of Human Services. The ombudsman routes through a national locator. Reviewed December 1, 2026. Contacts are not telephone-confirmed.",
+  "share_description": "the Virgin Islands veterans office, VA clinics and benefits desks, the Vet Center and aging help on St. Thomas and St. Croix",
+  "cils": {
+    "source_url": "https://ilru.org/projects/cil-net/cil-center-and-association-directory",
+    "source_title": "ILRU directory of Centers for Independent Living",
+    "scope": "Not reviewed for this territory.",
+    "list": []
+  }
+}

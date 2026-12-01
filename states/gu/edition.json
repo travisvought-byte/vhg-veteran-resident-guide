@@ -1,0 +1,198 @@
+{
+  "ops": [
+    {
+      "op": "clear_data"
+    },
+    {
+      "op": "replace",
+      "old": "Ohio",
+      "new": "Guam"
+    },
+    {
+      "op": "replace",
+      "old": "All 88",
+      "new": "All 1"
+    },
+    {
+      "op": "replace",
+      "old": "all 88",
+      "new": "all 1"
+    },
+    {
+      "op": "replace",
+      "old": "<option value=\"OH\">Guam</option>",
+      "new": "<option value=\"OH\">Ohio</option>"
+    },
+    {
+      "op": "replace",
+      "old": "const STATE='OH';",
+      "new": "const STATE='GU';"
+    },
+    {
+      "op": "replace",
+      "old": "Statewide edition · Updated October 8, 2026",
+      "new": "Guam edition · Updated December 1, 2026"
+    },
+    {
+      "op": "replace",
+      "old": "Most phones come from Guam AMVETS’ 2025–2026 directory.",
+      "new": "The veterans office phone and address come from the Guam Veterans Affairs Office’s own pages."
+    },
+    {
+      "op": "replace",
+      "old": "Guam’s waiver rule specifies proposal and approval requirements; VA and other funders have their own processes.",
+      "new": "Ask the local aging agency or state Medicaid agency about waiver assessment and written approval; VA and other funders have their own processes."
+    },
+    {
+      "op": "replace",
+      "old": "https://codes.ohio.gov/ohio-administrative-code/rule-5160-44-13",
+      "new": "https://eldercare.acl.gov/home"
+    },
+    {
+      "op": "replace",
+      "old": "Guam home modification authorization and provider rules",
+      "new": "Find local aging and disability help (Eldercare Locator)"
+    },
+    {
+      "op": "replace",
+      "old": "href=\"share.html\"",
+      "new": "href=\"share-gu.html\""
+    },
+    {
+      "op": "replace",
+      "old": "href=\"prototype-data.json\"",
+      "new": "href=\"data/public/guam-resources.json\""
+    },
+    {
+      "op": "replace",
+      "old": "href=\"data/public/ohio-county-veterans-offices.json\"",
+      "new": "href=\"data/public/guam-county-veterans-offices.json\""
+    },
+    {
+      "op": "declare",
+      "name": "priority",
+      "value": [
+        "gu-claims",
+        "gu-adrc",
+        "gu-ship",
+        "gu-ombudsman",
+        "r02-aid-attendance-housebound",
+        "r02-va-pension",
+        "r02-survivors-pension",
+        "r02-va-health-enrollment",
+        "va-accredited-help",
+        "gu-vahealth-systems",
+        "gu-va-benefits-office",
+        "gu-vet-centers",
+        "gu-property-tax"
+      ]
+    },
+    {
+      "op": "declare",
+      "name": "routes",
+      "value": {
+        "benefits": [
+          "gu-claims",
+          "gu-ship",
+          "r02-va-pension",
+          "r02-aid-attendance-housebound",
+          "r02-disability-increase",
+          "r02-pension-medicaid-rule",
+          "r02-survivors-pension",
+          "r02-dic",
+          "va-accredited-help",
+          "gu-adrc",
+          "gu-va-benefits-office",
+          "gu-property-tax"
+        ],
+        "survivors": [
+          "gu-claims",
+          "r02-survivors-pension",
+          "r02-dic",
+          "r02-aid-attendance-housebound",
+          "r02-va-burial",
+          "va-accredited-help",
+          "nara-discharge-records",
+          "gu-va-benefits-office",
+          "gu-property-tax"
+        ],
+        "care": [
+          "r02-va-health-enrollment",
+          "va-location-finder",
+          "r02-va-cnh",
+          "r02-va-clc",
+          "r02-general-caregiver",
+          "r02-family-caregiver",
+          "r02-hospice",
+          "r02-palliative",
+          "gu-adrc",
+          "gu-vahealth-systems",
+          "gu-vet-centers"
+        ],
+        "rights": [
+          "gu-ombudsman"
+        ],
+        "local": [
+          "gu-claims",
+          "gu-adrc",
+          "gu-vahealth-systems",
+          "gu-va-benefits-office",
+          "gu-vet-centers"
+        ],
+        "housing": [
+          "va-housing-help",
+          "gu-ssvf-15-gu-326",
+          "va-location-finder",
+          "va-accredited-help",
+          "nara-discharge-records",
+          "gu-property-tax"
+        ]
+      }
+    },
+    {
+      "op": "declare",
+      "name": "seniorTopics",
+      "value": {
+        "daily": [
+          "gu-adrc"
+        ],
+        "accessibility": [
+          "gu-adrc"
+        ],
+        "vision": [
+          "gu-adrc"
+        ],
+        "hearing": [
+          "gu-adrc"
+        ],
+        "memory": [
+          "alz-dementia-support",
+          "gu-adrc"
+        ],
+        "costs": [
+          "gu-ship",
+          "gu-adrc"
+        ],
+        "rights": [
+          "gu-ombudsman"
+        ]
+      }
+    },
+    {
+      "op": "line",
+      "prefix": "routes.accessibility=",
+      "new": "routes.accessibility=['va-hisa','va-sah','va-sha','va-tra','gu-adrc','va-location-finder',...DATA.filter(x=>x.regional_role==='aging_agency').map(x=>x.program_id)];"
+    },
+    {
+      "op": "line",
+      "prefix": "routes.seniors=",
+      "new": "routes.seniors=[...new Set(Object.values(seniorTopics).flat()),...DATA.filter(x=>x.regional_role).map(x=>x.program_id),'cms-care-compare'];"
+    },
+    {
+      "op": "adapter"
+    },
+    {
+      "op": "embed_data"
+    }
+  ]
+}
