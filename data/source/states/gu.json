@@ -1,0 +1,422 @@
+{
+  "about": "Research sheet for the Guam edition (a U.S. territory). Every contact below was read on the date in reviewed_on from the official page named beside it; VA locations come from the VA Facilities API snapshot the guide already uses. scripts/make_county_state.py turns it into the edition files. Where no official page confirmed a fact, the field is left out.",
+  "code": "GU",
+  "name": "Guam",
+  "slug": "guam",
+  "territory": true,
+  "counties": 1,
+  "reviewed_on": "2026-12-01",
+  "month_label": "December 1, 2026",
+  "template_date": "November 4, 2026",
+  "phones_sentence": "The veterans office phone and address come from the Guam Veterans Affairs Office’s own pages.",
+  "senior_line_id": "gu-adrc",
+  "agency": {
+    "url": "https://gvao.guam.gov/"
+  },
+  "offices": {
+    "source_url": "https://gvao.guam.gov/contact-us/",
+    "source_title": "Guam Veterans Affairs Office: Contact us",
+    "review_method": "full_official_page_text",
+    "note": "Its veteran service representatives are listed with VA accreditation numbers.",
+    "selection": "Office address, phone and fax as printed on the GVAO contact page (read in full); staff names omitted. Office hours are not listed.",
+    "list": [
+      {
+        "county": "Guam",
+        "county_type": "statewide",
+        "organization": "Guam Veterans Affairs Office (GVAO)",
+        "phone": "671-475-8388",
+        "address": "172 S. Marine Corps Drive, Asan, Guam 96910",
+        "office_type": "state_field_office",
+        "note": "The office lists lines 671-475-8388 through 8394; fax 671-475-8396."
+      }
+    ]
+  },
+  "aging": {
+    "source_url": "https://dphss.guam.gov/useful-dphss-info/contacts-directory",
+    "source_title": "Guam DPHSS: Contacts directory",
+    "review": "full",
+    "review_method": "full_official_page_text",
+    "source_scope": "Division of Senior Citizens phones (671) 735-7415 and 735-7421, fax 735-7416, 130 University Drive, Suite 8, University Castle Mall, Mangilao; read in full.",
+    "region_word": "",
+    "agency_label": "DPHSS Division of Senior Citizens",
+    "description": "Guam’s aging agency, part of the Department of Public Health and Social Services: aging services for people 60 and older and family caregivers, Medicare help, adult protective services and the long-term care ombudsman.",
+    "next_step_extra": "Weekday office hours are 8 a.m. to 5 p.m.",
+    "regions": [
+      {
+        "id": "gu-dsc",
+        "label": "Guam",
+        "name": "DPHSS Division of Senior Citizens",
+        "phone": "671-735-7415",
+        "counties": [
+          "Guam"
+        ],
+        "notes": [
+          "Office: 130 University Drive, Suite 8, University Castle Mall, Mangilao. Also 671-735-7421."
+        ]
+      }
+    ]
+  },
+  "ombudsman": {
+    "state_phone": "671-735-7415",
+    "regions": [
+      {
+        "id": "gu-omb",
+        "name": "Long-term care ombudsman (DPHSS Division of Senior Citizens)",
+        "phone": "671-735-7415",
+        "counties": [
+          "Guam"
+        ],
+        "source_url": "https://dphss.guam.gov/useful-dphss-info/contacts-directory",
+        "source_title": "Guam DPHSS: Contacts directory",
+        "source_scope": "Title VII Ombudsman, (671) 735-7415 and 735-7421; read in full. The Division of Senior Citizens page lists Ombudsman Services among its programs.",
+        "review": "full",
+        "review_method": "full_official_page_text",
+        "counties_from_source": true,
+        "extra_sources": [
+          {
+            "url": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+            "title": "Guam DPHSS: Division of Senior Citizens",
+            "scope": "Adult Protective Services, Ombudsman Services and the State Health Insurance Assistance Program (Guam Medicare Assistance Program) among the division’s programs; read in full."
+          }
+        ],
+        "notes": [
+          "Also 671-735-7421."
+        ]
+      }
+    ]
+  },
+  "programs": [
+    {
+      "id": "gu-claims",
+      "name": "Guam veterans: Guam Veterans Affairs Office (GVAO)",
+      "organization": "Government of Guam, Guam Veterans Affairs Office (GVAO)",
+      "url": "https://gvao.guam.gov/about-us/",
+      "needs": [
+        "general_navigation",
+        "benefits_and_funding"
+      ],
+      "description": "Helps veterans and families establish all claims and entitlements under federal veterans benefits law, visits veterans who cannot come in, and runs the Guam Veterans Cemetery, where all veterans and eligible dependents may be buried. Its veteran service representatives are VA-accredited.",
+      "next_step": "Call GVAO at 671-475-8388 (lines through 8394) and ask for a veteran service representative. For the Guam Veterans Cemetery, call 671-477-5697.",
+      "constraints": [
+        "Call ahead; the GVAO pages do not list office hours."
+      ],
+      "phone": "671-475-8388",
+      "phone_label": "Guam Veterans Affairs Office (671-475-8388)",
+      "phone_source": "https://gvao.guam.gov/about-us/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://gvao.guam.gov/about-us/",
+          "title": "GVAO: About us",
+          "scope": "Claims assistance, home and hospital visits, burial at the Guam Veterans Cemetery; address and phones; read in full."
+        },
+        {
+          "url": "https://gvao.guam.gov/contact-us/",
+          "title": "GVAO: Contact us",
+          "scope": "Address, phones, fax, cemetery phone and VA-accredited veteran service representatives; read in full."
+        }
+      ]
+    },
+    {
+      "id": "gu-adrc",
+      "name": "DPHSS Division of Senior Citizens (aging and adult protective services)",
+      "organization": "Guam Department of Public Health and Social Services, Division of Senior Citizens",
+      "url": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+      "needs": [
+        "general_navigation",
+        "help_at_home",
+        "equipment_home_accessibility"
+      ],
+      "description": "Guam’s aging agency: services for people 60 and older and family caregivers, Medicare help, adult protective services and the long-term care ombudsman. Military service is not required.",
+      "next_step": "Call 671-735-7415 or 671-735-7421, weekdays 8 a.m. to 5 p.m.",
+      "constraints": [
+        "Each program has its own eligibility."
+      ],
+      "phone": "671-735-7415",
+      "phone_label": "Division of Senior Citizens (671-735-7415)",
+      "phone_source": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+          "title": "Guam DPHSS: Division of Senior Citizens",
+          "scope": "Programs; read in full."
+        },
+        {
+          "url": "https://dphss.guam.gov/useful-dphss-info/contacts-directory",
+          "title": "Guam DPHSS: Contacts directory",
+          "scope": "Phones and address; read in full."
+        }
+      ]
+    },
+    {
+      "id": "gu-ship",
+      "name": "Medicare counseling on Guam (Guam Medicare Assistance Program)",
+      "organization": "Guam DPHSS Division of Senior Citizens, State Health Insurance Assistance Program",
+      "url": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+      "needs": [
+        "benefits_and_funding"
+      ],
+      "description": "Free Medicare counseling through the Division of Senior Citizens’ State Health Insurance Assistance Program (Guam Medicare Assistance Program).",
+      "next_step": "Call the Division of Senior Citizens at 671-735-7415 or 671-735-7421 and ask for Medicare assistance. For Medicare itself, call 800-MEDICARE (800-633-4227).",
+      "constraints": [
+        "The contacts directory lists the division’s main lines for Medicare help."
+      ],
+      "phone": "671-735-7415",
+      "phone_label": "Division of Senior Citizens (671-735-7415)",
+      "phone_source": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+          "title": "Guam DPHSS: Division of Senior Citizens",
+          "scope": "State Health Insurance Assistance Program / Guam Medicare Assistance Program; read in full."
+        },
+        {
+          "url": "https://dphss.guam.gov/useful-dphss-info/contacts-directory",
+          "title": "Guam DPHSS: Contacts directory",
+          "scope": "Aging services and Medicare assistance at (671) 735-7415 and 735-7421; read in full."
+        }
+      ]
+    },
+    {
+      "id": "gu-ombudsman",
+      "name": "Long-term care ombudsman and adult protective services on Guam",
+      "organization": "Guam DPHSS Division of Senior Citizens",
+      "url": "https://dphss.guam.gov/sites/default/files/APS%20BROCHURE.pdf",
+      "needs": [
+        "resident_rights",
+        "general_navigation"
+      ],
+      "description": "Adult Protective Services serves people 60 and older and adults 18 and older with a disability. The Division of Senior Citizens also runs the long-term care ombudsman.",
+      "next_step": "To report abuse, call 671-735-7415 or 671-735-7421 on weekdays, 8 a.m. to 5 p.m., or the 24-hour crisis hotline at 671-632-8853 on evenings, weekends and holidays. Ask the same office for the ombudsman. In an emergency, call 911.",
+      "constraints": [
+        "The ombudsman acts with the resident’s permission."
+      ],
+      "phone": "671-735-7415",
+      "phone_label": "Adult Protective Services, weekdays (671-735-7415)",
+      "phone_source": "https://dphss.guam.gov/sites/default/files/APS%20BROCHURE.pdf",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://dphss.guam.gov/sites/default/files/APS%20BROCHURE.pdf",
+          "title": "Guam DPHSS: Adult Protective Services brochure",
+          "scope": "Who APS serves, weekday lines and the 24-hour crisis hotline (671) 632-8853; read in full."
+        },
+        {
+          "url": "https://dphss.guam.gov/useful-dphss-info/contacts-directory",
+          "title": "Guam DPHSS: Contacts directory",
+          "scope": "Title VII Ombudsman lines; read in full."
+        }
+      ]
+    },
+    {
+      "id": "gu-vahealth-systems",
+      "name": "VA health care on Guam (VA Pacific Islands Health Care System)",
+      "organization": "U.S. Department of Veterans Affairs, VA Pacific Islands Health Care System",
+      "url": "https://www.va.gov/pacific-islands-health-care/locations/guam-va-clinic/",
+      "needs": [
+        "veteran_services",
+        "care_facilities"
+      ],
+      "description": "The Guam VA Clinic, 498 Chalan Palasyo, Agana Heights, and the Guam 2 VA Clinic (Guam Annex), Chalan Cabot, Route 3, Dededo (671-475-5760). Hospital and specialty care is coordinated through the VA Pacific Islands Health Care System in Honolulu.",
+      "next_step": "Call 800-214-1306 (local Honolulu line 808-433-0600). Not enrolled yet? Ask GVAO for help applying.",
+      "constraints": [
+        "If a service you need is not offered on Guam, ask about travel pay and community care."
+      ],
+      "phone": "800-214-1306",
+      "phone_label": "VA Pacific Islands (800-214-1306)",
+      "phone_source": "https://www.va.gov/pacific-islands-health-care/locations/guam-va-clinic/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/locations/guam-va-clinic/",
+          "title": "VA: VA health care on Guam (VA Pacific Islands Health Care System)",
+          "scope": "Guam VA Clinic and Guam 2 VA Clinic names, addresses and phones (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        },
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/locations/",
+          "title": "VA Pacific Islands health care: Locations",
+          "scope": "Guam CBOC and Guam Annex addresses; read in full."
+        },
+        {
+          "url": "https://www.va.gov/pacific-islands-health-care/contact-us/",
+          "title": "VA Pacific Islands health care: Contact us",
+          "scope": "Toll-free 800-214-1306, local 808-433-0600; read in full."
+        }
+      ],
+      "role": "va_health_system"
+    },
+    {
+      "id": "gu-va-benefits-office",
+      "name": "VA benefits office on Guam (Tamuning)",
+      "organization": "U.S. Department of Veterans Affairs, Veterans Benefits Administration",
+      "url": "https://www.va.gov/find-locations/",
+      "needs": [
+        "benefits_and_funding",
+        "veteran_services"
+      ],
+      "description": "VA’s benefits satellite office at 770 East Sunset Blvd., Tamuning: disability compensation, pension and other VA benefits. Guam is served by the Honolulu VA Regional Benefit Office (800-827-1000).",
+      "next_step": "Call 671-648-0090, or VA benefits at 800-827-1000. GVAO can help you file.",
+      "constraints": [
+        "Call before you go; hours and services vary by location."
+      ],
+      "phone": "671-648-0090",
+      "phone_label": "VA Regional Benefit Satellite Office at Guam (671-648-0090)",
+      "phone_source": "https://www.va.gov/find-locations/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/find-locations/",
+          "title": "VA: VA benefits office on Guam (Tamuning)",
+          "scope": "VA Regional Benefit Satellite Office at Guam, 770 East Sunset Blvd., Tamuning, 671-648-0090; Honolulu VA Regional Benefit Office, 800-827-1000 (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    },
+    {
+      "id": "gu-vet-centers",
+      "name": "Guam Vet Center (free counseling)",
+      "organization": "U.S. Department of Veterans Affairs, Vet Centers",
+      "url": "https://www.va.gov/guam-vet-center/",
+      "needs": [
+        "veteran_services",
+        "caregiver_support"
+      ],
+      "description": "Free, confidential counseling for combat veterans, service members, Guard and Reserve, military sexual trauma survivors and their families, at 400 Route 8, Maite. No VA health enrollment is needed.",
+      "next_step": "Call 671-472-7161. Veterans can also call 877-927-8387 (877-WAR-VETS) any time to talk with another combat veteran.",
+      "constraints": [
+        "Call before you go; hours and services vary by location."
+      ],
+      "phone": "671-472-7161",
+      "phone_label": "Guam Vet Center (671-472-7161)",
+      "phone_source": "https://www.va.gov/guam-vet-center/",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.va.gov/guam-vet-center/",
+          "title": "VA: Guam Vet Center (free counseling)",
+          "scope": "Guam Vet Center, 400 Route 8, Maite, phone 671-472-7161 (VA Facilities API (developer.va.gov), snapshot retrieved 2026-11-23 and used for this guide’s VA locations pages)."
+        }
+      ]
+    },
+    {
+      "id": "gu-property-tax",
+      "name": "Guam real property tax exemption for veterans",
+      "organization": "Guam Department of Revenue and Taxation, Real Property Tax Division",
+      "url": "https://www.guamtax.com/forms/RPT_apps_forms/APPLICATIONFORVETERANEXEMPTION(2).pdf",
+      "needs": [
+        "benefits_and_funding",
+        "housing"
+      ],
+      "description": "An exemption on real property owned and occupied by a veteran who is 100% disabled or unemployable because of service-connected injuries, and by qualifying surviving spouses and legal guardians (11 GCA § 24401.1), or by a Gold Star spouse or parents (11 GCA § 24401.2).",
+      "next_step": "File the application with the assessor’s office on or before March 15, with a VA benefit information letter. The form names the VA office in Tiyan (671-648-0090) for that letter.",
+      "constraints": [
+        "The application form does not state the exemption amount; ask the Real Property Tax Division.",
+        "Mailing address on the form: Real Property Tax Division, PO Box 23607, Barrigada, Guam 96921."
+      ],
+      "phone": "671-648-0090",
+      "phone_label": "VA office named on the form, for the VA benefit letter (671-648-0090)",
+      "phone_source": "https://www.guamtax.com/forms/RPT_apps_forms/APPLICATIONFORVETERANEXEMPTION(2).pdf",
+      "review": "full",
+      "sources": [
+        {
+          "url": "https://www.guamtax.com/forms/RPT_apps_forms/APPLICATIONFORVETERANEXEMPTION(2).pdf",
+          "title": "Guam Department of Revenue and Taxation: Application for veteran exemption",
+          "scope": "Who qualifies, statutes cited (11 GCA §§ 24401.1 and 24401.2), documents, March 15 deadline, where to file and the VA office phone; read in full."
+        }
+      ]
+    }
+  ],
+  "extra_routes": {
+    "benefits": [
+      "gu-va-benefits-office",
+      "gu-property-tax"
+    ],
+    "care": [
+      "gu-vet-centers"
+    ],
+    "local": [
+      "gu-va-benefits-office",
+      "gu-vet-centers"
+    ],
+    "survivors": [
+      "gu-va-benefits-office",
+      "gu-property-tax"
+    ],
+    "housing": [
+      "gu-property-tax"
+    ]
+  },
+  "extra_priority": [
+    "gu-vahealth-systems",
+    "gu-va-benefits-office",
+    "gu-vet-centers",
+    "gu-property-tax"
+  ],
+  "adapter": {
+    "badge_county": "Guam Veterans Affairs Office",
+    "badge_state": "Guam Veterans Affairs Office",
+    "badge_statewide": "Territory line",
+    "published_in": "Published on the Guam Veterans Affairs Office pages",
+    "agency_link": "Guam Veterans Affairs Office",
+    "officers_can": "GVAO veteran service representatives can",
+    "abuse_phone": "671-632-8853",
+    "abuse_label": "Adult Protective Services 24-hour crisis hotline; weekdays 671-735-7415",
+    "aging_term": "Division of Senior Citizens",
+    "extra_swaps": [
+      [
+        "Choose a county for its County Veterans Service Office, matched Area Agency on Aging, regional ombudsman",
+        "Choose Guam for its veterans office, aging help, the long-term care ombudsman route"
+      ],
+      [
+        "Choose a county above for the county veterans office.",
+        "Choose Guam above for its veterans office."
+      ]
+    ],
+    "post_swaps": [
+      [
+        "+' County'",
+        "+''"
+      ],
+      [
+        "?'':' County'",
+        "?'':''"
+      ],
+      [
+        "Choose your Guam county",
+        "Choose Guam"
+      ],
+      [
+        "Choose a Guam county for veterans",
+        "Choose Guam for veterans"
+      ],
+      [
+        "Choose a county above for its Area Agency on Aging.",
+        "Choose Guam above for aging help."
+      ],
+      [
+        "c.county+'')+', Guam'",
+        "c.county+'')"
+      ]
+    ]
+  },
+  "share_replacements": [
+    [
+      "county veterans offices, benefits and care referrals",
+      "the territory veterans office, benefits and care referrals"
+    ],
+    [
+      "County veterans offices",
+      "The territory veterans office"
+    ]
+  ],
+  "coverage_scope": "Territory edition. Guam shows the Guam Veterans Affairs Office, VA clinics, the VA benefits office in Tamuning, the Guam Vet Center, the veteran property tax exemption and the DPHSS Division of Senior Citizens.",
+  "coverage_note": "The veterans office comes from GVAO’s own pages. VA locations come from VA’s facility data and the VA Pacific Islands Health Care System pages. Aging help, the ombudsman and adult protective services come from DPHSS. The tax exemption comes from the Department of Revenue and Taxation’s application form. Reviewed December 1, 2026. Contacts are not telephone-confirmed.",
+  "share_description": "the Guam veterans office, VA clinics and benefits office, the Guam Vet Center and aging and ombudsman help",
+  "cils": {
+    "source_url": "https://ilru.org/projects/cil-net/cil-center-and-association-directory",
+    "source_title": "ILRU directory of Centers for Independent Living",
+    "scope": "Not reviewed for this territory.",
+    "list": []
+  }
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "program_id": "pr-eldercare",
+    "name": "Eldercare Locator (national line for Puerto Rico)",
+    "organization": "Eldercare Locator (national line for Puerto Rico)",
+    "official_url": "https://eldercare.acl.gov/home",
+    "state": "PR",
+    "service_area": [
+      "Puerto Rico"
+    ],
+    "needs_supported": [
+      "general_navigation",
+      "help_at_home"
+    ],
+    "regional_role": "aging_agency",
+    "description": "A national public service of the U.S. Administration for Community Living that connects older adults, people with disabilities and caregivers to local aging services. No Puerto Rico aging office is listed here yet.",
+    "next_step": "Call and describe what is hard right now. Ask for information and assistance. Say you are in Puerto Rico and ask for the local aging office, meals, transportation and help at home. Military service is not required.",
+    "constraints": [
+      "Many services focus on people age 60 and older and adults with disabilities; eligibility and waitlists vary by program.",
+      "A national referral line, not a local intake office. Confirm services and eligibility with the local agency."
+    ],
+    "public_contact": {
+      "phone": "800-677-1116",
+      "phone_label": "Eldercare Locator (Puerto Rico)"
+    },
+    "verification": {
+      "record_status": "official_search_extract_only",
+      "last_reviewed_on": "2026-12-01"
+    },
+    "evidence": {
+      "review_method": "official_search_excerpt",
+      "direct_agency_confirmation": false,
+      "service_area_source_url": "https://eldercare.acl.gov/home",
+      "phone_source_url": "https://eldercare.acl.gov/home"
+    },
+    "source_evidence": [
+      {
+        "url": "https://eldercare.acl.gov/home",
+        "title": "Eldercare Locator (U.S. Administration for Community Living)",
+        "reviewed_on": "2026-12-01",
+        "scope": "National public service that connects older adults and caregivers to local aging services; phone 800-677-1116 as listed on ACL’s contact page (https://www.acl.gov/contact)."
+      }
+    ]
+  },
+  {
+    "program_id": "pr-omb",
+    "name": "Long-term care ombudsman, Oficina del Procurador de las Personas de Edad Avanzada (OPPEA)",
+    "organization": "Long-term care ombudsman, Oficina del Procurador de las Personas de Edad Avanzada (OPPEA)",
+    "official_url": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf",
+    "state": "PR",
+    "service_area": [
+      "Puerto Rico"
+    ],
+    "needs_supported": [
+      "resident_rights",
+      "general_navigation"
+    ],
+    "regional_role": "ombudsman",
+    "description": "The regional long-term care ombudsman for this county: advocacy for residents of nursing homes, assisted living and residential care facilities.",
+    "next_step": "Call the regional ombudsman program. Give the facility name and county. For immediate danger, call 911.",
+    "constraints": [
+      "The ombudsman acts with the resident’s permission and is not a licensing or enforcement agency.",
+      "Regional lines: San Juan 787-725-1515, Ponce 787-841-1180, Mayagüez 787-986-7108."
+    ],
+    "public_contact": {
+      "phone": "787-721-6121",
+      "phone_label": "Regional ombudsman program"
+    },
+    "verification": {
+      "record_status": "official_source_reviewed",
+      "last_reviewed_on": "2026-12-01"
+    },
+    "evidence": {
+      "review_method": "full_official_page_text",
+      "direct_agency_confirmation": false,
+      "service_area_source_url": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf",
+      "phone_source_url": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf"
+    },
+    "source_evidence": [
+      {
+        "url": "https://docs.pr.gov/files/oppea/Procuradur%C3%ADa%20Auxiliar%20Protecci%C3%B3n%20y%20Defensa/Op%C3%BAsculos/Ombudsman%20CLD.pdf",
+        "title": "OPPEA: Ombudsman de cuidado de larga duración (brochure)",
+        "reviewed_on": "2026-12-01",
+        "scope": "Program description, main phone (787) 721-6121, regional lines San Juan 787-725-1515, Ponce 787-841-1180 and Mayagüez 787-986-7108, and address (Avenida Ponce de León, Parada 16, Edificio 1064, Piso 3, San Juan); read in full."
+      }
+    ]
+  }
+]

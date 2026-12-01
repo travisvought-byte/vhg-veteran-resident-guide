@@ -35,8 +35,24 @@ def state_slug(name):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
 
+# The five U.S. territories (December 1, 2026): Mobility Talk has a page for each (its U.S. Virgin Islands slug keeps
+# the "u-s"), and a Spanish page for Puerto Rico. Nina's Map and Yoga Mom Talk have no territory pages, so a territory
+# guide links Mobility Talk only.
+TERRITORY_SLUGS = {'PR': 'puerto-rico', 'GU': 'guam', 'VI': 'u-s-virgin-islands', 'MP': 'northern-mariana-islands',
+                   'AS': 'american-samoa'}
+TERRITORY_NAMES = {'Puerto Rico': 'PR', 'Guam': 'GU', 'U.S. Virgin Islands': 'VI', 'Northern Mariana Islands': 'MP',
+                   'American Samoa': 'AS'}
+MOBILITY_SPANISH = {'PR': f'{MOBILITY}discapacidad-puerto-rico.html'}
+
+
+def territory(name):
+    """The two-letter code when the name is a U.S. territory, else None."""
+    return TERRITORY_NAMES.get(name)
+
+
 def mobility_state(name):
-    return f'{MOBILITY}states/{state_slug(name)}.html'
+    code = territory(name)
+    return f'{MOBILITY}states/{TERRITORY_SLUGS[code] if code else state_slug(name)}.html'
 
 
 def nina_state(name):
@@ -54,6 +70,11 @@ def reefer_state(name):
 def state_line(code, name):
     """One line on a state guide page: the same state on the three sister guides built for who the reader is."""
     n = e(name)
+    if code in TERRITORY_SLUGS:
+        spanish = (f' · <a href="{MOBILITY_SPANISH[code]}" hreflang="es" lang="es">ayuda por discapacidad en {n}</a> '
+                   '(Mobility Talk, en español)') if code in MOBILITY_SPANISH else ''
+        return (f'<p id="sister-guides-link"><strong>More free help in {n}</strong> from our sister guides: '
+                f'<a href="{mobility_state(name)}">disability and mobility help in {n}</a> (Mobility Talk){spanish}.</p>')
     return (f'<p id="sister-guides-link"><strong>More free help in {n}</strong> from our sister guides: '
             f'<a href="{mobility_state(name)}">disability and mobility help in {n}</a> (Mobility Talk) · '
             f'<a href="{nina_state(name)}">Native American, Alaska Native and Indigenous help in {n}</a> (Nina\'s Map) · '
@@ -125,10 +146,10 @@ def program_block(r, state):
         if topic:
             items.append(f'<li><a href="{MOBILITY}{topic[0]}">More on {e(topic[1])}</a> <span class="small">(Mobility Talk)</span></li>')
     if native(r):
-        where = f'<a href="{nina_state(name)}">Native American, Alaska Native and Indigenous help in {e(name)}</a>' if state else \
+        where = f'<a href="{nina_state(name)}">Native American, Alaska Native and Indigenous help in {e(name)}</a>' if state and not territory(name) else \
             f'<a href="{NINA}">Native American, Alaska Native and Indigenous help</a>'
         items.append(f'<li>{where} <span class="small">(Nina\'s Map: Native centers, health care, Nations and community)</span></li>')
-    if cannabis(r) and state:
+    if cannabis(r) and state and not territory(name):
         items.append(f'<li><a href="{reefer_state(name)}">Cannabis laws and medical patient rules in {e(name)}</a> '
                      '<span class="small">(The Reefer)</span></li>')
     if ohio_court(r, state):

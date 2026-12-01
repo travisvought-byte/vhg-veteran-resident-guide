@@ -191,7 +191,7 @@ for (const base of ['findbingo-site/', 'bingo-site/findbingo/']) {
     }
     const area = glance.querySelector('a[href="counties/' + low + '/"]');
     assert(area && fs.existsSync(root + 'counties/' + low + '/index.html'), rel + ': the county tile opens its list');
-    if (s.code !== 'DC') assert.equal(Number(area.querySelector('.vz-stat-n').textContent), s.counties, rel + ': county count');
+    if (s.code !== 'DC' && !s.territory) assert.equal(Number(area.querySelector('.vz-stat-n').textContent), s.counties, rel + ': county count');
     // Who to call first: the state's own APS line, and the rows the page gives elsewhere.
     const callText = words(call);
     for (const w of ['988', '911', '877-424-3838', 'Adult Protective Services']) assert(callText.includes(w), rel + ': who to call names ' + w);

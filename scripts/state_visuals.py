@@ -64,13 +64,15 @@ def glance(state, contacts):
     code, name = state['code'], state['name']
     low = code.lower()
     tiles = []
-    areas = area_words(code, contacts)
+    # A U.S. territory, like D.C., is one place with one veterans office page.
+    areas = None if state.get('territory') else area_words(code, contacts)
     if areas:
         num, words = areas
         tiles.append(f'<li>{icon("pin")}<a href="counties/{low}/"><span class="vz-stat-n">{num}</span> '
                      f'<strong>{escape(words)}</strong></a><small>One page each, with the local veterans office and its phone</small></li>')
     else:
-        tiles.append(f'<li>{icon("pin")}<a href="counties/{low}/"><strong>The District’s veterans office</strong></a>'
+        place = f'The {escape(name)} veterans office' if state.get('territory') else 'The District’s veterans office'
+        tiles.append(f'<li>{icon("pin")}<a href="counties/{low}/"><strong>{place}</strong></a>'
                      '<small>Its own page, with its phone and next steps</small></li>')
     counts = va_counts(code)
     for kind, one, many, ic in VA_KINDS:
@@ -97,6 +99,8 @@ def who_first(state):
     low = code.lower()
     rec = aps_data()['states'][code]
     office = {'DC': 'The District’s veterans office', 'LA': 'Your parish veterans office'}.get(code, 'Your local veterans office')
+    if state.get('territory'):
+        office = f'The {name} veterans office'
     rows = [
         route('lifebuoy', 'A crisis, or thoughts of suicide', 'phone', 'Call 988 (veterans press 1)', 'tel:988'),
         route('siren', 'Someone is in immediate danger', 'phone', 'Call 911', 'tel:911'),
@@ -141,8 +145,10 @@ def add(result, editions):
 
 
 def tile_nav(states, href, label, extra=None, up='../'):
-    """Every state as a link on the equal-square tile map. href(state) gives its link; extra(state) optional small text."""
+    """Every state as a link on the equal-square tile map. href(state) gives its link; extra(state) optional small text.
+    U.S. territories have no square on the map; they are in the full list that follows it."""
     items = []
+    states = [s for s in states if s['code'] in TILES]
     for s in sorted(states, key=lambda s: (TILES[s['code']][1], TILES[s['code']][0])):
         col, row = TILES[s['code']]
         more = extra(s) if extra else ''

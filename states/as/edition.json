@@ -1,0 +1,193 @@
+{
+  "ops": [
+    {
+      "op": "clear_data"
+    },
+    {
+      "op": "replace",
+      "old": "Ohio",
+      "new": "American Samoa"
+    },
+    {
+      "op": "replace",
+      "old": "All 88",
+      "new": "All 1"
+    },
+    {
+      "op": "replace",
+      "old": "all 88",
+      "new": "all 1"
+    },
+    {
+      "op": "replace",
+      "old": "<option value=\"OH\">American Samoa</option>",
+      "new": "<option value=\"OH\">Ohio</option>"
+    },
+    {
+      "op": "replace",
+      "old": "const STATE='OH';",
+      "new": "const STATE='AS';"
+    },
+    {
+      "op": "replace",
+      "old": "Statewide edition · Updated October 8, 2026",
+      "new": "American Samoa edition · Updated December 1, 2026"
+    },
+    {
+      "op": "replace",
+      "old": "Most phones come from American Samoa AMVETS’ 2025–2026 directory.",
+      "new": "The veterans office phone comes from the American Samoa Government’s department directory."
+    },
+    {
+      "op": "replace",
+      "old": "American Samoa’s waiver rule specifies proposal and approval requirements; VA and other funders have their own processes.",
+      "new": "Ask the local aging agency or state Medicaid agency about waiver assessment and written approval; VA and other funders have their own processes."
+    },
+    {
+      "op": "replace",
+      "old": "https://codes.ohio.gov/ohio-administrative-code/rule-5160-44-13",
+      "new": "https://eldercare.acl.gov/home"
+    },
+    {
+      "op": "replace",
+      "old": "American Samoa home modification authorization and provider rules",
+      "new": "Find local aging and disability help (Eldercare Locator)"
+    },
+    {
+      "op": "replace",
+      "old": "href=\"share.html\"",
+      "new": "href=\"share-as.html\""
+    },
+    {
+      "op": "replace",
+      "old": "href=\"prototype-data.json\"",
+      "new": "href=\"data/public/american-samoa-resources.json\""
+    },
+    {
+      "op": "replace",
+      "old": "href=\"data/public/ohio-county-veterans-offices.json\"",
+      "new": "href=\"data/public/american-samoa-county-veterans-offices.json\""
+    },
+    {
+      "op": "declare",
+      "name": "priority",
+      "value": [
+        "as-claims",
+        "as-adrc",
+        "as-ship",
+        "as-ombudsman",
+        "r02-aid-attendance-housebound",
+        "r02-va-pension",
+        "r02-survivors-pension",
+        "r02-va-health-enrollment",
+        "va-accredited-help",
+        "as-vahealth-systems",
+        "as-va-benefits-office",
+        "as-vet-centers"
+      ]
+    },
+    {
+      "op": "declare",
+      "name": "routes",
+      "value": {
+        "benefits": [
+          "as-claims",
+          "as-ship",
+          "r02-va-pension",
+          "r02-aid-attendance-housebound",
+          "r02-disability-increase",
+          "r02-pension-medicaid-rule",
+          "r02-survivors-pension",
+          "r02-dic",
+          "va-accredited-help",
+          "as-adrc",
+          "as-va-benefits-office"
+        ],
+        "survivors": [
+          "as-claims",
+          "r02-survivors-pension",
+          "r02-dic",
+          "r02-aid-attendance-housebound",
+          "r02-va-burial",
+          "va-accredited-help",
+          "nara-discharge-records",
+          "as-va-benefits-office"
+        ],
+        "care": [
+          "r02-va-health-enrollment",
+          "va-location-finder",
+          "r02-va-cnh",
+          "r02-va-clc",
+          "r02-general-caregiver",
+          "r02-family-caregiver",
+          "r02-hospice",
+          "r02-palliative",
+          "as-adrc",
+          "as-vahealth-systems",
+          "as-vet-centers"
+        ],
+        "rights": [
+          "as-ombudsman"
+        ],
+        "local": [
+          "as-claims",
+          "as-adrc",
+          "as-vahealth-systems",
+          "as-va-benefits-office",
+          "as-vet-centers"
+        ],
+        "housing": [
+          "va-housing-help",
+          "va-location-finder",
+          "va-accredited-help",
+          "nara-discharge-records"
+        ]
+      }
+    },
+    {
+      "op": "declare",
+      "name": "seniorTopics",
+      "value": {
+        "daily": [
+          "as-adrc"
+        ],
+        "accessibility": [
+          "as-adrc"
+        ],
+        "vision": [
+          "as-adrc"
+        ],
+        "hearing": [
+          "as-adrc"
+        ],
+        "memory": [
+          "alz-dementia-support",
+          "as-adrc"
+        ],
+        "costs": [
+          "as-ship",
+          "as-adrc"
+        ],
+        "rights": [
+          "as-ombudsman"
+        ]
+      }
+    },
+    {
+      "op": "line",
+      "prefix": "routes.accessibility=",
+      "new": "routes.accessibility=['va-hisa','va-sah','va-sha','va-tra','as-adrc','va-location-finder',...DATA.filter(x=>x.regional_role==='aging_agency').map(x=>x.program_id)];"
+    },
+    {
+      "op": "line",
+      "prefix": "routes.seniors=",
+      "new": "routes.seniors=[...new Set(Object.values(seniorTopics).flat()),...DATA.filter(x=>x.regional_role).map(x=>x.program_id),'cms-care-compare'];"
+    },
+    {
+      "op": "adapter"
+    },
+    {
+      "op": "embed_data"
+    }
+  ]
+}

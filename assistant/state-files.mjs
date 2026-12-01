@@ -51,7 +51,12 @@ export const STATES=Object.freeze({
   "IA": "Iowa",
   "CT": "Connecticut",
   "MA": "Massachusetts",
-  "AR": "Arkansas"
+  "AR": "Arkansas",
+  "PR": "Puerto Rico",
+  "GU": "Guam",
+  "VI": "U.S. Virgin Islands",
+  "MP": "Northern Mariana Islands",
+  "AS": "American Samoa"
 });
 export const STATE_FILES=Object.freeze({
   "OH": [
@@ -257,6 +262,26 @@ export const STATE_FILES=Object.freeze({
   "AR": [
     "data/public/arkansas-resources.json",
     "data/public/arkansas-county-veterans-offices.json"
+  ],
+  "PR": [
+    "data/public/puerto-rico-resources.json",
+    "data/public/puerto-rico-county-veterans-offices.json"
+  ],
+  "GU": [
+    "data/public/guam-resources.json",
+    "data/public/guam-county-veterans-offices.json"
+  ],
+  "VI": [
+    "data/public/us-virgin-islands-resources.json",
+    "data/public/us-virgin-islands-county-veterans-offices.json"
+  ],
+  "MP": [
+    "data/public/northern-mariana-islands-resources.json",
+    "data/public/northern-mariana-islands-county-veterans-offices.json"
+  ],
+  "AS": [
+    "data/public/american-samoa-resources.json",
+    "data/public/american-samoa-county-veterans-offices.json"
   ]
 });
 export const localityLabel=row=>row?(["independent_city","statewide","borough","census_area","city_and_county"].includes(row.county_type)?row.county:row.county+(row.county_type==="parish"?" Parish":" County")):"";

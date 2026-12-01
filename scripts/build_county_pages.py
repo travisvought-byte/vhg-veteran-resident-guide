@@ -36,6 +36,7 @@ from urllib.parse import quote, urljoin
 
 from visuals import icon, stylesheet
 import featured_nonprofits
+import sister_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://guide.vethomeguard.org/'
@@ -237,6 +238,15 @@ def nearby(code, sname, s, name, bingo):
              # Owner direction, November 28, 2026: guides link to each other by how visitors identify.
              f'<li><a href="{NINA_ROOT}{state_slug(sname)}.html">Native American, Alaska Native and Indigenous help in {e(sname)}</a> '
              '<span class="small">(Nina\'s Map: Native centers, health care, Nations and community)</span></li>']
+    if sister_routes.territory(sname):
+        # A U.S. territory: Mobility Talk has its page (and a Spanish one for Puerto Rico); Yoga Mom Talk and Nina's
+        # Map have none (scripts/sister_routes.py).
+        items = [f'<li><a href="{sister_routes.mobility_state(sname)}">Disability and mobility help in {e(sname)}</a> '
+                 '<span class="small">(Mobility Talk: equipment, home changes, rides and benefits)</span></li>']
+        spanish = sister_routes.MOBILITY_SPANISH.get(sister_routes.territory(sname))
+        if spanish:
+            items.append(f'<li><a href="{spanish}" hreflang="es" lang="es">Ayuda por discapacidad en {e(sname)}</a> '
+                         '<span class="small">(Mobility Talk, en español)</span></li>')
     if bingo:
         items.append(f'<li><a href="{FINDBINGO_ROOT}{state_slug(sname)}/">Bingo nights in {e(sname)}</a> '
                      '<span class="small">(Find Bingo: many games are run by veterans posts)</span></li>')
