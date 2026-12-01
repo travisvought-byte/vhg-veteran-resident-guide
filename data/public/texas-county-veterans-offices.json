@@ -1724,31 +1724,32 @@
     "state": "TX",
     "county": "Coleman",
     "county_type": "county",
-    "phone": "800-252-8387",
-    "organization": "Texas Veterans Commission — statewide referral",
-    "office_type": "state",
-    "source_url": "https://tvc.texas.gov/claims/",
-    "source_title": "Texas Veterans Commission — Claims statewide call center",
-    "reviewed_on": "2026-10-19",
+    "phone": "325-646-0335",
+    "organization": "Brown County Veterans Service Office (serves Coleman County)",
+    "office_type": "county",
+    "source_url": "https://www.colemancounty.gov/page/Veterans",
+    "source_title": "Coleman County — Veteran Support Resources",
+    "reviewed_on": "2026-12-01",
     "contact_status": "official_website",
     "evidence": {
-      "review_method": "full_official_page_text",
+      "review_method": "official_page_text_extract",
       "direct_agency_confirmation": false,
       "selection": "Current county-government publication where established; otherwise the state-referred Texas A&M directory, or explicitly labeled statewide fallback."
     },
     "source_evidence": [
       {
-        "url": "https://tvc.texas.gov/claims/",
+        "url": "https://www.colemancounty.gov/page/Veterans",
         "fields_supported": [
-          "TVC statewide call-center phone",
-          "free accredited claims assistance"
+          "county assignment to the Brown County Veterans Service Office",
+          "office phone",
+          "address and walk-in hours"
         ],
-        "reviewed_on": "2026-10-19",
+        "reviewed_on": "2026-12-01",
         "published_or_revised_on": null,
         "access_method": "page_text_reviewed"
       }
     ],
-    "note": "No undisputed county or assigned regional veterans phone was established from the reviewed official publications. Use TVC statewide routing; not a separate county office."
+    "note": "Coleman County’s own website says its veterans are served by the Brown County Veterans Service Office, 1600 Burnet Drive, Brownwood, TX 76801. Walk-in hours: Monday–Thursday 7:00 AM–2:00 PM, Friday 7:00 AM–1:00 PM; call for a Saturday appointment. Not a separate Coleman County office. TVC statewide help: 800-252-8387."
   },
   {
     "state": "TX",
@@ -7941,46 +7942,45 @@
     "state": "TX",
     "county": "Real",
     "county_type": "county",
-    "phone": "800-252-8387",
-    "organization": "Texas Veterans Commission — statewide referral",
-    "office_type": "state",
-    "source_url": "https://tvc.texas.gov/claims/",
-    "source_title": "Texas Veterans Commission — Claims statewide call center",
-    "reviewed_on": "2026-10-19",
+    "phone": "830-232-5304",
+    "organization": "Real County Veterans’ Service Officer",
+    "office_type": "county",
+    "source_url": "https://newtools.cira.state.tx.us/page/real.Veterans",
+    "source_title": "Real County — Veterans’ Service Officer",
+    "reviewed_on": "2026-12-01",
     "contact_status": "official_website",
     "evidence": {
-      "review_method": "full_official_page_text",
+      "review_method": "official_page_text_extract",
       "direct_agency_confirmation": false,
       "selection": "Current county-government publication where established; otherwise the state-referred Texas A&M directory, or explicitly labeled statewide fallback."
     },
     "source_evidence": [
       {
-        "url": "https://tvc.texas.gov/claims/",
+        "url": "https://newtools.cira.state.tx.us/page/real.Veterans",
         "fields_supported": [
-          "TVC statewide call-center phone",
-          "free accredited claims assistance"
+          "county veterans service officer role",
+          "published contact phone",
+          "courthouse address"
         ],
-        "reviewed_on": "2026-10-19",
-        "published_or_revised_on": null,
-        "access_method": "page_text_reviewed"
-      },
-      {
-        "url": "https://texvet.org/cvso",
-        "fields_supported": [
-          "unresolved directory county contact candidate"
-        ],
-        "reviewed_on": "2026-10-19",
+        "reviewed_on": "2026-12-01",
         "published_or_revised_on": null,
         "access_method": "page_text_reviewed"
       }
     ],
-    "note": "No undisputed county or assigned regional veterans phone was established from the reviewed official publications. Use TVC statewide routing; not a separate county office. The TVC-hosted 2025 directory marks NO VCSO; another official publication lists a contact. Confirm the current contact before travel; TVC statewide help is 800-252-8387.",
+    "note": "Real County Courthouse, 146 Highway 83 South, Leakey (mail: P.O. Box 446, Leakey, TX 78873). Hours are not published; call before you go. Other sources disagree (below), so confirm the current contact; TVC statewide help is 800-252-8387.",
     "published_source_differences": [
+      {
+        "other_published_value": "830-900-8884",
+        "other_source_url": "https://texvet.org/cvso",
+        "comparison_value": "830-232-5304",
+        "comparison_source_url": "https://newtools.cira.state.tx.us/page/real.Veterans",
+        "reviewed_on": "2026-12-01"
+      },
       {
         "other_published_value": "NOVCSO",
         "other_source_url": "https://tvc.texas.gov/wp-content/uploads/2026/01/2025-VCSO-Directory-X.pdf",
-        "comparison_value": "830-900-8884",
-        "comparison_source_url": "https://texvet.org/cvso",
+        "comparison_value": "830-232-5304",
+        "comparison_source_url": "https://newtools.cira.state.tx.us/page/real.Veterans",
         "reviewed_on": "2026-10-19"
       }
     ]

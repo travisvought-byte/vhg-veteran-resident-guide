@@ -7,7 +7,7 @@ dom.window.eval(fs.readdirSync(path.join(root,'assets/editions')).filter(f=>f.en
 const d=dom.window.document,change=(id,v)=>{const n=d.getElementById(id);n.value=v;n.dispatchEvent(new dom.window.Event('change'))},text=id=>d.getElementById(id).textContent,route=r=>d.querySelector('[data-route="'+r+'"]').click();
 assert.equal(d.querySelectorAll('#county option').length,255);
 const offices=JSON.parse(read('data/public/texas-county-veterans-offices.json')),refs=JSON.parse(read('data/public/tx-regional-referrals.json'));
-assert.equal(offices.filter(c=>c.office_type==='state').length,11);
+assert.equal(offices.filter(c=>c.office_type==='state').length,9);
 for(const c of offices){for(const role of ['aging_agency','ombudsman'])assert.equal(refs.filter(x=>x.regional_role===role&&x.service_area.includes(c.county)).length,1,c.county+' '+role)}
 change('county','Borden');assert(text('county-panel').includes('Statewide referral fallback'));assert(text('county-panel').includes('800-252-8387'));
 change('county','Angelina');for(const p of ['936-639-3833','936-639-3383','936-671-4335','Published source differences'])assert(text('county-panel').includes(p));
@@ -20,6 +20,6 @@ change('county','Anderson');assert(text('county-panel').includes('State-universi
 route('seniors');change('senior-topic','vision');assert(text('senior-guidance').includes('55 or older'));assert(text('senior-guidance').includes('844-633-3642'));assert(text('seniors-contact').includes('800-252-9240'));
 route('accessibility');change('access-waiver','waiver');assert(text('access-first').includes('MCO service coordinator'));assert(text('access-first').includes('855-937-2372'));assert(text('access-routing').includes('Written permission'));assert(!text('access-routing').includes('Operating Agency'));assert(d.querySelector('#access-routing a[href="https://fhb.hhs.texas.gov/handbooks/starplus-handbook/6600-minor-home-modifications"]'));change('access-home','rent');assert(text('access-routing').includes('written permission'));change('access-home','new');change('access-veteran','yes');change('access-waiver','unknown');assert(text('access-first').includes('HISA excludes new construction'));
 for(const f of ['assets/editions/tx.js','data/public/texas-county-veterans-offices.json','data/public/tx-programs.json','data/public/tx-regional-referrals.json'])assert(!read(f).includes('internal_contact'));
-assert.equal(offices.reduce((n,c)=>n+(c.published_source_differences||[]).length,0),50);
+assert.equal(offices.reduce((n,c)=>n+(c.published_source_differences||[]).length,0),51);
 assert.equal(JSON.parse(read('data/public/tx-programs.json')).length,52);
-console.log('PASS: TX 254-county maps, 11 fallbacks, 50 source differences, alternatives, extensions/menu options, LaSalle/Edwards boundaries, directory labels, private-field exclusion, senior/accessibility guidance and printed handoff.');
+console.log('PASS: TX 254-county maps, 9 fallbacks, 51 source differences, alternatives, extensions/menu options, LaSalle/Edwards boundaries, directory labels, private-field exclusion, senior/accessibility guidance and printed handoff.');
