@@ -146,6 +146,35 @@ for path in sorted((c.ROOT / 'data' / 'public' / 'va-facilities').glob('*.json')
         need('closed' not in (r.get('notice') or '').lower(), f'{path.name} {r["id"]}: no closed facility')
     need((c.ROOT / 'va-locations' / path.stem / 'index.html').is_file(), f'{path.name}: its page is built')
 
+# The Claude harvest job (scripts/mining/harvest_with_claude.py): its config and its offline checks of Claude's rows.
+import harvest_with_claude as hwc  # noqa: E402
+
+hc = c.read(hwc.CONFIG)
+need(hc['queue'] in hc['states'], 'Claude harvest queue names a configured state')
+need(0 < hc['max_cost_usd'] <= 1, 'Claude harvest spend cap is set and small')
+need(hwc.SOURCE_ID in ids and hwc.REVIEW_METHOD in c.METHOD_LEVEL, 'Claude harvest source and method are registered')
+for code, sc in hc['states'].items():
+    need(any(s['code'] == code for s in c.registry()), f'Claude harvest {code}: a registered state')
+    need(sc['pages'] and all(u.startswith('https://') for u in sc['pages']), f'Claude harvest {code}: https pages')
+page = 'Main Office\nPhone: (520) 207-4960 Fax: 520-207-4961\nToll free 1-800-852-VETS(8387)\nCell 520-555-0100'
+need(hwc.find_phone(page, '520-207-4960') == 'ok', 'harvest check finds a printed phone')
+need(hwc.find_phone(page, '520-207-4961') == 'fax', 'harvest check drops a fax line')
+need(hwc.find_phone(page, '800-852-8387') == 'ok', 'harvest check reads a lettered toll-free line')
+need(hwc.find_phone(page, '520-555-0100') == 'cell', 'harvest check drops a cell line')
+need(hwc.find_phone(page, '602-555-0199') == 'missing', 'harvest check flags a phone the page does not print')
+need(hwc.html_text('<nav>Menu</nav><main><h1>Office</h1><p>1661 N. Swan Road</p><script>x</script></main>')
+     == 'Office\n\n1661 N. Swan Road', 'harvest page text keeps the main content only')
+need(hwc.looks_blocked('Please complete the CAPTCHA') and not hwc.looks_blocked('Office hours ' * 400),
+     'harvest skips a bot check')
+row = hwc.to_row({'page': 1, 'office_name': 'Southern Region', 'scope': 'regional', 'city': 'Tucson', 'county': 'Pima',
+                  'county_printed': False, 'phone': '520.207.4961', 'other_phones': ['(520) 207-4960', '800-852-8387'],
+                  'address': '1661 N. Swan Road', 'hours': None, 'serves': None, 'note': 'Ask jo@example.org'},
+                 [{'url': 'https://example.gov/a', 'text': page + '\n1661 N. Swan Road, Tucson'}], 'AZ', 'Agency',
+                 ['Pima', 'Yavapai'])
+need(row['phone'] == '520-207-4960' and row['other_phones'] == ['800-852-8387'], 'harvest row keeps public lines only')
+need(row['confidence'] == 'uncertain' and 'Pima County' in row['note'] and '@' not in row['note'],
+     'harvest row with a county the page does not name is uncertain, and emails are dropped')
+
 if problems:
     print('\n'.join(problems))
     sys.exit(1)

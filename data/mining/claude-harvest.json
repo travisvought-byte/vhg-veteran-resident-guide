@@ -1,0 +1,25 @@
+{
+  "about": "Pages that .github/workflows/claude-harvest.yml reads for each state, the model it uses and its per-run spend cap. See docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs the state named in queue.",
+  "model": "claude-sonnet-5-5",
+  "price_per_mtok": {
+    "input": 2.0,
+    "output": 10.0
+  },
+  "max_cost_usd": 0.25,
+  "max_output_tokens": 6000,
+  "max_chars_per_page": 20000,
+  "queue": "AZ",
+  "states": {
+    "AZ": {
+      "agency": "Arizona Department of Veterans’ Services",
+      "linked_from": "https://dvs.az.gov/document-category/veteran-benefits-counselor-offices",
+      "pages": [
+        "https://dvs.az.gov/sites/default/files/2025-02/ADVS-Office-Locations-2025-2-21.pdf",
+        "https://dvs.az.gov/central-veterans-benefits-counselors",
+        "https://dvs.az.gov/northern-veterans-benefits-counselors",
+        "https://dvs.az.gov/southern-veterans-benefits-counselors",
+        "https://dvs.az.gov/avmc-sierra-vista-office"
+      ]
+    }
+  }
+}

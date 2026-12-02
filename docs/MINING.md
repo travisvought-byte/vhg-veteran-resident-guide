@@ -77,6 +77,25 @@ the committed snapshot when you want that.
 4. Run the offline steps above and the repository checks, and commit the harvest, the edition and the regenerated
    reports together.
 
+## The Claude harvest job
+
+`.github/workflows/claude-harvest.yml` does step 2 above for one state, on the `ANTHROPIC_API_KEY` secret (the
+Veteran Home Guardians Claude Console organization's key). It calls the Messages API directly, which the
+organization's prepaid credit covers; the `@claude` and mining-review jobs run Claude Code, which that credit does not.
+
+- `data/mining/claude-harvest.json` names each state's official pages, the model (Sonnet), and the spend cap: the job
+  counts the tokens first and makes no call when the most it could cost is over `max_cost_usd` (about $0.05 to $0.15
+  a state at Sonnet prices).
+- `scripts/mining/harvest_with_claude.py` reads the pages on the runner. A page that fails to load, refuses the
+  request or shows a bot check is skipped and listed, never worked around. Claude lists the offices in one call; the
+  script then checks each phone, address and hours value against the page text, drops fax and cell lines and emails,
+  and marks a row `uncertain` when it has no phone or the page does not name its county. The harvest records every
+  page read or skipped and says Claude did the listing.
+- Run it from Actions ("Run workflow", with a state code), which pushes a `mining/harvest-<state>-<date>` branch and
+  opens a draft PR, or change `queue` in the config on a `claude/` branch, which commits the harvest to that branch.
+  `--dry-run` reads and sizes the pages with no Claude call. A person checks every row before it moves into a state
+  edition.
+
 ## Cadence
 
 Monthly: the open-data fetch and coverage report (the workflow). Quarterly: veterans offices, aging agencies and
