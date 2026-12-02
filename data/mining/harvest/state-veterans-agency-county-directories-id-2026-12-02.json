@@ -1,0 +1,90 @@
+{
+ "source_id": "state-veterans-agency-county-directories",
+ "source_url": "https://www.boisecounty.us/resident-services/",
+ "source_title": "Idaho county veterans service officers: veterans office pages",
+ "linked_from": "https://veterans.idaho.gov/advocacy/",
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested a county government page for counties that showed only the statewide line; search results were treated as leads, and only addresses on a government host were kept. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the offices from that text. The script then checked every phone, address and hours value against the page text: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or whose county the page does not name, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://www.benewahcountyid.gov/departments/other-departments (HTTP 403); https://www.fremontcountyid.gov/214/Veterans-Services (HTTP 403). Not taken: https://www.bearlakecounty.info/departments.html (not a government host); https://www.lemhicountyidaho.org/social-services-veterans-officer (not a government host). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.benewahcountyid.gov/departments/other-departments",
+   "ok": false,
+   "why": "HTTP 403",
+   "county_lead": "Benewah",
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.boisecounty.us/resident-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1421,
+   "cut": false,
+   "county_lead": "Boise",
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.bonnevillecountyidaho.gov/page/county-assistance-programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 2787,
+   "cut": false,
+   "county_lead": "Bonneville",
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.fremontcountyid.gov/214/Veterans-Services",
+   "ok": false,
+   "why": "HTTP 403",
+   "county_lead": "Fremont",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "county": "Bear Lake",
+   "url": "https://www.bearlakecounty.info/departments.html",
+   "why": "not a government host"
+  },
+  {
+   "county": "Lemhi",
+   "url": "https://www.lemhicountyidaho.org/social-services-veterans-officer",
+   "why": "not a government host"
+  }
+ ],
+ "rows": [
+  {
+   "state": "ID",
+   "county": "Boise",
+   "category": "veterans_office",
+   "name": "Boise County Free Veteran Transportation to VA Medical Appointments",
+   "organization": "Boise County",
+   "phone": "208-371-3244",
+   "other_phones": [
+    "208-392-9934"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Veterans in all of Boise County. Free door-to-door transportation to and from VA medical appointments; not a benefits claims office. The page also prints a veterans advocate phone, 392-4411, but it is listed under a person's name with no office name or area code, so it is omitted.",
+   "scope": "county",
+   "source_url": "https://www.boisecounty.us/resident-services/"
+  },
+  {
+   "state": "ID",
+   "county": "Bonneville",
+   "category": "veterans_office",
+   "name": "Bonneville County Veterans Service Officer",
+   "organization": "Bonneville County",
+   "phone": null,
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "No public phone found on the page. Page directs veterans to contact the county's Veterans Service Officer for information; the phone is the officer's extension on the county's main line. The county commissioners' assistance programs line is (208) 529-1360.",
+   "scope": "county",
+   "source_url": "https://www.bonnevillecountyidaho.gov/page/county-assistance-programs"
+  }
+ ]
+}
