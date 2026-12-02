@@ -1,0 +1,109 @@
+name: Review mining candidates (Claude)
+# After each monthly mining run (mine-sources.yml), Claude reads the newest mining/run-* branch, moves the candidates
+# that hold up into their state editions under docs/MINING.md, rebuilds, and opens one draft PR for review. It runs on
+# the Veteran Home Guardians Claude Console organization through the ANTHROPIC_API_KEY repository secret, and skips
+# when the secret is not set. Run it by hand from Actions > "Review mining candidates (Claude)" > Run workflow.
+# Optional repository variable CLAUDE_MODEL picks the model (default claude-opus-5-5; claude-sonnet-5-5 costs half).
+on:
+  workflow_run:
+    workflows: ["Mine open data sources"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Mining branch to review (leave blank for the newest mining/run-*)"
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+concurrency:
+  group: claude
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Skip when no API key is set
+        id: key
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No ANTHROPIC_API_KEY secret yet, so the review did not run." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v6
+        if: steps.key.outputs.ok == 'true'
+        with:
+          fetch-depth: 0
+          # The push below uses the Claude app token, so CI runs on the PR; don't keep the default token in git config.
+          persist-credentials: false
+      - name: Pick the mining branch
+        id: branch
+        if: steps.key.outputs.ok == 'true'
+        env:
+          WANTED: ${{ inputs.branch }}
+        run: |
+          branch="$WANTED"
+          if [ -z "$branch" ]; then
+            branch=$(git ls-remote --heads origin 'mining/run-*' | sed 's#.*refs/heads/##' | sort | tail -1)
+          fi
+          case "$branch" in mining/run-*) ;; *) echo "No mining/run-* branch to review." >> "$GITHUB_STEP_SUMMARY"; exit 0;; esac
+          git fetch origin "$branch"
+          git checkout -B "$branch" FETCH_HEAD
+          if git log --format=%s origin/main..HEAD | grep -q '^Review mining candidates'; then
+            echo "$branch was already reviewed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "name=$branch" >> "$GITHUB_OUTPUT"
+      - uses: anthropics/claude-code-action@v1
+        id: claude
+        if: steps.branch.outputs.name != ''
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You are reviewing the monthly resource-mining run on branch ${{ steps.branch.outputs.name }} of the
+            Veteran Resource Guide. Read CLAUDE.md and docs/MINING.md first and follow them exactly.
+
+            1. Read data/mining/candidates.csv. Work only on rows whose status is `new`, at most 25 this run,
+               thinnest states first (docs/COVERAGE.md). Leave `uncertain`, `phone_conflict` and anything at
+               evidence level E for a person.
+            2. Move each `new` row that holds up into its state's source sheet, data/source/states/<code>.json,
+               keeping its source URL and retrieval date, then run `python3 scripts/make_county_state.py <CODE>`.
+            3. Do not publish VA Facilities API sandbox data (see "Publishing VA locations" in docs/MINING.md).
+            4. Run `python3 scripts/build_public.py`, `python3 scripts/build_public.py --check`,
+               `python3 tests/mining.py`, `python3 scripts/validate_public.py` and `node tests/feedback.cjs`.
+               If a check fails and you can't fix it from the data, undo that state's change.
+            5. Do not commit or push. Write a short summary for the reviewer to mining-review-summary.md at the
+               repository root: what you added per state, what you left for a person and why, and the checks you ran.
+            Do not browse the web; work only from the files in the repository. Stop when this is done.
+          claude_args: >-
+            --model ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+            --max-turns 60
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3:*),Bash(node:*),Bash(git status:*),Bash(git diff:*)"
+      - name: Commit, push and open a draft PR
+        if: steps.branch.outputs.name != '' && steps.claude.outputs.conclusion == 'success'
+        env:
+          GH_TOKEN: ${{ steps.claude.outputs.github_token }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+        run: |
+          body="$RUNNER_TEMP/pr-body.md"
+          if [ -f mining-review-summary.md ]; then mv mining-review-summary.md "$body"; else echo "Claude left no summary." > "$body"; fi
+          if ! git status --porcelain | grep -q .; then
+            echo "Claude made no changes on $BRANCH." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'claude[bot]'
+          git config user.email '41898282+claude[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m "Review mining candidates on $BRANCH"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --draft --base main --head "$BRANCH" \
+              --title "Mining review: $BRANCH" --body-file "$body"
+          fi
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
