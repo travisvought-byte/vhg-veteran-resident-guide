@@ -112,5 +112,78 @@
         "reviewed_on": "2026-11-23"
       }
     ]
+  },
+  {
+    "id": "co-fort-collins-knight-s-hall",
+    "state": "CO",
+    "kind": "hall",
+    "name": "Knight's Hall",
+    "organizations": [
+      "Knights of Columbus Council 1214"
+    ],
+    "address": "121 N. Meldrum St., Fort Collins, CO 80522",
+    "city": "Fort Collins",
+    "zip": "80522",
+    "county": "Larimer",
+    "phone": "970-484-1881",
+    "sessions": [
+      {
+        "day": 4,
+        "start": "18:30",
+        "label": "Thursday evening bingo",
+        "organization": "Knights of Columbus Council 1214"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 5:30pm.",
+      "Family-friendly and smoke free."
+    ],
+    "source_url": "https://kofc1214.org/activities/bingo/",
+    "source_label": "Knights of Columbus Council 1214: Thursday evening bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://kofc1214.org/activities/bingo/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Thursdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "co-loveland-bingo-planet",
+    "state": "CO",
+    "kind": "hall",
+    "name": "Bingo Planet",
+    "organizations": [
+      "Fort Collins Lions Club"
+    ],
+    "address": "281 E. 29th St, Suite I, Loveland, CO 80538",
+    "city": "Loveland",
+    "zip": "80538",
+    "county": "Larimer",
+    "phone": "970-663-4545",
+    "sessions": [
+      {
+        "day": 5,
+        "start": "19:00",
+        "label": "Friday night charity bingo",
+        "organization": "Fort Collins Lions Club"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 4:00 PM."
+    ],
+    "source_url": "https://fortcollinslions.org/bingo/",
+    "source_label": "Fort Collins Lions Club: Friday night charity bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://fortcollinslions.org/bingo/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Fridays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
   }
 ]

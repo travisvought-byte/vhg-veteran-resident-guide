@@ -1,0 +1,83 @@
+{
+ "state": "ME",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://portlandelks188.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1354,
+   "cut": false
+  },
+  {
+   "url": "https://stmichaelmaine.org/events/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.vfwpost4633.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7694,
+   "cut": false
+  },
+  {
+   "url": "https://www.wellsogunquitseniorcenter.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1047,
+   "cut": false
+  },
+  {
+   "url": "https://vfwportland.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 221,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=1008",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=964",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/NewsStory.cfm?StoryID=1654&LodgeNumber=2430",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [],
+ "held": [
+  {
+   "name": "Portland Elks Lodge #188",
+   "city": "Portland",
+   "url": "https://portlandelks188.org/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Whitcomb-Baker VFW Post 4633",
+   "city": "Hampden",
+   "url": "https://www.vfwpost4633.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Wells Ogunquit Senior Center",
+   "city": "Wells",
+   "url": "https://www.wellsogunquitseniorcenter.org/bingo",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "VFW Portland",
+   "city": null,
+   "url": "https://vfwportland.org/bingo",
+   "why": "the page does not print the group or place name given"
+  }
+ ],
+ "records": []
+}

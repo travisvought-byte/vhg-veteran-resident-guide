@@ -920,6 +920,42 @@
     ]
   },
   {
+    "id": "wa-spokane-southside-community-center",
+    "state": "WA",
+    "kind": "senior_center",
+    "name": "Southside Community Center",
+    "organizations": [
+      "Southside Community Center"
+    ],
+    "address": "3151 East 27th Avenue, Spokane, WA 99223",
+    "city": "Spokane",
+    "zip": "99223",
+    "county": "Spokane",
+    "sessions": [
+      {
+        "day": 1,
+        "start": null,
+        "label": "Monday Night Bingo",
+        "organization": "Southside Community Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Weekly menu specials available to purchase during bingo."
+    ],
+    "source_url": "https://www.spokanesouthside.org/im-new-here",
+    "source_label": "Southside Community Center: Monday Night Bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.spokanesouthside.org/im-new-here",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Mondays; address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "wa-spokane-valley-senior-center",
     "state": "WA",
     "kind": "senior_center",
@@ -1000,6 +1036,82 @@
         "url": "https://elks.org/lodges/events.cfm?State=WA",
         "scope": "Elks' Washington lodge calendar: Olympia Lodge #186 bingo every Tuesday 6:30 p.m. (doors 5:30) and Thursday 1 p.m. (doors noon), dated entries into January 2027; lodge home page gives the same times and its address and phone",
         "reviewed_on": "2026-11-23"
+      }
+    ]
+  },
+  {
+    "id": "wa-bellingham-albert-j-hamilton-post-7-bellingham-american-legion",
+    "state": "WA",
+    "kind": "hall",
+    "name": "Albert J Hamilton Post 7, Bellingham American Legion",
+    "organizations": [
+      "American Legion Post 7"
+    ],
+    "address": "1688 W Bakerview Rd, Bellingham, WA 98226",
+    "city": "Bellingham",
+    "zip": "98226",
+    "county": "Whatcom",
+    "phone": "360-734-3110",
+    "sessions": [
+      {
+        "day": 4,
+        "start": "17:00",
+        "label": "Albert J BINGO @ Post 7, Thursday",
+        "organization": "American Legion Post 7"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "source_url": "https://bellinghamlegion.com/events/",
+    "source_label": "American Legion Post 7: Albert J BINGO @ Post 7, Thursday",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://bellinghamlegion.com/events/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Thursdays (start 17:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "wa-union-gap-st-joe-s-bingo",
+    "state": "WA",
+    "kind": "hall",
+    "name": "St. Joe's Bingo",
+    "organizations": [
+      "St. Joe's Bingo"
+    ],
+    "address": "3112 Main St., Union Gap, WA 98903",
+    "city": "Union Gap",
+    "zip": "98903",
+    "county": "Yakima",
+    "phone": "509-248-3112",
+    "sessions": [
+      {
+        "day": 6,
+        "start": "13:00",
+        "label": "Saturday afternoon bingo",
+        "organization": "St. Joe's Bingo"
+      },
+      {
+        "day": 6,
+        "start": "18:00",
+        "label": "Saturday evening bingo",
+        "organization": "St. Joe's Bingo"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 11:30AM and 4:30PM.",
+      "Ages 8+ welcome with a legal guardian."
+    ],
+    "source_url": "https://stjoesbingo.com/",
+    "source_label": "St. Joe's Bingo: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://stjoesbingo.com/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Saturdays (start 13:00, 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
       }
     ]
   }
