@@ -1,0 +1,145 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees",
+ "source_title": "Michigan civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for Michigan's civil legal aid programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "search"
+  },
+  {
+   "url": "https://michiganlegalhelp.org/find-lawyer/lakeshore-legal-aid",
+   "ok": true,
+   "kind": "html",
+   "chars": 1572,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://michiganlegalhelp.org/find-lawyer/legal-aid-of-western-michigan-grand-rapids",
+   "ok": true,
+   "kind": "html",
+   "chars": 3538,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://michiganlegalhelp.org/find-lawyer/legal-services-of-northern-michigan-traverse-city",
+   "ok": true,
+   "kind": "html",
+   "chars": 1192,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://seniorresourceconnectmi.org/resource-directory/listing/legal-hotline-for-older-michigan-citizens/",
+   "ok": true,
+   "kind": "html",
+   "chars": 752,
+   "cut": false,
+   "found_by": "search, program site"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Lakeshore Legal Aid",
+   "organization": "Lakeshore Legal Aid",
+   "phone": "888-783-8190",
+   "other_phones": [],
+   "address": null,
+   "hours": "Sun: Closed; Mon - Tue: 9:00 am-5:00 pm; Wed: 9:00 am-6:00 pm; Thu: 9:00 am-5:00 pm; Fri: 9:00 am-1:00 pm; Sat: Closed",
+   "confidence": "uncertain",
+   "note": "Read from michiganlegalhelp.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page is the Michigan Legal Help directory listing; the printed phone is the same number as the Counsel & Advocacy Law Line (CALL) screening line.",
+   "scope": "regional",
+   "service_area": [
+    "Macomb",
+    "Oakland",
+    "St. Clair",
+    "Wayne"
+   ],
+   "source_url": "https://michiganlegalhelp.org/find-lawyer/lakeshore-legal-aid"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid of Western Michigan - Grand Rapids",
+   "organization": "Legal Aid of Western Michigan",
+   "phone": "616-774-0672",
+   "other_phones": [
+    "800-442-2777",
+    "888-783-8190"
+   ],
+   "address": "25 Division Ave S, Ste 300, Grand Rapids, MI 49503",
+   "hours": "Mon - Fri: 8:30 am-12:00 pm, 1:00 pm-4:30 pm",
+   "confidence": "uncertain",
+   "note": "Read from michiganlegalhelp.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page is the Michigan Legal Help directory listing; (888) 783-8190 is the CALL hotline for low-income people and seniors in these counties; TTY (616) 727-0916; LAWM overall serves 17 counties from five offices.",
+   "scope": "regional",
+   "service_area": [
+    "Ionia",
+    "Kent",
+    "Lake",
+    "Mecosta",
+    "Montcalm",
+    "Newaygo",
+    "Osceola"
+   ],
+   "source_url": "https://michiganlegalhelp.org/find-lawyer/legal-aid-of-western-michigan-grand-rapids"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Services of Northern Michigan - Traverse City",
+   "organization": "Legal Services of Northern Michigan",
+   "phone": "231-941-0771",
+   "other_phones": [
+    "888-941-9599"
+   ],
+   "address": "735 S Garfield Ave, Suite 120, Traverse City, MI 49686",
+   "hours": "Please call ahead to go through a screening process: Phone: (231) 941-0771 or Toll-free: (888) 941-9599 weekdays from 8-12.",
+   "confidence": "uncertain",
+   "note": "Read from michiganlegalhelp.org, not a government or directory site, and not shown to be the program's own: check before publishing. Serves people who meet federal poverty guidelines or are 60 or older.",
+   "scope": "regional",
+   "service_area": [
+    "Antrim",
+    "Benzie",
+    "Grand Traverse",
+    "Leelanau",
+    "Manistee",
+    "Missaukee",
+    "Wexford"
+   ],
+   "source_url": "https://michiganlegalhelp.org/find-lawyer/legal-services-of-northern-michigan-traverse-city"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Hotline for Older Michigan Citizens",
+   "organization": "Legal Hotline for Older Michigan Citizens",
+   "phone": "800-347-5297",
+   "other_phones": [],
+   "address": "115 W. Allegan, Lansing, MI 48933",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from seniorresourceconnectmi.org, not a government or directory site, and not shown to be the program's own: check before publishing. Serves the whole state, as the page says. Serves (as printed): Statewide. Free access to attorneys for Michigan residents age 60 and older; listed as a Government Agency in a senior resource directory.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://seniorresourceconnectmi.org/resource-directory/listing/legal-hotline-for-older-michigan-citizens/"
+  }
+ ]
+}

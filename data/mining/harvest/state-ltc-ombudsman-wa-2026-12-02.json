@@ -1,0 +1,281 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.waombudsman.org/find-an-ombuds/",
+ "source_title": "Washington long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for Washington's long-term care ombudsman programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.waombudsman.org/find-an-ombuds/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3742,
+   "cut": false,
+   "found_by": "search, program site"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Office of the State LTC Ombuds (Southeast Region)",
+   "organization": "Washington State Long-Term Care Ombuds Program",
+   "phone": "800-562-6028",
+   "other_phones": [
+    "253-508-4341"
+   ],
+   "address": "1200 S 336th St, Federal Way, WA 98003",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Southeast Region. Direct line 253-508-4341 is printed for a named staff contact; no separate main phone, so the toll-free number is used as main.",
+   "scope": "regional",
+   "service_area": [
+    "Asotin",
+    "Columbia",
+    "Garfield",
+    "Walla Walla",
+    "Benton",
+    "Franklin"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Southwest Region",
+   "organization": "Area Agency on Aging & Disabilities of SW WA",
+   "phone": "360-694-9007",
+   "other_phones": [
+    "800-562-6028"
+   ],
+   "address": "201 NE 73rd St, Suite 201, Vancouver, WA 98665",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Southwest Region.",
+   "scope": "regional",
+   "service_area": [
+    "Clark",
+    "Klickitat",
+    "Skamania",
+    "Wahkiakum",
+    "Cowlitz",
+    "Pacific"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Northwest & Snohomish Region (NWSNO LTCOP Program)",
+   "organization": "Northwest & Snohomish Region (NWSNO LTCOP Program)",
+   "phone": "360-862-1100",
+   "other_phones": [
+    "800-562-6028"
+   ],
+   "address": "PO Box 515, Mount Vernon, WA 98273",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Northwest & Snohomish Region. Address printed is a PO Box.",
+   "scope": "regional",
+   "service_area": [
+    "Island",
+    "San Juan",
+    "Skagit",
+    "Snohomish",
+    "Whatcom"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Central Washington Region",
+   "organization": "People For People",
+   "phone": "509-907-4907",
+   "other_phones": [
+    "800-562-6028"
+   ],
+   "address": "304 West Lincoln Ave, Yakima, WA 98802",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Central Washington Region.",
+   "scope": "regional",
+   "service_area": [
+    "Adams",
+    "Chelan",
+    "Douglas",
+    "Grant",
+    "Lincoln",
+    "Okanogan"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": "King",
+   "category": "ombudsman",
+   "name": "King Long-Term Care Ombudsman Program",
+   "organization": "King Long-Term Care Ombudsman Program",
+   "phone": "206-623-0816",
+   "other_phones": [
+    "800-562-6028"
+   ],
+   "address": "1200 South 336th St, Federal Way, WA 98003",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): King Region.",
+   "scope": "county",
+   "service_area": [
+    "King"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Lewis/Mason/Thurston LTCOP (Olympia Region)",
+   "organization": "Lewis/Mason/Thurston LTCOP (Olympia Region)",
+   "phone": "360-214-9292",
+   "other_phones": [
+    "888-733-4005"
+   ],
+   "address": "2545 N National Ave, Chehalis, WA 98532",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Olympia Region. Email domain suggests a Twin Rivers-type organization but the organization name is not printed.",
+   "scope": "regional",
+   "service_area": [
+    "Lewis",
+    "Mason",
+    "Thurston",
+    "Grays Harbor"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Kitsap Region (Office of the State LTC Ombuds)",
+   "organization": "Washington State Long-Term Care Ombuds Program",
+   "phone": "800-562-6028",
+   "other_phones": [],
+   "address": "1200 S 336th St, Federal Way, WA 98003",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from the program's own site (waombudsman.org). The page does not say which counties it serves. Serves (as printed): Kitsap Region. Page does not list counties for this region; only toll-free number printed.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Olympic Region (Office of the State LTC Ombuds)",
+   "organization": "Washington State Long-Term Care Ombuds Program",
+   "phone": "800-562-6028",
+   "other_phones": [],
+   "address": "1200 S 336th St, Federal Way, WA 98003",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Olympic Region.",
+   "scope": "regional",
+   "service_area": [
+    "Clallam",
+    "Jefferson"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": "Pierce",
+   "category": "ombudsman",
+   "name": "Pierce Region",
+   "organization": "Pierce County Human Services",
+   "phone": "253-798-3789",
+   "other_phones": [
+    "800-562-6028"
+   ],
+   "address": "1501 Market Street, Suite 300, Tacoma, WA 98402",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Pierce Region.",
+   "scope": "county",
+   "service_area": [
+    "Pierce"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Kittitas & Yakima Region",
+   "organization": "People For People",
+   "phone": "509-907-4907",
+   "other_phones": [
+    "800-562-6028"
+   ],
+   "address": "304 W Lincoln Ave, Yakima, WA 98902",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Kittitas & Yakima Region.",
+   "scope": "regional",
+   "service_area": [
+    "Kittitas",
+    "Yakima"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "SNAP- Eastern WA LTC Ombudsman Program",
+   "organization": "SNAP",
+   "phone": "509-456-7133",
+   "other_phones": [
+    "800-660-7133"
+   ],
+   "address": "3102 W. Whistalks Way, Spokane, WA 99224",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves (as printed): Eastern Washington/Spokane Region.",
+   "scope": "regional",
+   "service_area": [
+    "Ferry",
+    "Pend Oreille",
+    "Spokane",
+    "Stevens",
+    "Whitman"
+   ],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  },
+  {
+   "state": "WA",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Office of the State LTC Ombudsman Program",
+   "organization": "Washington State Long-Term Care Ombuds Program",
+   "phone": "800-562-6028",
+   "other_phones": [],
+   "address": "1200 South 336th St, Federal Way, WA 98003",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (waombudsman.org). Serves the whole state, as the page says. State office; page does not explicitly say statewide, but it is the state program office.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.waombudsman.org/find-an-ombuds/"
+  }
+ ]
+}

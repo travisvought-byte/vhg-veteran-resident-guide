@@ -1,0 +1,103 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.utahlegalservices.org/contact",
+ "source_title": "Utah civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for Utah's civil legal aid programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text (long pages cut at the character cap). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.utahlegalservices.org/contact",
+   "ok": true,
+   "kind": "html",
+   "chars": 1379,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.utahlegalservices.org/node/89/about-utah-legal-services",
+   "ok": true,
+   "kind": "html",
+   "chars": 1587,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://daas.utah.gov/questions/",
+   "ok": true,
+   "kind": "html",
+   "chars": 31532,
+   "cut": true,
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "UT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Utah Legal Services - Salt Lake City",
+   "organization": "Utah Legal Services",
+   "phone": "801-328-8891",
+   "other_phones": [],
+   "address": "960 S Main St, Salt Lake City, UT 84101-2923",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (utahlegalservices.org). Serves the whole state, as the page says. Page says Utah Legal Services is a Statewide program and your legal team may not be in the office closest to you; apply online or call (801) 328-8891 to see if they can help. LSC grantee.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.utahlegalservices.org/contact"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Utah Legal Services - Provo",
+   "organization": "Utah Legal Services",
+   "phone": "801-374-6766",
+   "other_phones": [],
+   "address": "455 N University Ave, Ste. 100, Provo, UT 84601",
+   "hours": "Open to the public Tuesday–Thursday, 9:00 AM–3:00 PM. Additional hours available by appointment.",
+   "confidence": "clear",
+   "note": "Read from the program's own site (utahlegalservices.org). Serves the whole state, as the page says. Page says the program is statewide and your legal team may not be in the office closest to you; verify where appointments are located.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.utahlegalservices.org/contact"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Utah Legal Services - Ogden",
+   "organization": "Utah Legal Services",
+   "phone": "801-394-9431",
+   "other_phones": [],
+   "address": "298 24th St, Ste. 110, Ogden, UT 84401",
+   "hours": "Open to the public Tuesday–Thursday, 9:00 AM–3:00 PM. Additional hours available by appointment.",
+   "confidence": "clear",
+   "note": "Read from the program's own site (utahlegalservices.org). Serves the whole state, as the page says. Page says the program is statewide and your legal team may not be in the office closest to you; verify where appointments are located.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.utahlegalservices.org/contact"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Utah Legal Services - St. George",
+   "organization": "Utah Legal Services",
+   "phone": "435-628-1604",
+   "other_phones": [],
+   "address": "229 E. St George Blvd, Ste. 103, St George, UT 84770",
+   "hours": "Open to the public Tuesday–Thursday, 9:00 AM–2:00 PM. Additional hours available by appointment.",
+   "confidence": "clear",
+   "note": "Read from the program's own site (utahlegalservices.org). Serves the whole state, as the page says. Page says the program is statewide and your legal team may not be in the office closest to you; verify where appointments are located.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.utahlegalservices.org/contact"
+  }
+ ]
+}

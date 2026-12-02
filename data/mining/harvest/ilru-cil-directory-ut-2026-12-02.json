@@ -1,0 +1,219 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/ut",
+ "source_title": "Utah Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/ut",
+   "ok": true,
+   "kind": "html",
+   "chars": 3008,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "Ability First",
+   "organization": "Ability First",
+   "phone": "801-373-5044",
+   "other_phones": [],
+   "address": "491 North Freedom Blvd., Provo, UT 84601",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Juab",
+    "Sanpete",
+    "Utah",
+    "Wasatch"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "Active Re-Entry",
+   "organization": "Active Re-Entry",
+   "phone": "435-637-4950",
+   "other_phones": [],
+   "address": "10 South Fairgrounds Road, Price, UT 84501",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Daggett",
+    "Duchesne",
+    "Uintah",
+    "Carbon",
+    "Emery",
+    "Grand",
+    "San Juan"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "Active Re-Entry - Moab",
+   "organization": "Active Re-Entry",
+   "phone": "435-259-0245",
+   "other_phones": [],
+   "address": "182 North 500 West, P.O. Box 122, Moab, UT 84532",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Grand",
+    "San Juan"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "Active Re-Entry - Vernal",
+   "organization": "Active Re-Entry",
+   "phone": "435-789-4020",
+   "other_phones": [],
+   "address": "330 Aggie Blvd., Vernal, UT 84078",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Daggett",
+    "Duchesne",
+    "Uintah"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "OPTIONS for Independence",
+   "organization": "OPTIONS for Independence",
+   "phone": "435-753-5353",
+   "other_phones": [],
+   "address": "106 East 1120 North, Logan, UT 84341",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Box Elder",
+    "Cache",
+    "Rich"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "OPTIONS for Independence - Brigham City",
+   "organization": "OPTIONS for Independence",
+   "phone": "435-723-2171",
+   "other_phones": [],
+   "address": "1080 North Main, Suite 105A, Brigham City, UT 84302",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Box Elder",
+    "Cache",
+    "Rich"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "Red Rock Center for Independence (RRCI)",
+   "organization": "Red Rock Center for Independence",
+   "phone": "435-673-7501",
+   "other_phones": [
+    "800-649-2340"
+   ],
+   "address": "168 North 100 E, Ste 101, St. George, UT 84770",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Beaver",
+    "Garfield",
+    "Iron",
+    "Kane",
+    "Millard",
+    "Piute",
+    "Sevier",
+    "Washington",
+    "Wayne"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "Roads to Independence",
+   "organization": "Roads to Independence",
+   "phone": "801-612-3215",
+   "other_phones": [
+    "866-734-5678"
+   ],
+   "address": "3355 Washington Blvd., Ogden, UT 84401",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Davis",
+    "Morgan",
+    "Weber"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  },
+  {
+   "state": "UT",
+   "county": null,
+   "category": "independent_living",
+   "name": "Utah ILC, Inc.",
+   "organization": "Utah ILC, Inc.",
+   "phone": "801-466-5565",
+   "other_phones": [
+    "800-355-2195"
+   ],
+   "address": "3445 South Main Street, Salt Lake City, UT 84115",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Salt Lake",
+    "Summit",
+    "Tooele"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ut"
+  }
+ ]
+}

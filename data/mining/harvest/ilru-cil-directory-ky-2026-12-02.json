@@ -1,0 +1,190 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/ky",
+ "source_title": "Kentucky Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/ky",
+   "ok": true,
+   "kind": "html",
+   "chars": 2344,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "KY",
+   "county": null,
+   "category": "independent_living",
+   "name": "Center for Accessible Living (CAL) - Bowling Green",
+   "organization": "Center for Accessible Living (CAL)",
+   "phone": "270-599-0911",
+   "other_phones": [
+    "844-689-6620"
+   ],
+   "address": "1600 Scottsville Rd, Ste. 300, Bowling Green, KY 42104",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Allen",
+    "Barren",
+    "Butler",
+    "Edmonson",
+    "Hart",
+    "Logan",
+    "Metcalfe",
+    "Monroe",
+    "Simpson",
+    "Warren"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ky"
+  },
+  {
+   "state": "KY",
+   "county": null,
+   "category": "independent_living",
+   "name": "Center for Accessible Living (CAL) - Louisville",
+   "organization": "Center for Accessible Living (CAL)",
+   "phone": "502-589-6620",
+   "other_phones": [
+    "888-813-8497",
+    "502-413-2689"
+   ],
+   "address": "501 South 2nd Street, Ste 200, Louisville, KY 40202",
+   "hours": null,
+   "confidence": "clear",
+   "note": "(502) 413-2689 is listed as the Accessible line.",
+   "scope": "regional",
+   "service_area": [
+    "Bullitt",
+    "Henry",
+    "Jefferson",
+    "Oldham",
+    "Shelby",
+    "Spencer",
+    "Trimble"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ky"
+  },
+  {
+   "state": "KY",
+   "county": null,
+   "category": "independent_living",
+   "name": "Center for Accessible Living (CAL) – Murray",
+   "organization": "Center for Accessible Living (CAL)",
+   "phone": "270-753-7676",
+   "other_phones": [
+    "888-261-6194"
+   ],
+   "address": "205 Andrus Dr. Ste A, Murray, KY 42071",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Ballard",
+    "Calloway",
+    "Carlisle",
+    "Fulton",
+    "Graves",
+    "Hickman",
+    "Marshall",
+    "McCracken"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ky"
+  },
+  {
+   "state": "KY",
+   "county": null,
+   "category": "independent_living",
+   "name": "Center for Independent Living Options - Covington",
+   "organization": "Center for Independent Living Options",
+   "phone": "859-341-4346",
+   "other_phones": [],
+   "address": "525 West Fifth Street, Covington, KY 41011",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Boone",
+    "Campbell",
+    "Carroll",
+    "Gallatin",
+    "Grant",
+    "Kenton",
+    "Owen",
+    "Pendleton"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ky"
+  },
+  {
+   "state": "KY",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Resource Center of Southeastern Kentucky",
+   "organization": "Disability Resource Center of Southeastern Kentucky",
+   "phone": "606-436-0000",
+   "other_phones": [],
+   "address": "242 Village Lane, Hazard, KY 41701",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Bell",
+    "Harlan",
+    "Leslie",
+    "Letcher",
+    "Perry"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ky"
+  },
+  {
+   "state": "KY",
+   "county": null,
+   "category": "independent_living",
+   "name": "Independence Place, Inc.",
+   "organization": "Independence Place, Inc.",
+   "phone": "859-266-2807",
+   "other_phones": [
+    "877-266-2807",
+    "800-648-6056"
+   ],
+   "address": "2358 Nicholasville Road, Ste 180, Lexington, KY 40503",
+   "hours": null,
+   "confidence": "clear",
+   "note": "(800) 648-6056 is listed as the Accessible line.",
+   "scope": "regional",
+   "service_area": [
+    "Anderson",
+    "Bourbon",
+    "Boyle",
+    "Clark",
+    "Estill",
+    "Fayette",
+    "Franklin",
+    "Garrard",
+    "Harrison",
+    "Jessamine",
+    "Lincoln",
+    "Madison",
+    "Mercer",
+    "Nicholas",
+    "Powell",
+    "Scott",
+    "Woodford"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/ky"
+  }
+ ]
+}
