@@ -77,6 +77,39 @@
     ]
   },
   {
+    "id": "co-florence-florence-senior-community-center",
+    "state": "CO",
+    "kind": "senior_center",
+    "name": "Florence Senior Community Center",
+    "organizations": [
+      "Florence Senior Community Center"
+    ],
+    "address": "100 Railroad Street, Florence, CO 81226",
+    "city": "Florence",
+    "zip": "81226",
+    "county": "Fremont",
+    "phone": "719-784-6493",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "13:00",
+        "label": "Bingo, second Tuesday of each month (White Elephant version)",
+        "organization": "Florence Senior Community Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "source_url": "https://www.florenceseniorcenter.com/",
+    "source_label": "Florence Senior Community Center: Bingo, second Tuesday of each month (White Elephant version)",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.florenceseniorcenter.com/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "co-apex-community-recreation-center-arvada",
     "state": "CO",
     "kind": "senior_center",
@@ -110,6 +143,44 @@
         "url": "https://apexprd.org/event/friday-bingo-24/",
         "scope": "Jan 30, 2026 session; monthly last Friday 1-2:30 p.m., free with registration, address, phone",
         "reviewed_on": "2026-11-23"
+      }
+    ]
+  },
+  {
+    "id": "co-estes-park-tavern-at-the-legion",
+    "state": "CO",
+    "kind": "hall",
+    "name": "Tavern at the Legion",
+    "organizations": [
+      "American Legion Post 119"
+    ],
+    "address": "850 North Saint Vrain Avenue, Estes Park, CO 80517",
+    "city": "Estes Park",
+    "zip": "80517",
+    "county": "Larimer",
+    "phone": "970-586-6118",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "18:00",
+        "label": "Tuesday night bingo",
+        "organization": "American Legion Post 119"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "All ages welcome.",
+      "Tavern menu and bar available."
+    ],
+    "source_url": "https://esteslegion.org/",
+    "source_label": "American Legion Post 119: Tuesday night bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://esteslegion.org/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
       }
     ]
   },

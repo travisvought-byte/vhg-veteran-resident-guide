@@ -124,6 +124,48 @@
     ]
   },
   {
+    "id": "ga-greensboro-greene-county-senior-center",
+    "state": "GA",
+    "kind": "senior_center",
+    "name": "Greene County Senior Center",
+    "organizations": [
+      "Greene County Senior Center"
+    ],
+    "address": "1031 Silver Drive, Greensboro, GA 30642",
+    "city": "Greensboro",
+    "zip": "30642",
+    "county": "Greene",
+    "sessions": [
+      {
+        "day": 2,
+        "start": null,
+        "label": "Bingo (Site Bingo/House Bingo on Tuesdays)",
+        "organization": "Greene County Senior Center"
+      },
+      {
+        "day": 4,
+        "start": null,
+        "label": "Site Bingo, Thursday (not every week; check the schedule)",
+        "organization": "Greene County Senior Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Activities start at 10:00am.",
+      "Open Monday-Friday."
+    ],
+    "source_url": "https://www.greenecountyga.gov/DocumentCenter/View/2631/June-2025-Calendar",
+    "source_label": "Greene County Senior Center: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.greenecountyga.gov/DocumentCenter/View/2631/June-2025-Calendar",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays, Thursdays; address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "ga-grayson-grayson-senior-center",
     "state": "GA",
     "kind": "senior_center",
@@ -294,6 +336,43 @@
     ]
   },
   {
+    "id": "ga-conyers-vfw-post-5290",
+    "state": "GA",
+    "kind": "hall",
+    "name": "VFW Post 5290",
+    "organizations": [
+      "VFW Post 5290"
+    ],
+    "address": "1432 VFW Dr SW, Conyers, GA 30012",
+    "city": "Conyers",
+    "zip": "30012",
+    "county": "Rockdale",
+    "phone": "770-483-7443",
+    "sessions": [
+      {
+        "day": 5,
+        "start": "19:30",
+        "label": "Friday bingo",
+        "organization": "VFW Post 5290"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 5 pm, early bird at 6:30 pm.",
+      "Snacks served."
+    ],
+    "source_url": "https://www.vfw5290.org/",
+    "source_label": "VFW Post 5290: Friday bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.vfw5290.org/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Fridays (start 19:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "ga-rossville-american-legion-post-214",
     "state": "GA",
     "kind": "hall",
@@ -326,6 +405,41 @@
         "url": "https://www.faces-cranio.org/bingo",
         "reviewed_on": "2026-12-02",
         "scope": "Group's own page: bingo on Fridays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "ga-dalton-american-legion-post-112",
+    "state": "GA",
+    "kind": "hall",
+    "name": "American Legion Post 112",
+    "organizations": [
+      "American Legion Post 112"
+    ],
+    "address": "1118 North Glenwood Avenue, Dalton, GA 30721",
+    "city": "Dalton",
+    "zip": "30721",
+    "county": "Whitfield",
+    "sessions": [
+      {
+        "day": 5,
+        "start": "18:30",
+        "label": "Friday bingo",
+        "organization": "American Legion Post 112"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 4pm."
+    ],
+    "source_url": "https://www.americanlegionpost112.org/bingo",
+    "source_label": "American Legion Post 112: Friday bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.americanlegionpost112.org/bingo",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Fridays (start 18:30); address; read by the Claude bingo job, every value checked against the page text"
       }
     ]
   }
