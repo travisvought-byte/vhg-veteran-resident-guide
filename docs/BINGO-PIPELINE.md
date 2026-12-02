@@ -87,7 +87,8 @@ whatever the date. A failed page fetch is not evidence of closure, and a blocked
   listings again with no Claude call and no cost.
 - A push to a `claude/` branch that changes the settings runs every state in `queue` the ledger does not show at its
   `pass`, and commits the lists back to that branch. A state given `pages_from` (an earlier run record) reads that run's
-  pages again with no new search, the cheap way to redo a state after the job changes. A state whose `addresses` equals
+  pages again with no new search, the cheap way to redo a state after the job changes. A state's `search_note` steers only its search (the kinds of groups
+  to look at on a later pass), never how its pages are read. A state whose `addresses` equals
   its `pass` reads again the pages of the games its earlier runs held for want of a street address, each with the same
   website's contact, location or home page (at most three pages tried, none on a listing site); an address taken from
   there must be printed with the place's name, a city or county site's footer still does not count, and the listing

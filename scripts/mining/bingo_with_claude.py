@@ -324,7 +324,7 @@ def search_prompt(state, cfg, listed):
               'bingo directory site, a news story, a map or review site, or a page that only links elsewhere. Never '
               'guess an address.')
     skip = (f"\nThese places are already listed, so skip them: {'; '.join(listed[:60])}." if listed else '')
-    user = f"""Find pages that show a regular bingo game open to the public in {state['name']}, with the day of the week it is played (every week, or a set week of each month). {s.get('note', '')}
+    user = f"""Find pages that show a regular bingo game open to the public in {state['name']}, with the day of the week it is played (every week, or a set week of each month). {s.get('note', '')} {s.get('search_note', '')}
 {state['about']}
 
 Spread the search across the state: different cities and towns, and different kinds of groups. Search one query at a time and read its results before the next; you have {cfg['discover']['max_searches']} searches in all, so name every page that fits as you find it. Prefer a page that also prints the address. Give at most {cfg['discover']['max_leads']} pages.{skip}

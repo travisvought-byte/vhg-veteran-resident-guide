@@ -1,5 +1,5 @@
 {
-  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search, or addresses equal to that pass to read again, with no new search, the pages of the games its earlier runs held for want of a street address, each with the same website's contact, location or home page (max_chars_contact caps each). Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state (the plain web_search_20250305 tool: with dynamic filtering, a search could spend every search in one script and lose the results); max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
+  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search, or addresses equal to that pass to read again, with no new search, the pages of the games its earlier runs held for want of a street address, each with the same website's contact, location or home page (max_chars_contact caps each). Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state (the plain web_search_20250305 tool: with dynamic filtering, a search could spend every search in one script and lose the results); max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator. A state's \"search_note\" steers only its search (the kinds of groups or places to look at this pass), never how its pages are read.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -16,7 +16,7 @@
   "max_minutes": 90,
   "discover": {
     "tool": "web_search_20250305",
-    "max_searches": 10,
+    "max_searches": 15,
     "max_output_tokens": 4000,
     "max_cost_usd": 1.5,
     "max_continuations": 3,
@@ -82,10 +82,12 @@
       "pass": 4
     },
     "CA": {
-      "pass": 3
+      "pass": 4,
+      "search_note": "This time search mainly Catholic parishes, senior centers and Moose and Elks lodges, in towns not already listed below."
     },
     "CO": {
-      "pass": 3
+      "pass": 4,
+      "search_note": "This time search mainly charity bingo halls, VFW and American Legion posts and senior centers, in towns not already listed below."
     },
     "CT": {
       "pass": 4
@@ -94,7 +96,8 @@
       "pass": 4
     },
     "GA": {
-      "pass": 3
+      "pass": 4,
+      "search_note": "This time search mainly American Legion and VFW posts, Moose lodges and senior centers, in towns not already listed below."
     },
     "ID": {
       "pass": 3
@@ -106,16 +109,19 @@
       "pass": 3
     },
     "MD": {
-      "pass": 4
+      "pass": 5,
+      "search_note": "This time search mainly volunteer fire companies, VFW and American Legion posts and Catholic parishes, in towns not already listed below."
     },
     "NC": {
-      "pass": 4
+      "pass": 5,
+      "search_note": "This time search mainly VFW and American Legion posts, volunteer fire departments and senior centers, in towns not already listed below."
     },
     "ND": {
       "pass": 4
     },
     "NE": {
-      "pass": 3
+      "pass": 4,
+      "search_note": "This time search mainly Catholic parishes, VFW and American Legion posts and senior centers, in towns not already listed below."
     },
     "NV": {
       "pass": 3
@@ -130,7 +136,8 @@
       "pass": 3
     },
     "NJ": {
-      "pass": 3
+      "pass": 4,
+      "search_note": "This time search mainly Catholic parishes, volunteer fire companies and VFW posts, in towns not already listed below."
     },
     "OK": {
       "pass": 4
@@ -148,13 +155,15 @@
       "pass": 3
     },
     "FL": {
-      "pass": 3
+      "pass": 4,
+      "search_note": "This time search mainly Moose and Eagles lodges, VFW and American Legion posts and senior centers, in towns not already listed below."
     },
     "IL": {
       "pass": 3
     },
     "MN": {
-      "pass": 3
+      "pass": 4,
+      "search_note": "This time search mainly VFW and American Legion posts and senior centers, in towns not already listed below."
     },
     "NH": {
       "pass": 2,
@@ -167,19 +176,22 @@
       "pass": 3
     },
     "NY": {
-      "pass": 2
+      "pass": 3,
+      "search_note": "This time search mainly volunteer fire departments, Catholic parishes and VFW and American Legion posts, in towns not already listed below."
     },
     "KY": {
       "pass": 2
     },
     "WA": {
-      "pass": 2
+      "pass": 3,
+      "search_note": "This time search mainly Eagles lodges, granges, senior centers and VFW posts, in towns not already listed below."
     },
     "IA": {
       "pass": 2
     },
     "PA": {
-      "pass": 2
+      "pass": 3,
+      "search_note": "This time search mainly volunteer fire companies, Catholic parishes and VFW posts, in towns not already listed below."
     },
     "AZ": {
       "pass": 2
