@@ -1,0 +1,112 @@
+{
+ "source_id": "state-veterans-agency-county-directories",
+ "source_url": "https://www.sierracounty.ca.gov/811/Veterans-Resources",
+ "source_title": "California county veterans offices: veterans office pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested a county government page for counties that showed only the statewide line; search results were treated as leads: addresses on a government host were read, a host carrying the county's name was read but its rows marked uncertain, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the offices from that text. The script then checked every phone, address and hours value against the page text: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or whose county the page does not name, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://www.calvet.ca.gov/VetServices/Pages/Regional-Outreach.aspx (did not load (RemoteDisconnected)). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.calvet.ca.gov/VetServices/Pages/Regional-Outreach.aspx",
+   "ok": false,
+   "why": "did not load (RemoteDisconnected)",
+   "county_lead": "Alpine",
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.sierracounty.ca.gov/811/Veterans-Resources",
+   "ok": true,
+   "kind": "html",
+   "chars": 3558,
+   "cut": false,
+   "county_lead": "Sierra",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "CA",
+   "county": "Sierra",
+   "category": "veterans_office",
+   "name": "Sierra County Veterans Services Office",
+   "organization": "Sierra County",
+   "phone": "877-757-0029",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Sierra County. The page prints no phone specific to this office. The only Sierra County number printed is the 'Sierra County Crisis Line' (1-877-757-0029), used here as the closest county contact; verify it reaches the Veterans Services Office. Offices are held at the Loyalton and Downieville Wellness Centers on limited days.",
+   "scope": "county",
+   "source_url": "https://www.sierracounty.ca.gov/811/Veterans-Resources"
+  },
+  {
+   "state": "CA",
+   "county": "Sierra",
+   "category": "veterans_office",
+   "name": "Loyalton Wellness Center",
+   "organization": "Sierra County",
+   "phone": "877-757-0029",
+   "other_phones": [],
+   "address": "706 Mill Street, Loyalton, CA, 96118",
+   "hours": "9:00 am-4:00 pm, 2nd and 4th Thursday of every month",
+   "confidence": "clear",
+   "note": "Serves (as printed): Sierra County. Office location for Sierra County Veterans Services; walk-in friendly, appointments appreciated. No location-specific phone printed; phone shown is the Sierra County Crisis Line listed on the page.",
+   "scope": "county",
+   "source_url": "https://www.sierracounty.ca.gov/811/Veterans-Resources"
+  },
+  {
+   "state": "CA",
+   "county": "Sierra",
+   "category": "veterans_office",
+   "name": "Downieville Wellness Center",
+   "organization": "Sierra County",
+   "phone": "877-757-0029",
+   "other_phones": [],
+   "address": "22 Maiden Lane, Downieville, CA, 95936",
+   "hours": "9:00 am-3:30 pm, 1st and 3rd Tuesday of every month",
+   "confidence": "clear",
+   "note": "Serves (as printed): Sierra County. Office location for Sierra County Veterans Services; walk-in friendly, appointments appreciated. No location-specific phone printed; phone shown is the Sierra County Crisis Line listed on the page.",
+   "scope": "county",
+   "source_url": "https://www.sierracounty.ca.gov/811/Veterans-Resources"
+  },
+  {
+   "state": "CA",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Reno Vet Center",
+   "organization": "California county veterans offices",
+   "phone": "775-323-1294",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "County not known from the page. Listed under Contact Numbers; located in Reno, Nevada per its name, not a California office. Page gives no address.",
+   "scope": "regional",
+   "source_url": "https://www.sierracounty.ca.gov/811/Veterans-Resources"
+  },
+  {
+   "state": "CA",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Reno VA Hospital",
+   "organization": "California county veterans offices",
+   "phone": "775-786-7200",
+   "other_phones": [
+    "775-326-2920",
+    "855-339-0376",
+    "775-788-5533",
+    "775-328-1293",
+    "775-785-7225"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "County not known from the page. Main Number printed as 775-786-7200. Page names it 'Reno VA Medical Center'; Reno is in Nevada, so it is not a California office. Page gives no address.",
+   "scope": "regional",
+   "source_url": "https://www.sierracounty.ca.gov/811/Veterans-Resources"
+  }
+ ]
+}

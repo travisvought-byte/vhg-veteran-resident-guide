@@ -1,0 +1,87 @@
+{
+ "source_id": "state-veterans-agency-county-directories",
+ "source_url": "https://www.clarkcountyil.org/veteran-services",
+ "source_title": "Illinois county veterans offices: veterans office pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested a county government page for counties that showed only the statewide line; search results were treated as leads: addresses on a government host were read, a host carrying the county's name was read but its rows marked uncertain, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the offices from that text. The script then checked every phone, address and hours value against the page text: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or whose county the page does not name, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.clarkcountyil.org/veteran-services",
+   "ok": true,
+   "kind": "html",
+   "chars": 941,
+   "cut": false,
+   "county_lead": "Clark",
+   "found_by": "search, county-named host"
+  },
+  {
+   "url": "https://greenecountyil.org/veterans-assistance-commission/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1301,
+   "cut": false,
+   "county_lead": "Greene",
+   "found_by": "search, county-named host"
+  },
+  {
+   "url": "https://veterans.illinois.gov/serviceoffices/vso-locator-countylist.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1291,
+   "cut": false,
+   "county_lead": "Massac",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "IL",
+   "county": "Champaign",
+   "category": "veterans_office",
+   "name": "IL Dept Veteran's Affairs (Champaign office)",
+   "organization": "Illinois county veterans offices",
+   "phone": "217-278-3388",
+   "other_phones": [],
+   "address": "201 W Springfield, Ste 704, Champaign, IL 61820-4832",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from clarkcountyil.org, not a .gov address: check that it is the county's own site. The page gives the city (Champaign), not the county; Champaign County is where that city is. Check before publishing. Listed on the Clark County Veteran Services page as the IL Dept Veteran's Affairs representative, since the county Veteran's Affairs officer no longer visits the Clark County Courthouse. The page does not state which counties this office serves or its hours. County inferred from the Champaign street address.",
+   "scope": "regional",
+   "source_url": "https://www.clarkcountyil.org/veteran-services"
+  },
+  {
+   "state": "IL",
+   "county": "Greene",
+   "category": "veterans_office",
+   "name": "Greene County Veterans Assistance Commission",
+   "organization": "Greene County",
+   "phone": "217-370-8779",
+   "other_phones": [],
+   "address": "519 N Main St, Suite 5, Carrollton, Illinois 62016",
+   "hours": "Monday, 8am to Noon",
+   "confidence": "uncertain",
+   "note": "Read from greenecountyil.org, not a .gov address: check that it is the county's own site.",
+   "scope": "county",
+   "source_url": "https://greenecountyil.org/veterans-assistance-commission/"
+  },
+  {
+   "state": "IL",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Veterans Affairs Office",
+   "organization": "Illinois county veterans offices",
+   "phone": "217-782-6641",
+   "other_phones": [],
+   "address": "833 S Spring Street, Springfield, IL 62705",
+   "hours": "Mon - Fri, 8:30 AM - 4:30",
+   "confidence": "uncertain",
+   "note": "Statewide line, not a local office. Main office of the Illinois Department of Veterans Affairs. The page says days and times may vary by location, so call ahead, and that if your county is not listed you should contact this main office. The county-by-county VSO location list itself is not printed in the page text.",
+   "scope": "statewide",
+   "source_url": "https://veterans.illinois.gov/serviceoffices/vso-locator-countylist.html"
+  }
+ ]
+}
