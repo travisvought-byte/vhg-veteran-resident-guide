@@ -1,0 +1,49 @@
+{
+ "place": "IS",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.vinnumalastofnun.is/atvinnurekandi/radningarthjonusta/skert-starfsgeta",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://island.is/atvinna-med-studningi",
+   "ok": true,
+   "kind": "html",
+   "chars": 2555,
+   "cut": false
+  },
+  {
+   "url": "https://island.is/en/protected-work-application",
+   "ok": true,
+   "kind": "html",
+   "chars": 16336,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "IS",
+   "family": "world-work",
+   "section": "work",
+   "name": "Supported Employment",
+   "org": "Directorate of Labour",
+   "what": "Individualised job-seeking service for people with disability or partial disability, aiming to help them find work on the general labour market and, if wanted, get support in the new job. Advisors help with presenting work-capacity options, CV writing, the hiring process and getting to grips with a new job.",
+   "how": "Apply through My Pages (Mínar síður) with electronic ID, or get help from advisors at ams@vmst.is; the service is available across the whole country.",
+   "phone": "515 4800",
+   "url": "https://island.is/atvinna-med-studningi",
+   "sources": [
+    "https://island.is/atvinna-med-studningi"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on island.is by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

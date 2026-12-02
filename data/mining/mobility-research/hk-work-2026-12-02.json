@@ -1,0 +1,58 @@
+{
+ "place": "HK",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www2.jobs.gov.hk/0/en/information/ourservices/spd/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1747,
+   "cut": false
+  },
+  {
+   "url": "https://www.labour.gov.hk/eng/service/content3.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 2293,
+   "cut": false
+  },
+  {
+   "url": "https://www2.jobs.gov.hk/0/tc/information/ourservices/spd/",
+   "ok": true,
+   "kind": "html",
+   "chars": 460,
+   "cut": false
+  },
+  {
+   "url": "https://www.labour.gov.hk/tc/service/content3.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 598,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "HK",
+   "family": "world-work",
+   "section": "work",
+   "name": "Selective Placement Division",
+   "org": "Labour Department",
+   "what": "Provides personalized employment services for persons with disabilities who are fit for open employment, including employment counselling, labour market information, job matching and referral, job-search workshops and talks, and follow-up for no less than 6 months after placement.",
+   "how": "Contact the branch offices of the Selective Placement Division or visit the Interactive Selective Placement Service Website at www.jobs.gov.hk/isps.",
+   "phone": "",
+   "url": "https://www2.jobs.gov.hk/0/en/information/ourservices/spd/",
+   "sources": [
+    "https://www2.jobs.gov.hk/0/en/information/ourservices/spd/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on www2.jobs.gov.hk by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

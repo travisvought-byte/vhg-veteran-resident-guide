@@ -1,0 +1,56 @@
+{
+ "place": "PW",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://ministryofhrctd.pw/services-division/employment-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1839,
+   "cut": false
+  },
+  {
+   "url": "http://ministryofhrctd.pw/bureau-of-human-resources/divisions/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2901,
+   "cut": false
+  },
+  {
+   "url": "https://ministryofhrctd.pw/hr/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3574,
+   "cut": false
+  },
+  {
+   "url": "https://www.palaugov.pw/executive-branch/ministries/hrctd/hr/about_and_contacts/",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "PW",
+   "family": "world-work",
+   "section": "work",
+   "name": "Division of Employment Services",
+   "org": "Bureau of Human Resources, Ministry of Human Resources, Culture, Tourism and Development",
+   "what": "Helps Palauan residents find job opportunities by offering career counseling, job matching, and employment training. It serves as a link between employers and job seekers.",
+   "how": "The page gives the Bureau of Human Resources inquiry phone number, +680 767 2403, as the way to contact it.",
+   "phone": "767 2403",
+   "url": "http://ministryofhrctd.pw/bureau-of-human-resources/divisions/",
+   "sources": [
+    "http://ministryofhrctd.pw/bureau-of-human-resources/divisions/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ministryofhrctd.pw by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "place": "HN",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.trabajo.gob.hn/inicio/organizacion/direcciones-generales/direccion-general-de-empleo/servicios-dge/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2567,
+   "cut": false
+  },
+  {
+   "url": "http://www.empleate.gob.hn/descargas/GUIA.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 11258,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "HN",
+   "family": "world-work",
+   "section": "work",
+   "name": "Employment Office of the Secretariat of Labor and Social Security (job bank listing occupational profiles of people with disabilities)",
+   "org": "Secretariat of Labor and Social Security, General Directorate of Employment",
+   "what": "The Secretariat's Employment Office keeps a Bolsa de Trabajo (job bank) with the occupational profiles of people with disabilities, and the Secretariat promotes their labor insertion.",
+   "how": "The guide lists the General Directorate of Employment at Edificio La Hacienda, Bulevar La Hacienda, with a phone number, and also points to the website www.trabajo.gob.hn.",
+   "phone": "232-1500",
+   "url": "http://www.empleate.gob.hn/descargas/GUIA.pdf",
+   "sources": [
+    "http://www.empleate.gob.hn/descargas/GUIA.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on empleate.gob.hn by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "place": "GE",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://ssa.gov.ge/index.php?lang_id=GEO&sec_id=1233",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://gvs.georgia.gov/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2683,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GE",
+   "family": "world-work",
+   "section": "work",
+   "name": "Georgia Vocational Rehabilitation Services",
+   "org": "Georgia Vocational Rehabilitation Agency (GVRA)",
+   "what": "Serves Georgians with disabilities who are seeking employment or need services to support their current job, with the mission of empowering them to live independently.",
+   "how": "Complete the online referral form, and the Customer Care unit will direct you to the appropriate office and answer your questions.",
+   "phone": "",
+   "url": "https://gvs.georgia.gov/",
+   "sources": [
+    "https://gvs.georgia.gov/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gvs.georgia.gov by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

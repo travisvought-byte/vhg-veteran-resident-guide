@@ -1,0 +1,58 @@
+{
+ "place": "SK",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.upsvr.gov.sk/obcan-so-zdravotnym-postihnutim/obcan-so-zdravotnym-postihnutim-a-zamestnanie/ako-moze-evidovanemu-uchadzacovi-o-zamestnanie-so-zdravotnym-postihnutim-pomoct-urad-prace-socialnych-veci-a-rodiny-pri-hladani-vhodneho-zamestnania.html?page_id=293742",
+   "ok": true,
+   "kind": "html",
+   "chars": 4187,
+   "cut": false
+  },
+  {
+   "url": "https://www.mpsvr.sk/en/labour-employment/employment-support/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4521,
+   "cut": false
+  },
+  {
+   "url": "https://www.upsvr.gov.sk/sluzby-zamestnanosti/nastroje-aktivnych-opatreni-trhu-prace/podpora-zamestnavania-obcanov-so-zdravotnym-postihnutim/57-prispevok-obcanovi-so-zdravotnym-postihnutim-na-prevadzkovanie-alebo-vykonavanie-samostatnej-zarobkovej-cinnosti.html?page_id=12996",
+   "ok": true,
+   "kind": "html",
+   "chars": 13060,
+   "cut": false
+  },
+  {
+   "url": "https://www.upsvr.gov.sk/sluzby-zamestnanosti/nastroje-aktivnych-opatreni-na-trhu-prace/podpora-zamestnavania-obcanov-so-zdravotnym-postihnutim/prispevok-na-cinnost-pracovneho-asistenta-59.html?page_id=13097",
+   "ok": true,
+   "kind": "html",
+   "chars": 8853,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "SK",
+   "family": "world-work",
+   "section": "work",
+   "name": "Job-search help for registered disabled job seekers at the Office of Labour, Social Affairs and Family",
+   "org": "Office of Labour, Social Affairs and Family (ÚPSVaR)",
+   "what": "The office can provide information and counselling on choosing a job and adapting in a new one, information on vacancies in Slovakia and abroad, and expert counselling services. It also offers free use of information and counselling centres with computers for self-service job searching, training and preparation for the labour market, and contributions supporting employment of disabled job seekers such as self-employment.",
+   "how": "The page describes the help as available to disabled people registered as job seekers at the office, but gives no specific application procedure or contact details.",
+   "phone": "",
+   "url": "https://www.upsvr.gov.sk/obcan-so-zdravotnym-postihnutim/obcan-so-zdravotnym-postihnutim-a-zamestnanie/ako-moze-evidovanemu-uchadzacovi-o-zamestnanie-so-zdravotnym-postihnutim-pomoct-urad-prace-socialnych-veci-a-rodiny-pri-hladani-vhodneho-zamestnania.html?page_id=293742",
+   "sources": [
+    "https://www.upsvr.gov.sk/obcan-so-zdravotnym-postihnutim/obcan-so-zdravotnym-postihnutim-a-zamestnanie/ako-moze-evidovanemu-uchadzacovi-o-zamestnanie-so-zdravotnym-postihnutim-pomoct-urad-prace-socialnych-veci-a-rodiny-pri-hladani-vhodneho-zamestnania.html?page_id=293742"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on upsvr.gov.sk by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

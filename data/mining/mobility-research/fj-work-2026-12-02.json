@@ -1,0 +1,59 @@
+{
+ "place": "FJ",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.employment.gov.fj/nec.php",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://ncpdfiji.org/affiliates/",
+   "ok": true,
+   "kind": "html",
+   "chars": 17968,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "FJ",
+   "family": "world-work",
+   "section": "work",
+   "name": "Fiji Disabled Peoples Federation (FDPF)",
+   "org": "Fiji Disabled Peoples Federation",
+   "what": "A national cross-disability organization led and managed by persons with disabilities. Its functions include a Business Empowerment Program and creating employment opportunities.",
+   "how": "The page lists the FDPF office's telephone and email, and says its 16 branches all over Fiji can be contacted through the main office.",
+   "phone": "331 1203",
+   "url": "https://ncpdfiji.org/affiliates/",
+   "sources": [
+    "https://ncpdfiji.org/affiliates/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpdfiji.org by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "FJ",
+   "family": "world-work",
+   "section": "work",
+   "name": "Fiji Vocational and Technical Training Centre (FVTTCDP) - Suva",
+   "org": "Fiji Vocational and Technical Training Centre",
+   "what": "Offers vocational training for young people with disabilities and special needs above age 14, in courses such as carpentry, computer, sewing and agriculture. It also offers on-the-job skill training programs and job placements.",
+   "how": "The page gives the centre's telephone number, email address and Suva address (NCDP Complex, 3 Brown St, Toorak).",
+   "phone": "331 4177",
+   "url": "https://ncpdfiji.org/affiliates/",
+   "sources": [
+    "https://ncpdfiji.org/affiliates/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpdfiji.org by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

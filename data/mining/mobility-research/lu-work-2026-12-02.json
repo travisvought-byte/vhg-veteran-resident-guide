@@ -1,0 +1,75 @@
+{
+ "place": "LU",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://adem.public.lu/fr/demandeurs-demploi/handicap/acquerir-statut.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 9751,
+   "cut": false
+  },
+  {
+   "url": "https://adem.public.lu/en/demandeurs-demploi/handicap/acquerir-statut-backup.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 10286,
+   "cut": false
+  },
+  {
+   "url": "https://adem.public.lu/fr/demandeurs-demploi/salaries-capacite-travail-reduite/aides-mesures.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 691,
+   "cut": false
+  },
+  {
+   "url": "https://adem.public.lu/fr/salaries/assistance-inclusion.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2367,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LU",
+   "family": "world-work",
+   "section": "work",
+   "name": "Disabled employee status and Disability and Redeployment Service",
+   "org": "ADEM (Luxembourg Employment Agency)",
+   "what": "Helps disabled people get recognized as disabled employees, which gives access to special aids and employment measures and to job offers better suited to their disability on the ordinary job market or in a sheltered workshop through ADEM. After registration, an advisor provides regular follow-up and assists the job search.",
+   "how": "People not currently working contact ADEM's Disability and Redeployment department, which invites them to an information session and then gives them the application form; the Contact Center can be reached at (+352) 247-88888.",
+   "phone": "247-88888",
+   "url": "https://adem.public.lu/en/demandeurs-demploi/handicap/acquerir-statut-backup.html",
+   "sources": [
+    "https://adem.public.lu/en/demandeurs-demploi/handicap/acquerir-statut-backup.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on adem.public.lu by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "LU",
+   "family": "world-work",
+   "section": "work",
+   "name": "Information workshops on disabled employee status",
+   "org": "ADEM (Luxembourg Employment Agency)",
+   "what": "Optional information workshops of about 2 hours, open to all interested people, explaining the procedure for obtaining recognition as a disabled employee and the related rights and obligations.",
+   "how": "Register using the online registration form, or contact the secretariat of the Medical Commission by e-mail at comed@adem.etat.lu or by phone via the ADEM Contact Center.",
+   "phone": "247-88888",
+   "url": "https://adem.public.lu/fr/demandeurs-demploi/handicap/acquerir-statut.html",
+   "sources": [
+    "https://adem.public.lu/fr/demandeurs-demploi/handicap/acquerir-statut.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on adem.public.lu by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

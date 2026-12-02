@@ -1,0 +1,68 @@
+{
+ "place": "JP",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/shisaku/shougaisha/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1940,
+   "cut": false
+  },
+  {
+   "url": "https://www.jeed.go.jp/english/locations/local.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 6189,
+   "cut": false
+  },
+  {
+   "url": "https://www.jeed.go.jp/english/disability/promotion.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 12807,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "JP",
+   "family": "world-work",
+   "section": "work",
+   "name": "Local Vocational Centers for Persons with Disabilities",
+   "org": "Japan Organization for Employment of the Elderly, Persons with Disabilities and Job Seekers (JEED)",
+   "what": "Offers vocational evaluation and guidance, work preparation support, and job coach support, with a Vocational Rehabilitation Plan tailored to each person. It also provides comprehensive support for persons with mental disabilities, including returning to work after leave.",
+   "how": "A person can contact the Local Vocational Center in their prefecture, listed with addresses and phone numbers on the JEED locations page (52 sites across all prefectures).",
+   "phone": "",
+   "url": "https://www.jeed.go.jp/english/disability/promotion.html",
+   "sources": [
+    "https://www.jeed.go.jp/english/disability/promotion.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on jeed.go.jp by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "JP",
+   "family": "world-work",
+   "section": "work",
+   "name": "Hello Work",
+   "org": "Ministry of Health, Labour and Welfare",
+   "what": "Registers job seekers with disabilities and provides detailed job counseling and referrals suited to the type and degree of disability, along with support for staying in the job after placement.",
+   "how": "The page lists Hello Work as a consultation and support organization for people seeking employment, but gives no specific contact method on this page.",
+   "phone": "",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/shisaku/shougaisha/",
+   "sources": [
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/shisaku/shougaisha/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mhlw.go.jp by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "place": "CZ",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://uradprace.cz/web/cz/rehabilitace",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://up.gov.cz/pracovni-rehabilitace",
+   "ok": true,
+   "kind": "html",
+   "chars": 1344,
+   "cut": false
+  },
+  {
+   "url": "https://up.gov.cz/podpora-zamestnanosti-osob-se-zdravotnim-postizenim-ozp-",
+   "ok": true,
+   "kind": "html",
+   "chars": 5231,
+   "cut": false
+  },
+  {
+   "url": "https://mpsv.gov.cz/en/disability",
+   "ok": true,
+   "kind": "html",
+   "chars": 13204,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CZ",
+   "family": "world-work",
+   "section": "work",
+   "name": "Support for the employment of people with disabilities (OZP) project",
+   "org": "Labour Office of the Czech Republic",
+   "what": "A project offering individual and group counselling, diagnostics, retraining, vocational rehabilitation, job placement and accompanying measures such as travel cost reimbursement to help disabled people enter and keep work on the open labour market.",
+   "how": "Contact the nearest ÚP ČR contact office or call the Labour Office call centre on the free line 800 77 99 00.",
+   "phone": "800 77 99 00",
+   "url": "https://up.gov.cz/podpora-zamestnanosti-osob-se-zdravotnim-postizenim-ozp-",
+   "sources": [
+    "https://up.gov.cz/podpora-zamestnanosti-osob-se-zdravotnim-postizenim-ozp-"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on up.gov.cz by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

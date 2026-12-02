@@ -1,0 +1,34 @@
+{
+ "place": "ZA",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.labour.gov.za/employers-are-encouraged-to-use-the-department-of-employment-and-labour%E2%80%99s-public-employment-services-to-recruit-employees",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.labour.gov.za/department-of-employment-and-labour-subsidy-scheme-to-create-employment-opportunities-for-persons-with-disabilities-invite",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.labour.gov.za/DocumentCenter/Publications/Public%20Employment%20Services/ESSA%20%20how%20to%20guide.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 771,
+   "cut": false
+  },
+  {
+   "url": "https://www.labour.gov.za/supported-employment-enterprises-a-key-pillar-in-transitioning-people-with-disability-into-the-labour-market-%E2%80%93-see-chief-ex",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

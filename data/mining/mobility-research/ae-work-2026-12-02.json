@@ -1,0 +1,54 @@
+{
+ "place": "AE",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://u.ae/en/information-and-services/jobs/Inclusion-and-Special-Programmes/employment-of-people-with-special-needs",
+   "ok": true,
+   "kind": "html",
+   "chars": 2694,
+   "cut": false
+  },
+  {
+   "url": "https://www.government.ae/en/information-and-services/jobs/employment-of-people-with-special-needs",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://u.ae/en/Help/FAQs/people-of-determination",
+   "ok": true,
+   "kind": "html",
+   "chars": 1779,
+   "cut": false
+  },
+  {
+   "url": "https://icp.gov.ae/en/services/services-for-people-of-determination-and-the-elderly/",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "AE",
+   "family": "world-work",
+   "section": "work",
+   "name": "Ministry of Interior Centers for Rehabilitation and Employment of People with Special Needs",
+   "org": "Ministry of Interior",
+   "what": "The centers empower people with special needs through training, rehabilitation and facilitating job opportunities.",
+   "how": "The page does not give a specific way to contact or apply to these centers.",
+   "phone": "",
+   "url": "https://u.ae/en/information-and-services/jobs/Inclusion-and-Special-Programmes/employment-of-people-with-special-needs",
+   "sources": [
+    "https://u.ae/en/information-and-services/jobs/Inclusion-and-Special-Programmes/employment-of-people-with-special-needs"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on u.ae by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

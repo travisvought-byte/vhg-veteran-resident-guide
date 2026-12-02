@@ -1,0 +1,54 @@
+{
+ "place": "GT",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://empleateinclusivo.mintrabajo.gob.gt/index.php/acerca-de/empleate-inclusivo",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://mintrabajo.gob.gt/servicio-nacional-de-empleo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2385,
+   "cut": false
+  },
+  {
+   "url": "https://mintrabajo.gob.gt/directorio-sede-central-2/",
+   "ok": true,
+   "kind": "html",
+   "chars": 646,
+   "cut": false
+  },
+  {
+   "url": "https://www.mintrabajo.gob.gt/procedures",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GT",
+   "family": "world-work",
+   "section": "work",
+   "name": "National Employment Service",
+   "org": "Ministry of Labor and Social Welfare",
+   "what": "A free public service offering job guidance, technical training referrals and job matching through employment kiosks and fairs, with a focus on vulnerable groups including people with disabilities. It helps with registering on the 'Tu Empleo' platform, preparing a CV and interviews, and linking to job and training opportunities.",
+   "how": "Register through the 'Registrate aquí' link on the page, or contact the central office at 7A Avenida 3-33, Zona 9, Guatemala City, Monday to Friday 9:00 to 17:00.",
+   "phone": "2422-2500",
+   "url": "https://mintrabajo.gob.gt/servicio-nacional-de-empleo/",
+   "sources": [
+    "https://mintrabajo.gob.gt/servicio-nacional-de-empleo/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mintrabajo.gob.gt by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

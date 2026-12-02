@@ -1,0 +1,46 @@
+{
+ "place": "PL",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.pfron.gov.pl/osoby-niepelnosprawne/aktywizacja-zawodowa/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1627,
+   "cut": false
+  },
+  {
+   "url": "https://www.pfron.gov.pl/osoby-niepelnosprawne/aktywizacja-zawodowa/posrednictwo-pracy/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2689,
+   "cut": false
+  },
+  {
+   "url": "https://www.pfron.gov.pl/o-funduszu/programy-i-zadania-pfron/programy-ktorych-reali/trener-pracy/",
+   "ok": true,
+   "kind": "html",
+   "chars": 19751,
+   "cut": true
+  },
+  {
+   "url": "https://www.pfron.gov.pl/en/disabled-persons/career-counselling/",
+   "ok": true,
+   "kind": "html",
+   "chars": 456,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Job placement through county labour offices",
+   "url": "https://www.pfron.gov.pl/osoby-niepelnosprawne/aktywizacja-zawodowa/posrednictwo-pracy/",
+   "why": "the page does not print the name or organization Claude gave"
+  }
+ ],
+ "rows": []
+}

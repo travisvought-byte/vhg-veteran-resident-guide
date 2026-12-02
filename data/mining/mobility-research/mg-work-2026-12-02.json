@@ -1,0 +1,47 @@
+{
+ "place": "MG",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.metfp.gov.mg/cnfppsh/",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://metfp.gov.mg/organigramme",
+   "ok": true,
+   "kind": "html",
+   "chars": 3950,
+   "cut": false
+  },
+  {
+   "url": "https://www.metfp.gov.mg/le-metfp-et-humanite-et-inclusion-hi-sengagent-pour-la-formation-professionnelle-inclusive-a-madagascar/",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MG",
+   "family": "world-work",
+   "section": "work",
+   "name": "National Vocational Training Centre for People with Disabilities",
+   "org": "Ministry of Technical Education and Vocational Training (METFP)",
+   "what": "The page lists this national centre for vocational training of people with disabilities as a body under the Ministry's Secretary General. It gives no further detail on the training offered.",
+   "how": "The page gives the centre's phone number 034 20 808 10 and email cnfppsh@metfp.mg for contact.",
+   "phone": "034 20 808 10",
+   "url": "https://metfp.gov.mg/organigramme",
+   "sources": [
+    "https://metfp.gov.mg/organigramme"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on metfp.gov.mg by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

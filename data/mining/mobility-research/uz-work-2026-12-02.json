@@ -1,0 +1,58 @@
+{
+ "place": "UZ",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://gov.uz/oz/bv/contacts",
+   "ok": true,
+   "kind": "html",
+   "chars": 464,
+   "cut": false
+  },
+  {
+   "url": "https://oldmy.gov.uz/oz/life-situations/2",
+   "ok": true,
+   "kind": "html",
+   "chars": 118286,
+   "cut": true
+  },
+  {
+   "url": "https://gov.uz/oz/advice/720/document/3126",
+   "ok": true,
+   "kind": "html",
+   "chars": 4561,
+   "cut": false
+  },
+  {
+   "url": "https://oldmy.gov.uz/oz/news/2952",
+   "ok": true,
+   "kind": "html",
+   "chars": 3159,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "UZ",
+   "family": "world-work",
+   "section": "work",
+   "name": "District (city) employment promotion centers - free job placement",
+   "org": "Local labor authorities (district/city employment promotion centers)",
+   "what": "The page says these centers provide free information on vacancies, consultations, job placement, vocational training, retraining and skills upgrading. Disabled applicants register as job seekers and must also bring a certificate from the medical-labor expert commission (TMEK) on the recommended kind of work.",
+   "how": "A person registers as a job seeker at the employment center of the district or city where they live, bringing a passport, work book, education documents and, for disabled people, the TMEK certificate; the page gives no phone number.",
+   "phone": "",
+   "url": "https://oldmy.gov.uz/oz/life-situations/2",
+   "sources": [
+    "https://oldmy.gov.uz/oz/life-situations/2"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on oldmy.gov.uz by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

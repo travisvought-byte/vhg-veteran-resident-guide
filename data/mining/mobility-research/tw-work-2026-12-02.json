@@ -1,0 +1,71 @@
+{
+ "place": "TW",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://orsd.wda.gov.tw/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1513,
+   "cut": false
+  },
+  {
+   "url": "https://www.mol.gov.tw/1607/28690/82583/82589/95787/nodelist",
+   "ok": true,
+   "kind": "html",
+   "chars": 597,
+   "cut": false
+  },
+  {
+   "url": "https://www.wda.gov.tw/en/cp.aspx?n=235",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.wda.gov.tw/en/cp.aspx?n=239",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TW",
+   "family": "world-work",
+   "section": "work",
+   "name": "Vocational rehabilitation services for people with disabilities",
+   "org": "Ministry of Labor",
+   "what": "Vocational rehabilitation professionals provide individualized services and link resources to help disabled people find work.",
+   "how": "The page points people to the vocational rehabilitation service window for people with disabilities, and says those needing workplace reasonable accommodation can consult a local government counseling window.",
+   "phone": "",
+   "url": "https://www.mol.gov.tw/1607/28690/82583/82589/95787/nodelist",
+   "sources": [
+    "https://www.mol.gov.tw/1607/28690/82583/82589/95787/nodelist"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mol.gov.tw by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "TW",
+   "family": "world-work",
+   "section": "work",
+   "name": "Taiwan Employment Pass general employment service channels",
+   "org": "Ministry of Labor",
+   "what": "The Taiwan Employment Pass website lists job openings and recruitment events across counties and cities, and employment service points nationwide offer in-person counter service. Staff help with job-seeking registration and refer job vacancies.",
+   "how": "People can use the website, visit employment service points nationwide, or call the toll-free hotline 0800-777-888.",
+   "phone": "0800-777-888",
+   "url": "https://www.mol.gov.tw/1607/28690/82583/82589/95787/nodelist",
+   "sources": [
+    "https://www.mol.gov.tw/1607/28690/82583/82589/95787/nodelist"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mol.gov.tw by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "place": "LK",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nspd.gov.lk/index.php/services/25-services-english/62-employment-of-persons-with-disabilities-in-the-private-sector",
+   "ok": true,
+   "kind": "html",
+   "chars": 1690,
+   "cut": false
+  },
+  {
+   "url": "https://nspd.gov.lk/index.php/news/events/204-next-dream-the-government-s-program-to-employ-people-with-disabilities-begins",
+   "ok": true,
+   "kind": "html",
+   "chars": 4036,
+   "cut": false
+  },
+  {
+   "url": "https://www.mrds.gov.lk/nspd.html",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LK",
+   "family": "world-work",
+   "section": "work",
+   "name": "Next Dream employment program for persons with disabilities",
+   "org": "National Secretariat for Persons with Disabilities, Ministry of Rural Development, Social Security and Community Empowerment",
+   "what": "A government program to employ people with disabilities; the state plans to pay half of the salary of a recruited person with a disability for 24 months, up to a maximum of Rs. 15,000 per month, to the employer.",
+   "how": "Persons with disabilities can apply for registration under the program through the online application run by the National Secretariat for Persons with Disabilities.",
+   "phone": "",
+   "url": "https://nspd.gov.lk/index.php/news/events/204-next-dream-the-government-s-program-to-employ-people-with-disabilities-begins",
+   "sources": [
+    "https://nspd.gov.lk/index.php/news/events/204-next-dream-the-government-s-program-to-employ-people-with-disabilities-begins"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nspd.gov.lk by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}
