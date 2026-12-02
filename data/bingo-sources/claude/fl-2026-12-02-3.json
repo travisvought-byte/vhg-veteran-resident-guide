@@ -1,0 +1,647 @@
+{
+ "state": "FL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.vfwpost5405.org/bingo",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.vfwpost4287fl.org/location",
+   "ok": true,
+   "kind": "html",
+   "chars": 3781,
+   "cut": false
+  },
+  {
+   "url": "http://vfwhobesound.org/weeklyactivities.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2224,
+   "cut": false
+  },
+  {
+   "url": "https://www.floridalegion.org/calendar-of-events/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2978,
+   "cut": false
+  },
+  {
+   "url": "https://florida-legion.org/purse-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 427,
+   "cut": false
+  },
+  {
+   "url": "https://www.brandonelks.org/opentopublic",
+   "ok": true,
+   "kind": "html",
+   "chars": 709,
+   "cut": false
+  },
+  {
+   "url": "https://tallahasseeelks.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1506,
+   "cut": false
+  },
+  {
+   "url": "https://orlandoelks.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3543,
+   "cut": false
+  },
+  {
+   "url": "https://www.puntagordaelks.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4496,
+   "cut": false
+  },
+  {
+   "url": "https://port-orange-fl-2723.elks.club/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://poelks2723.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4114,
+   "cut": false
+  },
+  {
+   "url": "https://www.mooselodge1223.org/event-details/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1835,
+   "cut": false
+  },
+  {
+   "url": "https://knightsdmoj17249.org/home",
+   "ok": true,
+   "kind": "html",
+   "chars": 2217,
+   "cut": false
+  },
+  {
+   "url": "https://www.stclarechurch.net/ministries/knights-of-columbus-santa-maria-council-4999",
+   "ok": true,
+   "kind": "html",
+   "chars": 23888,
+   "cut": true
+  },
+  {
+   "url": "https://www.tampa.gov/parks-and-recreation/activities-recreation/recreation-centers/cordelia-b-hunt-center-programming",
+   "ok": true,
+   "kind": "html",
+   "chars": 5337,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofalachua.com/536/Weekly-Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 2046,
+   "cut": false
+  },
+  {
+   "url": "https://www.miltonfl.org/371/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1222,
+   "cut": false
+  },
+  {
+   "url": "https://www.pompanobeachfl.gov/events/bingo-night",
+   "ok": true,
+   "kind": "html",
+   "chars": 1093,
+   "cut": false
+  },
+  {
+   "url": "https://parks.pompanobeachfl.gov/events",
+   "ok": true,
+   "kind": "html",
+   "chars": 4753,
+   "cut": false
+  },
+  {
+   "url": "http://apps.ocfl.net/dept/CEsrvcs/Parks/Bingo%20Flyer_1.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 899,
+   "cut": false
+  },
+  {
+   "url": "https://sanfordfl.gov/government/parks-and-recreation/programs/seniors/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3556,
+   "cut": false
+  },
+  {
+   "url": "https://www.bcwpsc.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3757,
+   "cut": false
+  },
+  {
+   "url": "https://www.n41bingo.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1268,
+   "cut": false
+  },
+  {
+   "url": "https://bingoatfourcorners.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6499,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=1529",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "fl-orlando-vfw-post-4287",
+  "fl-tallahassee-tallahassee-elks-lodge-937",
+  "fl-orlando-orlando-elks-lodge-1079",
+  "fl-port-orange-port-orange-elks-2723",
+  "fl-alachua-legacy-park-multipurpose-center",
+  "fl-sanford-sanford-senior-center",
+  "fl-melbourne-wickham-park-senior-center",
+  "fl-tampa-n-41-bingo",
+  "fl-pompano-beach-four-corners-bingo"
+ ],
+ "held": [
+  {
+   "name": "Hall-Bryan VFW Post 10132",
+   "city": "Hobe Sound",
+   "url": "http://vfwhobesound.org/weeklyactivities.html",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Brandon Elks Lodge",
+   "city": null,
+   "url": "https://www.brandonelks.org/opentopublic",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Punta Gorda Elks Lodge #2606",
+   "city": "Punta Gorda",
+   "url": "https://www.puntagordaelks.com/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Moose Lodge 1223",
+   "city": "Bradenton",
+   "url": "https://www.mooselodge1223.org/event-details/bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "K of C Council Hall",
+   "city": "Palm Beach Gardens",
+   "url": "https://www.stclarechurch.net/ministries/knights-of-columbus-santa-maria-council-4999",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Clyde L. Gracey Community Center",
+   "city": null,
+   "url": "https://www.miltonfl.org/371/Bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "E. Pat Larkins Center",
+   "city": null,
+   "url": "https://www.pompanobeachfl.gov/events/bingo-night",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Renaissance Senior Center at South Econ Community Park",
+   "city": "Orlando",
+   "url": "http://apps.ocfl.net/dept/CEsrvcs/Parks/Bingo%20Flyer_1.pdf",
+   "why": "source_url (https) and source_label are required; each source needs an https url, a scope and reviewed_on"
+  }
+ ],
+ "records": [
+  {
+   "id": "fl-orlando-vfw-post-4287",
+   "state": "FL",
+   "kind": "hall",
+   "name": "VFW Post 4287",
+   "organizations": [
+    "VFW Post 4287"
+   ],
+   "address": "3500 S. Goldenrod Road, Orlando, FL 32822",
+   "city": "Orlando",
+   "zip": "32822",
+   "county": "",
+   "phone": "407-273-6581",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:00",
+     "label": "Wednesday night bingo",
+     "organization": "VFW Post 4287"
+    },
+    {
+     "day": 5,
+     "start": "18:00",
+     "label": "Friday night bingo",
+     "organization": "VFW Post 4287"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Non-smoking bingo."
+   ],
+   "source_url": "https://www.vfwpost4287fl.org/location",
+   "source_label": "VFW Post 4287: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.vfwpost4287fl.org/location",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Fridays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-tallahassee-tallahassee-elks-lodge-937",
+   "state": "FL",
+   "kind": "hall",
+   "name": "Tallahassee Elks Lodge #937",
+   "organizations": [
+    "Tallahassee Elks Lodge #937"
+   ],
+   "address": "276 N. Magnolia Drive, Tallahassee, FL 32301",
+   "city": "Tallahassee",
+   "zip": "32301",
+   "county": "",
+   "phone": "850-877-1652",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "19:00",
+     "label": "Wednesday night bingo",
+     "organization": "Tallahassee Elks Lodge #937"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Early Bird Bingo before regular games.",
+    "Regular bingo packet price."
+   ],
+   "source_url": "https://tallahasseeelks.org/",
+   "source_label": "Tallahassee Elks Lodge #937: Wednesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://tallahasseeelks.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-orlando-orlando-elks-lodge-1079",
+   "state": "FL",
+   "kind": "hall",
+   "name": "Orlando Elks Lodge #1079",
+   "organizations": [
+    "Orlando Elks Lodge #1079"
+   ],
+   "address": "12 North Primrose Drive, Orlando, FL 32803",
+   "city": "Orlando",
+   "zip": "32803",
+   "county": "",
+   "phone": "407-894-1079",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "17:45",
+     "label": "Monday night bingo",
+     "organization": "Orlando Elks Lodge #1079"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Second session on Monday."
+   ],
+   "source_url": "https://orlandoelks.com/",
+   "source_label": "Orlando Elks Lodge #1079: Monday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://orlandoelks.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 17:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-port-orange-port-orange-elks-2723",
+   "state": "FL",
+   "kind": "hall",
+   "name": "Port Orange Elks #2723",
+   "organizations": [
+    "Port Orange Elks #2723"
+   ],
+   "address": "5207 Ridgewood Avenue, Port Orange, FL 32127",
+   "city": "Port Orange",
+   "zip": "32127",
+   "county": "",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:00",
+     "label": "Wednesday bingo",
+     "organization": "Port Orange Elks #2723"
+    },
+    {
+     "day": 5,
+     "start": "09:00",
+     "label": "Friday bingo",
+     "organization": "Port Orange Elks #2723"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public."
+   ],
+   "source_url": "https://poelks2723.com/",
+   "source_label": "Port Orange Elks #2723: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://poelks2723.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Fridays (start 09:00, 18:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-alachua-legacy-park-multipurpose-center",
+   "state": "FL",
+   "kind": "senior_center",
+   "name": "Legacy Park Multipurpose Center",
+   "organizations": [
+    "City of Alachua"
+   ],
+   "address": "15400 Peggy Road, Alachua, FL 32615",
+   "city": "Alachua",
+   "zip": "32615",
+   "county": "",
+   "phone": "386-462-0145",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "10:00",
+     "label": "Senior Bingo",
+     "organization": "City of Alachua"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "No cost to play."
+   ],
+   "source_url": "https://www.cityofalachua.com/536/Weekly-Activities",
+   "source_label": "City of Alachua: Senior Bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.cityofalachua.com/536/Weekly-Activities",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 10:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-sanford-sanford-senior-center",
+   "state": "FL",
+   "kind": "senior_center",
+   "name": "Sanford Senior Center",
+   "organizations": [
+    "City of Sanford Parks and Recreation"
+   ],
+   "address": "401 E. Seminole Blvd, Sanford, FL 32771",
+   "city": "Sanford",
+   "zip": "32771",
+   "county": "",
+   "phone": "407-688-5129",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "13:00",
+     "label": "Friday bingo",
+     "organization": "City of Sanford Parks and Recreation"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://sanfordfl.gov/government/parks-and-recreation/programs/seniors/",
+   "source_label": "City of Sanford Parks and Recreation: Friday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://sanfordfl.gov/government/parks-and-recreation/programs/seniors/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-melbourne-wickham-park-senior-center",
+   "state": "FL",
+   "kind": "senior_center",
+   "name": "Wickham Park Senior Center",
+   "organizations": [
+    "Wickham Park Senior Center"
+   ],
+   "address": "2785 Leisure Way, Melbourne, FL 32935",
+   "city": "Melbourne",
+   "zip": "32935",
+   "county": "",
+   "phone": "321-255-4494",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "11:15",
+     "label": "Tuesday bingo",
+     "organization": "Wickham Park Senior Center"
+    },
+    {
+     "day": 5,
+     "start": "11:15",
+     "label": "Friday bingo",
+     "organization": "Wickham Park Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.bcwpsc.org/",
+   "source_label": "Wickham Park Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.bcwpsc.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Fridays (start 11:15); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-tampa-n-41-bingo",
+   "state": "FL",
+   "kind": "hall",
+   "name": "N-41 Bingo",
+   "organizations": [
+    "N-41 Bingo"
+   ],
+   "address": "14226 N Nebraska Ave, Tampa, FL 33613",
+   "city": "Tampa",
+   "zip": "33613",
+   "county": "",
+   "phone": "813-978-3632",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "12:00",
+     "label": "Tuesday matinee",
+     "organization": "N-41 Bingo"
+    },
+    {
+     "day": 3,
+     "start": "18:30",
+     "label": "Wednesday evening",
+     "organization": "N-41 Bingo"
+    },
+    {
+     "day": 4,
+     "start": "12:00",
+     "label": "Thursday matinee",
+     "organization": "N-41 Bingo"
+    },
+    {
+     "day": 5,
+     "start": "12:00",
+     "label": "Friday matinee",
+     "organization": "N-41 Bingo"
+    },
+    {
+     "day": 6,
+     "start": "12:00",
+     "label": "Saturday matinee",
+     "organization": "N-41 Bingo"
+    },
+    {
+     "day": 0,
+     "start": "12:00",
+     "label": "Sunday matinee",
+     "organization": "N-41 Bingo"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Cash only."
+   ],
+   "source_url": "https://www.n41bingo.com/",
+   "source_label": "N-41 Bingo: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.n41bingo.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays (start 12:00, 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-pompano-beach-four-corners-bingo",
+   "state": "FL",
+   "kind": "hall",
+   "name": "Four Corners Bingo",
+   "organizations": [
+    "Four Corners Bingo (J.A.C. Pack, Inc.)"
+   ],
+   "address": "2466 N. Powerline Road, Pompano Beach, FL 33069",
+   "city": "Pompano Beach",
+   "zip": "33069",
+   "county": "",
+   "phone": "954-984-0065",
+   "sessions": [
+    {
+     "day": 0,
+     "start": "12:00",
+     "label": "Sunday matinee",
+     "organization": "Four Corners Bingo (J.A.C. Pack, Inc.)"
+    },
+    {
+     "day": 1,
+     "start": "12:00",
+     "label": "Monday matinee",
+     "organization": "Four Corners Bingo (J.A.C. Pack, Inc.)"
+    },
+    {
+     "day": 2,
+     "start": "12:00",
+     "label": "Tuesday matinee",
+     "organization": "Four Corners Bingo (J.A.C. Pack, Inc.)"
+    },
+    {
+     "day": 3,
+     "start": "12:00",
+     "label": "Wednesday matinee",
+     "organization": "Four Corners Bingo (J.A.C. Pack, Inc.)"
+    },
+    {
+     "day": 4,
+     "start": "12:00",
+     "label": "Thursday matinee",
+     "organization": "Four Corners Bingo (J.A.C. Pack, Inc.)"
+    },
+    {
+     "day": 5,
+     "start": "12:00",
+     "label": "Friday matinee",
+     "organization": "Four Corners Bingo (J.A.C. Pack, Inc.)"
+    },
+    {
+     "day": 6,
+     "start": "12:00",
+     "label": "Saturday matinee",
+     "organization": "Four Corners Bingo (J.A.C. Pack, Inc.)"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Age limit.",
+    "Doors open."
+   ],
+   "source_url": "https://bingoatfourcorners.com/",
+   "source_label": "Four Corners Bingo (J.A.C. Pack, Inc.): bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://bingoatfourcorners.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays (start 12:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

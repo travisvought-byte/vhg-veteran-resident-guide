@@ -1,0 +1,119 @@
+{
+ "state": "NC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.raleighmooselodge.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 8419,
+   "cut": false
+  },
+  {
+   "url": "https://kofc2546.org/events/columbus-club-bingo-2026-05-21/",
+   "ok": true,
+   "kind": "html",
+   "chars": 526,
+   "cut": false
+  },
+  {
+   "url": "https://www.nclegion10.org/events/bingo-2026-05-26-18-30",
+   "ok": true,
+   "kind": "html",
+   "chars": 382,
+   "cut": false
+  },
+  {
+   "url": "https://www.kofcbingo.org/index.php/bingo-schedule",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://lillingtonnc.org/recreation/seniors.asp",
+   "ok": true,
+   "kind": "html",
+   "chars": 3133,
+   "cut": false
+  },
+  {
+   "url": "https://www.fayettevillenc.gov/Parks-and-Recreation/Facilities/Recreation-Centers/Bill-Crisp-Senior-Center",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=1710",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/NewsStory.cfm?StoryID=131089&LodgeNumber=2679",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=735",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=532",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "nc-lillington-lillington-community-center"
+ ],
+ "held": [
+  {
+   "name": "Raleigh Moose Family Center",
+   "city": "Raleigh",
+   "url": "https://www.raleighmooselodge.com/",
+   "why": "members only"
+  },
+  {
+   "name": "Columbus Club of Raleigh",
+   "city": "Raleigh",
+   "url": "https://kofc2546.org/events/columbus-club-bingo-2026-05-21/",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "nc-lillington-lillington-community-center",
+   "state": "NC",
+   "kind": "senior_center",
+   "name": "Lillington Community Center",
+   "organizations": [
+    "Lillington Parks and Recreation"
+   ],
+   "address": "607 South 13th Street, Lillington, NC 27546",
+   "city": "Lillington",
+   "zip": "27546",
+   "county": "",
+   "phone": "910-893-2864",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "10:45",
+     "label": "Senior Bingo",
+     "organization": "Lillington Parks and Recreation"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Ages 55 and older."
+   ],
+   "source_url": "https://lillingtonnc.org/recreation/seniors.asp",
+   "source_label": "Lillington Parks and Recreation: Senior Bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://lillingtonnc.org/recreation/seniors.asp",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 10:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

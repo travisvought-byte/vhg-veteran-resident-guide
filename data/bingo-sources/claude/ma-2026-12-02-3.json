@@ -1,0 +1,79 @@
+{
+ "state": "MA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.franklinelks.org/programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 1936,
+   "cut": false
+  },
+  {
+   "url": "https://springfieldelks.com/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://oeelks.org/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.kofcwhitman.com/bingo-every-monday-night",
+   "ok": true,
+   "kind": "html",
+   "chars": 3004,
+   "cut": false
+  },
+  {
+   "url": "https://www.worcesterdiocese.org/aggregateStream/EVENT?startMonth=2027-02-01&startItem=480&numberItems=20",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.belchertown.org/calendar.aspx?CID=14",
+   "ok": true,
+   "kind": "html",
+   "chars": 328,
+   "cut": false
+  },
+  {
+   "url": "https://stoughton.org/364/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1215,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=2071",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [],
+ "held": [
+  {
+   "name": "Franklin Elks Lodge #2136",
+   "city": "Franklin",
+   "url": "https://www.franklinelks.org/programs",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Knights of Columbus Function Center 347",
+   "city": "Whitman",
+   "url": "https://www.kofcwhitman.com/bingo-every-monday-night",
+   "why": "the newest year the page prints is 2023"
+  },
+  {
+   "name": "Stoughton Council on Aging",
+   "city": null,
+   "url": "https://stoughton.org/364/Bingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

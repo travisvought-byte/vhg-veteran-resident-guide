@@ -1,0 +1,256 @@
+{
+ "state": "PA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://greenecountypa.gov/event-vfw-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1189,
+   "cut": false
+  },
+  {
+   "url": "https://esycallentown.com/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 623,
+   "cut": false
+  },
+  {
+   "url": "https://www.koc12886.org/events/category/public/list/?tribe-bar-date=2025-04-19",
+   "ok": true,
+   "kind": "html",
+   "chars": 3162,
+   "cut": false
+  },
+  {
+   "url": "https://yorktownseniorcenter.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3350,
+   "cut": false
+  },
+  {
+   "url": "http://footedalevfd.20m.com/bingo.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 837,
+   "cut": false
+  },
+  {
+   "url": "https://divinegracepgh.org/events/divine-grace-parish-bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.stannbyz.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1575,
+   "cut": false
+  },
+  {
+   "url": "https://www.stvdepaulchurch.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 561,
+   "cut": false
+  },
+  {
+   "url": "https://ridleyparkborough.org/borough-calendar/month/2026-03/",
+   "ok": true,
+   "kind": "html",
+   "chars": 10061,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "pa-allentown-east-side-youth-center",
+  "pa-york-yorktown-senior-center",
+  "pa-harrisburg-saint-ann-parish-hall",
+  "pa-ridley-park-ridley-park-borough-hall-community-room"
+ ],
+ "held": [
+  {
+   "name": "Waynesburg VFW Post 4793",
+   "city": "Waynesburg",
+   "url": "https://greenecountypa.gov/event-vfw-bingo",
+   "why": "the page shows the game with an old date"
+  },
+  {
+   "name": "Footedale VFD - Station 18",
+   "city": null,
+   "url": "http://footedalevfd.20m.com/bingo.htm",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "St. Vincent de Paul parish hall",
+   "city": "Milford",
+   "url": "https://www.stvdepaulchurch.org/bingo",
+   "why": "the page does not print the group or place name given"
+  }
+ ],
+ "records": [
+  {
+   "id": "pa-allentown-east-side-youth-center",
+   "state": "PA",
+   "kind": "hall",
+   "name": "East Side Youth Center",
+   "organizations": [
+    "East Side Youth Center"
+   ],
+   "address": "1140 East Clair Street, Allentown, PA 18109",
+   "city": "Allentown",
+   "zip": "18109",
+   "county": "",
+   "phone": "610-434-9769",
+   "sessions": [
+    {
+     "day": 0,
+     "start": "19:00",
+     "label": "Sunday bingo",
+     "organization": "East Side Youth Center"
+    },
+    {
+     "day": 4,
+     "start": "19:00",
+     "label": "Thursday bingo",
+     "organization": "East Side Youth Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "$1,000 jackpot every night."
+   ],
+   "source_url": "https://esycallentown.com/bingo/",
+   "source_label": "East Side Youth Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://esycallentown.com/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Thursdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "pa-york-yorktown-senior-center",
+   "state": "PA",
+   "kind": "senior_center",
+   "name": "Yorktown Senior Center",
+   "organizations": [
+    "Yorktown Senior Center"
+   ],
+   "address": "509 Pacific Avenue, York, PA 17404",
+   "city": "York",
+   "zip": "17404",
+   "county": "",
+   "phone": "717-854-0693",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "12:30",
+     "label": "Bingo",
+     "organization": "Yorktown Senior Center"
+    },
+    {
+     "day": 3,
+     "start": "12:30",
+     "label": "Bingo",
+     "organization": "Yorktown Senior Center"
+    },
+    {
+     "day": 5,
+     "start": "12:30",
+     "label": "Bingo",
+     "organization": "Yorktown Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://yorktownseniorcenter.com/",
+   "source_label": "Yorktown Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://yorktownseniorcenter.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Wednesdays, Fridays (start 12:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "pa-harrisburg-saint-ann-parish-hall",
+   "state": "PA",
+   "kind": "hall",
+   "name": "Saint Ann Parish Hall",
+   "organizations": [
+    "Saint Ann"
+   ],
+   "address": "5408 Locust Lane, Harrisburg, PA 17109",
+   "city": "Harrisburg",
+   "zip": "17109",
+   "county": "",
+   "phone": "717-652-1415",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Friday Night Bingo",
+     "organization": "Saint Ann"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4:30 PM.",
+    "All paper cards, no electronic devices."
+   ],
+   "source_url": "https://www.stannbyz.org/bingo",
+   "source_label": "Saint Ann: Friday Night Bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.stannbyz.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "pa-ridley-park-ridley-park-borough-hall-community-room",
+   "state": "PA",
+   "kind": "hall",
+   "name": "Ridley Park Borough Hall Community Room",
+   "organizations": [
+    "Ridley Park Borough"
+   ],
+   "address": "105 East Ward St., Ridley Park, PA 19078",
+   "city": "Ridley Park",
+   "zip": "19078",
+   "county": "",
+   "phone": "610-532-2100",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "17:00",
+     "label": "Monday bingo",
+     "organization": "Ridley Park Borough"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://ridleyparkborough.org/borough-calendar/month/2026-03/",
+   "source_label": "Ridley Park Borough: Monday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://ridleyparkborough.org/borough-calendar/month/2026-03/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 17:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "state": "IL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://elmhurst-il-1531.elks.club/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.mooselodge1388.com/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://mooselodgeofwauconda.org/events/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.bscmorton.org/knights-of-columbus",
+   "ok": true,
+   "kind": "html",
+   "chars": 2796,
+   "cut": false
+  },
+  {
+   "url": "https://staugustinemidlothian.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.olgparish.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 925,
+   "cut": false
+  },
+  {
+   "url": "https://alelginpost57.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3759,
+   "cut": false
+  },
+  {
+   "url": "https://www.arlingtonheightsamericanlegion.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1514,
+   "cut": false
+  },
+  {
+   "url": "https://www.flossmoor.org/558/Senior-Services",
+   "ok": true,
+   "kind": "html",
+   "chars": 4809,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Knights of Columbus Fr. Raho Council Hall",
+   "city": "Morton",
+   "url": "https://www.bscmorton.org/knights-of-columbus",
+   "why": "the newest year the page prints is 2022"
+  },
+  {
+   "name": "St. Anne Church Cleary Hall",
+   "city": "East Moline",
+   "url": "https://www.olgparish.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "American Legion Merle Guild Post 208",
+   "city": "Arlington Heights",
+   "url": "https://www.arlingtonheightsamericanlegion.org/",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Irwin Community Center",
+   "city": "Homewood",
+   "url": "https://www.flossmoor.org/558/Senior-Services",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

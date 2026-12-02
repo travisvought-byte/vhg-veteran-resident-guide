@@ -1,0 +1,399 @@
+{
+ "state": "GA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://vfw5408.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3127,
+   "cut": false
+  },
+  {
+   "url": "http://www.georgiacharitybingo.org/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.faces-cranio.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 4448,
+   "cut": false
+  },
+  {
+   "url": "https://statesboropost90legion.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2340,
+   "cut": false
+  },
+  {
+   "url": "https://www.americanlegionpost184.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 639,
+   "cut": false
+  },
+  {
+   "url": "https://www.gapost233.com/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6708,
+   "cut": false
+  },
+  {
+   "url": "https://vfwpost5255.com/post%20info.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 7468,
+   "cut": false
+  },
+  {
+   "url": "https://allsaintsdunwoody.org/programs-events/bingo-dinner/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3989,
+   "cut": false
+  },
+  {
+   "url": "https://www.rockdalecountyga.gov/senior-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 15441,
+   "cut": true
+  },
+  {
+   "url": "https://www.cobbcounty.gov/senior-services/senior-centers/senior-wellness-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 2760,
+   "cut": false
+  },
+  {
+   "url": "https://www.franklincountyga.gov/1399/Activities-Services-Programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 1423,
+   "cut": false
+  },
+  {
+   "url": "https://www.washingtoncountyga.gov/181/Senior-Center",
+   "ok": true,
+   "kind": "html",
+   "chars": 10942,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1820",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=1806",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=183",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/NewsStory.cfm?StoryID=116665&LodgeNumber=2018",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ga-rossville-american-legion-post-214",
+  "ga-statesboro-dexter-allen-post-90",
+  "ga-thunderbolt-american-legion-post-184",
+  "ga-loganville-american-legion-post-233",
+  "ga-atlanta-all-saints-catholic-church",
+  "ga-conyers-olivia-haydel-senior-center"
+ ],
+ "held": [
+  {
+   "name": "VFW Post 5408",
+   "city": null,
+   "url": "https://vfw5408.org/bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "VFW Post 5255",
+   "city": "Lawrenceville",
+   "url": "https://vfwpost5255.com/post%20info.htm",
+   "why": "the newest year the page prints is 2020"
+  },
+  {
+   "name": "Senior Wellness Center",
+   "city": "Marietta",
+   "url": "https://www.cobbcounty.gov/senior-services/senior-centers/senior-wellness-center",
+   "why": "the street, city or ZIP given is not printed on the page"
+  },
+  {
+   "name": "Franklin County Senior Center",
+   "city": null,
+   "url": "https://www.franklincountyga.gov/1399/Activities-Services-Programs",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ga-rossville-american-legion-post-214",
+   "state": "GA",
+   "kind": "hall",
+   "name": "American Legion Post #214",
+   "organizations": [
+    "FACES: The National Craniofacial Association"
+   ],
+   "address": "540 Park City Road, Rossville, GA 30741",
+   "city": "Rossville",
+   "zip": "30741",
+   "county": "",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Friday FACES bingo",
+     "organization": "FACES: The National Craniofacial Association"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5.",
+    "Smoking only in outside area."
+   ],
+   "source_url": "https://www.faces-cranio.org/bingo",
+   "source_label": "FACES: The National Craniofacial Association: Friday FACES bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.faces-cranio.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-statesboro-dexter-allen-post-90",
+   "state": "GA",
+   "kind": "hall",
+   "name": "Dexter Allen Post 90",
+   "organizations": [
+    "American Legion Dexter Allen Post 90"
+   ],
+   "address": "100 Rucker Lane, Statesboro, GA 30458",
+   "city": "Statesboro",
+   "zip": "30458",
+   "county": "",
+   "phone": "912-681-6262",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "19:30",
+     "label": "Tuesday bingo",
+     "organization": "American Legion Dexter Allen Post 90"
+    },
+    {
+     "day": 5,
+     "start": "19:30",
+     "label": "Friday bingo",
+     "organization": "American Legion Dexter Allen Post 90"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open about 6:00 pm.",
+    "Early Bird games at 7:00 pm."
+   ],
+   "source_url": "https://statesboropost90legion.org/bingo",
+   "source_label": "American Legion Dexter Allen Post 90: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://statesboropost90legion.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Fridays (start 19:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-thunderbolt-american-legion-post-184",
+   "state": "GA",
+   "kind": "hall",
+   "name": "American Legion Post 184",
+   "organizations": [
+    "American Legion Post 184"
+   ],
+   "address": "3003 Rowland Ave, Thunderbolt, GA 31404",
+   "city": "Thunderbolt",
+   "zip": "31404",
+   "county": "",
+   "phone": "912-354-5515",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "19:30",
+     "label": "Wednesday night bingo",
+     "organization": "American Legion Post 184"
+    },
+    {
+     "day": 6,
+     "start": "19:30",
+     "label": "Saturday night bingo",
+     "organization": "American Legion Post 184"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Under 18 need an adult.",
+    "Electronic bingo offered."
+   ],
+   "source_url": "https://www.americanlegionpost184.org/bingo",
+   "source_label": "American Legion Post 184: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.americanlegionpost184.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Saturdays (start 19:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-loganville-american-legion-post-233",
+   "state": "GA",
+   "kind": "hall",
+   "name": "American Legion Post 233",
+   "organizations": [
+    "American Legion Barrett-Davis-Watson Post No. 233"
+   ],
+   "address": "4635 Highway 78, Loganville, GA 30052",
+   "city": "Loganville",
+   "zip": "30052",
+   "county": "",
+   "phone": "770-466-4728",
+   "sessions": [
+    {
+     "day": 0,
+     "start": "14:00",
+     "label": "Sunday afternoon bingo",
+     "organization": "American Legion Barrett-Davis-Watson Post No. 233"
+    },
+    {
+     "day": 1,
+     "start": "19:30",
+     "label": "Monday night bingo",
+     "organization": "American Legion Barrett-Davis-Watson Post No. 233"
+    },
+    {
+     "day": 3,
+     "start": "19:30",
+     "label": "Wednesday night bingo",
+     "organization": "American Legion Barrett-Davis-Watson Post No. 233"
+    },
+    {
+     "day": 4,
+     "start": "19:30",
+     "label": "Thursday night bingo",
+     "organization": "American Legion Barrett-Davis-Watson Post No. 233"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Children must be 8.",
+    "Smoke-free."
+   ],
+   "source_url": "https://www.gapost233.com/bingo/",
+   "source_label": "American Legion Barrett-Davis-Watson Post No. 233: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.gapost233.com/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Mondays, Wednesdays, Thursdays (start 14:00, 19:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-atlanta-all-saints-catholic-church",
+   "state": "GA",
+   "kind": "hall",
+   "name": "All Saints Catholic Church",
+   "organizations": [
+    "All Saints Knights of Columbus / Citizens for Dunwoody"
+   ],
+   "address": "2443 Mt Vernon Rd, Atlanta, GA 30338",
+   "city": "Atlanta",
+   "zip": "30338",
+   "county": "",
+   "phone": "770-393-3255",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "19:30",
+     "label": "Bingo, fourth Thursday of each month",
+     "organization": "All Saints Knights of Columbus / Citizens for Dunwoody"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open 6:30pm.",
+    "Seating limited to first 175 players."
+   ],
+   "source_url": "https://allsaintsdunwoody.org/programs-events/bingo-dinner/",
+   "source_label": "All Saints Knights of Columbus / Citizens for Dunwoody: Bingo, fourth Thursday of each month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://allsaintsdunwoody.org/programs-events/bingo-dinner/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 19:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-conyers-olivia-haydel-senior-center",
+   "state": "GA",
+   "kind": "senior_center",
+   "name": "Olivia Haydel Senior Center",
+   "organizations": [
+    "Rockdale County Senior Services"
+   ],
+   "address": "1240 Dogwood Drive, SW, Conyers, GA 30012",
+   "city": "Conyers",
+   "zip": "30012",
+   "county": "",
+   "phone": "770-278-7230",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "10:30",
+     "label": "Wednesday swap bingo",
+     "organization": "Rockdale County Senior Services"
+    },
+    {
+     "day": 5,
+     "start": "09:45",
+     "label": "Friday bingo",
+     "organization": "Rockdale County Senior Services"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.rockdalecountyga.gov/senior-services/",
+   "source_label": "Rockdale County Senior Services: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.rockdalecountyga.gov/senior-services/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Fridays (start 09:45, 10:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}
