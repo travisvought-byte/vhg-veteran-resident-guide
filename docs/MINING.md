@@ -87,9 +87,11 @@ credit covers; the `@claude` and mining-review jobs run Claude Code, which that 
   (`max_cost_usd`: the job counts the tokens first and makes no listing call when the most it could cost is over it),
   the total `budget_usd`, kept well under the credit, and `stop_on`, the credit's last day.
 - For a state marked `discover`, Claude's web search names, for each county that still shows only the statewide line,
-  the county government page that gives its veterans service officer. Those are leads, never sources: only addresses
-  on a government host (`.gov`, `.us`, `.mil`) are kept, the rest are listed as not taken, and a state's search stops
-  at `discover.max_cost_usd`. A state can also list fixed `pages`; one marked `skip` (Arizona, whose site refuses
+  the county government page that gives its veterans service officer, a dozen counties per call, looking first for
+  one official list that covers many. Those are leads, never sources: addresses on a government host (`.gov`, `.us`,
+  `.mil`, or a state agency host named under `official_hosts`) are read; a host that carries the county's name (many
+  small counties use `.org`) is read but its rows are `uncertain` until a person confirms the site is the county's; the
+  rest are listed as not taken. A state's search stops at `discover.max_cost_usd`. A state can also list fixed `pages`; one marked `skip` (Arizona, whose site refuses
   GitHub's servers) is not read.
 - `scripts/mining/harvest_with_claude.py` reads every page on the runner. A page that fails to load, refuses the
   request, redirects to another site or shows a bot check is skipped and listed, never worked around. Claude lists the
@@ -98,8 +100,9 @@ credit covers; the `@claude` and mining-review jobs run Claude Code, which that 
   name its county. The harvest records every page read, skipped or not taken and says Claude did the search and the
   listing.
 - Every run, with its searches, calls and cost, goes into `data/mining/claude-harvest-spend.json`. The job runs each
-  state in `queue` that is not in that ledger yet, and stops before a state when the total plus `state_reserve_usd`
-  would pass `budget_usd`, or on `stop_on`.
+  state in `queue` that the ledger does not yet show at that state's `pass` (raise `pass` to search a state again),
+  and stops before a state when the total plus `state_reserve_usd` would pass `budget_usd`, on `stop_on`, or after
+  `max_minutes`.
 - Run it from Actions ("Run workflow", with a state code), which pushes a `mining/harvest-<state>-<date>` branch and
   opens a draft PR, or change `queue` in the config on a `claude/` branch, which commits the harvests and the ledger to
   that branch. `--dry-run` reads and sizes the fixed pages with no Claude call. A person checks every row before it

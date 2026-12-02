@@ -24,7 +24,7 @@ concurrency:
 jobs:
   harvest:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v6
       - name: Install the Anthropic SDK and a PDF text reader

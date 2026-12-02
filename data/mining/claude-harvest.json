@@ -1,5 +1,5 @@
 {
-  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every state in queue that is not yet in claude-harvest-spend.json. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
+  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state again. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -11,23 +11,43 @@
   "max_chars_per_page": 15000,
   "batch_chars": 60000,
   "budget_usd": 30.0,
-  "state_reserve_usd": 2.5,
+  "state_reserve_usd": 3.0,
   "stop_on": "2026-12-11",
   "discover": {
     "tool": "web_search_20260209",
-    "max_searches": 25,
+    "max_searches": 15,
     "max_output_tokens": 4000,
-    "max_cost_usd": 1.25,
+    "max_cost_usd": 2.0,
     "max_continuations": 3,
     "max_pages": 45,
     "official_suffixes": [
       ".gov",
       ".us",
       ".mil"
-    ]
+    ],
+    "counties_per_search": 12
   },
+  "max_minutes": 80,
   "queue": [
-    "ID"
+    "ID",
+    "MT",
+    "IL",
+    "AK",
+    "TX",
+    "NV",
+    "NH",
+    "GA",
+    "AR",
+    "WY",
+    "WV",
+    "TN",
+    "ME",
+    "CA",
+    "WA",
+    "VA",
+    "NY",
+    "NM",
+    "MI"
   ],
   "states": {
     "AZ": {
@@ -44,7 +64,108 @@
     },
     "ID": {
       "agency": "Idaho county veterans service officers",
+      "pages": [],
+      "discover": true,
       "linked_from": "https://veterans.idaho.gov/advocacy/",
+      "pass": 2
+    },
+    "MT": {
+      "agency": "Montana county veterans offices",
+      "pages": [],
+      "discover": true,
+      "linked_from": "https://veterans.mt.gov/Veteran-Services/Veteran-Services-Program-Home"
+    },
+    "IL": {
+      "agency": "Illinois county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "AK": {
+      "agency": "Alaska borough veterans offices",
+      "pages": [],
+      "discover": true,
+      "linked_from": "https://veterans.alaska.gov/vso/",
+      "unit": "borough"
+    },
+    "TX": {
+      "agency": "Texas county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "NV": {
+      "agency": "Nevada county veterans offices",
+      "pages": [],
+      "discover": true,
+      "linked_from": "https://veterans.nv.gov/benefits-and-services/veterans-service-officers"
+    },
+    "NH": {
+      "agency": "New Hampshire county veterans offices",
+      "pages": [],
+      "discover": true,
+      "linked_from": "https://dmavs.nh.gov/veterans-services"
+    },
+    "GA": {
+      "agency": "Georgia county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "AR": {
+      "agency": "Arkansas county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "WY": {
+      "agency": "Wyoming county veterans offices",
+      "pages": [],
+      "discover": true,
+      "linked_from": "https://wyomingveteranscommission.com/",
+      "official_hosts": [
+        "wyomingveteranscommission.com"
+      ]
+    },
+    "WV": {
+      "agency": "West Virginia county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "TN": {
+      "agency": "Tennessee county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "ME": {
+      "agency": "Maine county veterans offices",
+      "pages": [],
+      "discover": true,
+      "linked_from": "https://www.maine.gov/veterans/veterans-services-offices/locations"
+    },
+    "CA": {
+      "agency": "California county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "WA": {
+      "agency": "Washington county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "VA": {
+      "agency": "Virginia county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "NY": {
+      "agency": "New York county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "NM": {
+      "agency": "New Mexico county veterans offices",
+      "pages": [],
+      "discover": true
+    },
+    "MI": {
+      "agency": "Michigan county veterans offices",
       "pages": [],
       "discover": true
     }

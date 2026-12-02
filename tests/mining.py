@@ -168,7 +168,10 @@ leads = hwc.parse_leads('Found these.\n{"pages": [{"county": "Ada County", "url"
 need([l['county'] for l in leads] == ['Ada', 'Gem'], 'harvest search leads keep only known counties')
 need(hwc.official('https://www.co.gem.id.us/veterans', ['.gov', '.us']) and
      not hwc.official('https://gem.example.com/v', ['.gov', '.us']) and
-     not hwc.official('https://evil.gov.example.com/v', ['.gov', '.us']), 'harvest keeps leads on government hosts only')
+     not hwc.official('https://evil.gov.example.com/v', ['.gov', '.us']) and
+     hwc.official('https://www.wyomingveteranscommission.com/x', ['wyomingveteranscommission.com']) and
+     not hwc.official('https://badwyomingveteranscommission.com/x', ['wyomingveteranscommission.com']),
+     'harvest keeps leads on government hosts, and on a state agency host named in its settings')
 need(hwc.parse_leads('no object here', ['Ada']) == [], 'harvest search reply without leads gives none')
 page = 'Main Office\nPhone: (520) 207-4960 Fax: 520-207-4961\nToll free 1-800-852-VETS(8387)\nCell 520-555-0100'
 need(hwc.find_phone(page, '520-207-4960') == 'ok', 'harvest check finds a printed phone')
