@@ -77,6 +77,15 @@ def phone_printed(text, phone):
     return bool(re.search(r'(?<!\d)' + r'[\s.()\-/]{0,2}'.join(d) + r'(?!\d)', text))
 
 
+def clean_url(url):
+    """The page's address without a session id, a tracking tag or a fragment, so a citation works for anyone."""
+    url = re.sub(r';jsessionid=[^?#]*', '', url, flags=re.I)
+    parts = urllib.parse.urlsplit(url)
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+             if not re.fullmatch(r'(?i).*sess.*|sid|token|trk|utm_.*|fbclid|gclid|ref', k)]
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), ''))
+
+
 def own_page(url):
     host = hwc.site(url)
     return url.startswith(('http://', 'https://')) and not any(b in host for b in NOT_OWN_PAGES)
@@ -115,15 +124,15 @@ def read_prompt(country, family, pages):
     body = '\n\n'.join(f'=== PAGE {i}: {p["url"]} ===\n{p["text"]}' for i, p in enumerate(pages, 1))
     user = f"""Below is the text of {len(pages)} pages, each headed by its number and address.
 
-List the service in {country['name']} that these pages show for: {family['label']}. Give at most two, the most useful first, and only ones a disabled person in {country['name']} can use or contact. If no page shows one, return an empty list. For each:
+List the service in {country['name']} that these pages show for: {family['label']}. Give at most two, the most useful first. Only a service for disabled people themselves (not one only for employers or for claims already made) that a person anywhere in {country['name']} can use or contact, and that the page gives a way to reach or apply for. If no page shows one, return an empty list. For each:
 - page: the number of the page that describes it.
 - name: the service's name in plain English (the page's own English name if it has one).
 - name_as_printed: the service's name exactly as the page prints it, in the page's language.
 - org: the organization that runs it, in plain English.
 - org_as_printed: that organization's name exactly as the page prints it.
 - what: one or two plain English sentences on what it offers, only what the page states.
-- how: one plain English sentence on how to reach or apply, only what the page states.
-- phone: its public phone exactly as the page prints it, as dialed inside {country['name']} (no country code), or null. Never a fax or a personal number.
+- how: one plain English sentence on how a person reaches or applies for it nationwide, only what the page states. Never a route meant for one region only or for employers.
+- phone: its national public phone exactly as the page prints it, as dialed inside {country['name']} (no country code), or null. Never a regional line, a fax or a personal number.
 
 {body}"""
     return system, [{'role': 'user', 'content': user}]
@@ -145,7 +154,7 @@ def to_row(item, pages, code, family, today):
         checked += ' and phone'
     else:
         phone = ''
-    url = page['url']
+    url = clean_url(page['url'])
     return {
         'place': code, 'family': family['id'], 'section': family['section'],
         'name': hwc.no_email(item['name']).strip(), 'org': hwc.no_email(item['org']).strip(),
