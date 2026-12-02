@@ -262,15 +262,16 @@ assert.equal(p.count, 'Bingo within 25 miles of 40601 · closest first');
 assert.equal(p.cards[0], 'ky-vfw-post-4075-frankfort');
 assert.match(p.d.getElementById('ky-vfw-post-4075-frankfort').querySelector('.sessions').textContent, /Thursday, 6:30 p\.m\./);
 assert(p.cards.includes('state-KY') && p.d.querySelector('#state-KY a[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Kentucky"]'));
-// Florida: no state list, so the Florida card leads with how to send game times.
-p = await open('?zip=33701');
-assert.equal(p.count, 'No bingo games listed yet within 25 miles of 33701.');
+// Florida: no state list, so far from any listed game (Key West) the Florida card leads with how to send game times.
+p = await open('?zip=33040');
+assert.equal(p.count, 'No bingo games listed yet within 25 miles of 33040.');
 assert.equal(p.cards[0], 'state-FL');
 assert.match(p.d.getElementById('state-FL').textContent, /does not license bingo statewide/);
 assert.equal(p.d.querySelector('#state-FL a[target]').href, 'https://www.flsenate.gov/Laws/Statutes/2025/849.0931');
 // Florida's starter list: Jacksonville senior centers from the city's dated monthly calendars.
 const fl = data.venues.filter(v => v.state === 'FL');
-assert(fl.length >= 5 && fl.every(v => v.kind && v.phone && v.source_url && v.schedule_note));
+assert(fl.length >= 5 && fl.every(v => v.kind && v.source_url && v.schedule_note)
+       && fl.filter(v => v.city === 'Jacksonville').every(v => v.phone), 'a group page with no phone is listed without one');
 p = await open('?state=FL');
 assert.equal(p.count, 'Florida bingo places with game days');
 assert.deepEqual(p.cards, [...fl].sort((a, b) => a.county.localeCompare(b.county) || a.city.localeCompare(b.city) || a.name.localeCompare(b.name)).map(v => v.id).concat('state-FL'));
