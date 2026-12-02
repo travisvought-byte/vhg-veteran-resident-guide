@@ -221,13 +221,28 @@ assert(p.d.querySelector('#results article[id^="in-"]'), 'Show them too reveals 
 assert(p.d.querySelector('#more-note button[data-more="0"]'));
 assert(!/\d/.test(p.d.getElementById('more-note').textContent), 'no counts on the site');
 
-// States without a public list: say so, and invite halls to send game times.
-p = await open('?zip=68102');
-assert.equal(p.count, 'No bingo games listed yet within 25 miles of 68102.');
-assert(!p.d.getElementById('pending-MI'), 'the Michigan note stays with Michigan searches');
-assert.equal(p.cards[0], 'state-NE');
-assert.match(p.d.getElementById('state-NE').textContent, /Charitable Gaming/);
-assert(p.d.querySelector('#state-NE a[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Nebraska"]'));
+// States without a public list: say so, and invite halls to send game times. The Claude bingo job
+// (scripts/mining/bingo_with_claude.py) gives states their first list over time, so a check tied to one state's ZIP code
+// runs while that state still has no list; every state still without one is checked below by its own card.
+const noList = code => states.find(s => s.code === code).coverage === 'none';
+for (const s of states.filter(x => x.coverage === 'none')) {
+  const q = await open('?state=' + s.code), card = q.d.getElementById('state-' + s.code);
+  assert.deepEqual(q.cards, ['state-' + s.code], s.code + ' shows its state card');
+  assert(card.querySelector('a[href^="mailto:travis@vethomeguard.org?subject=' + encodeURIComponent('Bingo game times in ' + s.name) + '"]'), s.code + ' asks for game times');
+  if (s.regulator_url) assert.equal(card.querySelector('p.small a[target]').getAttribute('href'), s.regulator_url, s.code + ' names and links who licenses bingo');
+  // Where the state publishes its own list or finder, the card leads with it; otherwise sending game times is the main action.
+  if (s.list_url) assert(card.querySelector('.big-actions a.official').getAttribute('href') === s.list_url && card.querySelector('.big-actions a.outline[href^="mailto:"]'), s.code + ' leads with the state list');
+  else assert.equal(card.querySelector('.big-actions a').className, 'solid', s.code + ': sending game times is the main action');
+}
+assert(states.some(s => s.coverage === 'none' && s.list_url) || !states.some(s => s.coverage === 'none'), 'the state-list card is still checked');
+if (noList('NE')) {
+  p = await open('?zip=68102');
+  assert.equal(p.count, 'No bingo games listed yet within 25 miles of 68102.');
+  assert(!p.d.getElementById('pending-MI'), 'the Michigan note stays with Michigan searches');
+  assert.equal(p.cards[0], 'state-NE');
+  assert.match(p.d.getElementById('state-NE').textContent, /Charitable Gaming/);
+  assert(p.d.querySelector('#state-NE a[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Nebraska"]'));
+}
 // Missouri: the Gaming Commission's Find Local Bingo Games page gives start times only, and which weeks of the month.
 const moRows = data.venues.filter(v => v.state === 'MO');
 assert.equal(states.find(s => s.code === 'MO').coverage, 'times');
@@ -306,18 +321,22 @@ assert.match(p.d.getElementById('ut-st-george-senior-citizen-center-st-george').
 
 // Every state is researched. A ZIP code in a state without a list on this site names who licenses bingo there
 // and still asks for game times.
-p = await open('?zip=30303');
-assert.equal(p.cards[0], 'state-GA');
-assert.match(p.d.getElementById('state-GA').textContent, /Secretary of State took over bingo licensing/);
-assert(p.d.querySelector('#state-GA a[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Georgia"]'));
-assert.equal(p.d.querySelector('#state-GA a[target]').href, 'https://sos.ga.gov/how-to-guide/how-guide-charity-bingo', 'the regulator is named and linked');
-assert.equal(p.d.querySelector('#state-GA .big-actions a').className, 'solid', 'with no official list to point to, sending game times is the main action');
+if (noList('GA')) {
+  p = await open('?zip=30303');
+  assert.equal(p.cards[0], 'state-GA');
+  assert.match(p.d.getElementById('state-GA').textContent, /Secretary of State took over bingo licensing/);
+  assert(p.d.querySelector('#state-GA a[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Georgia"]'));
+  assert.equal(p.d.querySelector('#state-GA a[target]').href, 'https://sos.ga.gov/how-to-guide/how-guide-charity-bingo', 'the regulator is named and linked');
+  assert.equal(p.d.querySelector('#state-GA .big-actions a').className, 'solid', 'with no official list to point to, sending game times is the main action');
+}
 // Where the state publishes its own list or finder, the card leads with it.
-p = await open('?zip=67202');
-assert.equal(p.cards[0], 'state-KS');
-assert.equal(p.d.querySelector('#state-KS .big-actions a.official').href, 'https://www.ksrevenue.gov/pdf/BingoOrganizations.pdf');
-assert.equal(p.d.querySelector('#state-KS p.small a[target]').href, 'https://www.ksrevenue.gov/bustaxtypesbingo.html');
-assert(p.d.querySelector('#state-KS .big-actions a.outline[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Kansas"]'));
+if (noList('KS')) {
+  p = await open('?zip=67202');
+  assert.equal(p.cards[0], 'state-KS');
+  assert.equal(p.d.querySelector('#state-KS .big-actions a.official').href, 'https://www.ksrevenue.gov/pdf/BingoOrganizations.pdf');
+  assert.equal(p.d.querySelector('#state-KS p.small a[target]').href, 'https://www.ksrevenue.gov/bustaxtypesbingo.html');
+  assert(p.d.querySelector('#state-KS .big-actions a.outline[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Kansas"]'));
+}
 // Texas: the state's Bingo Hall Locator, with licensed days and times and the hall's phone.
 const txRows = data.venues.filter(v => v.state === 'TX');
 assert.equal(states.find(s => s.code === 'TX').coverage, 'times');
@@ -369,9 +388,11 @@ assert.equal(ranch.querySelector('details a').href, 'https://bsc.txbingo.org/bsp
 p = await open('?state=TX&county=Dallas');
 assert.equal(p.count, 'Texas bingo halls with game days in Dallas County');
 assert(p.cards.includes('tx-strike-it-rich-bingo-inc-dallas') && p.cards.every(id => txRows.find(v => v.id === id).county === 'Dallas'));
-p = await open('?zip=83702');
-assert.equal(p.cards[0], 'state-ID');
-assert.equal(p.d.querySelector('#state-ID .big-actions a.official').href, 'https://www.idaholottery.com/charitable-gaming/licensed-organizations');
+if (noList('ID')) {
+  p = await open('?zip=83702');
+  assert.equal(p.cards[0], 'state-ID');
+  assert.equal(p.d.querySelector('#state-ID .big-actions a.official').href, 'https://www.idaholottery.com/charitable-gaming/licensed-organizations');
+}
 // Virginia: the state's directory of bingo sessions, with the days and the hours the doors are open.
 const vaRows = data.venues.filter(v => v.state === 'VA');
 assert(vaRows.length && vaRows.every(v => v.schedule_note && v.sessions.every(x => x.start && x.end)), 'every Virginia session has door times');
@@ -394,17 +415,30 @@ p = await open('?state=VA&county=' + encodeURIComponent('Richmond city'));
 assert.equal(p.count, 'Virginia bingo halls with game days in City of Richmond');
 assert(p.cards.length && p.cards.every(id => vaRows.find(v => v.id === id).county === 'Richmond city'));
 for (const slug of ['texas', 'missouri', 'massachusetts', 'georgia', 'alaska', 'hawaii']) assert(fs.readFileSync(path.join(root, 'bingo-site/findbingo/sitemap.xml'), 'utf8').includes(`<loc>https://www.findbingo.org/${slug}/</loc>`), slug + ' is researched, so it is in the sitemap');
-p = await open('?state=AK');
-assert.equal(p.count, 'Alaska: no game list yet');
-assert.equal(p.d.querySelector('#state-buttons details.more-states a[data-state="AK"]').getAttribute('aria-current'), 'true');
-const ga = new JSDOM(fs.readFileSync(path.join(site, 'georgia/index.html'), 'utf8')).window.document;
-assert(!ga.querySelector('meta[name=robots]'), 'a researched page is open to search engines');
-assert(ga.querySelector('#run-a-game a[href^="mailto:travis@vethomeguard.org?subject=Bingo%20game%20times%20in%20Georgia"]'));
-assert(ga.querySelector('#about a[href="https://sos.ga.gov/how-to-guide/how-guide-charity-bingo"]'));
-assert(!ga.getElementById('official-list'), 'no official-list button without an official list');
-const idaho = new JSDOM(fs.readFileSync(path.join(site, 'idaho/index.html'), 'utf8')).window.document;
-assert.equal(idaho.querySelector('#official-list a.solid').href, 'https://www.idaholottery.com/charitable-gaming/licensed-organizations', 'a state page leads with the official list');
-assert(idaho.querySelector('#official-list').compareDocumentPosition(idaho.getElementById('listings')) & 4, 'the official list comes before the empty list');
+// A state still without a list: Alaska, Georgia and Idaho while they have none, else the first such state.
+const firstNoList = (code, withList) => states.find(s => s.code === code && noList(code)) || states.find(s => s.coverage === 'none' && !!s.list_url === withList);
+const statePage = s => new JSDOM(fs.readFileSync(path.join(site, SLUGS[s.code] + '/index.html'), 'utf8')).window.document;
+const quiet = firstNoList('AK', true);
+if (quiet) {
+  p = await open('?state=' + quiet.code);
+  assert.equal(p.count, quiet.name + ': no game list yet');
+  assert.equal(p.d.querySelector(`#state-buttons details.more-states a[data-state="${quiet.code}"]`).getAttribute('aria-current'), 'true');
+}
+const ga = statePage(states.find(s => s.code === 'GA'));  // Georgia's page, list or not, for the checks further down
+const plain = firstNoList('GA', false);
+if (plain) {
+  const pg = statePage(plain);
+  assert(!pg.querySelector('meta[name=robots]'), 'a researched page is open to search engines');
+  assert(pg.querySelector('#run-a-game a[href^="mailto:travis@vethomeguard.org?subject=' + encodeURIComponent('Bingo game times in ' + plain.name) + '"]'));
+  assert(pg.querySelector(`#about a[href="${plain.regulator_url}"]`), 'the page names and links who licenses bingo');
+  assert(!pg.getElementById('official-list'), 'no official-list button without an official list');
+}
+const listState = firstNoList('ID', true);
+if (listState) {
+  const idaho = statePage(listState);
+  assert.equal(idaho.querySelector('#official-list a.solid').getAttribute('href'), listState.list_url, 'a state page leads with the official list');
+  assert(idaho.querySelector('#official-list').compareDocumentPosition(idaho.getElementById('listings')) & 4, 'the official list comes before the empty list');
+}
 const va = new JSDOM(fs.readFileSync(path.join(site, 'virginia/index.html'), 'utf8')).window.document;
 assert(!va.getElementById('official-list') && va.querySelectorAll('#listings article').length === vaRows.length, 'Virginia shows its own list now');
 assert([...va.querySelectorAll('#listings h2')].some(h => h.textContent === 'City of Richmond') && [...va.querySelectorAll('#listings h2')].some(h => h.textContent === 'Henrico County'));
@@ -435,8 +469,10 @@ assert.equal(p.count, 'Indiana groups licensed for bingo');
 p = await open('?state=OH');
 assert.deepEqual(p.cards, ['state-OH']);
 assert.equal(p.d.querySelector('#state-OH a.solid').href, 'https://www.findbingo.org/ohio/');
-p = await open('?state=NE');
-assert.deepEqual(p.cards, ['state-NE']);
+if (noList('NE')) {
+  p = await open('?state=NE');
+  assert.deepEqual(p.cards, ['state-NE']);
+}
 p = await open('?state=MO&county=Greene');
 assert.deepEqual(p.cards.sort(), data.venues.filter(v => v.state === 'MO' && v.county === 'Greene').map(v => v.id).sort());
 

@@ -49,6 +49,7 @@ USER_AGENT = 'VeteranResourceGuide-mining/1.0 (+https://guide.vethomeguard.org)'
 BOT_CHECK = ('captcha', 'cf-chl', 'are you a robot', 'verify you are human', 'checking your browser')
 REFUSAL = ('access denied', 'attention required', 'request unsuccessful', 'request blocked', 'just a moment...',
            'enable javascript and cookies')
+FOOTER_MARK = '\n\nFooter of the page:\n'
 SKIP_TAGS = {'script', 'style', 'noscript', 'svg', 'nav', 'footer', 'form', 'button', 'select', 'template', 'iframe'}
 BREAK_TAGS = {'p', 'div', 'br', 'li', 'tr', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section', 'article',
               'address', 'dd', 'dt', 'table', 'ul', 'ol', 'hr'}
@@ -120,10 +121,13 @@ class _PageText(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.all, self.main, self.skip, self.in_main, self.has_main = [], [], 0, 0, False
+        self.foot, self.in_foot = [], 0  # the page footer's own text, kept apart (a group's address is often there)
 
     def handle_starttag(self, tag, attrs):
         if tag in SKIP_TAGS or (tag == 'header' and not self.in_main):
             self.skip += 1
+        if tag == 'footer':
+            self.in_foot += 1
         if tag == 'main':
             self.in_main += 1
             self.has_main = True
@@ -133,6 +137,8 @@ class _PageText(html.parser.HTMLParser):
     def handle_endtag(self, tag):
         if (tag in SKIP_TAGS or (tag == 'header' and not self.in_main)) and self.skip:
             self.skip -= 1
+        if tag == 'footer' and self.in_foot:
+            self.in_foot -= 1
         if tag == 'main' and self.in_main:
             self.in_main -= 1
         if tag in BREAK_TAGS:
@@ -141,8 +147,13 @@ class _PageText(html.parser.HTMLParser):
     def handle_data(self, data):
         if not self.skip:
             self._add(data)
+        elif self.in_foot and self.skip == self.in_foot:  # inside a footer and nothing else that is skipped
+            self.foot.append(data)
 
     def _add(self, text):
+        if self.in_foot and self.skip == self.in_foot:
+            self.foot.append(text)
+            return
         self.all.append(text)
         if self.in_main:
             self.main.append(text)
@@ -157,11 +168,15 @@ def tidy(text):
     return '\n'.join(out).strip()
 
 
-def html_text(markup):
+def html_text(markup, keep_footer=False):
+    """The page's visible text. With keep_footer, the footer's text follows after FOOTER_MARK, so a check can tell
+    a value printed in the page body from one printed only in the site's footer."""
     p = _PageText()
     p.feed(markup)
     p.close()
-    return tidy(''.join(p.main if p.has_main and ''.join(p.main).strip() else p.all))
+    text = tidy(''.join(p.main if p.has_main and ''.join(p.main).strip() else p.all))
+    foot = tidy(''.join(p.foot)) if keep_footer else ''
+    return text + FOOTER_MARK + foot if foot else text
 
 
 def pdf_text(data):
@@ -184,7 +199,7 @@ def site(url):
     return host.removeprefix('www.')
 
 
-def fetch(url, max_chars):
+def fetch(url, max_chars, keep_footer=False):
     """One plain request. Any failure, refusal or bot check skips the page; there is no retry or other route."""
     req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT,
                                                'Accept': 'text/html,application/pdf;q=0.9,*/*;q=0.5'})
@@ -203,7 +218,7 @@ def fetch(url, max_chars):
             text = pdf_text(data)
         else:
             m = re.search(r'charset=([\w-]+)', ctype)
-            text = html_text(data.decode(m.group(1) if m else 'utf-8', errors='replace'))
+            text = html_text(data.decode(m.group(1) if m else 'utf-8', errors='replace'), keep_footer)
     except Exception as e:  # noqa: BLE001
         return {'url': url, 'ok': False, 'why': f'text could not be read ({type(e).__name__})'}
     blocked = looks_blocked(text)
@@ -478,15 +493,23 @@ def official(url, suffixes):
         host.endswith(sfx) if sfx.startswith('.') else host == sfx or host.endswith('.' + sfx) for sfx in suffixes)
 
 
+def reply_list(text, key):
+    """The list under key in the last JSON object of Claude's reply that has it ({"pages": [...]} at the end of a search
+    reply). The object may be compact or spread over lines, and inside a code fence; anything else gives []."""
+    found = []
+    for m in re.finditer(r'\{\s*"' + re.escape(key) + r'"\s*:', text or ''):
+        try:
+            obj = json.JSONDecoder().raw_decode(text[m.start():])[0]
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and isinstance(obj.get(key), list):
+            found = obj[key]
+    return found
+
+
 def parse_leads(text, counties):
     """The {"pages": [...]} object at the end of Claude's search reply, matched to the state's county names."""
-    start = text.rfind('{"pages"')
-    if start < 0:
-        start = text.rfind('{')
-    try:
-        found = json.JSONDecoder().raw_decode(text[start:])[0].get('pages', []) if start >= 0 else []
-    except (ValueError, AttributeError):
-        return []
+    found = reply_list(text, 'pages')
     by_name = {k.lower(): k for k in counties}
     leads, seen = [], set()
     for item in found if isinstance(found, list) else []:
@@ -560,13 +583,7 @@ def search(cfg, client, tools, system, user, run, cap):
 
 def parse_topic_leads(text):
     """The {"pages": [{"url": ...}]} object at the end of a topic search reply: page addresses, each once."""
-    start = text.rfind('{"pages"')
-    if start < 0:
-        start = text.rfind('{')
-    try:
-        found = json.JSONDecoder().raw_decode(text[start:])[0].get('pages', []) if start >= 0 else []
-    except (ValueError, AttributeError):
-        return []
+    found = reply_list(text, 'pages')
     urls = []
     for item in found if isinstance(found, list) else []:
         url = str(item.get('url') or '').strip() if isinstance(item, dict) else ''
@@ -656,10 +673,10 @@ def spent(ledger):
     return accounts.spent(ledger)
 
 
-def read_pages(wanted, max_chars):
+def read_pages(wanted, max_chars, keep_footer=False):
     pages = []
     for w in wanted:
-        got = fetch(w['url'], max_chars)
+        got = fetch(w['url'], max_chars, keep_footer)
         got.update(county_lead=w.get('county'), found_by=w['found_by'])
         pages.append(got)
     return pages

@@ -69,7 +69,10 @@ whatever the date. A failed page fetch is not evidence of closure, and a blocked
 
 - Claude's web search names pages on the groups' own websites; the script never reads a social, event listing or
   bingo directory site, a host in `blocked_hosts`, or a page already behind a listing. It reads each page once and
-  skips one that fails, refuses or shows a bot check.
+  skips one that fails, refuses or shows a bot check. A page's footer is kept apart from its body, because a group's
+  address is often only there: the name, address and phone may come from the footer, but the game itself (the word
+  bingo, its days and times, dates and notes) must be in the body, so a footer's copyright year never makes a game look
+  current, and a city or county site's footer address (its offices) is never taken as a game's address.
 - Claude lists the games from the page text. `scripts/mining/bingo_with_claude.py` then keeps a value only when the
   page prints it: the name, the street, city and ZIP (a ZIP the site knows, in that state), each weekday and start
   time, the phone (never a fax or cell line) and each note's quote; a note with a phone number is dropped. A game is
@@ -77,11 +80,14 @@ whatever the date. A failed page fetch is not evidence of closure, and a blocked
   current, says it is paused, or is a lodge's game the page does not open to the public. Members-only games and
   one-time events are left out.
 - What holds up goes through `bingo_pipeline.py merge`. A state with no list before becomes a starter state (the
-  three edits in step 4 are made for it). The run's pages, leads not taken and held games are kept in
-  `data/bingo-sources/claude/<state>-<date>.json`, and every run goes into `data/mining/claude-harvest-spend.json`
-  with job `bingo`.
+  three edits in step 4 are made for it). The run's pages, leads not taken, held games and the listings in full are
+  kept in `data/bingo-sources/claude/<state>-<date>.json`, and every run goes into
+  `data/mining/claude-harvest-spend.json` with job `bingo`. When the site checks fail after a run, the workflow still
+  commits those run records, so `python3 scripts/mining/bingo_with_claude.py --remerge <run record>...` merges the
+  listings again with no Claude call and no cost.
 - A push to a `claude/` branch that changes the settings runs every state in `queue` the ledger does not show at its
-  `pass`, and commits the lists back to that branch; a manual run (Actions, "Run workflow", a state code) pushes a
+  `pass`, and commits the lists back to that branch. A state given `pages_from` (an earlier run record) reads that run's
+  pages again with no new search, the cheap way to redo a state after the job changes; a manual run (Actions, "Run workflow", a state code) pushes a
   `mining/bingo-<state>-<date>` branch and opens a draft PR. A person reviews the branch before it is published.
 
 ## Rules that do not bend

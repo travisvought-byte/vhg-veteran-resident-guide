@@ -1,5 +1,5 @@
 {
-  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again. Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state; max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
+  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search. Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state; max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -26,32 +26,32 @@
     "elks.org"
   ],
   "queue": [
-    "CA",
-    "GA",
-    "NC",
-    "NJ",
-    "MD",
-    "MA",
-    "SC",
     "AL",
-    "LA",
-    "OK",
+    "CA",
+    "CO",
     "CT",
-    "KS",
-    "AR",
-    "NV",
-    "NE",
-    "ID",
-    "ME",
-    "RI",
+    "DC",
     "DE",
-    "SD",
+    "GA",
+    "ID",
+    "KS",
+    "LA",
+    "MA",
+    "MD",
+    "NC",
     "ND",
+    "NE",
+    "NV",
     "VT",
     "WY",
     "AK",
-    "DC",
-    "CO",
+    "ME",
+    "NJ",
+    "OK",
+    "RI",
+    "SC",
+    "SD",
+    "AR",
     "IL",
     "IA",
     "NY",
@@ -67,13 +67,100 @@
   ],
   "states": {
     "MA": {
-      "note": "In Massachusetts bingo is often called beano."
+      "note": "In Massachusetts bingo is often called beano.",
+      "pages_from": "data/bingo-sources/claude/ma-2026-12-02.json",
+      "pass": 2
     },
     "ME": {
-      "note": "In Maine bingo is often called beano."
+      "note": "In Maine bingo is often called beano.",
+      "pass": 2
     },
     "DC": {
-      "note": "Look in Washington, DC itself only."
+      "note": "Look in Washington, DC itself only.",
+      "pages_from": "data/bingo-sources/claude/dc-2026-12-02.json",
+      "pass": 2
+    },
+    "AL": {
+      "pages_from": "data/bingo-sources/claude/al-2026-12-02.json",
+      "pass": 2
+    },
+    "CA": {
+      "pages_from": "data/bingo-sources/claude/ca-2026-12-02.json",
+      "pass": 2
+    },
+    "CO": {
+      "pages_from": "data/bingo-sources/claude/co-2026-12-02.json",
+      "pass": 2
+    },
+    "CT": {
+      "pages_from": "data/bingo-sources/claude/ct-2026-12-02.json",
+      "pass": 2
+    },
+    "DE": {
+      "pages_from": "data/bingo-sources/claude/de-2026-12-02.json",
+      "pass": 2
+    },
+    "GA": {
+      "pages_from": "data/bingo-sources/claude/ga-2026-12-02.json",
+      "pass": 2
+    },
+    "ID": {
+      "pages_from": "data/bingo-sources/claude/id-2026-12-02.json",
+      "pass": 2
+    },
+    "KS": {
+      "pages_from": "data/bingo-sources/claude/ks-2026-12-02.json",
+      "pass": 2
+    },
+    "LA": {
+      "pages_from": "data/bingo-sources/claude/la-2026-12-02.json",
+      "pass": 2
+    },
+    "MD": {
+      "pages_from": "data/bingo-sources/claude/md-2026-12-02.json",
+      "pass": 2
+    },
+    "NC": {
+      "pages_from": "data/bingo-sources/claude/nc-2026-12-02.json",
+      "pass": 2
+    },
+    "ND": {
+      "pages_from": "data/bingo-sources/claude/nd-2026-12-02.json",
+      "pass": 2
+    },
+    "NE": {
+      "pages_from": "data/bingo-sources/claude/ne-2026-12-02.json",
+      "pass": 2
+    },
+    "NV": {
+      "pages_from": "data/bingo-sources/claude/nv-2026-12-02.json",
+      "pass": 2
+    },
+    "VT": {
+      "pages_from": "data/bingo-sources/claude/vt-2026-12-02.json",
+      "pass": 2
+    },
+    "WY": {
+      "pages_from": "data/bingo-sources/claude/wy-2026-12-02.json",
+      "pass": 2
+    },
+    "AK": {
+      "pass": 2
+    },
+    "NJ": {
+      "pass": 2
+    },
+    "OK": {
+      "pass": 2
+    },
+    "RI": {
+      "pass": 2
+    },
+    "SC": {
+      "pass": 2
+    },
+    "SD": {
+      "pass": 2
     }
   }
 }

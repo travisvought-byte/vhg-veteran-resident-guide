@@ -3,6 +3,7 @@
     python3 scripts/mining/bingo_with_claude.py AL            # one state
     python3 scripts/mining/bingo_with_claude.py               # every state in "queue" the ledger does not show yet
     python3 scripts/mining/bingo_with_claude.py AL --dry-run  # no Claude call and no cost: check the settings only
+    python3 scripts/mining/bingo_with_claude.py --remerge data/bingo-sources/claude/al-2026-12-02.json  # no cost
 
 This is step 3 of a sourcing round in docs/BINGO-PIPELINE.md, done by a script. Settings are in
 data/bingo-sources/claude-bingo.json; every run goes into the shared spend ledger (data/mining/claude-harvest-spend.json,
@@ -116,6 +117,11 @@ def time_printed(text, start):
     return mm == 0 and bool(re.search(rf'(?<![\d:]){h12}{ampm}', low))
 
 
+def government_site(url):
+    host = hwc.site(url)
+    return host.endswith(('.gov', '.us')) or '.gov.' in host
+
+
 def newest_year(text):
     years = [int(y) for y in re.findall(r'\b(20[0-3]\d)\b', text)]
     return max(years) if years else None
@@ -127,7 +133,11 @@ def to_record(g, pages, code, zips, today, cfg):
     if not page or not page.get('ok'):
         return None, 'its page number is not one that was read'
     text, url = page['text'], page['url']
-    low = text.lower()
+    # The footer (kept after hwc.FOOTER_MARK) can give the group's name, address and phone. Everything about the game
+    # itself (bingo, days, times, dates, notes) must be in the page body: a footer's copyright year says nothing
+    # about whether a game is current.
+    body = text.partition(hwc.FOOTER_MARK)[0]
+    low = body.lower()
     if 'bingo' not in low and 'beano' not in low:
         return None, 'the page does not say bingo'
     group, place = (g.get('group') or '').strip(), (g.get('place_name') or '').strip()
@@ -138,11 +148,11 @@ def to_record(g, pages, code, zips, today, cfg):
     public = g.get('open_to_public')
     if public == 'members_only':
         return None, 'members only'
-    if public == 'yes' and not hwc.printed(text, g.get('public_quote') or ''):
+    if public == 'yes' and not hwc.printed(body, g.get('public_quote') or ''):
         public = 'not_stated'
     if public != 'yes' and FRATERNAL.search(org + ' ' + name):
         return None, "a lodge's page that does not say the public may play"
-    year = newest_year(text)
+    year = newest_year(body)
     if g.get('current') in ('suspended', 'dated_old'):
         return None, f"the page shows the game {'paused or ended' if g['current'] == 'suspended' else 'with an old date'}"
     if year and year < cfg['current_from_year']:
@@ -156,13 +166,15 @@ def to_record(g, pages, code, zips, today, cfg):
         return None, 'the page does not print a full street address'
     if not (re.search(rf'\b{zip5}\b', text) and hwc.printed(text, street) and hwc.printed(text, city)):
         return None, 'the street, city or ZIP given is not printed on the page'
+    if not hwc.printed(body, street) and government_site(url):
+        return None, "the address is only in a city or county website's footer, which may be its offices"
     if zip5 not in zips or fb._state_of_zip(zip5) != code:
         return None, f'ZIP {zip5} is not a {code} ZIP code the site knows'
     sessions, seen = [], set()
     for s in g.get('sessions') or []:
-        if s.get('day') not in DAYS or not day_printed(text, s['day']):
+        if s.get('day') not in DAYS or not day_printed(body, s['day']):
             continue
-        start = s.get('start') if time_printed(text, s.get('start')) else None
+        start = s.get('start') if time_printed(body, s.get('start')) else None
         if (s['day'], start) in seen:
             continue
         seen.add((s['day'], start))
@@ -177,7 +189,7 @@ def to_record(g, pages, code, zips, today, cfg):
         note = hwc.no_email(' '.join((n.get('text') or '').split()))
         if re.search(r'\d{3}\D{0,2}\d{3}\D?\d{4}', note):  # a phone number in a note may be a person's own line
             continue
-        if note and hwc.printed(text, n.get('quote') or '') and len(note) <= 200:
+        if note and hwc.printed(body, n.get('quote') or '') and len(note) <= 200:
             notes.append(note if note.endswith('.') else note + '.')
     if public == 'yes':
         notes.insert(0, 'The page says the game is open to the public.')
@@ -260,7 +272,7 @@ For each place:
 - group: the organization that runs the game, as the page names it.
 - place_name: the building or venue where it is played, as printed (often the same as the group).
 - kind: "senior_center" for a senior center or a center run for older adults, otherwise "hall".
-- street, city, zip: the address where the game is played, as printed on that page; null for any part the page does not print. Street is the street line only.
+- street, city, zip: the address where the game is played, as printed on that page; null for any part the page does not print. Street is the street line only. Text after "Footer of the page:" is the website's footer: its address is the website owner's, so use it only when the game is played at that group's own post, lodge, hall or center, never for a game held somewhere else.
 - phone: the place's or group's own phone number as printed, or null. Never a person's cell or a named contact's own line.
 - open_to_public: "yes" if the page says the public, everyone or non-members may play; "members_only" if it says members (and guests) only, or residents only; otherwise "not_stated".
 - public_quote: the exact words that say who may play, or null.
@@ -275,13 +287,7 @@ Leave out one-time events, raffles and fundraisers with a single date, online bi
 
 
 def leads_from(text):
-    start = text.rfind('{"pages"')
-    if start < 0:
-        start = text.rfind('{')
-    try:
-        found = json.JSONDecoder().raw_decode(text[start:])[0].get('pages', []) if start >= 0 else []
-    except (ValueError, AttributeError):
-        return []
+    found = hwc.reply_list(text, 'pages')
     urls = []
     for item in found if isinstance(found, list) else []:
         url = str(item.get('url') or '').strip() if isinstance(item, dict) else ''
@@ -356,13 +362,24 @@ def run_state(code, cfg, today, run, zip_file, dry_run=False):
         return run
     blocked = set(cfg.get('blocked_hosts', [])) | set(next((x.get('blocked_hosts') for x in json.loads(
         bp.REGISTRY.read_text())['states'] if x['code'] == code and isinstance(x.get('blocked_hosts'), list)), []))
-    client = __import__('anthropic').Anthropic()
-    d = cfg['discover']
-    tools = [{'type': d['tool'], 'name': 'web_search', 'max_uses': d['max_searches']}]
-    system, user = search_prompt(state, cfg, sorted({f"{r['name']} ({r.get('city', '')})" for r in mine}))
-    text, use = hwc.search(cfg, client, tools, system, user, run, d['max_cost_usd'])
+    earlier = cfg['states'].get(code, {}).get('pages_from')
+    if earlier:  # read again the pages an earlier run read, with no new search
+        prior = json.loads((c.ROOT / earlier).read_text())
+        urls, use = [p['url'] for p in prior['pages'] if p.get('ok')], {'stopped': None}
+        lines += [f'Pages read again from {earlier}, with no new search.']
+    else:
+        client = __import__('anthropic').Anthropic()
+        d = cfg['discover']
+        tools = [{'type': d['tool'], 'name': 'web_search', 'max_uses': d['max_searches']}]
+        system, user = search_prompt(state, cfg, sorted({f"{r['name']} ({r.get('city', '')})" for r in mine}))
+        text, use = hwc.search(cfg, client, tools, system, user, run, d['max_cost_usd'])
+        urls = leads_from(text)
+        if not urls:  # Claude's own words, for the log only: why no page came back
+            tail = ' '.join(text.split())[-400:]
+            lines += [f'The search gave no pages. The end of its reply: "{tail}"' if tail else
+                      'The search gave no pages and no reply text.']
     wanted, not_taken = [], []
-    for url in leads_from(text):
+    for url in urls:
         host = hwc.site(url)
         if url in used:
             not_taken.append({'url': url, 'why': 'already the source of a listing'})
@@ -371,10 +388,10 @@ def run_state(code, cfg, today, run, zip_file, dry_run=False):
         elif any(host == b or host.endswith('.' + b) for b in blocked):
             not_taken.append({'url': url, 'why': 'a host that refuses automated readers'})
         elif len(wanted) < cfg['max_pages']:
-            wanted.append({'url': url, 'found_by': 'search'})
+            wanted.append({'url': url, 'found_by': 'earlier run' if earlier else 'search'})
         else:
             not_taken.append({'url': url, 'why': f"over the {cfg['max_pages']}-page cap"})
-    pages = hwc.read_pages(wanted, cfg['max_chars_per_page'])
+    pages = hwc.read_pages(wanted, cfg['max_chars_per_page'], keep_footer=True)
     hwc.page_table(pages, not_taken, lines, run)
     if use['stopped']:
         lines.append(f"Search: {use['stopped']}.")
@@ -433,6 +450,8 @@ def run_state(code, cfg, today, run, zip_file, dry_run=False):
         'leads_not_taken': not_taken,
         'listed': [r['id'] for r in listed],
         'held': held,
+        # The listings in full, so they can be merged again with no new cost if a later step fails (--remerge).
+        'records': listed,
     })
     run.update(harvest=path.relative_to(c.ROOT).as_posix(), games_read=len(games), added=added, held=len(held),
                status='stopped' if stopped and not games else 'harvested')
@@ -448,11 +467,28 @@ def zip_file_once():
     return str(path)
 
 
+def remerge(paths):
+    """Merge the listings saved in earlier run records again, with no Claude call and no cost."""
+    zip_file = zip_file_once()
+    for path in paths:
+        saved = json.loads(Path(path).read_text())
+        code, batch = saved['state'], saved.get('records') or []
+        added, skipped = merge(batch, zip_file)
+        if added and code not in fb.STARTER_FILES:
+            open_starter_state(code, saved['retrieved_on'], {})
+        print(f'{path}: {added} added' + ''.join(f'; {k} not added: {v}' for k, v in skipped.items()))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('state', nargs='?', help='a state code')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--remerge', nargs='+', metavar='RUN_RECORD',
+                    help='merge the listings saved in these data/bingo-sources/claude/ files again, with no Claude call')
     args = ap.parse_args()
+    if args.remerge:
+        remerge(args.remerge)
+        return
     cfg = json.loads(CONFIG.read_text())
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     ledger = hwc.read_ledger()

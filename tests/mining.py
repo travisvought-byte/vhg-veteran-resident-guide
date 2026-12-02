@@ -283,6 +283,25 @@ need(bwc.to_record(dict(game, group='Elks Lodge 99', place_name='Elks Lodge 99',
      "bingo job holds a lodge's game when the page does not say the public may play")
 need(bwc.leads_from('Here you go {"pages": [{"url": "https://a.example.org/b"}, {"url": "ftp://x"}]}')
      == ['https://a.example.org/b'], 'bingo job reads web page leads only')
+need(bwc.leads_from('Found two.\n```json\n{\n  "pages": [\n    {"url": "https://a.org/b", "group": "VFW"},\n'
+                    '    {"url": "https://c.org/d"}\n  ]\n}\n```') == ['https://a.org/b', 'https://c.org/d']
+     and hwc.parse_topic_leads('{\n "pages": [\n  {"url": "https://a.gov/x"}\n ]\n}') == ['https://a.gov/x'],
+     'a search reply whose JSON is spread over lines still gives its pages')
+# The footer: kept apart for the bingo job (a group's address is often only there), never for the guide's harvest.
+foot_html = ('<main><h1>Bingo</h1><p>Every Tuesday, early bird 6:30 pm</p></main><footer><p>VFW Post 99</p>'
+             f'<p>123 Main Street, Sampleville, AL {bzip}</p><p>&copy; 2026</p><nav>Links</nav></footer>')
+need(hwc.html_text(foot_html) == 'Bingo\n\nEvery Tuesday, early bird 6:30 pm'
+     and hwc.html_text(foot_html, keep_footer=True).endswith(
+         f'{hwc.FOOTER_MARK}VFW Post 99\n\n123 Main Street, Sampleville, AL {bzip}\n\n© 2026'),
+     'the footer text is kept apart, and only when asked for')
+fpage = {'url': 'https://www.post99.example.org/bingo', 'ok': True, 'text': hwc.html_text(foot_html, keep_footer=True)}
+fgame = dict(game, phone=None, open_to_public='not_stated', public_quote=None, current='standing', notes=[])
+rec, why = bwc.to_record(fgame, [fpage], 'AL', bzips, '2026-12-02', bcfg)
+need(rec and rec['address'] == f'123 Main Street, Sampleville, AL {bzip}', f"a group's address in its footer counts ({why})")
+need(bwc.to_record(fgame, [dict(fpage, url='https://www.sampleville.al.us/bingo')], 'AL', bzips, '2026-12-02',
+                   bcfg)[0] is None, "a city site's footer address is held: it may be the city's offices")
+need(bwc.to_record(dict(fgame, current='unclear'), [fpage], 'AL', bzips, '2026-12-02', bcfg)[0] is None,
+     "a footer's copyright year does not make a game current")
 
 if problems:
     print('\n'.join(problems))
