@@ -19,7 +19,10 @@ for(const state of Object.keys(data.states).filter(s=>s!=='OH')){
  assert(!d.querySelector('[data-scope="OH"]'));
  assert(!/undefined|NaN/.test($('result-status').textContent));
 }
-assert(load('?state=NY&lang=es').d.querySelector('h1').textContent.includes('familias'));
+{const es=load('?state=NY&lang=es').d;
+ // The title is the guide's name in both languages; the Spanish switch shows in the text under it.
+ assert.equal(es.querySelector('h1').textContent,"The Don't Minds");
+ assert(es.querySelector('[data-i18n="hero-text"]').textContent.includes('familias'));}
 const vm=require('node:vm'),routing=fs.readFileSync('assets/family-routing.js','utf8');
 for(const query of ['', '?state=OH&county=Knox&stage=school&lang=es','?state=NY','?state=US']){
  let destination=null;

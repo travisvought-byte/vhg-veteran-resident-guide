@@ -53,6 +53,9 @@ python3 scripts/mining/fetch_open_data.py
 ```
 
 The workflow pushes its results to a `mining/run-<date>` branch for review. It never changes a published edition.
+When the repository secret `ANTHROPIC_API_KEY` is set (the Veteran Home Guardians Claude Console organization's key),
+`.github/workflows/mining-review.yml` then has Claude move the `new` candidates that hold up into their state editions
+and open one draft PR from that branch for a person to review. It does not browse the web or publish sandbox VA data.
 
 The committed coverage report, ledger and candidates table are snapshots: they are refreshed by that workflow and
 whenever a harvest is added, so a change to a state's data does not have to regenerate them. `tests/mining.py` checks
