@@ -835,7 +835,7 @@ def run_topic(code, topic, cfg, today, run, dry_run=False):
     lines = [f"## Claude harvest: {entry['name']}, {t['label']} ({today})", '']
     _, records = c.state_records(entry)
     listed = [r for r in records if (r.get('regional_role') or r.get('resource_role')) == topic]
-    if listed:
+    if len(listed) >= t.get('thin_below', 1):  # a state already this well covered is passed over at no cost
         report(lines + [f"Passed over: {entry['name']} already publishes {len(listed)} {t['label']} records.", ''])
         run.update(status='already listed', listed=len(listed))
         return run

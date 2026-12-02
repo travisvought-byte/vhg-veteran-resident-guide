@@ -101,7 +101,7 @@ credit covers; the `@claude` and mining-review jobs run Claude Code, which that 
   listing.
 - `topic_queue` entries (`MI:legal_aid`) harvest one kind of program for one state, as set under `topics`
   (independent living centers, long-term care ombudsman programs, civil legal aid). A state that already publishes
-  records of that kind is passed over at no cost. Each topic reads its fixed `pages` (the ILRU directory for centers
+  records of that kind (or, with the topic's `thin_below`, at least that many) is passed over at no cost. Each topic reads its fixed `pages` (the ILRU directory for centers
   for independent living) and, when it is marked `discover` or none of them loads, searches for official pages. A
   topic marked `own_sites` also reads a program's own website (never a directory, social or review site); a row from
   one is `uncertain` unless the page is the program's own and prints its name. A row lists only the state's counties
