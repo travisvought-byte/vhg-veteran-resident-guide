@@ -16,7 +16,7 @@
   "max_minutes": 90,
   "discover": {
     "tool": "web_search_20250305",
-    "max_searches": 15,
+    "max_searches": 10,
     "max_output_tokens": 4000,
     "max_cost_usd": 1.5,
     "max_continuations": 3,
@@ -79,9 +79,7 @@
       "pass": 3
     },
     "AL": {
-      "pages_from": "data/bingo-sources/claude/al-2026-12-02.json",
-      "pass": 3,
-      "addresses": 3
+      "pass": 4
     },
     "CA": {
       "pass": 3
@@ -90,25 +88,19 @@
       "pass": 3
     },
     "CT": {
-      "pages_from": "data/bingo-sources/claude/ct-2026-12-02.json",
-      "pass": 3,
-      "addresses": 3
+      "pass": 4
     },
     "DE": {
-      "pages_from": "data/bingo-sources/claude/de-2026-12-02.json",
-      "pass": 3,
-      "addresses": 3
+      "pass": 4
     },
     "GA": {
       "pass": 3
     },
     "ID": {
-      "pages_from": "data/bingo-sources/claude/id-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "KS": {
-      "pages_from": "data/bingo-sources/claude/ks-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "LA": {
       "pass": 3
@@ -120,44 +112,37 @@
       "pass": 4
     },
     "ND": {
-      "pages_from": "data/bingo-sources/claude/nd-2026-12-02.json",
-      "pass": 3,
-      "addresses": 3
+      "pass": 4
     },
     "NE": {
       "pass": 3
     },
     "NV": {
-      "pages_from": "data/bingo-sources/claude/nv-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "VT": {
-      "pages_from": "data/bingo-sources/claude/vt-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "WY": {
-      "pages_from": "data/bingo-sources/claude/wy-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "AK": {
-      "pass": 2
+      "pass": 3
     },
     "NJ": {
       "pass": 3
     },
     "OK": {
-      "pass": 3,
-      "addresses": 3
+      "pass": 4
     },
     "RI": {
-      "pass": 2
+      "pass": 3
     },
     "SC": {
-      "pass": 3,
-      "addresses": 3
+      "pass": 4
     },
     "SD": {
-      "pass": 2
+      "pass": 3
     },
     "AR": {
       "pass": 3
@@ -176,12 +161,10 @@
       "addresses": 2
     },
     "OR": {
-      "pass": 2,
-      "addresses": 2
+      "pass": 3
     },
     "WV": {
-      "pass": 2,
-      "addresses": 2
+      "pass": 3
     },
     "NY": {
       "pass": 2
