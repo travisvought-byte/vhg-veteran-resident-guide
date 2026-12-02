@@ -1,0 +1,56 @@
+{
+ "state": "NY",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://sjeolmc.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://marbletownfd.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1180,
+   "cut": false
+  },
+  {
+   "url": "https://station27utica.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 862,
+   "cut": false
+  },
+  {
+   "url": "https://www.armorvfc.org/bingo",
+   "ok": false,
+   "why": "redirected to another site (skysthelimitdiner.com)"
+  },
+  {
+   "url": "https://corningamericanlegion.com/post.php?pid=16",
+   "ok": true,
+   "kind": "html",
+   "chars": 657,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Marbletown Volunteer Fire Department Bingo Hall",
+   "city": null,
+   "url": "https://marbletownfd.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Station 27 Utica",
+   "city": null,
+   "url": "https://station27utica.com/bingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

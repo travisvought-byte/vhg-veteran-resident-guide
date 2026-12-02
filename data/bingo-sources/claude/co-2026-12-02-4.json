@@ -1,0 +1,229 @@
+{
+ "state": "CO",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://esteslegion.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4674,
+   "cut": false
+  },
+  {
+   "url": "https://www.castlerockseniorcenter.org/ongoing-programs-2/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.florenceseniorcenter.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2468,
+   "cut": false
+  },
+  {
+   "url": "https://www.popsbingohall.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 696,
+   "cut": false
+  },
+  {
+   "url": "https://totcaurora.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 12800,
+   "cut": true
+  },
+  {
+   "url": "https://www.auroraeagles3224.com/home",
+   "ok": true,
+   "kind": "html",
+   "chars": 2357,
+   "cut": false
+  },
+  {
+   "url": "https://slammersbingo.com/organizer/slammers-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 369,
+   "cut": false
+  },
+  {
+   "url": "https://lakewoodelks.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1011,
+   "cut": false
+  },
+  {
+   "url": "https://longmontbingo.com/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://gjbingo.com/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.mooselodgegrandjunction.com/events-2-1/bingo-open-to-the-public-1-s96x3-t4k9y",
+   "ok": true,
+   "kind": "html",
+   "chars": 491,
+   "cut": false
+  },
+  {
+   "url": "https://www.gwselks.com/events-1/bingo-1",
+   "ok": true,
+   "kind": "html",
+   "chars": 500,
+   "cut": false
+  },
+  {
+   "url": "https://www.kofc3434.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2053,
+   "cut": false
+  },
+  {
+   "url": "https://americanlegionpost142.org/weekly-events-games",
+   "ok": true,
+   "kind": "html",
+   "chars": 1581,
+   "cut": false
+  },
+  {
+   "url": "https://www.brightonseniorcenter.com/activities-new",
+   "ok": true,
+   "kind": "html",
+   "chars": 1244,
+   "cut": false
+  },
+  {
+   "url": "https://www.elks309.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 281,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "http://www.elks.org/Lodges/LodgeFacilities.cfm?LodgeNumber=1053",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "co-estes-park-tavern-at-the-legion",
+  "co-florence-florence-senior-community-center"
+ ],
+ "held": [
+  {
+   "name": "Turn Of The Century Bingo",
+   "city": null,
+   "url": "https://totcaurora.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Aurora Eagles 3224",
+   "city": "Denver",
+   "url": "https://www.auroraeagles3224.com/home",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Lakewood Elks Lodge 1777",
+   "city": "Lakewood",
+   "url": "https://lakewoodelks.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Knights Hall",
+   "city": "Loveland",
+   "url": "https://www.kofc3434.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Brighton Senior Center",
+   "city": null,
+   "url": "https://www.brightonseniorcenter.com/activities-new",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "co-estes-park-tavern-at-the-legion",
+   "state": "CO",
+   "kind": "hall",
+   "name": "Tavern at the Legion",
+   "organizations": [
+    "American Legion Post 119"
+   ],
+   "address": "850 North Saint Vrain Avenue, Estes Park, CO 80517",
+   "city": "Estes Park",
+   "zip": "80517",
+   "county": "",
+   "phone": "970-586-6118",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:00",
+     "label": "Tuesday night bingo",
+     "organization": "American Legion Post 119"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "All ages welcome.",
+    "Tavern menu and bar available."
+   ],
+   "source_url": "https://esteslegion.org/",
+   "source_label": "American Legion Post 119: Tuesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://esteslegion.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "co-florence-florence-senior-community-center",
+   "state": "CO",
+   "kind": "senior_center",
+   "name": "Florence Senior Community Center",
+   "organizations": [
+    "Florence Senior Community Center"
+   ],
+   "address": "100 Railroad Street, Florence, CO 81226",
+   "city": "Florence",
+   "zip": "81226",
+   "county": "",
+   "phone": "719-784-6493",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "13:00",
+     "label": "Bingo, second Tuesday of each month (White Elephant version)",
+     "organization": "Florence Senior Community Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.florenceseniorcenter.com/",
+   "source_label": "Florence Senior Community Center: Bingo, second Tuesday of each month (White Elephant version)",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.florenceseniorcenter.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

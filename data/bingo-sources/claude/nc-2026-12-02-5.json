@@ -1,0 +1,245 @@
+{
+ "state": "NC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://vfw7288.org/di/vfw/v2/default.asp?pid=14818&d=y&subid=2108&x=x",
+   "ok": true,
+   "kind": "html",
+   "chars": 1186,
+   "cut": false
+  },
+  {
+   "url": "https://vfw9010.org/di/vfw/v2/default.asp?nid=3",
+   "ok": true,
+   "kind": "html",
+   "chars": 2183,
+   "cut": false
+  },
+  {
+   "url": "https://www.vfwpost2031.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3657,
+   "cut": false
+  },
+  {
+   "url": "https://americanlegionpost63burlingtonnc.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5466,
+   "cut": false
+  },
+  {
+   "url": "https://www.americanlegiondurhampost7.com/bingo.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 412,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofws.org/1631/Recreation-Center-Programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 64263,
+   "cut": true
+  },
+  {
+   "url": "http://www.senioradults.org/programs.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 6874,
+   "cut": false
+  },
+  {
+   "url": "https://currituckcountync.gov/senior-services/sc-activities/",
+   "ok": true,
+   "kind": "html",
+   "chars": 16488,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nc-calabash-vfw-calabash-post-7288",
+  "nc-statesville-vfw-post-2031",
+  "nc-burlington-american-legion-post-63",
+  "nc-barco-currituck-senior-center"
+ ],
+ "held": [
+  {
+   "name": "VFW Post 9010",
+   "city": "Clemmons",
+   "url": "https://vfw9010.org/di/vfw/v2/default.asp?nid=3",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "American Legion Durham Post 7",
+   "city": null,
+   "url": "https://www.americanlegiondurhampost7.com/bingo.html",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Carl H. Russell Recreation Center",
+   "city": null,
+   "url": "https://www.cityofws.org/1631/Recreation-Center-Programs",
+   "why": "the page shows no sign the game is current"
+  },
+  {
+   "name": "Hanes Hosiery Recreation Center",
+   "city": null,
+   "url": "https://www.cityofws.org/1631/Recreation-Center-Programs",
+   "why": "the page shows no sign the game is current"
+  }
+ ],
+ "records": [
+  {
+   "id": "nc-calabash-vfw-calabash-post-7288",
+   "state": "NC",
+   "kind": "hall",
+   "name": "VFW Calabash Post 7288",
+   "organizations": [
+    "VFW Calabash Post 7288"
+   ],
+   "address": "900 Carter Dr. SW, Calabash, NC 28467",
+   "city": "Calabash",
+   "zip": "28467",
+   "county": "",
+   "phone": "910-579-3577",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "18:20",
+     "label": "Thursday night bingo",
+     "organization": "VFW Calabash Post 7288"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 4:00 pm.",
+    "Kitchen opens at 4:30 pm."
+   ],
+   "source_url": "https://vfw7288.org/di/vfw/v2/default.asp?pid=14818&d=y&subid=2108&x=x",
+   "source_label": "VFW Calabash Post 7288: Thursday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfw7288.org/di/vfw/v2/default.asp?pid=14818&d=y&subid=2108&x=x",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 18:20); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nc-statesville-vfw-post-2031",
+   "state": "NC",
+   "kind": "hall",
+   "name": "VFW Post 2031",
+   "organizations": [
+    "VFW Post 2031"
+   ],
+   "address": "139 Jordon Lane, Statesville, NC 28625",
+   "city": "Statesville",
+   "zip": "28625",
+   "county": "",
+   "phone": "704-873-9126",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "16:00",
+     "label": "Thursday bingo",
+     "organization": "VFW Post 2031"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 3:30pm.",
+    "Early games start at 4pm."
+   ],
+   "source_url": "https://www.vfwpost2031.com/",
+   "source_label": "VFW Post 2031: Thursday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.vfwpost2031.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 16:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nc-burlington-american-legion-post-63",
+   "state": "NC",
+   "kind": "hall",
+   "name": "American Legion Post 63",
+   "organizations": [
+    "American Legion Post 63"
+   ],
+   "address": "2488 Moran St., Burlington, NC 27215",
+   "city": "Burlington",
+   "zip": "27215",
+   "county": "",
+   "phone": "336-226-9237",
+   "sessions": [
+    {
+     "day": 2,
+     "start": null,
+     "label": "Tuesday night bingo",
+     "organization": "American Legion Post 63"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://americanlegionpost63burlingtonnc.org/",
+   "source_label": "American Legion Post 63: Tuesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://americanlegionpost63burlingtonnc.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nc-barco-currituck-senior-center",
+   "state": "NC",
+   "kind": "senior_center",
+   "name": "Currituck Senior Center",
+   "organizations": [
+    "Currituck County Senior Services"
+   ],
+   "address": "130 Community Way, Barco, NC 27917",
+   "city": "Barco",
+   "zip": "27917",
+   "county": "",
+   "phone": "252-232-3505",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "11:00",
+     "label": "Monday bingo",
+     "organization": "Currituck County Senior Services"
+    },
+    {
+     "day": 4,
+     "start": "11:00",
+     "label": "Thursday bingo",
+     "organization": "Currituck County Senior Services"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://currituckcountync.gov/senior-services/sc-activities/",
+   "source_label": "Currituck County Senior Services: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://currituckcountync.gov/senior-services/sc-activities/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Thursdays (start 11:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}
