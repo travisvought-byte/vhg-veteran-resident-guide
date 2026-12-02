@@ -1,0 +1,158 @@
+{
+ "state": "KS",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://bingocasinoks.com/game-info/play-times/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1001,
+   "cut": false
+  },
+  {
+   "url": "http://www.vfw1650.org//",
+   "ok": true,
+   "kind": "html",
+   "chars": 6514,
+   "cut": false
+  },
+  {
+   "url": "https://www.hutchpost68.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 835,
+   "cut": false
+  },
+  {
+   "url": "https://cityofkanorado.com/kanorado-senior-center/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.councilgrove.com/event-details/bingo-thursdays-2025-07-31-12-45",
+   "ok": true,
+   "kind": "html",
+   "chars": 1104,
+   "cut": false
+  },
+  {
+   "url": "https://desotoks.us/Calendar.aspx?EID=679",
+   "ok": true,
+   "kind": "html",
+   "chars": 244,
+   "cut": false
+  },
+  {
+   "url": "https://www.parkcityks.gov/Calendar.aspx?EID=8414",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ks-hutchinson-lysle-rishel-post-68",
+  "ks-council-grove-council-grove-senior-center"
+ ],
+ "held": [
+  {
+   "name": "Bingo Casino West",
+   "city": "Wichita",
+   "url": "https://bingocasinoks.com/game-info/play-times/",
+   "why": "the newest year the page prints is 2019"
+  },
+  {
+   "name": "Bingo Casino East",
+   "city": "Wichita",
+   "url": "https://bingocasinoks.com/game-info/play-times/",
+   "why": "the newest year the page prints is 2019"
+  },
+  {
+   "name": "Bingo Casino South",
+   "city": "Wichita",
+   "url": "https://bingocasinoks.com/game-info/play-times/",
+   "why": "the newest year the page prints is 2019"
+  },
+  {
+   "name": "VFW Philip Billard Post #1650",
+   "city": "Topeka",
+   "url": "http://www.vfw1650.org//",
+   "why": "source_url (https) and source_label are required; each source needs an https url, a scope and reviewed_on"
+  }
+ ],
+ "records": [
+  {
+   "id": "ks-hutchinson-lysle-rishel-post-68",
+   "state": "KS",
+   "kind": "hall",
+   "name": "Lysle Rishel Post 68",
+   "organizations": [
+    "Lysle Rishel Post 68"
+   ],
+   "address": "730 W. 4th, Hutchinson, KS 67504",
+   "city": "Hutchinson",
+   "zip": "67504",
+   "county": "",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Friday bingo",
+     "organization": "Lysle Rishel Post 68"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 3:30 pm.",
+    "Full kitchen menu 5 pm-8 pm."
+   ],
+   "source_url": "https://www.hutchpost68.org/bingo",
+   "source_label": "Lysle Rishel Post 68: Friday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.hutchpost68.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ks-council-grove-council-grove-senior-center",
+   "state": "KS",
+   "kind": "senior_center",
+   "name": "Council Grove Senior Center",
+   "organizations": [
+    "Council Grove Senior Center"
+   ],
+   "address": "227 W Main St, Council Grove, KS 66846",
+   "city": "Council Grove",
+   "zip": "66846",
+   "county": "",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "12:45",
+     "label": "Thursday afternoon bingo",
+     "organization": "Council Grove Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Donations welcome."
+   ],
+   "source_url": "https://www.councilgrove.com/event-details/bingo-thursdays-2025-07-31-12-45",
+   "source_label": "Council Grove Senior Center: Thursday afternoon bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.councilgrove.com/event-details/bingo-thursdays-2025-07-31-12-45",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 12:45); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

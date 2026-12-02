@@ -1,0 +1,142 @@
+{
+ "state": "ID",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://legionidahopost7.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3384,
+   "cut": false
+  },
+  {
+   "url": "https://www.idahokofc.org/event/idaho-falls-bingo/",
+   "ok": false,
+   "why": "redirected to another site (lacaribbeancorner.com)"
+  },
+  {
+   "url": "https://www.cityofboise.org/departments/parks-and-recreation/facilities/dick-eardley-senior-center/activities/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3369,
+   "cut": false
+  },
+  {
+   "url": "https://pocatelloelks.org/newsletter/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2091,
+   "cut": false
+  },
+  {
+   "url": "https://www.shobangaming.com/bingo/bingo-basics/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1669,
+   "cut": false
+  },
+  {
+   "url": "https://www.cdacasino.com/casino-resort-hotel-golf/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7340,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "id-twin-falls-american-legion-post-7",
+  "id-boise-dick-eardley-senior-center"
+ ],
+ "held": [
+  {
+   "name": "Shoshone-Bannock Casino Hotel",
+   "city": null,
+   "url": "https://www.shobangaming.com/bingo/bingo-basics/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Coeur d'Alene Casino Resort Hotel",
+   "city": "Worley",
+   "url": "https://www.cdacasino.com/casino-resort-hotel-golf/bingo/",
+   "why": "the newest year the page prints is 2019"
+  }
+ ],
+ "records": [
+  {
+   "id": "id-twin-falls-american-legion-post-7",
+   "state": "ID",
+   "kind": "hall",
+   "name": "American Legion Post 7",
+   "organizations": [
+    "American Legion Post 7"
+   ],
+   "address": "447 Seastrom St, Twin Falls, ID 83301",
+   "city": "Twin Falls",
+   "zip": "83301",
+   "county": "",
+   "phone": "208-280-1292",
+   "sessions": [
+    {
+     "day": 0,
+     "start": "14:00",
+     "label": "Sunday bingo",
+     "organization": "American Legion Post 7"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 12:45pm.",
+    "Early bird game at 1:45."
+   ],
+   "source_url": "https://legionidahopost7.org/",
+   "source_label": "American Legion Post 7: Sunday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://legionidahopost7.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays (start 14:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "id-boise-dick-eardley-senior-center",
+   "state": "ID",
+   "kind": "senior_center",
+   "name": "Dick Eardley Senior Center",
+   "organizations": [
+    "Dick Eardley Senior Center"
+   ],
+   "address": "690 Robbins Rd, Boise, ID 83702",
+   "city": "Boise",
+   "zip": "83702",
+   "county": "",
+   "phone": "208-608-7580",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "10:00",
+     "label": "Thursday bingo",
+     "organization": "Dick Eardley Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Free, no-cash games."
+   ],
+   "source_url": "https://www.cityofboise.org/departments/parks-and-recreation/facilities/dick-eardley-senior-center/activities/",
+   "source_label": "Dick Eardley Senior Center: Thursday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.cityofboise.org/departments/parks-and-recreation/facilities/dick-eardley-senior-center/activities/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 10:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

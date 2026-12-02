@@ -1,0 +1,118 @@
+{
+ "state": "NV",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.washoecounty.gov/seniorsrv/files/Activities/2026/Senior%20Center%20Activities%20Reno%20-%20June%202026.pdf",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.mesquitenv.gov/departments/senior-services",
+   "ok": true,
+   "kind": "html",
+   "chars": 7052,
+   "cut": false
+  },
+  {
+   "url": "https://douglascountynv.hosted.civiclive.com/cms/one.aspx?portalid=12493164&pageid=14538095",
+   "ok": false,
+   "why": "redirected to another site (cdnsm5-hosted.civiclive.com)"
+  },
+  {
+   "url": "https://events.thelibrarydistrict.org/event/11812934",
+   "ok": true,
+   "kind": "html",
+   "chars": 319096,
+   "cut": true
+  },
+  {
+   "url": "https://strobertbellarmine.org/events/bingo-4",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.blindcenter.org/programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 3057,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nv-mesquite-mesquite-community-and-senior-center",
+  "nv-las-vegas-blind-center-of-nevada"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "nv-mesquite-mesquite-community-and-senior-center",
+   "state": "NV",
+   "kind": "senior_center",
+   "name": "Mesquite Community and Senior Center",
+   "organizations": [
+    "Mesquite Senior Services"
+   ],
+   "address": "102 West Old Mill Road, Mesquite, NV 89027",
+   "city": "Mesquite",
+   "zip": "89027",
+   "county": "",
+   "phone": "702-346-5290",
+   "sessions": [
+    {
+     "day": 4,
+     "start": null,
+     "label": "Bingo, third Thursday of each month",
+     "organization": "Mesquite Senior Services"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.mesquitenv.gov/departments/senior-services",
+   "source_label": "Mesquite Senior Services: Bingo, third Thursday of each month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.mesquitenv.gov/departments/senior-services",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nv-las-vegas-blind-center-of-nevada",
+   "state": "NV",
+   "kind": "hall",
+   "name": "Blind Center of Nevada",
+   "organizations": [
+    "Blind Center of Nevada"
+   ],
+   "address": "1001 N. Bruce Street, Las Vegas, NV 89101",
+   "city": "Las Vegas",
+   "zip": "89101",
+   "county": "",
+   "phone": "702-642-6000",
+   "sessions": [
+    {
+     "day": 3,
+     "start": null,
+     "label": "Wednesday morning bingo",
+     "organization": "Blind Center of Nevada"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.blindcenter.org/programs",
+   "source_label": "Blind Center of Nevada: Wednesday morning bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.blindcenter.org/programs",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

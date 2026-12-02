@@ -1,0 +1,57 @@
+{
+ "state": "DE",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "http://www.mamiewarren.org/monthly-calendar.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 738,
+   "cut": false
+  },
+  {
+   "url": "https://www.lilliansmithseniorcenter.com/project/bingo-tuesday-wednesday/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1419,
+   "cut": false
+  },
+  {
+   "url": "https://wyoming.delaware.gov/camden-wyoming-fire-company-fund-raisers",
+   "ok": true,
+   "kind": "html",
+   "chars": 1671,
+   "cut": false
+  },
+  {
+   "url": "https://setonparish.net/events/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Lillian Smith Senior Center",
+   "city": "Clayton",
+   "url": "https://www.lilliansmithseniorcenter.com/project/bingo-tuesday-wednesday/",
+   "why": "the newest year the page prints is 2024"
+  },
+  {
+   "name": "Camden Wyoming Fire Company",
+   "city": null,
+   "url": "https://wyoming.delaware.gov/camden-wyoming-fire-company-fund-raisers",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Mamie A. Warren Senior Center",
+   "city": "Smyrna",
+   "url": "http://www.mamiewarren.org/monthly-calendar.html",
+   "why": "source_url (https) and source_label are required; each source needs an https url, a scope and reviewed_on"
+  }
+ ],
+ "records": []
+}

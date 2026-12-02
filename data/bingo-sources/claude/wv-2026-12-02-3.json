@@ -1,0 +1,181 @@
+{
+ "state": "WV",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://vfw573.com/di/vfw/v2/default.asp?pid=146792",
+   "ok": true,
+   "kind": "html",
+   "chars": 1110,
+   "cut": false
+  },
+  {
+   "url": "https://station7bingo.com/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 315,
+   "cut": false
+  },
+  {
+   "url": "https://bigbuckslivebingo.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7490,
+   "cut": false
+  },
+  {
+   "url": "https://masonseniors.com/activities/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5859,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "wv-clarksburg-vfw-post-573",
+  "wv-martinsburg-big-bucks-bingo",
+  "wv-point-pleasant-gene-salem-senior-center"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "wv-clarksburg-vfw-post-573",
+   "state": "WV",
+   "kind": "hall",
+   "name": "VFW Post 573",
+   "organizations": [
+    "VFW Post 573"
+   ],
+   "address": "430 W Pike St, Clarksburg, WV 26301",
+   "city": "Clarksburg",
+   "zip": "26301",
+   "county": "",
+   "phone": "304-622-3591",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:00",
+     "label": "Wednesday evening bingo",
+     "organization": "VFW Post 573"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4pm.",
+    "Food and refreshments available."
+   ],
+   "source_url": "https://vfw573.com/di/vfw/v2/default.asp?pid=146792",
+   "source_label": "VFW Post 573: Wednesday evening bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfw573.com/di/vfw/v2/default.asp?pid=146792",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "wv-martinsburg-big-bucks-bingo",
+   "state": "WV",
+   "kind": "hall",
+   "name": "Big Bucks Bingo",
+   "organizations": [
+    "Big Bucks Bingo"
+   ],
+   "address": "215 Monroe Street, Martinsburg, WV 25404",
+   "city": "Martinsburg",
+   "zip": "25404",
+   "county": "",
+   "phone": "304-262-0022",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "19:00",
+     "label": "Thursday regular bingo",
+     "organization": "Big Bucks Bingo"
+    },
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Friday regular bingo",
+     "organization": "Big Bucks Bingo"
+    },
+    {
+     "day": 6,
+     "start": "19:00",
+     "label": "Saturday regular bingo",
+     "organization": "Big Bucks Bingo"
+    },
+    {
+     "day": 0,
+     "start": "17:00",
+     "label": "Sunday regular bingo",
+     "organization": "Big Bucks Bingo"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Free dinner with entry bingo pack purchase.",
+    "Age 18+."
+   ],
+   "source_url": "https://bigbuckslivebingo.com/",
+   "source_label": "Big Bucks Bingo: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://bigbuckslivebingo.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Thursdays, Fridays, Saturdays (start 17:00, 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "wv-point-pleasant-gene-salem-senior-center",
+   "state": "WV",
+   "kind": "senior_center",
+   "name": "Gene Salem Senior Center",
+   "organizations": [
+    "Mason County Action Group"
+   ],
+   "address": "101 2nd St., Point Pleasant, WV 25550",
+   "city": "Point Pleasant",
+   "zip": "25550",
+   "county": "",
+   "phone": "304-675-2369",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "10:30",
+     "label": "Monday free bingo",
+     "organization": "Mason County Action Group"
+    },
+    {
+     "day": 5,
+     "start": "10:30",
+     "label": "Friday free bingo",
+     "organization": "Mason County Action Group"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Under 60 pay $1.00 per card."
+   ],
+   "source_url": "https://masonseniors.com/activities/",
+   "source_label": "Mason County Action Group: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://masonseniors.com/activities/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Fridays (start 10:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}
