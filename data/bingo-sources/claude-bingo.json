@@ -1,5 +1,5 @@
 {
-  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search. Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state; max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
+  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search, or addresses equal to that pass to read again, with no new search, the pages of the games its earlier runs held for want of a street address, each with the same website's contact, location or home page (max_chars_contact caps each). Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state; max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -82,7 +82,8 @@
     },
     "AL": {
       "pages_from": "data/bingo-sources/claude/al-2026-12-02.json",
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "CA": {
       "pages_from": "data/bingo-sources/claude/ca-2026-12-02.json",
@@ -94,11 +95,13 @@
     },
     "CT": {
       "pages_from": "data/bingo-sources/claude/ct-2026-12-02.json",
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "DE": {
       "pages_from": "data/bingo-sources/claude/de-2026-12-02.json",
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "GA": {
       "pages_from": "data/bingo-sources/claude/ga-2026-12-02.json",
@@ -118,15 +121,18 @@
     },
     "MD": {
       "pages_from": "data/bingo-sources/claude/md-2026-12-02.json",
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "NC": {
       "pages_from": "data/bingo-sources/claude/nc-2026-12-02.json",
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "ND": {
       "pages_from": "data/bingo-sources/claude/nd-2026-12-02.json",
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "NE": {
       "pages_from": "data/bingo-sources/claude/ne-2026-12-02.json",
@@ -151,19 +157,46 @@
       "pass": 2
     },
     "OK": {
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "RI": {
       "pass": 2
     },
     "SC": {
-      "pass": 2
+      "pass": 3,
+      "addresses": 3
     },
     "SD": {
       "pass": 2
     },
     "AR": {
       "pass": 2
+    },
+    "FL": {
+      "pass": 2,
+      "addresses": 2
+    },
+    "IL": {
+      "pass": 2,
+      "addresses": 2
+    },
+    "MN": {
+      "pass": 2,
+      "addresses": 2
+    },
+    "NH": {
+      "pass": 2,
+      "addresses": 2
+    },
+    "OR": {
+      "pass": 2,
+      "addresses": 2
+    },
+    "WV": {
+      "pass": 2,
+      "addresses": 2
     }
-  }
+  },
+  "max_chars_contact": 6000
 }

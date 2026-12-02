@@ -33,6 +33,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 from pathlib import Path
 
 import claude_accounts as accounts
@@ -57,7 +58,7 @@ LISTING_SITES = ('allevents.', 'eventbrite.', 'evvnt.', 'meetup.', 'eventective.
                  'happeningnext.', 'stayhappening.', 'localevents', 'tripadvisor.', 'groupon.', 'bingohalls',
                  'bingonearme', 'bingo-near', 'bingoplayers', 'bingofinder', 'findbingo.', 'ohiobingo.',
                  'vethomeguard.', 'roadtrippers.', 'mapquest.', 'waze.', 'foursquare.', 'restaurantji.',
-                 'myresourcedirectory.', 'findhelp.', 'auntbertha.')
+                 'myresourcedirectory.', 'findhelp.', 'auntbertha.', 'tourism.')
 NULLABLE = {'anyOf': [{'type': 'string'}, {'type': 'null'}]}
 GAMES_SCHEMA = {
     'type': 'object',
@@ -103,6 +104,55 @@ def listing_site(url):
 
 def day_printed(text, day):
     return bool(re.search(rf'\b{day.lower()}s?\b', text.lower()))
+
+
+NO_ADDRESS = 'the page does not print a full street address'
+# Links whose words or address point to where a group is: tried first, in this order, then the site's home page.
+CONTACT_LINKS = [re.compile(p, re.I) for p in (r'contact', r'location|direction|find[\s_-]*us|where[\s_-]*we|visit',
+                                              r'about')]
+STREET = re.compile(r"\b\d{1,6}\s+[A-Za-z0-9.' ]{2,40}?\b(?:st|street|ave|avenue|rd|road|dr|drive|blvd|boulevard|hwy|"
+                    r'highway|ln|lane|pike|way|route|rte|pl|place|ct|court|pkwy|parkway|ter|terrace|cir|circle|trl|trail|'
+                    r'sq|square|loop|turnpike|tpke)\b', re.I)
+
+
+def prints_address(text):
+    """The text has what looks like a street line and a five-digit ZIP code."""
+    return bool(STREET.search(text) and re.search(r'\b\d{5}\b', text))
+
+
+def contact_page(page, max_chars):
+    """For a game page that prints no full street address: the same site's contact, location or about page, or its
+    home page, read once each, at most three. Returns (the first that prints a street line and a ZIP code, or None,
+    and what each read gave). Claude still has to find the place's own address there, and the checks still apply."""
+    url = page['url']
+    tried = {url.split('#')[0].rstrip('/')}
+    links = page.get('links') or []
+    ranked = [href for rule in CONTACT_LINKS for href, words in links
+              if rule.search(words) or rule.search(urllib.parse.urlsplit(href).path)]
+    parts = urllib.parse.urlsplit(url)
+    reads = []
+    for cand in ranked + [f'{parts.scheme}://{parts.netloc}/']:
+        key = cand.split('#')[0].rstrip('/')
+        if key in tried or listing_site(cand):
+            continue
+        if len(reads) >= 3:
+            break
+        tried.add(key)
+        got = hwc.fetch(cand, max_chars, keep_footer=True)
+        reads.append({k: got[k] for k in ('url', 'ok', 'why') if k in got})
+        if got['ok'] and prints_address(got['text']):
+            return got, reads
+    return None, reads
+
+
+def held_without_address(code):
+    """The pages of games this state's earlier runs held only because the page printed no full street address."""
+    urls = []
+    for path in sorted(OUT_DIR.glob(f'{code.lower()}-*.json')):
+        for h in json.loads(path.read_text()).get('held', []):
+            if h.get('why') == NO_ADDRESS and h.get('url') and h['url'] not in urls:
+                urls.append(h['url'])
+    return urls
 
 
 def time_printed(text, start):
@@ -172,10 +222,19 @@ def to_record(g, pages, code, zips, today, cfg):
     if re.search(r'\b\d{5}\b', street) or (city and street.lower().endswith(city.lower())):
         street = street.split(',')[0].strip()
     if not (street and city and re.fullmatch(r'\d{5}', zip5)):
-        return None, 'the page does not print a full street address'
-    if not (re.search(rf'\b{zip5}\b', text) and hwc.printed(text, street) and hwc.printed(text, city)):
+        return None, NO_ADDRESS
+
+    def prints(t):
+        return bool(t and re.search(rf'\b{zip5}\b', t) and hwc.printed(t, street) and hwc.printed(t, city))
+    contact = page.get('contact') or {}
+    if prints(text):
+        where, where_url = text, url
+    elif prints(contact.get('text')) and hwc.printed(contact['text'], name):
+        # The same site's contact page, and it names this place: its address is taken as the place's.
+        where, where_url = contact['text'], contact['url']
+    else:
         return None, 'the street, city or ZIP given is not printed on the page'
-    if not hwc.printed(body, street) and government_site(url):
+    if not hwc.printed(where.partition(hwc.FOOTER_MARK)[0], street) and government_site(where_url):
         return None, "the address is only in a city or county website's footer, which may be its offices"
     if zip5 not in zips or fb._state_of_zip(zip5) != code:
         return None, f'ZIP {zip5} is not a {code} ZIP code the site knows'
@@ -211,7 +270,9 @@ def to_record(g, pages, code, zips, today, cfg):
         'name': name, 'organizations': [org],
         'address': f'{street}, {city}, {code} {zip5}', 'city': city, 'zip': zip5, 'county': '',
     }
-    if phone and hwc.find_phone(text, phone) == 'ok':
+    phone_url = next((u for t, u in ((text, url), (contact.get('text'), contact.get('url')))
+                      if phone and t and hwc.find_phone(t, phone) == 'ok'), None)
+    if phone_url:
         rec['phone'] = phone
     rec.update(
         sessions=sessions, schedule_note=SCHEDULE_NOTE, notes=notes, source_url=url,
@@ -219,9 +280,14 @@ def to_record(g, pages, code, zips, today, cfg):
         reviewed_on=today,
         sources=[{'url': url, 'reviewed_on': today, 'scope': (
             f"Group's own page: bingo on {days}" + (f' (start {times})' if times else '')
-            + '; address' + ('; phone' if 'phone' in rec else '')
+            + ('; address' if where_url == url else '') + ('; phone' if phone_url == url else '')
             + '; read by the Claude bingo job, every value checked against the page text')}],
     )
+    if where_url != url or (phone_url and phone_url != url):
+        rec['sources'].append({'url': contact['url'], 'reviewed_on': today, 'scope': (
+            "The same group's own contact page: " + ' and '.join(
+                x for x, u in (('address', where_url), ('phone', phone_url)) if u == contact['url'])
+            + '; read by the Claude bingo job, every value checked against the page text')})
     if not rec['notes']:
         del rec['notes']
     return rec, None
@@ -273,7 +339,11 @@ def read_prompt(state, pages, cfg):
     s = cfg['states'].get(state['code'], {})
     system = ('You read web pages for Find Bingo, a free public list of where to play bingo. You copy facts exactly as '
               'the page prints them and never add anything from outside the page.')
-    body = '\n\n'.join(f"=== Page {i}: {p['url']} ===\n{p['text']}" for i, p in enumerate(pages, 1))
+    body = '\n\n'.join(f"=== Page {i}: {p['url']} ===\n{p['text']}" + (
+        f"\n\n--- Page {i}, the same website's contact page, {p['contact']['url']}: use it only for the street, city, "
+        f"ZIP and phone of the place where page {i}'s game is played, and only when it gives that place's own "
+        f"address, never a parish, city or company office somewhere else. ---\n{p['contact']['text']}"
+        if p.get('contact') else '') for i, p in enumerate(pages, 1))
     user = f"""These pages were found for {state['name']}. {s.get('note', '')} List each place where one of them shows a bingo game played on a set day of the week, every week or on a set week of each month.
 
 For each place:
@@ -371,8 +441,14 @@ def run_state(code, cfg, today, run, zip_file, dry_run=False):
         return run
     blocked = set(cfg.get('blocked_hosts', [])) | set(next((x.get('blocked_hosts') for x in json.loads(
         bp.REGISTRY.read_text())['states'] if x['code'] == code and isinstance(x.get('blocked_hosts'), list)), []))
-    earlier = cfg['states'].get(code, {}).get('pages_from')
-    if earlier:  # read again the pages an earlier run read, with no new search
+    settings = cfg['states'].get(code, {})
+    addresses = bool(settings.get('addresses')) and settings.get('addresses') == settings.get('pass', 1)
+    earlier = settings.get('pages_from')
+    if addresses:  # the games earlier runs held for want of an address, each with its group's contact page
+        urls, use = held_without_address(code), {'stopped': None}
+        lines += ["Pages of games earlier runs held for want of a street address, read again with each group's own "
+                  'contact, location or home page, with no new search.']
+    elif earlier:  # read again the pages an earlier run read, with no new search
         prior = json.loads((c.ROOT / earlier).read_text())
         urls, use = [p['url'] for p in prior['pages'] if p.get('ok')], {'stopped': None}
         lines += [f'Pages read again from {earlier}, with no new search.']
@@ -397,16 +473,27 @@ def run_state(code, cfg, today, run, zip_file, dry_run=False):
         elif any(host == b or host.endswith('.' + b) for b in blocked):
             not_taken.append({'url': url, 'why': 'a host that refuses automated readers'})
         elif len(wanted) < cfg['max_pages']:
-            wanted.append({'url': url, 'found_by': 'earlier run' if earlier else 'search'})
+            wanted.append({'url': url, 'found_by': 'earlier run' if earlier or addresses else 'search'})
         else:
             not_taken.append({'url': url, 'why': f"over the {cfg['max_pages']}-page cap"})
-    pages = hwc.read_pages(wanted, cfg['max_chars_per_page'], keep_footer=True)
+    pages = hwc.read_pages(wanted, cfg['max_chars_per_page'], keep_footer=True, links=addresses)
+    contact_reads = []
+    for p in pages if addresses else []:
+        if p['ok']:
+            found, reads = contact_page(p, cfg.get('max_chars_contact', 6000))
+            contact_reads += [dict(r, for_page=p['url']) for r in reads]
+            if found:
+                p['contact'] = {'url': found['url'], 'text': found['text']}
+        p.pop('links', None)
     hwc.page_table(pages, not_taken, lines, run)
+    if addresses:
+        lines += ['| Contact page | For | Read |', '|---|---|---|'] + [
+            f"| {r['url']} | {r['for_page']} | {'yes' if r['ok'] else 'skipped: ' + r['why']} |" for r in contact_reads]
     if use['stopped']:
         lines.append(f"Search: {use['stopped']}.")
     ok = [p for p in pages if p['ok']]
     games, stopped = [], None
-    for group in hwc.batches(ok, cfg['batch_chars']):
+    for group in hwc.batches(ok, cfg['batch_chars'] // 2 if addresses else cfg['batch_chars']):
         system, messages = read_prompt(state, group, cfg)
         found, usage = hwc.call_claude(cfg, system, messages, schema=GAMES_SCHEMA, key='games')
         run.update(calls=run['calls'] + 1, cost_usd=round(run['cost_usd'] + usage['cost_usd'], 4))
@@ -452,10 +539,13 @@ def run_state(code, cfg, today, run, zip_file, dry_run=False):
         path, n = OUT_DIR / f'{code.lower()}-{today}-{n}.json', n + 1
     c.write_json(path, {
         'state': code, 'retrieved_on': today, 'read_by': f"scripts/mining/bingo_with_claude.py with {cfg['model']}",
-        'how_read': ("Claude's web search named pages; the script read each page itself and skipped any that failed, "
+        'how_read': ("Earlier runs' pages of games held for want of a street address, each with the same website's "
+                     "contact, location or home page; " if addresses else "Claude's web search named pages; ")
+                    + ('the script read each page itself and skipped any that failed, '
                      'refused or showed a bot check. Claude listed the games from the page text, and the script kept '
                      'only values printed on the page. A person reviews the branch before it is published.'),
         'pages': [{k: p[k] for k in ('url', 'ok', 'why', 'kind', 'chars', 'cut') if k in p} for p in pages],
+        **({'contact_pages': contact_reads} if addresses else {}),
         'leads_not_taken': not_taken,
         'listed': [r['id'] for r in listed],
         'held': held,

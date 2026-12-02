@@ -311,6 +311,35 @@ need(bwc.to_record(fgame, [dict(fpage, url='https://www.sampleville.al.us/bingo'
                    bcfg)[0] is None, "a city site's footer address is held: it may be the city's offices")
 need(bwc.to_record(dict(fgame, current='unclear'), [fpage], 'AL', bzips, '2026-12-02', bcfg)[0] is None,
      "a footer's copyright year does not make a game current")
+# The address step: a game page with no street address is read with the same site's contact page.
+need(hwc.page_links('<nav><a href="/contact-us">Contact <b>Us</b></a><a href="https://other.org/x">X</a>'
+                    '<a href="mailto:a@b.org">mail</a><a href="#top">top</a></nav>', 'https://www.post99.example.org/bingo')
+     == [('https://www.post99.example.org/contact-us', 'Contact Us')], "a page's links: same site, http(s), with words")
+need(bwc.prints_address(f'123 Main Street, Sampleville, AL {bzip}') and not bwc.prints_address('Call 205-555-0142'),
+     'a page that prints a street line and a ZIP code')
+npage = dict(bpage, text=bpage['text'].replace(f'123 Main Street, Sampleville, AL {bzip}\n', ''),
+             links=[('https://www.post99.example.org/about', 'About'),
+                    ('https://www.post99.example.org/contact', 'Contact'),
+                    ('https://www.eventbrite.com/contact', 'Contact')])
+_reads = []
+_fetch = hwc.fetch
+hwc.fetch = lambda url, n, keep_footer=False, links=False: (_reads.append(url) or (
+    {'url': url, 'ok': True, 'text': f'VFW Post 99\n123 Main Street, Sampleville, AL {bzip}'} if url.endswith('/about')
+    else {'url': url, 'ok': False, 'why': 'HTTP 404'}))
+found, reads = bwc.contact_page(npage, 6000)
+hwc.fetch = _fetch
+need(found and found['url'].endswith('/about') and _reads == ['https://www.post99.example.org/contact',
+                                                              'https://www.post99.example.org/about'],
+     f'the contact page comes first, then about; never a listing site ({_reads})')
+cpage = dict(npage, contact={'url': 'https://www.post99.example.org/about', 'text': found['text']})
+rec, why = bwc.to_record(game, [cpage], 'AL', bzips, '2026-12-02', bcfg)
+need(rec and rec['address'] == f'123 Main Street, Sampleville, AL {bzip}' and len(rec['sources']) == 2
+     and 'address' not in rec['sources'][0]['scope'] and rec['sources'][1]['scope'].startswith(
+         "The same group's own contact page: address"), f"an address from the group's own contact page is cited ({why})")
+need(bwc.to_record(game, [dict(cpage, contact=dict(cpage['contact'], text=found['text'].replace('VFW Post 99', 'Office')))],
+                   'AL', bzips, '2026-12-02', bcfg)[0] is None, 'a contact page that does not name the place is not used')
+need(bwc.to_record(game, [dict(npage)], 'AL', bzips, '2026-12-02', bcfg)[0] is None,
+     'with no contact page, an address the game page does not print is held')
 
 if problems:
     print('\n'.join(problems))

@@ -199,8 +199,23 @@ def site(url):
     return host.removeprefix('www.')
 
 
-def fetch(url, max_chars, keep_footer=False):
-    """One plain request. Any failure, refusal or bot check skips the page; there is no retry or other route."""
+def page_links(markup, base):
+    """The page's links to other pages of the same site, as (address, link words), in page order."""
+    out, seen = [], set()
+    for m in re.finditer(r'<a\b[^>]*?\bhref\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', markup, re.I | re.S):
+        href = urllib.parse.urljoin(base, html.unescape(m.group(1)).strip())
+        if not href.startswith(('http://', 'https://')) or site(href) != site(base) or href in seen:
+            continue
+        seen.add(href)
+        out.append((href, ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', m.group(2))).split())[:80]))
+        if len(out) >= 300:
+            break
+    return out
+
+
+def fetch(url, max_chars, keep_footer=False, links=False):
+    """One plain request. Any failure, refusal or bot check skips the page; there is no retry or other route. With
+    links, an HTML page also gives its links to other pages of the same site (page_links)."""
     req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT,
                                                'Accept': 'text/html,application/pdf;q=0.9,*/*;q=0.5'})
     try:
@@ -218,7 +233,8 @@ def fetch(url, max_chars, keep_footer=False):
             text = pdf_text(data)
         else:
             m = re.search(r'charset=([\w-]+)', ctype)
-            text = html_text(data.decode(m.group(1) if m else 'utf-8', errors='replace'), keep_footer)
+            markup = data.decode(m.group(1) if m else 'utf-8', errors='replace')
+            text = html_text(markup, keep_footer)
     except Exception as e:  # noqa: BLE001
         return {'url': url, 'ok': False, 'why': f'text could not be read ({type(e).__name__})'}
     blocked = looks_blocked(text)
@@ -227,8 +243,11 @@ def fetch(url, max_chars, keep_footer=False):
     if len(text) < 150:
         return {'url': url, 'ok': False, 'why': 'no readable text'}
     cut = len(text) > max_chars
-    return {'url': url, 'ok': True, 'kind': 'pdf' if is_pdf else 'html', 'chars': len(text), 'cut': cut,
-            'text': text[:max_chars]}
+    got = {'url': url, 'ok': True, 'kind': 'pdf' if is_pdf else 'html', 'chars': len(text), 'cut': cut,
+           'text': text[:max_chars]}
+    if links and not is_pdf:
+        got['links'] = page_links(markup, final)
+    return got
 
 
 def find_phone(text, phone):
@@ -673,10 +692,10 @@ def spent(ledger):
     return accounts.spent(ledger)
 
 
-def read_pages(wanted, max_chars, keep_footer=False):
+def read_pages(wanted, max_chars, keep_footer=False, links=False):
     pages = []
     for w in wanted:
-        got = fetch(w['url'], max_chars, keep_footer)
+        got = fetch(w['url'], max_chars, keep_footer, links)
         got.update(county_lead=w.get('county'), found_by=w['found_by'])
         pages.append(got)
     return pages
