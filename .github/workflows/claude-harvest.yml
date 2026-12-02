@@ -1,8 +1,8 @@
 name: Claude harvest
 # Has Claude draft harvest files from official pages (county veterans offices, and the topics in that file), through the Messages API on the
-# ANTHROPIC_API_KEY secret (the Veteran Home Guardians Claude Console organization's key; direct API calls are what its
-# promotional credit covers). Settings, caps and the total budget are in data/mining/claude-harvest.json, and every run
-# is added to data/mining/claude-harvest-spend.json; docs/MINING.md, "The Claude harvest job", explains.
+# Claude Console keys in data/mining/claude-accounts.json (repository secrets ANTHROPIC_API_KEY and ANTHROPIC_API_KEY_200;
+# direct API calls are what their promotional credits cover). Settings and caps are in data/mining/claude-harvest.json,
+# and every run is added to data/mining/claude-harvest-spend.json; docs/MINING.md, "The Claude harvest job", explains.
 # A push to a claude/ branch that changes that file runs its queue and commits the harvests back to the branch.
 # A manual run from Actions pushes a mining/harvest-<state>-<date> branch and opens a draft PR. Nothing is published.
 on:
@@ -26,16 +26,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
+      # The branch as it is now, not the commit that started the run: the Claude jobs share one spend ledger and wait
+      # for each other (the concurrency group), so each must start from the ledger the last one committed.
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
       - name: Install the Anthropic SDK and a PDF text reader
         run: python3 -m pip install --user --break-system-packages --quiet anthropic pypdf
       - name: Read the pages and draft the harvest
         id: harvest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY_200: ${{ secrets.ANTHROPIC_API_KEY_200 }}
           STATE: ${{ inputs.state }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo 'No ANTHROPIC_API_KEY secret.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          if [ -z "$ANTHROPIC_API_KEY$ANTHROPIC_API_KEY_200" ]; then echo 'No Claude Console key secret.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
           python3 scripts/mining/harvest_with_claude.py $STATE
       - name: Rebuild candidates and check
         id: check
@@ -70,6 +75,7 @@ jobs:
             git clean -fdq data/mining/harvest
             git add data/mining/claude-harvest-spend.json
             git commit -m "Claude harvest: spend record only, checks failed ($(date -u +%F))"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
             echo "Checks failed: committed the spend ledger only; the harvests are in this run's artifact." >> "$GITHUB_STEP_SUMMARY"
             exit 1
@@ -77,6 +83,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             git add data/mining/harvest data/mining/candidates.csv data/mining/claude-harvest-spend.json
             git commit -m "$msg"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"
             echo "Committed to $GITHUB_REF_NAME." >> "$GITHUB_STEP_SUMMARY"
           else

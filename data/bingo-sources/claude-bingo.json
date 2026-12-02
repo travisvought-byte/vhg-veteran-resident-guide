@@ -1,0 +1,79 @@
+{
+  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again. Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state; max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
+  "model": "claude-sonnet-5-5",
+  "price_per_mtok": {
+    "input": 2.0,
+    "output": 10.0
+  },
+  "price_per_search_usd": 0.01,
+  "max_cost_usd": 0.4,
+  "max_output_tokens": 8000,
+  "max_chars_per_page": 12000,
+  "batch_chars": 48000,
+  "max_pages": 40,
+  "current_from_year": 2025,
+  "state_reserve_usd": 3.0,
+  "max_minutes": 90,
+  "discover": {
+    "tool": "web_search_20260209",
+    "max_searches": 15,
+    "max_output_tokens": 4000,
+    "max_cost_usd": 1.5,
+    "max_continuations": 3,
+    "max_leads": 40
+  },
+  "blocked_hosts": [
+    "elks.org"
+  ],
+  "queue": [
+    "CA",
+    "GA",
+    "NC",
+    "NJ",
+    "MD",
+    "MA",
+    "SC",
+    "AL",
+    "LA",
+    "OK",
+    "CT",
+    "KS",
+    "AR",
+    "NV",
+    "NE",
+    "ID",
+    "ME",
+    "RI",
+    "DE",
+    "SD",
+    "ND",
+    "VT",
+    "WY",
+    "AK",
+    "DC",
+    "CO",
+    "IL",
+    "IA",
+    "NY",
+    "KY",
+    "MN",
+    "OR",
+    "FL",
+    "AZ",
+    "NH",
+    "WV",
+    "WA",
+    "PA"
+  ],
+  "states": {
+    "MA": {
+      "note": "In Massachusetts bingo is often called beano."
+    },
+    "ME": {
+      "note": "In Maine bingo is often called beano."
+    },
+    "DC": {
+      "note": "Look in Washington, DC itself only."
+    }
+  }
+}

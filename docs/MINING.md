@@ -79,13 +79,17 @@ the committed snapshot when you want that.
 
 ## The Claude harvest job
 
-`.github/workflows/claude-harvest.yml` does step 2 above, on the `ANTHROPIC_API_KEY` secret (the Veteran Home
-Guardians Claude Console organization's key). It calls the Messages API directly, which the organization's prepaid
-credit covers; the `@claude` and mining-review jobs run Claude Code, which that credit does not.
+`.github/workflows/claude-harvest.yml` does step 2 above, on the Claude Console keys listed in
+`data/mining/claude-accounts.json` (each a repository secret: `ANTHROPIC_API_KEY`, the Veteran Home Guardians
+organization's key, then `ANTHROPIC_API_KEY_200`). It calls the Messages API directly, which the organizations' prepaid
+credits cover; the `@claude` and mining-review jobs run Claude Code, which those credits do not.
 
-- `data/mining/claude-harvest.json` holds the model (Sonnet), each state's settings, the per-call cap
-  (`max_cost_usd`: the job counts the tokens first and makes no listing call when the most it could cost is over it),
-  the total `budget_usd`, kept well under the credit, and `stop_on`, the credit's last day.
+- `data/mining/claude-accounts.json` lists each key with its `budget_usd`, kept under its credit, and `stop_on`, the
+  credit's last day. Keys are used in that order; a state bills to the first key with room for `state_reserve_usd`,
+  and when the API says a key's credit is used up the state is tried once on the next key. Find Bingo's Claude job
+  (docs/BINGO-PIPELINE.md) shares the keys and the spend ledger.
+- `data/mining/claude-harvest.json` holds the model (Sonnet), each state's settings and the per-call cap
+  (`max_cost_usd`: the job counts the tokens first and makes no listing call when the most it could cost is over it).
 - For a state marked `discover`, Claude's web search names, for each county that still shows only the statewide line,
   the county government page that gives its veterans service officer, a dozen counties per call, looking first for
   one official list that covers many. Those are leads, never sources: addresses on a government host (`.gov`, `.us`,
@@ -109,8 +113,7 @@ credit covers; the `@claude` and mining-review jobs run Claude Code, which that 
   that the page prints, and is `uncertain` when the page names none and does not say the program is statewide.
 - Every run, with its searches, calls and cost, goes into `data/mining/claude-harvest-spend.json`. The job runs each
   state in `queue` and entry in `topic_queue` that the ledger does not yet show at its `pass` (raise `pass` to search again),
-  and stops before a state when the total plus `state_reserve_usd` would pass `budget_usd`, on `stop_on`, or after
-  `max_minutes`.
+  and stops before a state when no key has room for `state_reserve_usd`, or after `max_minutes`.
   If the checks after a run fail, the job still commits the ledger and keeps the harvests as a run artifact, so
   nothing paid for is lost.
 - Run it from Actions ("Run workflow", with a state code), which pushes a `mining/harvest-<state>-<date>` branch and

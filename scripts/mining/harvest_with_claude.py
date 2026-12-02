@@ -5,15 +5,16 @@
     python3 scripts/mining/harvest_with_claude.py MI:legal_aid  # one state's programs of one topic
     python3 scripts/mining/harvest_with_claude.py               # every entry in "queue" and "topic_queue" not yet run
 
-Settings are in data/mining/claude-harvest.json; every run is added to data/mining/claude-harvest-spend.json, and the
-job stops before the next state when the ledger's total would pass "budget_usd" or the date reaches "stop_on".
+Settings are in data/mining/claude-harvest.json; every run is added to data/mining/claude-harvest-spend.json. Each
+state bills to the first key in data/mining/claude-accounts.json whose spend plus "state_reserve_usd" stays under its
+budget and whose credit has not ended (claude_accounts.py); the job stops when no key has room.
 
 For a state marked "discover", Claude's web search names, for each county that still shows only the statewide line,
 the county government page that gives its veterans service officer. Those are leads: only addresses on a government
 host (.gov, .us, .mil) are kept, and the script reads each page itself. Configured "pages" are read the same way. A page
 that fails to load, refuses the request or shows a bot check is skipped and noted, never worked around.
 
-The text of the pages that loaded goes to Claude in a few Messages API calls on the ANTHROPIC_API_KEY key; a call is
+The text of the pages that loaded goes to Claude in a few Messages API calls on that key; a call is
 refused when the most it could cost is over "max_cost_usd". The script then checks every phone, address and hours value
 Claude returns against the page text: a value it cannot find is left out, fax and cell lines are dropped, and a row
 with no phone, or whose county the page does not name, is `uncertain`. Claude is told to leave out personal names, and
@@ -37,6 +38,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import claude_accounts as accounts
 import common as c
 
 CONFIG = c.MINING / 'claude-harvest.json'
@@ -650,7 +652,8 @@ def read_ledger():
 
 
 def spent(ledger):
-    return round(sum(r.get('cost_usd', 0) for r in ledger['runs']), 4)
+    """Dollars in the ledger on every key (data/mining/claude-accounts.json limits each key)."""
+    return accounts.spent(ledger)
 
 
 def read_pages(wanted, max_chars):
@@ -959,30 +962,30 @@ def main():
     def done(item):  # a state (or state:topic) runs once per "pass" set in its settings
         code, _, topic = item.partition(':')
         want = topic_pass(cfg, code, topic) if topic else cfg['states'].get(code, {}).get('pass', 1)
-        return any(r['state'] == code and r.get('topic', '') == topic and r.get('pass', 1) >= want
-                   and r.get('status') != 'error' for r in ledger['runs'])
+        return any(r.get('job', 'guide') == 'guide' and r['state'] == code and r.get('topic', '') == topic
+                   and r.get('pass', 1) >= want and r.get('status') != 'error' for r in ledger['runs'])
     if args.state:
         code, _, topic = args.state.partition(':')
         queue = [code.upper() + (':' + topic if topic else '')]
     else:
         queue = [q for q in cfg['queue'] + cfg.get('topic_queue', []) if not done(q)]
     output(states=' '.join(q.replace(':', '-').replace('_', '-') for q in queue))
-    errors, started = 0, datetime.datetime.now()
-    for item in queue:
+    errors, started, empty, retried = 0, datetime.datetime.now(), set(), set()
+    queue = list(queue)
+    while queue:
+        item = queue.pop(0)
         code, _, topic = item.partition(':')
-        total = spent(ledger)
-        if today >= cfg['stop_on']:
-            report([f"Stopped before {item}: the credit's last day is past ({cfg['stop_on']})."])
-            break
         minutes = (datetime.datetime.now() - started).total_seconds() / 60
         if minutes > cfg['max_minutes']:
             report([f"Stopped before {item}: this run has taken {minutes:.0f} minutes; the next push picks it up."])
             break
-        if total + cfg['state_reserve_usd'] > cfg['budget_usd']:
-            report([f"Stopped before {item}: ${total:.2f} spent of the ${cfg['budget_usd']:.2f} budget, and a state "
-                    f"can cost up to ${cfg['state_reserve_usd']:.2f}."])
+        acct, why = accounts.pick(ledger, today, cfg['state_reserve_usd'], empty)
+        if not acct and not args.dry_run:
+            report([f"Stopped before {item}: no key has room for a state that can cost up to "
+                    f"${cfg['state_reserve_usd']:.2f} ({'; '.join(why)})."])
             break
-        run = {'state': code, 'date': today, 'calls': 0, 'searches': 0, 'cost_usd': 0.0}
+        run = {'state': code, 'date': today, 'calls': 0, 'searches': 0, 'cost_usd': 0.0,
+               'key': acct['secret'] if acct else accounts.DEFAULT_KEY}
         if topic:
             run.update(topic=topic, **{'pass': topic_pass(cfg, code, topic)})
         else:
@@ -994,19 +997,26 @@ def main():
                 run_state(code, cfg, today, run, args.dry_run)
         except Exception as e:  # noqa: BLE001 - record what was spent, then go on or stop
             run.update(status='error', error=f'{type(e).__name__}: {str(e)[:300]}')
-            report([f'{item} stopped with an error: {run["error"]}'])
-            errors += 1
+            if accounts.out_of_credit(e) and item not in retried:
+                # That organization's credit is used up: try this state once more on the next key.
+                empty.add(run['key'])
+                retried.add(item)
+                queue.insert(0, item)
+                report([f"{item}: the {run['key']} credit ran out; moving to the next key."])
+            else:
+                report([f'{item} stopped with an error: {run["error"]}'])
+                errors += 1
         else:
             errors = 0
         if args.dry_run:
             continue
         ledger['runs'].append(run)
         c.write_json(LEDGER, ledger)
-        print(f"{item}: {run['status']}, ${run['cost_usd']:.3f}; ledger total ${spent(ledger):.2f}")
+        print(f"{item}: {run['status']}, ${run['cost_usd']:.3f} on {run['key']}; ledger total ${spent(ledger):.2f}")
         if errors >= 2:
             report(['Stopped: two states in a row ended with an error.'])
             break
-    report([f"Spend ledger total: ${spent(ledger):.2f} of the ${cfg['budget_usd']:.2f} budget."])
+    report([f"Spend ledger by key: {accounts.summary(ledger)}."])
 
 
 if __name__ == '__main__':

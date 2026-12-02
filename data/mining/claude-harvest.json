@@ -1,5 +1,5 @@
 {
-  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every entry in queue (veterans offices) and topic_queue (state:topic) that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state (or a topic) again; a topic's \"thin_below\" runs states that publish fewer records of it than that (default 1, only states with none), its \"passes\" sets the pass for one state, and its \"state_pages\" adds pages for one state, and \"pages_only\" lists states read from those pages with no search. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
+  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every entry in queue (veterans offices) and topic_queue (state:topic) that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state (or a topic) again; a topic's \"thin_below\" runs states that publish fewer records of it than that (default 1, only states with none), its \"passes\" sets the pass for one state, and its \"state_pages\" adds pages for one state, and \"pages_only\" lists states read from those pages with no search. max_cost_usd caps each listing call; which key a state bills to, each key's budget and the day its credit ends are in claude-accounts.json.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -10,9 +10,7 @@
   "max_output_tokens": 6000,
   "max_chars_per_page": 15000,
   "batch_chars": 60000,
-  "budget_usd": 34.0,
   "state_reserve_usd": 3.0,
-  "stop_on": "2026-12-11",
   "discover": {
     "tool": "web_search_20260209",
     "max_searches": 15,

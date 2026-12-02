@@ -152,9 +152,7 @@ import harvest_with_claude as hwc  # noqa: E402
 hc = c.read(hwc.CONFIG)
 need(hc['queue'] and all(q in hc['states'] for q in hc['queue']), 'Claude harvest queue names configured states')
 need(0 < hc['max_cost_usd'] <= 1 and 0 < hc['discover']['max_cost_usd'] <= 2, 'Claude harvest per-call caps are small')
-need(0 < hc['budget_usd'] <= 35 and hc['state_reserve_usd'] >= hc['discover']['max_cost_usd'],
-     'Claude harvest budget stays under the $40 credit and each state reserves its search cap')
-need(hc['stop_on'] <= '2026-12-11', "Claude harvest stops by the credit's last day")
+need(hc['state_reserve_usd'] >= hc['discover']['max_cost_usd'], 'Claude harvest: each state reserves its search cap')
 need(hwc.SOURCE_ID in ids and hwc.REVIEW_METHOD in c.METHOD_LEVEL, 'Claude harvest source and method are registered')
 for code, sc in hc['states'].items():
     need(any(s['code'] == code for s in c.registry()), f'Claude harvest {code}: a registered state')
@@ -174,7 +172,20 @@ for item in hc.get('topic_queue', []):
     need(any(s['code'] == code for s in c.registry()) and name in hc.get('topics', {}),
          f'Claude harvest topic queue {item}: a registered state and a configured topic')
 ledger = c.read(hwc.LEDGER)
-need(hwc.spent(ledger) <= hc['budget_usd'], 'Claude harvest spend ledger is within its budget')
+# The Console keys the Claude jobs bill to (scripts/mining/claude_accounts.py).
+import claude_accounts  # noqa: E402
+
+accts = claude_accounts.accounts()
+need(accts and len({a['secret'] for a in accts}) == len(accts) and accts[0]['secret'] == claude_accounts.DEFAULT_KEY,
+     'Claude accounts: distinct secrets, the original key first')
+for a in accts:
+    need(0 < a['budget_usd'] < a['credit_usd'] and a['stop_on'] <= '2026-12-15',
+         f"Claude account {a['secret']}: budget under its credit and a stop date by the credit's end")
+    need(claude_accounts.spent(ledger, a['secret']) <= a['budget_usd'], f"Claude account {a['secret']}: spend within budget")
+need({claude_accounts.key_of(r) for r in ledger['runs']} <= {a['secret'] for a in accts},
+     'Claude spend ledger: every run names a configured key')
+need(claude_accounts.out_of_credit('Your credit balance is too low to access the Anthropic API.')
+     and not claude_accounts.out_of_credit('overloaded'), 'a used-up credit is recognised')
 need(hwc.parse_topic_leads('Here.\n{"pages": [{"url": "https://a.gov/x", "covers": "all"}, {"url": "https://a.gov/x"}, '
                            '{"covers": "none"}]}') == ['https://a.gov/x'], 'topic search leads are page addresses, once')
 need(hwc.aggregator('https://www.facebook.com/legalaid') and not hwc.aggregator('https://www.legalaidwv.org/apply'),
@@ -232,6 +243,46 @@ row = hwc.to_row({'page': 1, 'office_name': 'Southern Region', 'scope': 'regiona
 need(row['phone'] == '520-207-4960' and row['other_phones'] == ['800-852-8387'], 'harvest row keeps public lines only')
 need(row['confidence'] == 'uncertain' and 'Pima County' in row['note'] and '@' not in row['note'],
      'harvest row with a county the page does not name is uncertain, and emails are dropped')
+
+# The Claude bingo job (scripts/mining/bingo_with_claude.py) keeps only what a group's own page prints.
+import bingo_with_claude as bwc  # noqa: E402
+
+bcfg = _json.loads(bwc.CONFIG.read_text())
+cover = {x['code']: x.get('coverage') for x in _json.loads(bwc.STATES_FILE.read_text())}
+need(set(bcfg['queue']) <= {k for k, v in cover.items() if v in ('none', 'starter')},
+     'bingo job: its queue names only states with no list or a starter list')
+need(bcfg['state_reserve_usd'] >= bcfg['discover']['max_cost_usd'], 'bingo job: the state reserve covers its search')
+need(bwc.listing_site('https://www.eventbrite.com/e/bingo-123') and bwc.listing_site('https://www.findbingo.org/x')
+     and not bwc.listing_site('https://www.vfwpost1234.org/bingo'), 'bingo job: listing sites are never read')
+bwc.fb._load_zip_states(ROOT)
+bzips = _json.loads((ROOT / 'findbingo-site/zips.json').read_text())
+bzip = next(z for z in sorted(bzips) if bwc.fb._state_of_zip(z) == 'AL')
+bpage = {'url': 'https://www.post99.example.org/bingo', 'ok': True,
+         'text': f'VFW Post 99 Bingo\nEvery Tuesday, doors open 5 pm, early bird 6:30 pm. Open to the public.\n'
+                 f'123 Main Street, Sampleville, AL {bzip}\nCall the post at (205) 555-0142.\nUpdated January 2026'}
+game = {'page': 1, 'group': 'VFW Post 99', 'place_name': 'VFW Post 99', 'kind': 'hall', 'street': '123 Main Street',
+        'city': 'Sampleville', 'zip': bzip, 'phone': '205-555-0142', 'open_to_public': 'yes',
+        'public_quote': 'Open to the public', 'current': 'standing',
+        'sessions': [{'day': 'Tuesday', 'start': '18:30', 'label': 'Tuesday night bingo', 'monthly': False},
+                     {'day': 'Friday', 'start': '19:00', 'label': 'Friday bingo', 'monthly': False}],
+        'notes': [{'text': 'Doors open at 5 pm', 'quote': 'doors open 5 pm'},
+                  {'text': 'Ask Joe at 205-555-0199', 'quote': 'Call the post'}]}
+rec, why = bwc.to_record(game, [bpage], 'AL', bzips, '2026-12-02', bcfg)
+need(rec and rec['address'] == f'123 Main Street, Sampleville, AL {bzip}' and rec['phone'] == '205-555-0142'
+     and [(x['day'], x['start']) for x in rec['sessions']] == [(2, '18:30')]
+     and rec['notes'] == ['The page says the game is open to the public.', 'Doors open at 5 pm.'],
+     f'bingo job keeps a printed game, its printed day and time only, and no note with a phone ({why})')
+need(bwc.to_record(dict(game, open_to_public='members_only'), [bpage], 'AL', bzips, '2026-12-02', bcfg)[1]
+     == 'members only', 'bingo job leaves out members-only games')
+need(bwc.to_record(dict(game, street='9 Oak Avenue'), [bpage], 'AL', bzips, '2026-12-02', bcfg)[0] is None,
+     'bingo job holds a game whose street the page does not print')
+need(bwc.to_record(game, [dict(bpage, text=bpage['text'].replace('2026', '2023'))], 'AL', bzips, '2026-12-02',
+                   bcfg)[0] is None, 'bingo job holds a page whose newest year is old')
+need(bwc.to_record(dict(game, group='Elks Lodge 99', place_name='Elks Lodge 99', open_to_public='not_stated'),
+                   [dict(bpage, text=bpage['text'] + '\nElks Lodge 99')], 'AL', bzips, '2026-12-02', bcfg)[0] is None,
+     "bingo job holds a lodge's game when the page does not say the public may play")
+need(bwc.leads_from('Here you go {"pages": [{"url": "https://a.example.org/b"}, {"url": "ftp://x"}]}')
+     == ['https://a.example.org/b'], 'bingo job reads web page leads only')
 
 if problems:
     print('\n'.join(problems))
