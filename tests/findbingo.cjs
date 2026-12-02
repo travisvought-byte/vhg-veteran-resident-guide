@@ -1023,8 +1023,9 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
       assert(svg.parentElement.textContent.trim(), rel + ': every icon sits beside words');
     }
     const plain = d.body.cloneNode(true);
-    // Hall names can hold numbers ("777 Bingo Hall"): leave out names on listing cards and in a town's day-by-day list.
-    for (const e of plain.querySelectorAll('script, article h3, .by-day li a, .org, .small, .address')) e.remove();
+    // Hall names can hold numbers ("777 Bingo Hall"): leave out names on listing cards and in a town's day-by-day list,
+    // and the notes quoted from a group's own page ("Up to 30 games each Wednesday").
+    for (const e of plain.querySelectorAll('script, article h3, article details, .by-day li a, .org, .small, .address')) e.remove();
     assert(!countWords.test(plain.textContent), rel + ': no counts on the site');
   }
   // The finder (Monday 10 a.m.): today's weekly games carry a "Today" tag in words, not color alone; monthly patterns never do.
