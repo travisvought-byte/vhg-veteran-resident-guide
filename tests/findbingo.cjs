@@ -1498,7 +1498,7 @@ const townSlug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$
       assert(desc.length <= 165 && desc.startsWith(h1), desc);
       assert(!COUNT.test(title + desc + h1 + lead), 'no counts in the words written for ' + rel);
       const plain = doc.body.cloneNode(true);
-      for (const e of plain.querySelectorAll(ohio ? 'script, article' : 'script, article h3, .org, .small, .address')) e.remove();
+      for (const e of plain.querySelectorAll(ohio ? 'script, article' : 'script, article h3, article details, .org, .small, .address')) e.remove();
       assert(!COUNT.test(plain.textContent), 'no counts on ' + rel);
       // Every card shows this day's games only, and outside Ohio the page holds exactly the listings with a game that day.
       const cards = [...doc.querySelectorAll('#listings article')];

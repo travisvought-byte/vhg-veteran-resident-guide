@@ -91,6 +91,42 @@
     ]
   },
   {
+    "id": "ok-cleveland-cleveland-senior-center",
+    "state": "OK",
+    "kind": "senior_center",
+    "name": "Cleveland Senior Center",
+    "organizations": [
+      "Cleveland Senior Center"
+    ],
+    "address": "211 E Wichita Street, Cleveland, OK 74020",
+    "city": "Cleveland",
+    "zip": "74020",
+    "county": "Pawnee",
+    "phone": "918-358-5898",
+    "sessions": [
+      {
+        "day": 3,
+        "start": "09:30",
+        "label": "Wednesday morning bingo",
+        "organization": "Cleveland Senior Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Lunch is available after bingo."
+    ],
+    "source_url": "https://www.cityofclevelandok.com/410/Seniors",
+    "source_label": "Cleveland Senior Center: Wednesday morning bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.cityofclevelandok.com/410/Seniors",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Wednesdays (start 09:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "ok-shawnee-american-legion-shawnee",
     "state": "OK",
     "kind": "hall",

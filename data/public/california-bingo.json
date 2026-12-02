@@ -1,5 +1,38 @@
 [
   {
+    "id": "ca-chico-veterans-memorial-hall",
+    "state": "CA",
+    "kind": "hall",
+    "name": "Veterans Memorial Hall",
+    "organizations": [
+      "VFW Post 1555"
+    ],
+    "address": "554 Rio Lindo Ave, Chico, CA 95926",
+    "city": "Chico",
+    "zip": "95926",
+    "county": "Butte",
+    "phone": "530-487-0347",
+    "sessions": [
+      {
+        "day": 6,
+        "start": null,
+        "label": "Post bingo, 2nd Saturday of each month",
+        "organization": "VFW Post 1555"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "source_url": "https://vfw1555.org/di/vfw/v2/default.asp?pid=76952",
+    "source_label": "VFW Post 1555: Post bingo, 2nd Saturday of each month",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://vfw1555.org/di/vfw/v2/default.asp?pid=76952",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Saturdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "ca-calexico-seniors-hall",
     "state": "CA",
     "kind": "senior_center",
@@ -113,6 +146,126 @@
         "url": "https://www.stbernardcatholicschool.com/bingo.html",
         "reviewed_on": "2026-12-02",
         "scope": "Group's own page: bingo on Fridays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "ca-south-el-monte-south-el-monte-senior-center",
+    "state": "CA",
+    "kind": "senior_center",
+    "name": "South El Monte Senior Center",
+    "organizations": [
+      "City of South El Monte Senior Services"
+    ],
+    "address": "1415 Santa Anita Avenue, South El Monte, CA 91733",
+    "city": "South El Monte",
+    "zip": "91733",
+    "county": "Los Angeles",
+    "phone": "626-579-6540",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "13:00",
+        "label": "3L Club bingo, 1st and 3rd Tuesday (not every week; check the schedule)",
+        "organization": "City of South El Monte Senior Services"
+      },
+      {
+        "day": 4,
+        "start": "13:00",
+        "label": "3L Club bingo, 1st and 3rd Thursday (not every week; check the schedule)",
+        "organization": "City of South El Monte Senior Services"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "source_url": "https://www.cityofsouthelmonte.org/275/Recreation-Leisure-Activities",
+    "source_label": "City of South El Monte Senior Services: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.cityofsouthelmonte.org/275/Recreation-Leisure-Activities",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays, Thursdays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "ca-oakhurst-sierra-senior-center",
+    "state": "CA",
+    "kind": "senior_center",
+    "name": "Sierra Senior Center",
+    "organizations": [
+      "Sierra Senior Society, Inc."
+    ],
+    "address": "49111 Cinder Lane, Oakhurst, CA 93644",
+    "city": "Oakhurst",
+    "zip": "93644",
+    "county": "Madera",
+    "phone": "559-658-2200",
+    "sessions": [
+      {
+        "day": 4,
+        "start": "12:00",
+        "label": "Thursday bingo",
+        "organization": "Sierra Senior Society, Inc."
+      },
+      {
+        "day": 6,
+        "start": "12:00",
+        "label": "Bingo, 1st, 2nd and 4th Saturday of each month",
+        "organization": "Sierra Senior Society, Inc."
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Cash only.",
+      "Free pizza lunch for bingo players on the 4th Saturday."
+    ],
+    "source_url": "https://sierraseniorcenter.com/bingo",
+    "source_label": "Sierra Senior Society, Inc.: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://sierraseniorcenter.com/bingo",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Thursdays, Saturdays (start 12:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "ca-anaheim-sda-bingo",
+    "state": "CA",
+    "kind": "hall",
+    "name": "SDA Bingo",
+    "organizations": [
+      "Sapolu Destined Academy Foundation"
+    ],
+    "address": "1661 S Raymond Ave, Suite 200, Anaheim, CA 92801",
+    "city": "Anaheim",
+    "zip": "92801",
+    "county": "Orange",
+    "phone": "714-872-7667",
+    "sessions": [
+      {
+        "day": 0,
+        "start": "17:00",
+        "label": "Sunday bingo charity night",
+        "organization": "Sapolu Destined Academy Foundation"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Doors open at 3:00 PM."
+    ],
+    "source_url": "https://sda-foundation.org/events/bingo-charity-night-anaheim/",
+    "source_label": "Sapolu Destined Academy Foundation: Sunday bingo charity night",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://sda-foundation.org/events/bingo-charity-night-anaheim/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Sundays (start 17:00); address; phone; read by the Claude bingo job, every value checked against the page text"
       }
     ]
   },
@@ -350,6 +503,114 @@
     ]
   },
   {
+    "id": "ca-gilroy-veterans-memorial-building",
+    "state": "CA",
+    "kind": "hall",
+    "name": "Veterans Memorial Building",
+    "organizations": [
+      "VFW Post 6309"
+    ],
+    "address": "74 W. 6th Street, Gilroy, CA 95020",
+    "city": "Gilroy",
+    "zip": "95020",
+    "county": "Santa Clara",
+    "phone": "408-842-3838",
+    "sessions": [
+      {
+        "day": 5,
+        "start": "18:30",
+        "label": "Friday night bingo",
+        "organization": "VFW Post 6309"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 4:00 PM.",
+      "No one under 18 may play."
+    ],
+    "source_url": "https://www.sscvmemorialdistrict.org/bingo",
+    "source_label": "VFW Post 6309: Friday night bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.sscvmemorialdistrict.org/bingo",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Fridays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "ca-san-martin-san-martin-lions-hall",
+    "state": "CA",
+    "kind": "hall",
+    "name": "San Martin Lions Hall",
+    "organizations": [
+      "San Martin Lions Club"
+    ],
+    "address": "12415 Murphy Ave., San Martin, CA 95046",
+    "city": "San Martin",
+    "zip": "95046",
+    "county": "Santa Clara",
+    "sessions": [
+      {
+        "day": 3,
+        "start": "18:30",
+        "label": "Wednesday bingo",
+        "organization": "San Martin Lions Club"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 4 pm."
+    ],
+    "source_url": "https://e-clubhouse.org/sites/sanmartin/page-9.php",
+    "source_label": "San Martin Lions Club: Wednesday bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://e-clubhouse.org/sites/sanmartin/page-9.php",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Wednesdays (start 18:30); address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "ca-anderson-vfw-post-9650",
+    "state": "CA",
+    "kind": "hall",
+    "name": "VFW Post 9650",
+    "organizations": [
+      "VFW Post 9650"
+    ],
+    "address": "3210 West Center St, Anderson, CA 96007",
+    "city": "Anderson",
+    "zip": "96007",
+    "county": "Shasta",
+    "phone": "530-365-9650",
+    "sessions": [
+      {
+        "day": 0,
+        "start": "14:45",
+        "label": "Sunday afternoon table bingo and regular bingo",
+        "organization": "VFW Post 9650"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Regular bingo starts at 5:00 PM."
+    ],
+    "source_url": "https://vfw9650.org/",
+    "source_label": "VFW Post 9650: Sunday afternoon table bingo and regular bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://vfw9650.org/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Sundays (start 14:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "ca-simi-valley-simi-valley-elks-lodge-2492",
     "state": "CA",
     "kind": "hall",
@@ -382,6 +643,55 @@
         "url": "https://simivalleyelks.com/",
         "reviewed_on": "2026-12-02",
         "scope": "Group's own page: bingo on Wednesdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "ca-thousand-oaks-goebel-senior-center",
+    "state": "CA",
+    "kind": "senior_center",
+    "name": "Goebel Senior Center",
+    "organizations": [
+      "Conejo Recreation & Park District"
+    ],
+    "address": "403 W. Hillcrest Drive, Thousand Oaks, CA 91360",
+    "city": "Thousand Oaks",
+    "zip": "91360",
+    "county": "Ventura",
+    "phone": "805-495-6471",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "12:45",
+        "label": "Tuesday bingo",
+        "organization": "Conejo Recreation & Park District"
+      },
+      {
+        "day": 5,
+        "start": "12:45",
+        "label": "Friday bingo",
+        "organization": "Conejo Recreation & Park District"
+      },
+      {
+        "day": 6,
+        "start": "12:45",
+        "label": "Saturday bingo",
+        "organization": "Conejo Recreation & Park District"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Open to ages 18+.",
+      "Cash only."
+    ],
+    "source_url": "https://www.crpd.org/bingo-c7189d80-2b10-4eba-8158-037ee467811c",
+    "source_label": "Conejo Recreation & Park District: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.crpd.org/bingo-c7189d80-2b10-4eba-8158-037ee467811c",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays, Fridays, Saturdays (start 12:45); address; phone; read by the Claude bingo job, every value checked against the page text"
       }
     ]
   },

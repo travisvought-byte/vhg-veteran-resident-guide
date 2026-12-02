@@ -107,6 +107,49 @@
     ]
   },
   {
+    "id": "nc-spring-lake-spring-lake-senior-enrichment-center",
+    "state": "NC",
+    "kind": "senior_center",
+    "name": "Spring Lake Senior Enrichment Center",
+    "organizations": [
+      "Spring Lake Senior Enrichment Center"
+    ],
+    "address": "301 Ruth Street, Spring Lake, NC 28390",
+    "city": "Spring Lake",
+    "zip": "28390",
+    "county": "Cumberland",
+    "phone": "910-433-1121",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "12:00",
+        "label": "Tuesday bingo",
+        "organization": "Spring Lake Senior Enrichment Center"
+      },
+      {
+        "day": 4,
+        "start": "12:00",
+        "label": "Thursday bingo",
+        "organization": "Spring Lake Senior Enrichment Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Cost for bingo.",
+      "Senior center members should be over 55."
+    ],
+    "source_url": "https://www.townofspringlake.com/senior-enrichment-center/",
+    "source_label": "Spring Lake Senior Enrichment Center: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.townofspringlake.com/senior-enrichment-center/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays, Thursdays (start 12:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "nc-barco-currituck-senior-center",
     "state": "NC",
     "kind": "senior_center",
@@ -288,6 +331,43 @@
         "url": "https://www.kofc10852.org/activities",
         "reviewed_on": "2026-12-02",
         "scope": "Group's own page: bingo on Mondays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "nc-salisbury-salisbury-elks-lodge",
+    "state": "NC",
+    "kind": "hall",
+    "name": "Salisbury Elks Lodge",
+    "organizations": [
+      "Salisbury Elks Lodge #699"
+    ],
+    "address": "508 S. Main Street, Salisbury, NC 28144",
+    "city": "Salisbury",
+    "zip": "28144",
+    "county": "Rowan",
+    "phone": "704-636-1161",
+    "sessions": [
+      {
+        "day": 1,
+        "start": "16:00",
+        "label": "Monday night bingo",
+        "organization": "Salisbury Elks Lodge #699"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Cash prizes awarded."
+    ],
+    "source_url": "https://www.salisburyelks.org/programs",
+    "source_label": "Salisbury Elks Lodge #699: Monday night bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.salisburyelks.org/programs",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Mondays (start 16:00); address; phone; read by the Claude bingo job, every value checked against the page text"
       }
     ]
   }
