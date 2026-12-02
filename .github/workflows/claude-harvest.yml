@@ -1,9 +1,9 @@
-name: Claude harvest (one state)
-# Has Claude draft a harvest file from one state's official veterans-office pages, through the Messages API on the
+name: Claude harvest
+# Has Claude draft harvest files from official veterans-office pages, through the Messages API on the
 # ANTHROPIC_API_KEY secret (the Veteran Home Guardians Claude Console organization's key; direct API calls are what its
-# promotional credit covers). The pages for each state, the model and the per-run spend cap are in
-# data/mining/claude-harvest.json; docs/MINING.md, "The Claude harvest job", explains.
-# A push to a claude/ branch that changes that file runs its "queue" state and commits the harvest back to the branch.
+# promotional credit covers). Settings, caps and the total budget are in data/mining/claude-harvest.json, and every run
+# is added to data/mining/claude-harvest-spend.json; docs/MINING.md, "The Claude harvest job", explains.
+# A push to a claude/ branch that changes that file runs its queue and commits the harvests back to the branch.
 # A manual run from Actions pushes a mining/harvest-<state>-<date> branch and opens a draft PR. Nothing is published.
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   harvest:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - name: Install the Anthropic SDK and a PDF text reader
@@ -38,28 +38,31 @@ jobs:
           if [ -z "$ANTHROPIC_API_KEY" ]; then echo 'No ANTHROPIC_API_KEY secret.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
           python3 scripts/mining/harvest_with_claude.py $STATE
       - name: Rebuild candidates and check
+        id: check
+        if: ${{ !cancelled() }}
         run: |
           python3 scripts/mining/candidates.py
           python3 tests/mining.py
       - name: Commit the harvest for review
+        if: ${{ !cancelled() && steps.check.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          CODE: ${{ steps.harvest.outputs.state }}
+          CODE: ${{ steps.harvest.outputs.states }}
         run: |
           if ! git status --porcelain data/mining | grep -q .; then echo 'Nothing changed.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          msg="Claude harvest: $CODE official veterans-office pages ($(date -u +%F))"
+          msg="Claude harvest: ${CODE:-queue} official veterans-office pages ($(date -u +%F))"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            git add data/mining/harvest data/mining/candidates.csv
+            git add data/mining/harvest data/mining/candidates.csv data/mining/claude-harvest-spend.json
             git commit -m "$msg"
             git push origin "HEAD:$GITHUB_REF_NAME"
             echo "Committed to $GITHUB_REF_NAME." >> "$GITHUB_STEP_SUMMARY"
           else
-            branch="mining/harvest-${CODE,,}-$(date -u +%F)"
+            first="${CODE%% *}"; branch="mining/harvest-${first,,}-$(date -u +%F)"
             if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then branch="$branch-$(date -u +%H%M)"; fi
             git checkout -b "$branch"
-            git add data/mining/harvest data/mining/candidates.csv
+            git add data/mining/harvest data/mining/candidates.csv data/mining/claude-harvest-spend.json
             git commit -m "$msg"
             git push origin "$branch"
             gh pr create --draft --base main --head "$branch" --title "$msg" \

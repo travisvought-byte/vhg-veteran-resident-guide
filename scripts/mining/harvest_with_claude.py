@@ -1,17 +1,22 @@
-"""Draft a harvest file from one state's official veterans-office pages, with Claude listing the offices.
+"""Draft harvest files from official veterans-office pages, with Claude listing the offices.
 
-    python3 scripts/mining/harvest_with_claude.py AZ            # read the pages, one Claude call, write the harvest
-    python3 scripts/mining/harvest_with_claude.py AZ --dry-run  # read and size the pages only: no Claude call, no cost
-    python3 scripts/mining/harvest_with_claude.py               # the state named in "queue"
+    python3 scripts/mining/harvest_with_claude.py ID            # one state: find and read its pages, write the harvest
+    python3 scripts/mining/harvest_with_claude.py ID --dry-run  # size the configured pages only: no Claude call, no cost
+    python3 scripts/mining/harvest_with_claude.py               # every state in "queue" not yet in the spend ledger
 
-The pages for each state, the model and the per-run spend cap are in data/mining/claude-harvest.json. The script reads
-those pages itself. A page that fails to load, refuses the request or shows a bot check is skipped and noted, never
-worked around. It sends the text of the pages that loaded to Claude in one Messages API call, on the ANTHROPIC_API_KEY
-key, and refuses to make the call when the most it could cost is over the cap. It then checks every phone, address and
-hours value Claude returns against the page text: a value it cannot find is left out, fax and cell lines are dropped,
-and a row with no phone, or whose county the page does not name, is `uncertain`. Claude is told to leave out personal
-names, and the script drops any email. The harvest is a draft for a person; candidates.py and the review decide what is
-published.
+Settings are in data/mining/claude-harvest.json; every run is added to data/mining/claude-harvest-spend.json, and the
+job stops before the next state when the ledger's total would pass "budget_usd" or the date reaches "stop_on".
+
+For a state marked "discover", Claude's web search names, for each county that still shows only the statewide line,
+the county government page that gives its veterans service officer. Those are leads: only addresses on a government
+host (.gov, .us, .mil) are kept, and the script reads each page itself. Configured "pages" are read the same way. A page
+that fails to load, refuses the request or shows a bot check is skipped and noted, never worked around.
+
+The text of the pages that loaded goes to Claude in a few Messages API calls on the ANTHROPIC_API_KEY key; a call is
+refused when the most it could cost is over "max_cost_usd". The script then checks every phone, address and hours value
+Claude returns against the page text: a value it cannot find is left out, fax and cell lines are dropped, and a row
+with no phone, or whose county the page does not name, is `uncertain`. Claude is told to leave out personal names, and
+the script drops any email. The harvest is a draft for a person; candidates.py and the review decide what is published.
 """
 import argparse
 import datetime
@@ -28,6 +33,7 @@ import urllib.request
 import common as c
 
 CONFIG = c.MINING / 'claude-harvest.json'
+LEDGER = c.MINING / 'claude-harvest-spend.json'
 SOURCE_ID = 'state-veterans-agency-county-directories'
 REVIEW_METHOD = 'full_official_page_text'
 USER_AGENT = 'VeteranResourceGuide-mining/1.0 (+https://guide.vethomeguard.org)'
@@ -131,6 +137,11 @@ def looks_blocked(text):
     return None
 
 
+def site(url):
+    host = (urllib.parse.urlsplit(url).hostname or '').lower()
+    return host.removeprefix('www.')
+
+
 def fetch(url, max_chars):
     """One plain request. Any failure, refusal or bot check skips the page; there is no retry or other route."""
     req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT,
@@ -142,7 +153,7 @@ def fetch(url, max_chars):
         return {'url': url, 'ok': False, 'why': f'HTTP {e.code}'}
     except Exception as e:  # noqa: BLE001 - any network failure means the page was not read
         return {'url': url, 'ok': False, 'why': f'did not load ({type(e).__name__})'}
-    if urllib.parse.urlsplit(final).hostname != urllib.parse.urlsplit(url).hostname:
+    if site(final) != site(url):
         return {'url': url, 'ok': False, 'why': f'redirected to another site ({urllib.parse.urlsplit(final).hostname})'}
     is_pdf = 'pdf' in ctype.lower() or data[:5] == b'%PDF-'
     try:
@@ -287,6 +298,28 @@ If the pages list no such office, return an empty list.
     return system, [{'role': 'user', 'content': user}]
 
 
+def cost_of(cfg, usage):
+    """Dollars for one response, from its usage: tokens at the model's price plus any web searches."""
+    price = cfg['price_per_mtok']
+    cached = getattr(usage, 'cache_creation_input_tokens', 0) or 0
+    read = getattr(usage, 'cache_read_input_tokens', 0) or 0
+    tool = getattr(usage, 'server_tool_use', None)
+    searches = (getattr(tool, 'web_search_requests', 0) or 0) if tool else 0
+    dollars = ((usage.input_tokens + 1.25 * cached + 0.1 * read) * price['input'] / 1e6
+               + usage.output_tokens * price['output'] / 1e6 + searches * cfg['price_per_search_usd'])
+    return dollars, searches
+
+
+def create(client, **request):
+    import anthropic
+    try:
+        return client.messages.create(thinking={'type': 'between_tools'}, **request)
+    except anthropic.BadRequestError as e:
+        if 'thinking' not in str(e):
+            raise
+        return client.messages.create(**request)
+
+
 def call_claude(cfg, system, messages):
     import anthropic
     client = anthropic.Anthropic()
@@ -295,25 +328,90 @@ def call_claude(cfg, system, messages):
     counted = client.messages.count_tokens(model=model, system=system, messages=messages).input_tokens
     ceiling = counted * price['input'] / 1e6 + max_out * price['output'] / 1e6
     if ceiling > cfg['max_cost_usd']:
-        return None, {'input_tokens': counted, 'ceiling_usd': round(ceiling, 4),
+        return None, {'input_tokens': counted, 'output_tokens': 0, 'cost_usd': 0.0, 'ceiling_usd': round(ceiling, 4),
                       'stopped': f'the most this call could cost (${ceiling:.2f}) is over the ${cfg["max_cost_usd"]:.2f} cap'}
-    request = dict(model=model, max_tokens=max_out, system=system, messages=messages,
-                   output_config={'effort': 'low', 'format': {'type': 'json_schema', 'schema': SCHEMA}})
-    try:
-        resp = client.messages.create(thinking={'type': 'between_tools'}, **request)
-    except anthropic.BadRequestError as e:
-        if 'thinking' not in str(e):
-            raise
-        resp = client.messages.create(**request)
+    resp = create(client, model=model, max_tokens=max_out, system=system, messages=messages,
+                  output_config={'effort': 'low', 'format': {'type': 'json_schema', 'schema': SCHEMA}})
+    dollars, _ = cost_of(cfg, resp.usage)
     usage = {'input_tokens': resp.usage.input_tokens, 'output_tokens': resp.usage.output_tokens,
-             'ceiling_usd': round(ceiling, 4)}
-    usage['cost_usd'] = round(usage['input_tokens'] * price['input'] / 1e6
-                              + usage['output_tokens'] * price['output'] / 1e6, 4)
+             'ceiling_usd': round(ceiling, 4), 'cost_usd': round(dollars, 4)}
     if resp.stop_reason != 'end_turn':
         usage['stopped'] = f'Claude stopped early ({resp.stop_reason})'
         return None, usage
-    text = next(b.text for b in resp.content if b.type == 'text')
-    return json.loads(text)['offices'], usage
+    text = next((b.text for b in resp.content if b.type == 'text'), '')
+    try:
+        return json.loads(text)['offices'], usage
+    except (ValueError, KeyError, TypeError):
+        usage['stopped'] = 'Claude\'s reply was not the expected list'
+        return None, usage
+
+
+def official(url, suffixes):
+    """A lead is kept only on a government host: search results are leads, never sources by themselves."""
+    parts = urllib.parse.urlsplit(url)
+    return parts.scheme in ('http', 'https') and any(site(url).endswith(sfx) for sfx in suffixes)
+
+
+def parse_leads(text, counties):
+    """The {"pages": [...]} object at the end of Claude's search reply, matched to the state's county names."""
+    start = text.rfind('{"pages"')
+    if start < 0:
+        start = text.rfind('{')
+    try:
+        found = json.JSONDecoder().raw_decode(text[start:])[0].get('pages', []) if start >= 0 else []
+    except (ValueError, AttributeError):
+        return []
+    by_name = {k.lower(): k for k in counties}
+    leads, seen = [], set()
+    for item in found if isinstance(found, list) else []:
+        if not isinstance(item, dict):
+            continue
+        county = by_name.get(str(item.get('county') or '').strip().lower().removesuffix(' county'))
+        url = str(item.get('url') or '').strip()
+        if county and url and url not in seen:
+            seen.add(url)
+            leads.append({'county': county, 'url': url})
+    return leads
+
+
+def discover(cfg, state_name, counties, run):
+    """Ask Claude, with its web search tool, for each county's official veterans-service page. Returns leads, cost."""
+    import anthropic
+    d = cfg['discover']
+    client = anthropic.Anthropic()
+    system = ('You find official government web pages for a free public guide for veterans. Name only a page on a '
+              'county government\'s own website or a state government website, never a news story, a directory '
+              'company, a social media page or a private group\'s page. Never guess an address.')
+    user = f"""For each {state_name} county below, find the page on that county government's own website that gives the phone number of the county's veterans service officer or veterans office. Where the county's own site has none, a {state_name} state government page that names where that county's veterans get help in person is acceptable. Use no more than one or two searches per county, and skip a county rather than guess.
+
+Counties: {', '.join(counties)}
+
+End your reply with one JSON object and nothing after it:
+{{"pages": [{{"county": "<county name>", "url": "<page address>"}}]}}
+Leave out a county when you found no such page. Give each address exactly as the search returned it."""
+    messages = [{'role': 'user', 'content': user}]
+    tools = [{'type': d['tool'], 'name': 'web_search', 'max_uses': d['max_searches']}]
+    spent, searches, calls, text, why = 0.0, 0, 0, '', None
+    for _ in range(d['max_continuations'] + 1):
+        resp = create(client, model=cfg['model'], max_tokens=d['max_output_tokens'], system=system,
+                      messages=messages, tools=tools, output_config={'effort': 'low'})
+        calls += 1
+        dollars, n = cost_of(cfg, resp.usage)
+        spent, searches = spent + dollars, searches + n
+        run.update(calls=run['calls'] + 1, searches=run['searches'] + n, cost_usd=round(run['cost_usd'] + dollars, 4))
+        text = ''.join(b.text for b in resp.content if b.type == 'text')
+        if resp.stop_reason != 'pause_turn':
+            if resp.stop_reason != 'end_turn':
+                why = f'search stopped early ({resp.stop_reason})'
+            break
+        if spent >= d['max_cost_usd']:
+            why = f'search stopped at its ${d["max_cost_usd"]:.2f} cap'
+            break
+        messages = [messages[0], {'role': 'assistant', 'content': resp.content}]
+    else:
+        why = 'search was still going after its last allowed continuation'
+    leads = parse_leads(text, counties)
+    return leads, {'calls': calls, 'searches': searches, 'cost_usd': round(spent, 4), 'stopped': why}
 
 
 def report(lines):
@@ -332,54 +430,120 @@ def output(**values):
                 f.write(f'{k}={v}\n')
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('state', nargs='?')
-    ap.add_argument('--dry-run', action='store_true')
-    args = ap.parse_args()
-    cfg = c.read(CONFIG)
-    code = (args.state or cfg['queue']).upper()
-    if code not in cfg['states']:
-        sys.exit(f'{code} has no pages in {CONFIG.name}')
+def statewide_only(published):
+    """Counties whose published card is only the state agency's statewide line."""
+    served = {o.get('county') for o in published if c.office_class(o) in ('local', 'regional')}
+    return sorted({o['county'] for o in published if o.get('county')} - served)
+
+
+def batches(pages, limit):
+    group, size = [], 0
+    for p in pages:
+        if group and size + len(p['text']) > limit:
+            yield group
+            group, size = [], 0
+        group.append(p)
+        size += len(p['text'])
+    if group:
+        yield group
+
+
+def read_ledger():
+    return c.read(LEDGER) if LEDGER.exists() else {'about': '', 'runs': []}
+
+
+def spent(ledger):
+    return round(sum(r.get('cost_usd', 0) for r in ledger['runs']), 4)
+
+
+def run_state(code, cfg, today, run, dry_run=False):
+    """Find, read and list one state's offices, filling run (its ledger entry) as the money is spent."""
     entry = next((s for s in c.registry() if s['code'] == code), None)
-    if not entry:
-        sys.exit(f'{code} is not in states/registry.json')
-    state_cfg = cfg['states'][code]
-    offices_file = c.ROOT / entry['offices']
-    published = c.read(offices_file)
+    state_cfg = cfg['states'].get(code)
+    if not entry or not state_cfg:
+        run['status'] = 'not configured'
+        return run
+    lines = [f'## Claude harvest: {entry["name"]} ({today})', '']
+    if state_cfg.get('skip'):
+        report(lines + [f"Skipped: {state_cfg['skip']}", ''])
+        run.update(status='skipped', why=state_cfg['skip'])
+        return run
+    published = c.read(c.ROOT / entry['offices'])
     published = published if isinstance(published, list) else published.get('offices', [])
     counties = sorted({o['county'] for o in published if o.get('county')})
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    missing = statewide_only(published)
+    run['counties_on_statewide_line'] = len(missing)
 
-    pages = [fetch(url, cfg['max_chars_per_page']) for url in state_cfg['pages']]
+    wanted = [{'url': u, 'county': None, 'found_by': 'config'} for u in state_cfg.get('pages', [])]
+    not_taken = []
+    if state_cfg.get('discover') and missing and not dry_run:
+        leads, use = discover(cfg, entry['name'], missing, run)
+        lines.append(f"Search: {use['searches']} web searches in {use['calls']} call(s), ${use['cost_usd']:.3f}, "
+                     f"{len(leads)} leads for {len(missing)} counties on the statewide line"
+                     + (f" ({use['stopped']})" if use['stopped'] else '') + '.')
+        known = {w['url'] for w in wanted}
+        for lead in leads:
+            if lead['url'] in known:
+                continue
+            if official(lead['url'], cfg['discover']['official_suffixes']):
+                wanted.append({**lead, 'found_by': 'search'})
+                known.add(lead['url'])
+            else:
+                not_taken.append({**lead, 'why': 'not a government host'})
+        for extra in wanted[cfg['discover']['max_pages']:]:
+            not_taken.append({'county': extra['county'], 'url': extra['url'], 'why': 'over the page limit'})
+        wanted = wanted[:cfg['discover']['max_pages']]
+
+    pages = []
+    for w in wanted:
+        got = fetch(w['url'], cfg['max_chars_per_page'])
+        got.update(county_lead=w['county'], found_by=w['found_by'])
+        pages.append(got)
     read = [p for p in pages if p['ok']]
-    lines = [f'## Claude harvest: {entry["name"]} ({today})', '', '| Page | Read |', '|---|---|']
+    lines += ['', '| Page | Lead for | Read |', '|---|---|---|']
     for p in pages:
         status = (f"yes, {p['kind']}, {p['chars']:,} characters" + (', cut to the cap' if p['cut'] else '')
                   if p['ok'] else f"skipped: {p['why']}")
-        lines.append(f"| {p['url']} | {status} |")
+        lines.append(f"| {p['url']} | {p['county_lead'] or ''} | {status} |")
+    for n in not_taken:
+        lines.append(f"| {n['url']} | {n['county'] or ''} | not taken: {n['why']} |")
     lines.append('')
-    output(state=code)
+    run.update(pages_found=len(pages), pages_read=len(read), leads_not_taken=len(not_taken))
     if not read:
-        # A site that refuses the runner is a skip under the evidence rules, not a failure of the job.
-        report(lines + ['No page could be read, so Claude was not called and nothing was written.'])
-        print(f'::warning::No {code} page could be read; nothing was spent or written.')
-        return
-    system, messages = prompt(entry['name'], counties, read)
-    if args.dry_run:
-        chars = len(system) + len(messages[0]['content'])
-        report(lines + [f'Dry run: about {chars // 3:,} input tokens; Claude was not called.'])
-        return
-    offices, usage = call_claude(cfg, system, messages)
-    lines.append(f"Model {cfg['model']}: {usage['input_tokens']:,} tokens in"
-                 + (f", {usage['output_tokens']:,} out, ${usage['cost_usd']:.3f} (cap ${cfg['max_cost_usd']:.2f})"
-                    if 'cost_usd' in usage else ''))
-    if offices is None:
-        report(lines + ['', f"Stopped: {usage['stopped']}. Nothing was written."])
-        sys.exit(1)
+        report(lines + ['No page could be read, so nothing was listed or written.'])
+        run['status'] = 'nothing read' if pages else 'no pages found'
+        return run
+    if dry_run:
+        report(lines + [f"Dry run: about {sum(len(p['text']) for p in read) // 3:,} input tokens; Claude was not called."])
+        run['status'] = 'dry run'
+        return run
 
-    rows = [to_row(o, read, code, state_cfg['agency'], counties) for o in offices]
+    rows, stopped = [], None
+    for group in batches(read, cfg['batch_chars']):
+        system, messages = prompt(entry['name'], counties, group)
+        offices, usage = call_claude(cfg, system, messages)
+        run['calls'] += 1
+        run['cost_usd'] = round(run['cost_usd'] + usage.get('cost_usd', 0), 4)
+        if offices is None:
+            stopped = usage['stopped']
+            break
+        for o in offices:
+            row = to_row(o, group, code, state_cfg['agency'], counties)
+            lead = next((p['county_lead'] for p in group if p['url'] == row['source_url']), None)
+            if lead and row['county'] == lead:
+                row['organization'] = f'{lead} County'
+            rows.append(row)
+    lines.append(f"Model {cfg['model']}: {run['calls']} call(s), ${run['cost_usd']:.3f} for this state.")
+    if stopped:
+        lines.append(f'Stopped: {stopped}.')
+    run['rows'] = len(rows)
+    if not rows:
+        report(lines + ['', 'Claude listed no office with a public phone on the pages read; nothing was written.'])
+        run['status'] = 'stopped' if stopped else 'no offices listed'
+        return run
+
     skipped = [p for p in pages if not p['ok']]
+    searched = any(p['found_by'] == 'search' for p in pages)
     harvest = {
         'source_id': SOURCE_ID,
         'source_url': read[0]['url'],
@@ -389,34 +553,85 @@ def main():
         'review_method': REVIEW_METHOD,
         'read_by': f"scripts/mining/harvest_with_claude.py with {cfg['model']}",
         'how_read': (
-            f"The job fetched each page listed under pages on {today} and took its text"
+            (f"Claude's web search suggested a county government page for counties that showed only the statewide "
+             f"line; search results were treated as leads, and only addresses on a government host were kept. "
+             if searched else '')
+            + f"The job fetched each page itself on {today} and took its text"
             + (' (PDF text extracted)' if any(p['kind'] == 'pdf' for p in read) else '')
             + (f" (long pages cut at {cfg['max_chars_per_page']:,} characters)" if any(p['cut'] for p in read) else '')
             + '. '
-            + f"Claude ({cfg['model']}) listed the offices from that text in one call. The script then checked every "
-            'phone, address and hours value against the page text: a value it could not find is left out, fax and '
-            'cell lines are dropped, and a row with no phone, or whose county the page does not name, is uncertain. '
-            'Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any '
-            'email. '
+            + f"Claude ({cfg['model']}) listed the offices from that text. The script then checked every phone, "
+            'address and hours value against the page text: a value it could not find is left out, fax and cell lines '
+            'are dropped, and a row with no phone, or whose county the page does not name, is uncertain. Claude was '
+            'told to leave out personal names, emails, cell and fax numbers, and the script drops any email. '
             + (f"Skipped, not read: {'; '.join(p['url'] + ' (' + p['why'] + ')' for p in skipped)}. " if skipped else '')
+            + (f"Not taken: {'; '.join(n['url'] + ' (' + n['why'] + ')' for n in not_taken)}. " if not_taken else '')
             + 'A person checks every row before anything is published.'),
-        'pages': [{k: p[k] for k in ('url', 'ok', 'why', 'kind', 'chars', 'cut') if k in p} for p in pages],
+        'pages': [{k: p[k] for k in ('url', 'ok', 'why', 'kind', 'chars', 'cut', 'county_lead', 'found_by') if k in p}
+                  for p in pages],
+        'leads_not_taken': not_taken,
         'rows': rows,
     }
     path = c.MINING / 'harvest' / f'{SOURCE_ID}-{code.lower()}-{today}.json'
     c.write_json(path, harvest)
-    output(harvest=path.relative_to(c.ROOT).as_posix())
+    run['harvest'] = path.relative_to(c.ROOT).as_posix()
+    run['status'] = 'stopped' if stopped else 'harvested'
 
     import candidates
     status = {(r['county'], r['phone'], r['name']): r['status'] for r in candidates.rows()
               if r['source_id'] == SOURCE_ID and r['retrieved_on'] == today and r['state'] == code}
-    lines += ['', f'Wrote {path.relative_to(c.ROOT).as_posix()} with {len(rows)} rows.', '',
+    lines += ['', f'Wrote {run["harvest"]} with {len(rows)} rows.', '',
               '| Status | County | Office | Phone | Address | Note |', '|---|---|---|---|---|---|']
+    counts = {}
     for r in rows:
         s = status.get((r['county'] or '', r['phone'] or '', r['name']), '')
+        counts[s or 'unmatched'] = counts.get(s or 'unmatched', 0) + 1
         lines.append('| ' + ' | '.join(str(v or '').replace('|', '/') for v in
                                        (s, r['county'], r['name'], r['phone'], r['address'], r['note'])) + ' |')
+    run['statuses'] = counts
     report(lines)
+    return run
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('state', nargs='?')
+    ap.add_argument('--dry-run', action='store_true')
+    args = ap.parse_args()
+    cfg = c.read(CONFIG)
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    ledger = read_ledger()
+    done = {r['state'] for r in ledger['runs'] if r.get('status') not in ('not configured', 'dry run')}
+    queue = [args.state.upper()] if args.state else [q for q in cfg['queue'] if q not in done]
+    output(states=' '.join(queue))
+    errors = 0
+    for code in queue:
+        total = spent(ledger)
+        if today >= cfg['stop_on']:
+            report([f"Stopped before {code}: the credit's last day is past ({cfg['stop_on']})."])
+            break
+        if total + cfg['state_reserve_usd'] > cfg['budget_usd']:
+            report([f"Stopped before {code}: ${total:.2f} spent of the ${cfg['budget_usd']:.2f} budget, and a state "
+                    f"can cost up to ${cfg['state_reserve_usd']:.2f}."])
+            break
+        run = {'state': code, 'date': today, 'calls': 0, 'searches': 0, 'cost_usd': 0.0}
+        try:
+            run_state(code, cfg, today, run, args.dry_run)
+        except Exception as e:  # noqa: BLE001 - record what was spent, then go on or stop
+            run.update(status='error', error=f'{type(e).__name__}: {str(e)[:300]}')
+            report([f'{code} stopped with an error: {run["error"]}'])
+            errors += 1
+        else:
+            errors = 0
+        if args.dry_run:
+            continue
+        ledger['runs'].append(run)
+        c.write_json(LEDGER, ledger)
+        print(f"{code}: {run['status']}, ${run['cost_usd']:.3f}; ledger total ${spent(ledger):.2f}")
+        if errors >= 2:
+            report(['Stopped: two states in a row ended with an error.'])
+            break
+    report([f"Spend ledger total: ${spent(ledger):.2f} of the ${cfg['budget_usd']:.2f} budget."])
 
 
 if __name__ == '__main__':

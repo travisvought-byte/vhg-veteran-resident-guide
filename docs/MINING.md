@@ -79,22 +79,31 @@ the committed snapshot when you want that.
 
 ## The Claude harvest job
 
-`.github/workflows/claude-harvest.yml` does step 2 above for one state, on the `ANTHROPIC_API_KEY` secret (the
-Veteran Home Guardians Claude Console organization's key). It calls the Messages API directly, which the
-organization's prepaid credit covers; the `@claude` and mining-review jobs run Claude Code, which that credit does not.
+`.github/workflows/claude-harvest.yml` does step 2 above, on the `ANTHROPIC_API_KEY` secret (the Veteran Home
+Guardians Claude Console organization's key). It calls the Messages API directly, which the organization's prepaid
+credit covers; the `@claude` and mining-review jobs run Claude Code, which that credit does not.
 
-- `data/mining/claude-harvest.json` names each state's official pages, the model (Sonnet), and the spend cap: the job
-  counts the tokens first and makes no call when the most it could cost is over `max_cost_usd` (about $0.05 to $0.15
-  a state at Sonnet prices).
-- `scripts/mining/harvest_with_claude.py` reads the pages on the runner. A page that fails to load, refuses the
-  request or shows a bot check is skipped and listed, never worked around. Claude lists the offices in one call; the
-  script then checks each phone, address and hours value against the page text, drops fax and cell lines and emails,
-  and marks a row `uncertain` when it has no phone or the page does not name its county. The harvest records every
-  page read or skipped and says Claude did the listing.
+- `data/mining/claude-harvest.json` holds the model (Sonnet), each state's settings, the per-call cap
+  (`max_cost_usd`: the job counts the tokens first and makes no listing call when the most it could cost is over it),
+  the total `budget_usd`, kept well under the credit, and `stop_on`, the credit's last day.
+- For a state marked `discover`, Claude's web search names, for each county that still shows only the statewide line,
+  the county government page that gives its veterans service officer. Those are leads, never sources: only addresses
+  on a government host (`.gov`, `.us`, `.mil`) are kept, the rest are listed as not taken, and a state's search stops
+  at `discover.max_cost_usd`. A state can also list fixed `pages`; one marked `skip` (Arizona, whose site refuses
+  GitHub's servers) is not read.
+- `scripts/mining/harvest_with_claude.py` reads every page on the runner. A page that fails to load, refuses the
+  request, redirects to another site or shows a bot check is skipped and listed, never worked around. Claude lists the
+  offices from the page text in a few calls; the script then checks each phone, address and hours value against the
+  page text, drops fax and cell lines and emails, and marks a row `uncertain` when it has no phone or the page does not
+  name its county. The harvest records every page read, skipped or not taken and says Claude did the search and the
+  listing.
+- Every run, with its searches, calls and cost, goes into `data/mining/claude-harvest-spend.json`. The job runs each
+  state in `queue` that is not in that ledger yet, and stops before a state when the total plus `state_reserve_usd`
+  would pass `budget_usd`, or on `stop_on`.
 - Run it from Actions ("Run workflow", with a state code), which pushes a `mining/harvest-<state>-<date>` branch and
-  opens a draft PR, or change `queue` in the config on a `claude/` branch, which commits the harvest to that branch.
-  `--dry-run` reads and sizes the pages with no Claude call. A person checks every row before it moves into a state
-  edition.
+  opens a draft PR, or change `queue` in the config on a `claude/` branch, which commits the harvests and the ledger to
+  that branch. `--dry-run` reads and sizes the fixed pages with no Claude call. A person checks every row before it
+  moves into a state edition.
 
 ## Cadence
 

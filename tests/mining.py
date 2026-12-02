@@ -150,12 +150,26 @@ for path in sorted((c.ROOT / 'data' / 'public' / 'va-facilities').glob('*.json')
 import harvest_with_claude as hwc  # noqa: E402
 
 hc = c.read(hwc.CONFIG)
-need(hc['queue'] in hc['states'], 'Claude harvest queue names a configured state')
-need(0 < hc['max_cost_usd'] <= 1, 'Claude harvest spend cap is set and small')
+need(hc['queue'] and all(q in hc['states'] for q in hc['queue']), 'Claude harvest queue names configured states')
+need(0 < hc['max_cost_usd'] <= 1 and 0 < hc['discover']['max_cost_usd'] <= 2, 'Claude harvest per-call caps are small')
+need(0 < hc['budget_usd'] <= 35 and hc['state_reserve_usd'] >= hc['discover']['max_cost_usd'],
+     'Claude harvest budget stays under the $40 credit and each state reserves its search cap')
+need(hc['stop_on'] <= '2026-12-11', "Claude harvest stops by the credit's last day")
 need(hwc.SOURCE_ID in ids and hwc.REVIEW_METHOD in c.METHOD_LEVEL, 'Claude harvest source and method are registered')
 for code, sc in hc['states'].items():
     need(any(s['code'] == code for s in c.registry()), f'Claude harvest {code}: a registered state')
-    need(sc['pages'] and all(u.startswith('https://') for u in sc['pages']), f'Claude harvest {code}: https pages')
+    need(sc.get('skip') or sc.get('discover') or sc['pages'], f'Claude harvest {code}: pages to read or a search')
+    need(all(u.startswith('https://') for u in sc['pages']), f'Claude harvest {code}: https pages')
+ledger = c.read(hwc.LEDGER)
+need(hwc.spent(ledger) <= hc['budget_usd'], 'Claude harvest spend ledger is within its budget')
+leads = hwc.parse_leads('Found these.\n{"pages": [{"county": "Ada County", "url": "https://adacounty.id.gov/veterans"}, '
+                        '{"county": "Nowhere", "url": "https://x.gov"}, {"county": "Gem", "url": "https://gem.example.com/v"}]}',
+                        ['Ada', 'Gem'])
+need([l['county'] for l in leads] == ['Ada', 'Gem'], 'harvest search leads keep only known counties')
+need(hwc.official('https://www.co.gem.id.us/veterans', ['.gov', '.us']) and
+     not hwc.official('https://gem.example.com/v', ['.gov', '.us']) and
+     not hwc.official('https://evil.gov.example.com/v', ['.gov', '.us']), 'harvest keeps leads on government hosts only')
+need(hwc.parse_leads('no object here', ['Ada']) == [], 'harvest search reply without leads gives none')
 page = 'Main Office\nPhone: (520) 207-4960 Fax: 520-207-4961\nToll free 1-800-852-VETS(8387)\nCell 520-555-0100'
 need(hwc.find_phone(page, '520-207-4960') == 'ok', 'harvest check finds a printed phone')
 need(hwc.find_phone(page, '520-207-4961') == 'fax', 'harvest check drops a fax line')

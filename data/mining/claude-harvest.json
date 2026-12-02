@@ -1,14 +1,34 @@
 {
-  "about": "Pages that .github/workflows/claude-harvest.yml reads for each state, the model it uses and its per-run spend cap. See docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs the state named in queue.",
+  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every state in queue that is not yet in claude-harvest-spend.json. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
     "output": 10.0
   },
+  "price_per_search_usd": 0.01,
   "max_cost_usd": 0.25,
   "max_output_tokens": 6000,
-  "max_chars_per_page": 20000,
-  "queue": "AZ",
+  "max_chars_per_page": 15000,
+  "batch_chars": 60000,
+  "budget_usd": 30.0,
+  "state_reserve_usd": 2.5,
+  "stop_on": "2026-12-11",
+  "discover": {
+    "tool": "web_search_20260209",
+    "max_searches": 25,
+    "max_output_tokens": 4000,
+    "max_cost_usd": 1.25,
+    "max_continuations": 3,
+    "max_pages": 45,
+    "official_suffixes": [
+      ".gov",
+      ".us",
+      ".mil"
+    ]
+  },
+  "queue": [
+    "ID"
+  ],
   "states": {
     "AZ": {
       "agency": "Arizona Department of Veterans’ Services",
@@ -19,7 +39,14 @@
         "https://dvs.az.gov/northern-veterans-benefits-counselors",
         "https://dvs.az.gov/southern-veterans-benefits-counselors",
         "https://dvs.az.gov/avmc-sierra-vista-office"
-      ]
+      ],
+      "skip": "dvs.az.gov refused GitHub's servers (HTTP 403) on every page on December 2, 2026; skipped under the evidence rules, not retried."
+    },
+    "ID": {
+      "agency": "Idaho county veterans service officers",
+      "linked_from": "https://veterans.idaho.gov/advocacy/",
+      "pages": [],
+      "discover": true
     }
   }
 }

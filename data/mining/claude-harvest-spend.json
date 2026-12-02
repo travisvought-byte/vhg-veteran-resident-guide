@@ -1,0 +1,22 @@
+{
+  "about": "Every run of scripts/mining/harvest_with_claude.py on the Veteran Home Guardians Claude Console key: what it cost, what it read and what it found. The job stops before a state when this total plus state_reserve_usd would pass budget_usd in claude-harvest.json.",
+  "runs": [
+    {
+      "state": "TEST",
+      "date": "2026-12-02",
+      "status": "API test",
+      "note": "One short Sonnet call to confirm the key reaches the promotional credit; cost under a cent, entered rounded up.",
+      "cost_usd": 0.01
+    },
+    {
+      "state": "AZ",
+      "date": "2026-12-02",
+      "status": "nothing read",
+      "pages_found": 5,
+      "pages_read": 0,
+      "calls": 0,
+      "searches": 0,
+      "cost_usd": 0.0
+    }
+  ]
+}
