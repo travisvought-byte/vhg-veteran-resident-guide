@@ -361,6 +361,9 @@ need(mwc.to_row(dict(mitem, name_as_printed='Jobs Canada', org_as_printed='Servi
 need(mwc.shows('Fonds d\u2019int\u00e9gration.', 'fonds d\u2019int\u00e9gration'), 'a name in another script is matched whole')
 need(mwc.clean_url('https://www.sepe.es/a/b;jsessionid=D47D.lx1?x=1&utm_source=y#top') == 'https://www.sepe.es/a/b?x=1',
      'a session id, tracking tag and fragment are cut from a cited address')
+need(mwc.to_row(dict(mitem, how_given=False), [mpage], 'CA', mfam, '2026-12-02')[0] is None,
+     'a service the page gives no way to reach is held')
+need(not mwc.own_page('https://gvs.georgia.gov/'), "a US state's site is never a country's source")
 need(not mwc.own_page('https://en.wikipedia.org/wiki/X') and mwc.own_page('https://www.canada.ca/en.html'),
      'an encyclopedia is never read as a source')
 

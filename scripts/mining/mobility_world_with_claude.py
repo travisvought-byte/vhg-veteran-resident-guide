@@ -50,9 +50,9 @@ ROWS_SCHEMA = {
             'name': {'type': 'string'}, 'name_as_printed': {'type': 'string'},
             'org': {'type': 'string'}, 'org_as_printed': {'type': 'string'},
             'what': {'type': 'string'}, 'how': {'type': 'string'},
-            'phone': NULLABLE,
+            'phone': NULLABLE, 'how_given': {'type': 'boolean'},
         },
-        'required': ['page', 'name', 'name_as_printed', 'org', 'org_as_printed', 'what', 'how', 'phone'],
+        'required': ['page', 'name', 'name_as_printed', 'org', 'org_as_printed', 'what', 'how', 'phone', 'how_given'],
         'additionalProperties': False,
     }}},
     'required': ['resources'],
@@ -87,8 +87,11 @@ def clean_url(url):
 
 
 def own_page(url):
+    """An organization's own page, and not a US government or .us site: Mobility Talk's country pages are outside the
+    US, and a US state's agency can share a country's name (Georgia)."""
     host = hwc.site(url)
-    return url.startswith(('http://', 'https://')) and not any(b in host for b in NOT_OWN_PAGES)
+    return (url.startswith(('http://', 'https://')) and not any(b in host for b in NOT_OWN_PAGES)
+            and not host.endswith(('.gov', '.us', '.mil')))
 
 
 def mobility(cfg):
@@ -132,6 +135,8 @@ List the service in {country['name']} that these pages show for: {family['label'
 - org_as_printed: that organization's name exactly as the page prints it.
 - what: one or two plain English sentences on what it offers, only what the page states.
 - how: one plain English sentence on how a person reaches or applies for it nationwide, only what the page states. Never a route meant for one region only or for employers.
+- how_given: true only if the page itself gives a way for a person to reach or apply for it (a phone, an email, an
+  office, an online form or portal); false if you had to say the page gives none.
 - phone: its national public phone exactly as the page prints it, as dialed inside {country['name']} (no country code), or null. Never a regional line, a fax or a personal number.
 
 {body}"""
@@ -148,6 +153,8 @@ def to_row(item, pages, code, family, today):
         return None, 'the page does not print the name or organization Claude gave'
     if not (item.get('what') or '').strip() or not (item.get('how') or '').strip():
         return None, 'no description or how-to-reach line'
+    if item.get('how_given') is False:
+        return None, 'the page gives no way to reach or apply for it'
     phone = (item.get('phone') or '').strip()
     checked = 'the name'
     if phone and phone_printed(text, phone):
