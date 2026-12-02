@@ -1,0 +1,70 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.seago.org/long-term-care-ombudsman",
+ "source_title": "Arizona long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for Arizona's long-term care ombudsman programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://des.az.gov/LTCOP (HTTP 403); https://des.az.gov/sites/default/files/legacy/dl/AAA-1035A.pdf (HTTP 403). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://des.az.gov/LTCOP",
+   "ok": false,
+   "why": "HTTP 403",
+   "found_by": "search"
+  },
+  {
+   "url": "https://des.az.gov/sites/default/files/legacy/dl/AAA-1035A.pdf",
+   "ok": false,
+   "why": "HTTP 403",
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.seago.org/long-term-care-ombudsman",
+   "ok": true,
+   "kind": "html",
+   "chars": 3793,
+   "cut": false,
+   "found_by": "search, program site"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "AZ",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long Term Care Ombudsman",
+   "organization": "SouthEastern Arizona Governments Organization (SEAGO)",
+   "phone": "520-432-2528",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (seago.org). Program uses trained, certified volunteers who visit nursing homes and assisted living facilities. Cochise County contact lists 520.432.2528; Santa Cruz County lists 520.432.2528 Ext. 206. Page says to call extension 206 for more information.",
+   "scope": "regional",
+   "service_area": [
+    "Cochise",
+    "Santa Cruz"
+   ],
+   "source_url": "https://www.seago.org/long-term-care-ombudsman"
+  },
+  {
+   "state": "AZ",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Office of State Long Term Care Ombudsman",
+   "organization": "Office of State Long Term Care Ombudsman",
+   "phone": "602-542-6454",
+   "other_phones": [],
+   "address": "Mail Drop 6288, Phoenix, AZ 85007",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from seago.org, not a government or directory site, and not shown to be the program's own: check before publishing. Serves the whole state, as the page says. Serves (as printed): Statewide. Address printed is a mail drop; page lists email  and references the DES (Division of Aging and Adult Services) LTCO policy. Printed on SEAGO's site, which is not the state office's own site.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.seago.org/long-term-care-ombudsman"
+  }
+ ]
+}
