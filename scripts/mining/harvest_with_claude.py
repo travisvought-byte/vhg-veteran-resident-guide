@@ -361,8 +361,10 @@ def main():
     lines.append('')
     output(state=code)
     if not read:
+        # A site that refuses the runner is a skip under the evidence rules, not a failure of the job.
         report(lines + ['No page could be read, so Claude was not called and nothing was written.'])
-        sys.exit(1)
+        print(f'::warning::No {code} page could be read; nothing was spent or written.')
+        return
     system, messages = prompt(entry['name'], counties, read)
     if args.dry_run:
         chars = len(system) + len(messages[0]['content'])
