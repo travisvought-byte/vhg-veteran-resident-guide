@@ -1,0 +1,76 @@
+{
+ "state": "OR",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://sutherlinseniorcenter.org/events",
+   "ok": true,
+   "kind": "html",
+   "chars": 3491,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://sutherlinseniorcenter.org/contact-us",
+   "ok": true,
+   "for_page": "https://sutherlinseniorcenter.org/events"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "or-sutherlin-sutherlin-senior-center"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "or-sutherlin-sutherlin-senior-center",
+   "state": "OR",
+   "kind": "senior_center",
+   "name": "Sutherlin Senior Center",
+   "organizations": [
+    "Sutherlin Senior Center"
+   ],
+   "address": "202 East Central Ave., Sutherlin, OR 97479",
+   "city": "Sutherlin",
+   "zip": "97479",
+   "county": "",
+   "phone": "541-459-5320",
+   "sessions": [
+    {
+     "day": 1,
+     "start": null,
+     "label": "Monday afternoon bingo",
+     "organization": "Sutherlin Senior Center"
+    },
+    {
+     "day": 4,
+     "start": null,
+     "label": "Thursday night bingo & dinner",
+     "organization": "Sutherlin Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Snacks and food available for purchase."
+   ],
+   "source_url": "https://sutherlinseniorcenter.org/events",
+   "source_label": "Sutherlin Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://sutherlinseniorcenter.org/events",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Thursdays; phone; read by the Claude bingo job, every value checked against the page text"
+    },
+    {
+     "url": "https://sutherlinseniorcenter.org/contact-us",
+     "reviewed_on": "2026-12-02",
+     "scope": "The same group's own contact page: address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

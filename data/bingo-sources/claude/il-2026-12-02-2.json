@@ -1,0 +1,51 @@
+{
+ "state": "IL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.olgparish.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 925,
+   "cut": false
+  },
+  {
+   "url": "https://www.centralilseniors.org/activities_programs_events.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 3187,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://www.olgparish.com/contact",
+   "ok": true,
+   "for_page": "https://www.olgparish.com/bingo"
+  },
+  {
+   "url": "https://www.centralilseniors.org/",
+   "ok": true,
+   "for_page": "https://www.centralilseniors.org/activities_programs_events.htm"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "St. Anne Church Cleary Hall",
+   "city": "East Moline",
+   "url": "https://www.olgparish.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Senior Services of Central Illinois",
+   "city": null,
+   "url": "https://www.centralilseniors.org/activities_programs_events.htm",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

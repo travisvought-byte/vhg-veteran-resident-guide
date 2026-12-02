@@ -1,0 +1,107 @@
+{
+ "state": "CT",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "http://www.kofc3928.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1401,
+   "cut": false
+  },
+  {
+   "url": "https://windhamct.gov/276/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 976,
+   "cut": false
+  },
+  {
+   "url": "https://www.stelizabethofthetrinity.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 917,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "http://www.kofc3928.com/contact",
+   "ok": true,
+   "for_page": "http://www.kofc3928.com/bingo"
+  },
+  {
+   "url": "https://windhamct.gov/directory.aspx",
+   "ok": true,
+   "for_page": "https://windhamct.gov/276/Bingo"
+  },
+  {
+   "url": "https://windhamct.gov/",
+   "ok": true,
+   "for_page": "https://windhamct.gov/276/Bingo"
+  },
+  {
+   "url": "https://www.stelizabethofthetrinity.org/contact-us",
+   "ok": true,
+   "for_page": "https://www.stelizabethofthetrinity.org/bingo"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ct-north-haven-st-therese-church"
+ ],
+ "held": [
+  {
+   "name": "East Creek Landing",
+   "city": "Guilford",
+   "url": "http://www.kofc3928.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Windham Senior Center",
+   "city": null,
+   "url": "https://windhamct.gov/276/Bingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ct-north-haven-st-therese-church",
+   "state": "CT",
+   "kind": "hall",
+   "name": "St. Therese Church",
+   "organizations": [
+    "St. Elizabeth of the Trinity Parish"
+   ],
+   "address": "555 Middletown Ave., North Haven, CT 06473",
+   "city": "North Haven",
+   "zip": "06473",
+   "county": "",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:30",
+     "label": "Tuesday bingo",
+     "organization": "St. Elizabeth of the Trinity Parish"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5 p.m.",
+    "Food and drinks available for purchase."
+   ],
+   "source_url": "https://www.stelizabethofthetrinity.org/bingo",
+   "source_label": "St. Elizabeth of the Trinity Parish: Tuesday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.stelizabethofthetrinity.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:30); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}
