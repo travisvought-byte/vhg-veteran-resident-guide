@@ -102,7 +102,8 @@ credit covers; the `@claude` and mining-review jobs run Claude Code, which that 
 - `topic_queue` entries (`MI:legal_aid`) harvest one kind of program for one state, as set under `topics`
   (independent living centers, long-term care ombudsman programs, civil legal aid). A state that already publishes
   records of that kind (or, with the topic's `thin_below`, at least that many) is passed over at no cost. Each topic reads its fixed `pages` (the ILRU directory for centers
-  for independent living) and, when it is marked `discover` or none of them loads, searches for official pages. A
+  for independent living, plus any `state_pages` for that state) and, when it is marked `discover` (unless the state
+  is in `pages_only`) or none of them loads, searches for official pages. A
   topic marked `own_sites` also reads a program's own website (never a directory, social or review site); a row from
   one is `uncertain` unless the page is the program's own and prints its name. A row lists only the state's counties
   that the page prints, and is `uncertain` when the page names none and does not say the program is statewide.
@@ -110,6 +111,8 @@ credit covers; the `@claude` and mining-review jobs run Claude Code, which that 
   state in `queue` and entry in `topic_queue` that the ledger does not yet show at its `pass` (raise `pass` to search again),
   and stops before a state when the total plus `state_reserve_usd` would pass `budget_usd`, on `stop_on`, or after
   `max_minutes`.
+  If the checks after a run fail, the job still commits the ledger and keeps the harvests as a run artifact, so
+  nothing paid for is lost.
 - Run it from Actions ("Run workflow", with a state code), which pushes a `mining/harvest-<state>-<date>` branch and
   opens a draft PR, or change `queue` in the config on a `claude/` branch, which commits the harvests and the ledger to
   that branch. `--dry-run` reads and sizes the fixed pages with no Claude call. A person checks every row before it

@@ -50,14 +50,18 @@ def published_index():
 
 def rows():
     phones, by_county = published_index()
-    seen = set()
+    seen, ids = set(), set()
     out = []
     for path in sorted((c.MINING / 'harvest').glob('*.json')):
         h = c.read(path)
         for row in h['rows']:
             state, county, kind = row.get('state'), row.get('county'), row['category']
             key = '|'.join([state or row.get('country') or '', county or '', kind, c.digits(row.get('phone'))])
-            cid = hashlib.sha256('|'.join([h['source_id'], key, row.get('name') or '']).encode()).hexdigest()[:16]
+            base = '|'.join([h['source_id'], key, row.get('name') or ''])
+            cid, n = hashlib.sha256(base.encode()).hexdigest()[:16], 2
+            while cid in ids:  # the same office printed twice keeps the first id; each repeat gets its own
+                cid, n = hashlib.sha256(f'{base}|{n}'.encode()).hexdigest()[:16], n + 1
+            ids.add(cid)
             match = phones.get(state, {}).get(c.digits(row.get('phone'))) if row.get('phone') else None
             listed = by_county.get(state, {}).get((county, kind))
             if key in seen:

@@ -850,7 +850,8 @@ def run_topic(code, topic, cfg, today, run, dry_run=False):
                         for u in t.get('pages', []) + t.get('state_pages', {}).get(code, [])],
                        max_chars)
     wanted, not_taken = [], []
-    search_now = t.get('discover') or (t.get('discover_if_unread') and not any(p['ok'] for p in pages))
+    search_now = ((t.get('discover') and code not in t.get('pages_only', []))
+                  or (t.get('discover_if_unread') and not any(p['ok'] for p in pages)))
     if search_now and not dry_run:
         leads, use = discover_topic(cfg, entry['name'], t, run)
         lines.append(f"Search: {use['searches']} web searches in {use['calls']} call(s), ${use['cost_usd']:.3f}, "

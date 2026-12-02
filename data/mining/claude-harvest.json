@@ -1,5 +1,5 @@
 {
-  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every entry in queue (veterans offices) and topic_queue (state:topic) that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state (or a topic) again; a topic's \"thin_below\" runs states that publish fewer records of it than that (default 1, only states with none), its \"passes\" sets the pass for one state, and its \"state_pages\" adds pages for one state. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
+  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every entry in queue (veterans offices) and topic_queue (state:topic) that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state (or a topic) again; a topic's \"thin_below\" runs states that publish fewer records of it than that (default 1, only states with none), its \"passes\" sets the pass for one state, and its \"state_pages\" adds pages for one state, and \"pages_only\" lists states read from those pages with no search. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -162,7 +162,85 @@
       "max_output_tokens": 8000,
       "list": "every local or regional long-term care ombudsman program (the free advocate for residents of nursing homes and assisted living), and the state ombudsman office",
       "find": "the official page or PDF that lists {state}'s local or regional long-term care ombudsman programs with the phone and the counties each serves: from the state's aging or ombudsman office, the state ombudsman program's own website, or the {state} residents' rights brochure from the National Long-Term Care Ombudsman Resource Center (ltcombudsman.org).",
-      "thin_below": 2
+      "thin_below": 2,
+      "state_pages": {
+        "AK": [
+          "https://akoltco.org/about-us/",
+          "https://akoltco.org/home/"
+        ],
+        "NV": [
+          "https://www.adsd.nv.gov/siteassets/content/programs/seniors/ltcombudsman/LTC_Ombudsman_Program_Poster_1.pdf",
+          "https://adsd.nv.gov/Programs/Seniors/LTCOmbudsman/LTCOmbudsProg/"
+        ],
+        "MN": [
+          "https://mn.gov/ooltc/about-us/staff/directory/"
+        ],
+        "OK": [
+          "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-publication-library/86-58_KnowYourRights_cap_12202021.pdf",
+          "https://oklahoma.gov/okdhs/services/aging/titleiii.html",
+          "https://oklahoma.gov/okdhs/contact-us/asdhome.html",
+          "https://oklahoma.gov/oag/about/divisions/ltco.html",
+          "https://www.soda-ok.org/home/aaa/"
+        ],
+        "ME": [
+          "https://www.maineombudsman.org/pdf/consumer-rights.pdf",
+          "https://legislature.maine.gov/legis/bills/getTestimonyDoc.asp?id=197555"
+        ],
+        "NM": [
+          "https://www.aging.nm.gov/ombudsman/",
+          "https://www.aging.nm.gov/contact-us/",
+          "https://www.aging.nm.gov/ombudsman/program-and-services/",
+          "https://www.aging.nm.gov/wp-content/uploads/2026/06/OMB-Rights-Brochure-June-2026-Rectangle.pdf",
+          "https://www.nmlegis.gov/handouts/LHHS%20092115%20Item%209%20ALTSD%20brochure.pdf"
+        ],
+        "HI": [
+          "https://health.hawaii.gov/eoa/",
+          "https://health.hawaii.gov/eoa/home/long-term-care-ombudsman-program/",
+          "https://www.hi-ltc-ombudsman.org/contact/"
+        ],
+        "ND": [
+          "https://www.hhs.nd.gov/sites/www/files/documents/New%20LTCOP%20Brochure%202023%20v4%20(1).pdf",
+          "https://www.library.nd.gov/statedocs/HumanServices/LongTermCareOmbudsman/2011.pdf"
+        ],
+        "CT": [
+          "https://portal.ct.gov/LTCOP/Content/Contact-Us/All-Regions",
+          "https://portal.ct.gov/-/media/ltcop/pdf/regional-ombudsman-territory-map.pdf",
+          "https://portal.ct.gov/ltcop/ombudsman"
+        ],
+        "NE": [
+          "https://dhhs.ne.gov/Documents/Ombudsman-Contacts-Map.pdf",
+          "https://dhhs.ne.gov/Medicaid%20SUA/LTCO%20Residents%20Rights%20Brochure.pdf",
+          "https://enoa.org/how-to-get-involved/volunteer/ombudsman.html"
+        ],
+        "IA": [
+          "https://hhs.iowa.gov/health-prevention/aging-services/ltcombudsman"
+        ],
+        "MS": [
+          "https://www.mdhs.ms.gov/contact/",
+          "https://www.mdhs.ms.gov/wp-content/uploads/2025/10/MDHS_AAS_LTCOM_ACF-Annual-Report.pdf",
+          "https://www.mdhs.ms.gov/wp-content/uploads/2026/04/MDHS_AAS_LTCOM_ACF-Annual-Report-2025.pdf"
+        ],
+        "NJ": [
+          "https://www.nj.gov/ooie/contact.shtml",
+          "https://www.nj.gov/ooie/2024AnnualReport-text-only.shtml",
+          "https://www.nj.gov/ooie/div-assets/docs/ltco-brochure-english.pdf"
+        ]
+      },
+      "pages_only": [
+        "AK",
+        "NV",
+        "MN",
+        "OK",
+        "ME",
+        "NM",
+        "HI",
+        "ND",
+        "CT",
+        "NE",
+        "IA",
+        "MS",
+        "NJ"
+      ]
     },
     "legal_aid": {
       "label": "civil legal aid programs",
@@ -177,12 +255,261 @@
       "state_pages": {
         "IN": [
           "https://www.indianalegalservices.org/"
+        ],
+        "MA": [
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://www.northeastlegalaid.org/contact-us",
+          "https://www.gbls.org/document/gbls-brochure-english.pdf"
+        ],
+        "MT": [
+          "https://www.montanalawhelp.org/apply-legal-services",
+          "https://www.mtlsa.org/2024/03/18/we-may-be-able-to-help/",
+          "https://www.mtlsa.org/americorps-state-justice/",
+          "https://www.lsc.gov/about-lsc/our-grantees"
+        ],
+        "AK": [
+          "https://www.alsc-law.org/apply/",
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://law.alaska.gov/DEPARTMENT/civil/consumer/cp_resources.html"
+        ],
+        "NV": [
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://www.lsc.gov/grants/our-grantees/nevada-legal-services-inc-program-profile",
+          "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf",
+          "https://nevadalegalservices.org/contact/",
+          "https://www.lacsn.org/contact-us"
+        ],
+        "NH": [
+          "https://www.603legalaid.org/contact-us/",
+          "https://www.nhla.org/contact-us"
+        ],
+        "VA": [
+          "https://selfhelp.vacourts.gov/node/33/statewide-senior-legal-helpline",
+          "https://brls.org/eligibility-how-to-apply-for-services/",
+          "https://www.legalaidworks.org/get-help/",
+          "https://www.vlas.org/locations",
+          "https://svlas.org/about-legal-aid/"
+        ],
+        "MN": [
+          "https://lsc.gov/minnesota",
+          "https://alslegal.org/contact/",
+          "https://centralmnlegal.org/contact/",
+          "https://www.justicenorth.org/apply",
+          "https://www.smrls.org/how-we-can-help",
+          "https://mylegalaid.org/get-legal-help/",
+          "https://mylegalaid.org/about-us/map/",
+          "https://mylegalaid.org/disability-law-center/",
+          "https://www.lawhelpmn.org/self-help-library/legal-resource/senior-linkage-line"
+        ],
+        "RI": [
+          "https://lsc.gov/rhode-island",
+          "https://rils.org/contact.cfm"
+        ],
+        "WI": [
+          "https://legalaction.org/about/contact-us/",
+          "https://www.judicare.org/legal-services/",
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://wilawlibrary.gov/topics/assist.php"
+        ],
+        "IL": [
+          "https://legalaidchicago.org/",
+          "https://www.pslegal.org/",
+          "https://ilaging.illinois.gov/programs/legalassistance.html"
+        ],
+        "OK": [
+          "https://lsc.gov/oklahoma",
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://legalaidok.org/apply/",
+          "https://legalaidok.org/law-offices/",
+          "https://legalaidok.org/programs/senior-legal-help/",
+          "https://oklahoma.gov/okdhs/services/cap/legal-services.html",
+          "https://oilsonline.org/contact-us"
+        ],
+        "DC": [
+          "https://lsc.gov/district-columbia",
+          "https://www.legalaiddc.org/how-to-apply-for-help",
+          "https://www.aarp.org/legal-counsel-for-elderly/getting-help/",
+          "https://www.dcbar.org/pro-bono/free-legal-help/help-for-individuals/legal-information-help-line"
+        ],
+        "ME": [
+          "https://lsc.gov/grants/our-grantees?st=MA",
+          "https://www.ptla.org/contact-us",
+          "https://www.ptla.org/local-offices",
+          "https://mainelse.org/content/contact-us",
+          "https://mainelse.org/content/legal-services-maine-elders-helpline"
+        ],
+        "NM": [
+          "https://www.lsc.gov/about-lsc/our-grantees?RNO=610020&Printable=True",
+          "https://newmexicolegalaid.org/who-we-are/contact-us-client-survey.html",
+          "https://newmexicolegalaid.org/who-we-are/locations.html",
+          "https://accesstojustice.nmcourts.gov/wp-content/uploads/sites/32/2023/11/CivilLegalServiceProviders.pdf",
+          "https://www.sbnm.org/Portals/NMBAR/LREPFlyer_English_1.pdf",
+          "https://www.aging.nm.gov/adult-protective-services/legal-services/"
+        ],
+        "HI": [
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://www.legalaidhawaii.org/contact-us.html",
+          "https://www.legalaidhawaii.org/locations.html",
+          "https://nativehawaiianlegalcorp.org/contact/",
+          "https://nativehawaiianlegalcorp.org/services/"
+        ],
+        "DE": [
+          "https://www.lscd.com/node/490/contact-us",
+          "https://www.lscd.com/node/295/important-phone-numbers",
+          "https://www.declasi.org/contact-us/",
+          "https://www.declasi.org/legal-services/",
+          "https://www.dvls.org/get-legal-help/"
+        ],
+        "VT": [
+          "https://vtlawhelp.org/how-we-can-help",
+          "https://www.vtlawhelp.org/locations-and-contact-information",
+          "https://www.vtlegalaid.org/about-vla/get-help",
+          "https://www.vtlegalaid.org/sites/vtlegalaid/files/publications/vla-elder-law-project-brochure_0.pdf",
+          "https://www.vtcourts.gov/self-help/finding-legal-help",
+          "https://www.lsc.gov/about-lsc/our-grantees?RNO=805260"
+        ],
+        "ND": [
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://www.lsc.gov/grants/our-grantees/legal-services-north-dakota-program-profile",
+          "https://lsnd.org/",
+          "https://lsnd.org/senior-legal-services/",
+          "https://www.ndcourts.gov/legal-self-help/finding-a-lawyer"
+        ],
+        "CT": [
+          "https://ctlegal.org/get-help/",
+          "https://ctlawhelp.org/en/legal-assistance-elders-connecticut",
+          "https://www.ctbarfdn.org/grants/grantees.html"
+        ],
+        "OR": [
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://oregonlawhelp.org/referrals/legal-aid-services-oregon-portland-regional-office",
+          "https://oregonlawhelp.org/referrals/legal-aid-services-oregon-central-oregon-regional-office",
+          "https://oregonlawhelp.org/referrals/legal-aid-services-oregon-albany-regional-office",
+          "https://oregonlawhelp.org/referrals/legal-aid-services-oregon-douglas-county-office",
+          "https://oregonlawhelp.org/referrals/oregon-law-center-portland-regional-office",
+          "https://oregonlawhelp.org/referrals/oregon-law-center-salem-regional-office",
+          "https://oregonlawhelp.org/referrals/oregon-law-center-grants-pass-office",
+          "https://oregonlawhelp.org/referrals/oregon-law-center-coos-bay-office",
+          "https://oregonlawhelp.org/referrals/oregon-law-center-grants-pass-senior-law-hotline",
+          "https://oregonlawhelp.org/referrals/public-benefits-hotline-legal-aid-services-oregon-laso-and-oregon-law-center-olc"
+        ],
+        "WY": [
+          "https://www.lawyoming.org/",
+          "https://www.lawyoming.org/blog/legal-aid-hotline-helps-wyoming-citizens-in-need-of-free-legal-advice",
+          "https://www.wyocourts.gov/legal-service/legal-aid-of-wyoming-inc-cheyenne-administrative-office/",
+          "https://www.lsc.gov/about-lsc/our-grantees"
+        ],
+        "MD": [
+          "https://www.mlsc.org/legal-help/",
+          "https://www.mdlab.org/get-help-services/",
+          "https://www.clspgc.org/what-we-do/",
+          "https://www.lsc.gov/maryland"
+        ],
+        "SC": [
+          "https://www.lsc.gov/south-carolina",
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://www.centralmidlands.org/agency_on_aging/programs_services/legal_assistance.php"
+        ],
+        "NE": [
+          "https://legalaidofnebraska.org/about-us/locations.html",
+          "https://www.lsc.gov/sites/default/files/LSC/lscgov4/Legal_Aid_of_Nebraska_PQV_Final_Report.pdf",
+          "https://legalaidofnebraska.org/what-we-do/programs/native-american-program.html"
+        ],
+        "SD": [
+          "https://ujs.sd.gov/self-help/get-legal-help/",
+          "https://erlservices.org/faq/",
+          "https://erlservices.org/services/older-americans"
+        ],
+        "AR": [
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://arlegalaid.org/fair-housing-contact-us/contact-us.html",
+          "https://arlegalaid.org/",
+          "https://arlegalaid.org/what-we-do/eligibility-guidelines.html",
+          "https://a.arlawhelp.org/call-the-helpline-apply-online/apply-online"
+        ],
+        "MS": [
+          "https://ms.freelegalanswers.org/OtherHelp",
+          "https://www.mslegalservices.org/",
+          "https://mscenterforlegalservices.org/apply-for-help/",
+          "https://nmrls.com/",
+          "https://www.mslegalservices.org/organization/north-mississippi-rural-legal-services-5",
+          "https://msbar.org/for-the-public/pro-bono-resources/pro-bono-services/"
+        ],
+        "TN": [
+          "https://laet.org/",
+          "https://wtls.org/about-us/"
+        ],
+        "CO": [
+          "https://www.coloradolegalservices.org/get-help/"
+        ],
+        "KS": [
+          "https://www.lsc.gov/about-lsc/our-grantees",
+          "https://www.kansaslegalservices.org/page/63/get-help",
+          "https://www.kansaslegalservices.org/contact-us-office-locations",
+          "https://www.kansaslegalservices.org/node/1250/services-seniors"
+        ],
+        "AL": [
+          "https://legalservicesalabama.org/contact-us/",
+          "https://legalservicesalabama.org/elder-law/",
+          "https://www.alabamalegalhelp.org/about-us",
+          "https://www.alabamalegalhelp.org/organization/call-center-legal-services-alabama",
+          "https://www.lsc.gov/about-lsc/our-grantees"
+        ],
+        "NJ": [
+          "https://www.lsnjlaw.org/Pages/Legal-Services-Offices.aspx",
+          "https://www.lsnj.org/get-legal-help/free-lsnjlaw-hotline",
+          "https://lsnjlaw.org/legal-topics/seniors",
+          "https://www.lsc.gov/about-lsc/our-grantees"
+        ],
+        "MO": [
+          "https://www.lsmo.org/page/967/how-apply-legal-aid",
+          "https://www.lsmo.org/page/1128/applying-legal-aid",
+          "https://www.lsmo.org/page/1129/offices",
+          "https://www.lsmo.org/page/951/offices",
+          "https://www.mmls.org/our-services/apply/",
+          "https://lsem.org/about/contact-us/",
+          "https://health.mo.gov/information/tollfree.php"
         ]
       },
       "passes": {
         "IN": 2
       },
-      "thin_below": 3
+      "thin_below": 3,
+      "pages_only": [
+        "MA",
+        "MT",
+        "AK",
+        "NV",
+        "NH",
+        "VA",
+        "MN",
+        "RI",
+        "WI",
+        "IL",
+        "OK",
+        "DC",
+        "ME",
+        "NM",
+        "HI",
+        "DE",
+        "VT",
+        "ND",
+        "CT",
+        "OR",
+        "WY",
+        "MD",
+        "SC",
+        "NE",
+        "SD",
+        "AR",
+        "MS",
+        "TN",
+        "CO",
+        "KS",
+        "AL",
+        "NJ",
+        "MO"
+      ]
     }
   },
   "states": {

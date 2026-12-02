@@ -43,16 +43,37 @@ jobs:
         run: |
           python3 scripts/mining/candidates.py
           python3 tests/mining.py
+      # Money spent is never lost: when the checks fail, the harvests are kept as a run artifact and the spend
+      # ledger is still committed, so the next run knows what was spent and what to re-read.
+      - name: Keep the harvests when the checks fail
+        if: ${{ !cancelled() && steps.check.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-harvest-${{ github.run_id }}
+          path: |
+            data/mining/harvest
+            data/mining/claude-harvest-spend.json
+          retention-days: 30
       - name: Commit the harvest for review
-        if: ${{ !cancelled() && steps.check.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.harvest.outcome != 'skipped' }}
         env:
           GH_TOKEN: ${{ github.token }}
           CODE: ${{ steps.harvest.outputs.states }}
+          CHECK: ${{ steps.check.outcome }}
         run: |
           if ! git status --porcelain data/mining | grep -q .; then echo 'Nothing changed.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           msg="Claude harvest: ${CODE:-queue} official pages ($(date -u +%F))"
+          if [ "$CHECK" != success ]; then
+            git checkout -- data/mining/harvest data/mining/candidates.csv 2>/dev/null || true
+            git clean -fdq data/mining/harvest
+            git add data/mining/claude-harvest-spend.json
+            git commit -m "Claude harvest: spend record only, checks failed ($(date -u +%F))"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+            echo "Checks failed: committed the spend ledger only; the harvests are in this run's artifact." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             git add data/mining/harvest data/mining/candidates.csv data/mining/claude-harvest-spend.json
             git commit -m "$msg"
