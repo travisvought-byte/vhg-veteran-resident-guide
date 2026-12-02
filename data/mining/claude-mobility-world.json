@@ -1,0 +1,23 @@
+{
+  "about": "Settings for the Claude mobility job (scripts/mining/mobility_world_with_claude.py, .github/workflows/claude-mobility.yml): research rows for Mobility Talk's country pages, in the format of the mobility repository's pipeline (docs/DATA-PIPELINE.md there). queue entries are a country code and a section (start, money, equipment-home, work, rights); a push to a claude/ branch that changes this file runs every entry the spend ledger does not show at pass. An entry the site already lists is passed over at no cost. Rows land in data/mining/mobility-research/ for a person to stage and promote in the mobility repository. Prices are Sonnet 5.5's per million tokens; max_cost_usd caps each reading call before it is sent.",
+  "model": "claude-sonnet-5-5",
+  "price_per_mtok": {"input": 2.0, "output": 10.0},
+  "price_per_search_usd": 0.01,
+  "max_output_tokens": 3000,
+  "max_cost_usd": 0.4,
+  "max_chars_per_page": 15000,
+  "batch_chars": 45000,
+  "max_pages": 4,
+  "item_reserve_usd": 1.2,
+  "max_minutes": 90,
+  "discover": {
+    "tool": "web_search_20250305",
+    "max_searches": 6,
+    "max_output_tokens": 3000,
+    "max_cost_usd": 0.6,
+    "max_continuations": 2
+  },
+  "mobility_dir": "mobility",
+  "pass": 1,
+  "queue": ["CA:work", "IE:work", "NZ:work", "IN:work", "KE:work", "FR:work", "ES:work", "NL:work", "GB:start", "SG:money"]
+}

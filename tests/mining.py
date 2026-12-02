@@ -341,6 +341,27 @@ need(bwc.to_record(game, [dict(cpage, contact=dict(cpage['contact'], text=found[
 need(bwc.to_record(game, [dict(npage)], 'AL', bzips, '2026-12-02', bcfg)[0] is None,
      'with no contact page, an address the game page does not print is held')
 
+# The Claude mobility job keeps only what a page prints
+import mobility_world_with_claude as mwc  # noqa: E402
+mpage = {'url': 'https://www.example.gc.ca/en/services/jobs/disability.html',
+         'text': 'Opportunities Fund for Persons with Disabilities. Employment and Social Development Canada. '
+                 'Call 1-800-622-6232 or apply online. Fonds d\u2019int\u00e9gration.'}
+mfam = {'id': 'world-work', 'section': 'work', 'label': 'Job help'}
+mitem = {'page': 1, 'name': 'Opportunities Fund', 'name_as_printed': 'Opportunities Fund for Persons with Disabilities',
+         'org': 'Employment and Social Development Canada', 'org_as_printed': 'Employment and Social Development Canada',
+         'what': 'Funds job help for disabled people.', 'how': 'Apply online.', 'phone': '1 800 622 6232'}
+mrow, mwhy = mwc.to_row(mitem, [mpage], 'CA', mfam, '2026-12-02')
+need(mrow and mrow['phone'] == '1 800 622 6232' and mrow['sources'] == [mpage['url']]
+     and mrow['family'] == 'world-work' and mrow['record_status'] == 'official_source_reviewed',
+     f'a mobility row keeps a printed phone and cites the page read ({mwhy})')
+need(mwc.to_row(dict(mitem, phone='1 800 555 0100'), [mpage], 'CA', mfam, '2026-12-02')[0]['phone'] == '',
+     'a phone the page does not print is dropped')
+need(mwc.to_row(dict(mitem, name_as_printed='Jobs Canada', org_as_printed='Service Canada'), [mpage], 'CA', mfam,
+                '2026-12-02')[0] is None, 'a service whose name the page does not print is held')
+need(mwc.shows('Fonds d\u2019int\u00e9gration.', 'fonds d\u2019int\u00e9gration'), 'a name in another script is matched whole')
+need(not mwc.own_page('https://en.wikipedia.org/wiki/X') and mwc.own_page('https://www.canada.ca/en.html'),
+     'an encyclopedia is never read as a source')
+
 if problems:
     print('\n'.join(problems))
     sys.exit(1)

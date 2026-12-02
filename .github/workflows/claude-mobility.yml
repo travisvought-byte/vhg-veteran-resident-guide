@@ -1,0 +1,61 @@
+name: Claude mobility
+# Has Claude find and read official pages for Mobility Talk's country sections (job help, disability payments,
+# equipment, where to start, rights), for the queue in data/mining/claude-mobility-world.json, through the Messages API
+# on the Claude Console keys in data/mining/claude-accounts.json. The script keeps only what each page prints and writes
+# research rows in the mobility repository's pipeline format to data/mining/mobility-research/; every run goes into the
+# shared spend ledger, data/mining/claude-harvest-spend.json. A person stages and promotes the rows in
+# travisvought-byte/mobility. A push to a claude/ branch that changes the settings runs the queue and commits back.
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: 'A country code and section, such as CA:work (blank: the queue)'
+        required: false
+        default: ''
+  push:
+    branches: ['claude/**']
+    paths: [data/mining/claude-mobility-world.json]
+permissions:
+  contents: write
+# Shared with the other Claude jobs: one at a time, so the spend ledger is never written twice at once.
+concurrency:
+  group: claude-harvest
+  cancel-in-progress: false
+jobs:
+  mobility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      # Mobility Talk is a public repository: read for its countries, what each lists and its section names.
+      - uses: actions/checkout@v6
+        with:
+          repository: travisvought-byte/mobility
+          path: mobility
+          persist-credentials: false
+      - name: Install the Anthropic SDK and a PDF text reader
+        run: python3 -m pip install --user --break-system-packages --quiet anthropic pypdf
+      - name: Find and read the official pages
+        id: mobility
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY_200: ${{ secrets.ANTHROPIC_API_KEY_200 }}
+          ITEM: ${{ inputs.item }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY$ANTHROPIC_API_KEY_200" ]; then echo 'No Claude Console key secret.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          python3 scripts/mining/mobility_world_with_claude.py $ITEM
+      - name: Check
+        if: ${{ !cancelled() && steps.mobility.outcome != 'skipped' }}
+        run: python3 tests/mining.py
+      - name: Commit the rows for review
+        if: ${{ !cancelled() && steps.mobility.outcome != 'skipped' }}
+        run: |
+          git add data/mining/claude-harvest-spend.json data/mining/mobility-research 2>/dev/null || true
+          if git diff --cached --quiet; then echo 'Nothing changed.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Mobility Talk: country rows from official pages ($(date -u +%F))"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

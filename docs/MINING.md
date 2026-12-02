@@ -123,6 +123,18 @@ credits cover; the `@claude` and mining-review jobs run Claude Code, which those
   that branch. `--dry-run` reads and sizes the fixed pages with no Claude call. A person checks every row before it
   moves into a state edition.
 
+## The Claude mobility job
+
+`.github/workflows/claude-mobility.yml` does the same for Mobility Talk's country pages (travisvought-byte/mobility),
+on the same keys and spend ledger (job `mobility`). Each entry in `data/mining/claude-mobility-world.json`'s `queue` is
+a country code and a section (`start`, `money`, `equipment-home`, `work`, `rights`); one the site already lists is
+passed over at no cost. Claude's web search names the agency's or national body's own page (never social media, news,
+an encyclopedia or a directory); `scripts/mining/mobility_world_with_claude.py` reads it once, skips a page that fails,
+refuses or shows a bot check, and keeps a row only when the page prints the service's or organization's name as
+Claude copied it, and a phone only when the page prints it. The rows, in the mobility repository's research format,
+land in `data/mining/mobility-research/`; a person stages them there with `scripts/mining/stage.py`, looks them over
+and promotes them.
+
 ## Cadence
 
 Monthly: the open-data fetch and coverage report (the workflow). Quarterly: veterans offices, aging agencies and
