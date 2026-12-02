@@ -55,8 +55,6 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          # Temporary: show the error text while the first run is debugged. Remove once it passes.
-          show_full_output: true
           # Cost caps: at most 40 turns per job. Claude reads CLAUDE.md for the repository's rules.
           claude_args: >-
             --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
