@@ -1,0 +1,77 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees",
+ "source_title": "U.S. Virgin Islands civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for U.S. Virgin Islands's civil legal aid programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "search"
+  },
+  {
+   "url": "https://lsvilaw.org/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1564,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://lsvilaw.org/elderly-disabled/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1199,
+   "cut": false,
+   "found_by": "search, program site"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "VI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Services of the Virgin Islands - St. Croix Office",
+   "organization": "Legal Services of the Virgin Islands",
+   "phone": "340-718-8593",
+   "other_phones": [
+    "340-718-2626",
+    "340-626-9884"
+   ],
+   "address": "6002 Estate Diamond Ruby, Suite 7, Christiansted, VI 00820",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from the program's own site (lsvilaw.org). The page does not say which counties it serves. Printed as temporarily relocated to this address. The disaster hotline is only operational during a government declared disaster.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://lsvilaw.org/contact-us/"
+  },
+  {
+   "state": "VI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Services of the Virgin Islands - St. Thomas Office",
+   "organization": "Legal Services of the Virgin Islands",
+   "phone": "340-777-8686",
+   "other_phones": [
+    "340-774-6720",
+    "340-643-5784"
+   ],
+   "address": "1832 Kongens Gade, Charlotte Amalie, VI 00802",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from the program's own site (lsvilaw.org). The page does not say which counties it serves. The disaster hotline is only operational during a government declared disaster.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://lsvilaw.org/contact-us/"
+  }
+ ]
+}

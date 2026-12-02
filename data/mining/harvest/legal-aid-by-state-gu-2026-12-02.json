@@ -1,0 +1,70 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://guamlegalservices.org/contact_info.html",
+ "source_title": "Guam civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for Guam's civil legal aid programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://guamlegalservices.org/contact_info.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 573,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://micronesianlegal.org/?page_id=340",
+   "ok": true,
+   "kind": "html",
+   "chars": 4852,
+   "cut": false,
+   "found_by": "search, program site"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "GU",
+   "county": "Guam",
+   "category": "legal_aid",
+   "name": "Guam Legal Services Corporation - Disability Law Center",
+   "organization": "Guam Legal Services Corporation - Disability Law Center",
+   "phone": "671-477-3416",
+   "other_phones": [],
+   "address": "113 Bradley Place Hagatna, GU 96910",
+   "hours": "Monday through Friday 8:30am-4:30pm",
+   "confidence": "clear",
+   "note": "Read from the program's own site (guamlegalservices.org). (671) 477-3416 is the TDD/TTY line. Closed on weekends and GovGuam holidays. Office is behind Chode Store in Anigua.",
+   "scope": "county",
+   "service_area": [
+    "Guam"
+   ],
+   "source_url": "https://guamlegalservices.org/contact_info.html"
+  },
+  {
+   "state": "GU",
+   "county": "Guam",
+   "category": "legal_aid",
+   "name": "Micronesian Legal Services Corporation - Guam Office",
+   "organization": "Micronesian Legal Services Corporation (MLSC)",
+   "phone": "671-969-5504",
+   "other_phones": [
+    "671-969-5604",
+    "671-969-5704"
+   ],
+   "address": "238 Archbishop Flores Street Suite 902 DNA Building Hagatna, Guam 96910",
+   "hours": "Monday through Friday, 8:00 AM to 5:00 PM; Closed on weekends and holidays",
+   "confidence": "clear",
+   "note": "Read from the program's own site (micronesianlegal.org). Appointment only, no walk-ins. Free civil legal help for eligible residents of Guam (household income below 125%, or 200% in some circumstances, of the US Federal Poverty Guidelines); criminal cases not handled. Staff languages: English, Chamorro, Chuukese.",
+   "scope": "county",
+   "service_area": [
+    "Guam"
+   ],
+   "source_url": "https://micronesianlegal.org/?page_id=340"
+  }
+ ]
+}

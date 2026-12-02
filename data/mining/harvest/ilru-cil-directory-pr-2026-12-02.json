@@ -1,0 +1,75 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/pr",
+ "source_title": "Puerto Rico Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/pr",
+   "ok": true,
+   "kind": "html",
+   "chars": 1490,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "PR",
+   "county": null,
+   "category": "independent_living",
+   "name": "Centro Ponceno de Vida Independiente",
+   "organization": "Centro Ponceno de Vida Independiente",
+   "phone": "787-848-5240",
+   "other_phones": [
+    "787-848-5577"
+   ],
+   "address": "4708 Luna Street, P.O. Box 331903, Ponce, PR 00733",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): San Juan. Page lists 'San Juan' as the county served, although the center is located in Ponce; the (787) 848-5577 line is labeled Accessible.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.ilru.org/cil-directory/pr"
+  },
+  {
+   "state": "PR",
+   "county": null,
+   "category": "independent_living",
+   "name": "Movimiento para el Alcance de Vida Independiente - North CIL",
+   "organization": "Movimiento para el Alcance de Vida Independiente - North CIL",
+   "phone": "787-758-7901",
+   "other_phones": [],
+   "address": "Calle Gonzalo MarÃ­n #5, PO Box 25277, San Juan, PR 00928-5277",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Arecibo, Barceloneta, Camuy, Ciales, Corozal, Florida, Hatillo, Lares, Manati, Morovis, Quebradillas, Utuado, Vega Alta, Vega Baja. Served areas are municipalities, not listed as counties.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.ilru.org/cil-directory/pr"
+  },
+  {
+   "state": "PR",
+   "county": null,
+   "category": "independent_living",
+   "name": "Movimiento para el Alcance de Vida Independiente (MAVI-Metro Region)",
+   "organization": "Movimiento para el Alcance de Vida Independiente (MAVI-Metro Region)",
+   "phone": "787-758-7901",
+   "other_phones": [
+    "888-549-6284"
+   ],
+   "address": "Corona Commercial Park, Calle Progreso #54, San Juan, PR 00909",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Bayamn, Carolina, Catao, Guaynabo, San Juan, Toa Baja, Trujillo Alto. (888) 549-6284 is toll-free; (866) 933-4098 x200 is labeled Accessible.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.ilru.org/cil-directory/pr"
+  }
+ ]
+}
