@@ -1,0 +1,268 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://legalaction.org/about/contact-us/",
+ "source_title": "Wisconsin civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://legalaction.org/about/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2540,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.judicare.org/legal-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1755,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://wilawlibrary.gov/topics/assist.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 10578,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Milwaukee and Waukesha Area Office",
+   "organization": "Legal Action of Wisconsin",
+   "phone": "414-278-7722",
+   "other_phones": [
+    "855-947-2529"
+   ],
+   "address": "633 W. Wisconsin Avenue, Suite 2000, Milwaukee, WI 53203",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Phone printed for current clients; new applicants apply online or at (855) 947-2529. No walk-in intakes.",
+   "scope": "regional",
+   "service_area": [
+    "Milwaukee",
+    "Waukesha"
+   ],
+   "source_url": "https://legalaction.org/about/contact-us/"
+  },
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Racine and Kenosha Area Office",
+   "organization": "Legal Action of Wisconsin",
+   "phone": "262-635-8836",
+   "other_phones": [
+    "855-947-2529"
+   ],
+   "address": "245 Main Street, Suite 203, Racine, WI 53403",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Phone printed for current clients; new applicants apply online or at (855) 947-2529.",
+   "scope": "regional",
+   "service_area": [
+    "Racine",
+    "Kenosha",
+    "Walworth"
+   ],
+   "source_url": "https://legalaction.org/about/contact-us/"
+  },
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Green Bay Area Office",
+   "organization": "Legal Action of Wisconsin",
+   "phone": "920-432-4645",
+   "other_phones": [
+    "855-947-2529"
+   ],
+   "address": "318 S. Washington Street, Suite 310, Green Bay, WI 54301",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Phone printed for current clients; new applicants apply online or at (855) 947-2529.",
+   "scope": "regional",
+   "service_area": [
+    "Brown",
+    "Calumet",
+    "Door",
+    "Kewaunee",
+    "Manitowoc"
+   ],
+   "source_url": "https://legalaction.org/about/contact-us/"
+  },
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Oshkosh Area Office",
+   "organization": "Legal Action of Wisconsin",
+   "phone": "920-233-6521",
+   "other_phones": [
+    "855-947-2529"
+   ],
+   "address": "300 Ohio Street, Oshkosh, WI 54902",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Phone printed for current clients; new applicants apply online or at (855) 947-2529.",
+   "scope": "regional",
+   "service_area": [
+    "Adams",
+    "Fond du Lac",
+    "Green Lake",
+    "Marquette",
+    "Outagamie",
+    "Ozaukee",
+    "Sheboygan",
+    "Washington",
+    "Waushara",
+    "Winnebago"
+   ],
+   "source_url": "https://legalaction.org/about/contact-us/"
+  },
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Madison Area Office",
+   "organization": "Legal Action of Wisconsin",
+   "phone": "608-256-3304",
+   "other_phones": [
+    "855-947-2529"
+   ],
+   "address": "744 Williamson Street, Suite 200, Madison, WI 53703",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Phone printed for current clients; new applicants apply online or at (855) 947-2529.",
+   "scope": "regional",
+   "service_area": [
+    "Columbia",
+    "Dane",
+    "Dodge",
+    "Green",
+    "Iowa",
+    "Jefferson",
+    "Lafayette",
+    "Rock",
+    "Sauk"
+   ],
+   "source_url": "https://legalaction.org/about/contact-us/"
+  },
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "La Crosse Area Office",
+   "organization": "Legal Action of Wisconsin",
+   "phone": "608-785-2809",
+   "other_phones": [
+    "855-947-2529"
+   ],
+   "address": "700 N 3rd Street, Suite 203, La Crosse, WI 54601",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Phone printed for current clients; new applicants apply online or at (855) 947-2529.",
+   "scope": "regional",
+   "service_area": [
+    "Buffalo",
+    "Crawford",
+    "Grant",
+    "Jackson",
+    "Juneau",
+    "La Crosse",
+    "Monroe",
+    "Richland",
+    "Trempealeau",
+    "Vernon"
+   ],
+   "source_url": "https://legalaction.org/about/contact-us/"
+  },
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Wausau Area Office",
+   "organization": "Legal Action of Wisconsin",
+   "phone": "715-842-1681",
+   "other_phones": [
+    "855-947-2529"
+   ],
+   "address": "401 North Fifth Street, Suite 200, Wausau, WI 54403",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Phone printed for current clients. Mailing address: P.O. Box 6100, Wausau, WI 54402-6100.",
+   "scope": "regional",
+   "service_area": [
+    "Ashland",
+    "Barron",
+    "Bayfield",
+    "Burnett",
+    "Chippewa",
+    "Clark",
+    "Douglas",
+    "Dunn",
+    "Eau Claire",
+    "Florence",
+    "Forest",
+    "Iron",
+    "Langlade",
+    "Lincoln",
+    "Marathon",
+    "Marinette",
+    "Menominee",
+    "Oconto",
+    "Oneida",
+    "Pepin",
+    "Pierce",
+    "Polk",
+    "Portage",
+    "Price",
+    "Rusk",
+    "Sawyer",
+    "Shawano",
+    "St. Croix",
+    "Taylor",
+    "Vilas",
+    "Washburn",
+    "Waupaca",
+    "Wood"
+   ],
+   "source_url": "https://legalaction.org/about/contact-us/"
+  },
+  {
+   "state": "WI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Action of Wisconsin statewide intake",
+   "organization": "Legal Action of Wisconsin (merged with Judicare Legal Aid effective January 1, 2026)",
+   "phone": "855-947-2529",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Serves (as printed): the entire state of Wisconsin, including Tribal Nations. Apply online at www.legalaction.org or by phone. Page is the former Judicare site, not Legal Action's own.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.judicare.org/legal-services/"
+  }
+ ]
+}

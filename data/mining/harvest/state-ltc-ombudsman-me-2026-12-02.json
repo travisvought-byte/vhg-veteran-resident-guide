@@ -1,0 +1,82 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.maineombudsman.org/pdf/consumer-rights.pdf",
+ "source_title": "Maine long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted) (long pages cut at the character cap). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.maineombudsman.org/pdf/consumer-rights.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 21578,
+   "cut": true,
+   "found_by": "config"
+  },
+  {
+   "url": "https://legislature.maine.gov/legis/bills/getTestimonyDoc.asp?id=197555",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 10229,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "ME",
+   "county": null,
+   "category": "ombudsman",
+   "name": "The Maine Long-Term Care Ombudsman Program",
+   "organization": "The Maine Long-Term Care Ombudsman Program",
+   "phone": "800-499-0229",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Free and confidential advocacy for residents of nursing homes, assisted housing, home care consumers and adult day service participants. This page also prints the number as 1-800-499-0299 in one place, which appears to be a typo; 1-800-499-0229 is printed on the cover and elsewhere.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.maineombudsman.org/pdf/consumer-rights.pdf"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Maine Long-Term Care Ombudsman Program",
+   "organization": "Maine Long-Term Care Ombudsman Program",
+   "phone": "900-499-0229",
+   "other_phones": [],
+   "address": "01 Winthrop Street - Augusta, ME 04330",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Letterhead text is garbled in the source (phone printed as 1-900-499-0229, address begins 'Q 01 Winthrop Street'); likely 1-800-499-0229 as printed on page 1. Verify before use. Email printed:",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://legislature.maine.gov/legis/bills/getTestimonyDoc.asp?id=197555"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Regional Ombudsman for Aroostook and northern Penobscot counties",
+   "organization": "Maine Long-Term Care Ombudsman Program",
+   "phone": "900-499-0229",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): all of Aroostook County and a portion (northern part) of Penobscot County. No separate phone is printed for this regional position; the program's main number is used. The testimony says this position faces layoff without added funding, so it may not continue.",
+   "scope": "regional",
+   "service_area": [
+    "Aroostook",
+    "Penobscot"
+   ],
+   "source_url": "https://legislature.maine.gov/legis/bills/getTestimonyDoc.asp?id=197555"
+  }
+ ]
+}

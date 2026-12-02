@@ -1,0 +1,95 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.montanalawhelp.org/apply-legal-services",
+ "source_title": "Montana civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.montanalawhelp.org/apply-legal-services",
+   "ok": true,
+   "kind": "html",
+   "chars": 4974,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.mtlsa.org/2024/03/18/we-may-be-able-to-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1071,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.mtlsa.org/americorps-state-justice/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5139,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Montana Legal Services Association HelpLine",
+   "organization": "Montana Legal Services Association (MLSA)",
+   "phone": "800-666-6899",
+   "other_phones": [],
+   "address": "616 Helena Ave, Suite 100, Helena, MT 59601",
+   "hours": "Tuesday- Thursday from 9am to 1pm",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Serves (as printed): Montana. Address printed on page 1 is the mailing address for paper applications. Offices in Billings, Helena and Missoula; page 2 says services are provided in all 56 counties. Intake hours are for the Helpline.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.montanalawhelp.org/apply-legal-services"
+  },
+  {
+   "state": "MT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Montana Legal Services Association (MLSA)",
+   "organization": "Montana Legal Services Association",
+   "phone": "800-666-6899",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Serves (as printed): all 56 counties. Non-profit law firm with offices in Billings, Helena, and Missoula; apply by phone, in person or online at MontanaLawHelp.org. Page 4 (LSC list) names it as Montana's LSC grantee.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.mtlsa.org/2024/03/18/we-may-be-able-to-help/"
+  },
+  {
+   "state": "MT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Aging and Disability Legal Assistance Program (ADLAP)",
+   "organization": "Aging Services Bureau, Montana Department of Public Health and Human Services",
+   "phone": null,
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Serves the whole state, as the page says. Serves (as printed): Montana. No public phone found on the page. Free legal advice hotline for Montana seniors over 60 and anyone with a disability; no hotline phone number is printed on these pages. The only phone on the page (406-306-0593) is for Justice For Montanans, not ADLAP, so no public phone is listed. Included per the senior legal hotline criterion despite the missing number.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.mtlsa.org/americorps-state-justice/"
+  }
+ ]
+}

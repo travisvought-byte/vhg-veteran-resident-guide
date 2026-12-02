@@ -1472,6 +1472,878 @@
    "rows": 22,
    "status": "error",
    "error": "Rows lost: the candidates check failed (two rows shared an id) before the commit; the pages read are re-read with no search in the next run. Cost restored from Actions run 46916709271."
+  },
+  {
+   "state": "AK",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0083,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 2,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-ak-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "NV",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0105,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 2,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 2,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-nv-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "MN",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0084,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 1,
+   "pages_read": 1,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-mn-2026-12-02.json",
+   "statuses": {
+    "uncertain": 1
+   }
+  },
+  {
+   "state": "OK",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0283,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 3,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-ok-2026-12-02.json",
+   "statuses": {
+    "new": 1,
+    "duplicate": 1,
+    "already_published": 1
+   }
+  },
+  {
+   "state": "ME",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0255,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 2,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 3,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-me-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "new": 1,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "NM",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0296,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 4,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-nm-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "duplicate": 1,
+    "uncertain": 2
+   }
+  },
+  {
+   "state": "HI",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0232,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-hi-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "ND",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.022,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 2,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 6,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-nd-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "duplicate": 1,
+    "new": 4
+   }
+  },
+  {
+   "state": "CT",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0104,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-ct-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "NE",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0119,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 2,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-ne-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "new": 1
+   }
+  },
+  {
+   "state": "IA",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0155,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 1,
+   "pages_read": 1,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-ia-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "MS",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.03,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 2,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-ms-2026-12-02.json",
+   "statuses": {
+    "new": 1,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "NJ",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0222,
+   "topic": "ombudsman",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/state-ltc-ombudsman-nj-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "MA",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.029,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 6,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ma-2026-12-02.json",
+   "statuses": {
+    "uncertain": 3,
+    "duplicate": 3
+   }
+  },
+  {
+   "state": "MT",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0232,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 4,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 3,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-mt-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "duplicate": 1,
+    "uncertain": 1
+   }
+  },
+  {
+   "state": "AK",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0245,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 2,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ak-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "uncertain": 1
+   }
+  },
+  {
+   "state": "NV",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0343,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 7,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-nv-2026-12-02.json",
+   "statuses": {
+    "new": 1,
+    "duplicate": 1,
+    "uncertain": 5
+   }
+  },
+  {
+   "state": "NH",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0217,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 2,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 8,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-nh-2026-12-02.json",
+   "statuses": {
+    "uncertain": 2,
+    "new": 6
+   }
+  },
+  {
+   "state": "VA",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0463,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 13,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-va-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "uncertain": 9,
+    "duplicate": 2,
+    "new": 1
+   }
+  },
+  {
+   "state": "MN",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0476,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 9,
+   "pages_read": 9,
+   "leads_not_taken": 0,
+   "rows": 12,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-mn-2026-12-02.json",
+   "statuses": {
+    "uncertain": 2,
+    "new": 4,
+    "duplicate": 6
+   }
+  },
+  {
+   "state": "RI",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.011,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 2,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 2,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ri-2026-12-02.json",
+   "statuses": {
+    "uncertain": 2
+   }
+  },
+  {
+   "state": "WI",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0383,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 4,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 8,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-wi-2026-12-02.json",
+   "statuses": {
+    "new": 7,
+    "already_published": 1
+   }
+  },
+  {
+   "state": "IL",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0115,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-il-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "OK",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0663,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 7,
+   "pages_read": 7,
+   "leads_not_taken": 0,
+   "rows": 20,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ok-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "new": 14,
+    "uncertain": 4,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "DC",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0215,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 4,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 3,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-dc-2026-12-02.json",
+   "statuses": {
+    "new": 1,
+    "duplicate": 1,
+    "already_published": 1
+   }
+  },
+  {
+   "state": "ME",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0415,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 10,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-me-2026-12-02.json",
+   "statuses": {
+    "new": 7,
+    "uncertain": 3
+   }
+  },
+  {
+   "state": "NM",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.029,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 6,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 5,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-nm-2026-12-02.json",
+   "statuses": {
+    "new": 3,
+    "uncertain": 1,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "HI",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0223,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-hi-2026-12-02.json",
+   "statuses": {
+    "uncertain": 1
+   }
+  },
+  {
+   "state": "DE",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0259,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 7,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-de-2026-12-02.json",
+   "statuses": {
+    "uncertain": 3,
+    "new": 4
+   }
+  },
+  {
+   "state": "VT",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0421,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 6,
+   "pages_read": 6,
+   "leads_not_taken": 0,
+   "rows": 6,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-vt-2026-12-02.json",
+   "statuses": {
+    "new": 1,
+    "uncertain": 4,
+    "already_published": 1
+   }
+  },
+  {
+   "state": "ND",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0254,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-nd-2026-12-02.json",
+   "statuses": {
+    "uncertain": 1
+   }
+  },
+  {
+   "state": "CT",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0072,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ct-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "OR",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0481,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 11,
+   "pages_read": 11,
+   "leads_not_taken": 0,
+   "rows": 10,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-or-2026-12-02.json",
+   "statuses": {
+    "new": 10
+   }
+  },
+  {
+   "state": "WY",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0214,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 4,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 3,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-wy-2026-12-02.json",
+   "statuses": {
+    "uncertain": 2,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "MD",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0395,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 4,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 6,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-md-2026-12-02.json",
+   "statuses": {
+    "new": 3,
+    "uncertain": 3
+   }
+  },
+  {
+   "state": "SC",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0157,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-sc-2026-12-02.json",
+   "statuses": {
+    "uncertain": 1
+   }
+  },
+  {
+   "state": "NE",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0132,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 1,
+   "leads_not_taken": 0,
+   "rows": 0,
+   "status": "none listed"
+  },
+  {
+   "state": "SD",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0208,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "rows": 5,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-sd-2026-12-02.json",
+   "statuses": {
+    "uncertain": 4,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "AR",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0207,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 2,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ar-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "new": 1
+   }
+  },
+  {
+   "state": "MS",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0599,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 6,
+   "pages_read": 6,
+   "leads_not_taken": 0,
+   "rows": 18,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ms-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "duplicate": 7,
+    "new": 2,
+    "uncertain": 8
+   }
+  },
+  {
+   "state": "TN",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0141,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 2,
+   "pages_read": 2,
+   "leads_not_taken": 0,
+   "rows": 6,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-tn-2026-12-02.json",
+   "statuses": {
+    "uncertain": 5,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "CO",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0331,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 1,
+   "pages_read": 1,
+   "leads_not_taken": 0,
+   "rows": 12,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-co-2026-12-02.json",
+   "statuses": {
+    "already_published": 1,
+    "new": 11
+   }
+  },
+  {
+   "state": "KS",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.045,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 4,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 13,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-ks-2026-12-02.json",
+   "statuses": {
+    "new": 12,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "AL",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0383,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "rows": 11,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-al-2026-12-02.json",
+   "statuses": {
+    "uncertain": 10,
+    "duplicate": 1
+   }
+  },
+  {
+   "state": "NJ",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0202,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 4,
+   "pages_read": 4,
+   "leads_not_taken": 0,
+   "rows": 1,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-nj-2026-12-02.json",
+   "statuses": {
+    "already_published": 1
+   }
+  },
+  {
+   "state": "MO",
+   "date": "2026-12-02",
+   "calls": 1,
+   "searches": 0,
+   "cost_usd": 0.0839,
+   "topic": "legal_aid",
+   "pass": 1,
+   "pages_found": 7,
+   "pages_read": 7,
+   "leads_not_taken": 0,
+   "rows": 24,
+   "status": "harvested",
+   "harvest": "data/mining/harvest/legal-aid-by-state-mo-2026-12-02.json",
+   "statuses": {
+    "new": 10,
+    "uncertain": 7,
+    "duplicate": 7
+   }
   }
  ]
 }

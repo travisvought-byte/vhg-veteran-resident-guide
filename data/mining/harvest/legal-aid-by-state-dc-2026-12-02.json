@@ -1,0 +1,105 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://lsc.gov/district-columbia",
+ "source_title": "District of Columbia civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://lsc.gov/district-columbia",
+   "ok": true,
+   "kind": "html",
+   "chars": 6244,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.legalaiddc.org/how-to-apply-for-help",
+   "ok": true,
+   "kind": "html",
+   "chars": 5273,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.aarp.org/legal-counsel-for-elderly/getting-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2787,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.dcbar.org/pro-bono/free-legal-help/help-for-individuals/legal-information-help-line",
+   "ok": true,
+   "kind": "html",
+   "chars": 2397,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "DC",
+   "county": "District of Columbia",
+   "category": "legal_aid",
+   "name": "Legal Aid DC",
+   "organization": "Legal Aid DC",
+   "phone": "202-628-1161",
+   "other_phones": [
+    "202-933-4357"
+   ],
+   "address": "1331 H Street NW, Suite 350",
+   "hours": "Tuesdays and Thursdays, 12:30 p.m.-4 p.m.",
+   "confidence": "clear",
+   "note": "Downtown office. 202-628-1161 is the printed intake line (most phone intakes are conducted by the DC Resource Bridge, 202-933-HELP). Page says the main phone line is currently down; apply online at www.legalaiddc.org/help. Generally serves people with income below 200% of Federal Poverty Guidelines, sometimes up to 300%.",
+   "scope": "county",
+   "service_area": [
+    "District of Columbia"
+   ],
+   "source_url": "https://www.legalaiddc.org/how-to-apply-for-help"
+  },
+  {
+   "state": "DC",
+   "county": "District of Columbia",
+   "category": "legal_aid",
+   "name": "Legal Aid DC - Anacostia Office",
+   "organization": "Legal Aid DC",
+   "phone": "202-628-1161",
+   "other_phones": [
+    "202-933-4357"
+   ],
+   "address": "1911 Martin Luther King Jr. Ave. SE",
+   "hours": "Mondays and Thursdays, 12:30 p.m.-4 p.m.",
+   "confidence": "clear",
+   "note": "New address; the office at the Big Chair is closed. No separate phone printed for this office; the Legal Aid DC intake line is shown.",
+   "scope": "county",
+   "service_area": [
+    "District of Columbia"
+   ],
+   "source_url": "https://www.legalaiddc.org/how-to-apply-for-help"
+  },
+  {
+   "state": "DC",
+   "county": "District of Columbia",
+   "category": "legal_aid",
+   "name": "Legal Counsel for the Elderly Legal Hotline",
+   "organization": "AARP Legal Counsel for the Elderly",
+   "phone": "202-434-2120",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Free legal advice, assistance and referrals for D.C. residents 60+; residents 55+ with Social Security/SSI disability issues; and residents 18+ for the Safe at Home home adaptation program.",
+   "scope": "county",
+   "service_area": [
+    "District of Columbia"
+   ],
+   "source_url": "https://www.aarp.org/legal-counsel-for-elderly/getting-help/"
+  }
+ ]
+}

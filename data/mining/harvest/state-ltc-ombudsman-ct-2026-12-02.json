@@ -1,0 +1,55 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://portal.ct.gov/LTCOP/Content/Contact-Us/All-Regions",
+ "source_title": "Connecticut long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://portal.ct.gov/LTCOP/Content/Contact-Us/All-Regions",
+   "ok": true,
+   "kind": "html",
+   "chars": 476,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/ltcop/pdf/regional-ombudsman-territory-map.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 263,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://portal.ct.gov/ltcop/ombudsman",
+   "ok": true,
+   "kind": "html",
+   "chars": 7861,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "CT",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Connecticut Long Term Care Ombudsman Program",
+   "organization": "Connecticut Long Term Care Ombudsman Program",
+   "phone": "866-388-1888",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Serves (as printed): across the state. State Long Term Care Ombudsman office; toll-free number printed on the page. Page 2 (regional territory map) lists the same toll-free number but prints no regional office phones or counties; page 1 is an error page.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://portal.ct.gov/ltcop/ombudsman"
+  }
+ ]
+}

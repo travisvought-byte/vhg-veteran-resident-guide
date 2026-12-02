@@ -1,0 +1,55 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.nj.gov/ooie/contact.shtml",
+ "source_title": "New Jersey long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted) (long pages cut at the character cap). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.nj.gov/ooie/contact.shtml",
+   "ok": true,
+   "kind": "html",
+   "chars": 2736,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.nj.gov/ooie/2024AnnualReport-text-only.shtml",
+   "ok": true,
+   "kind": "html",
+   "chars": 34600,
+   "cut": true,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.nj.gov/ooie/div-assets/docs/ltco-brochure-english.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 6515,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NJ",
+   "county": null,
+   "category": "ombudsman",
+   "name": "New Jersey Long-Term Care Ombudsman",
+   "organization": "New Jersey Long-Term Care Ombudsman",
+   "phone": "877-582-6995",
+   "other_phones": [],
+   "address": "P.O. Box 852, Trenton, NJ 08625-0852",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. State office. Page prints a P.O. Box mailing address, not a street address. Page says it is not a first response agency; call 911 in an emergency. Another page prints the same toll-free number as the intake line (press option #1).",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.nj.gov/ooie/contact.shtml"
+  }
+ ]
+}

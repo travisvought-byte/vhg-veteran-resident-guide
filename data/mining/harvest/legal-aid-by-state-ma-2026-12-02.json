@@ -1,0 +1,137 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees",
+ "source_title": "Massachusetts civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.northeastlegalaid.org/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 1540,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.gbls.org/document/gbls-brochure-english.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 4605,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MA",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Northeast Legal Aid - Lawrence Office",
+   "organization": "Northeast Legal Aid",
+   "phone": "978-458-1465",
+   "other_phones": [],
+   "address": "50 Island Street, Suite 203A, Lawrence, MA 01840",
+   "hours": "In-Person Intake Hours Monday, Tuesday, Wednesday and Thursday 9am-4pm (for holidays In-Person Intake Hours are Fridays 9am-4pm). Intake staff are at lunch from 1pm-2pm. Phone Intake Hours: Monday–Friday 9am–1pm",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. The page prints one phone (978-458-1465) to request legal services; walk-ins welcome.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.northeastlegalaid.org/contact-us"
+  },
+  {
+   "state": "MA",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Northeast Legal Aid - Lowell Office",
+   "organization": "Northeast Legal Aid",
+   "phone": "978-458-1465",
+   "other_phones": [],
+   "address": "35 John Street, Suite 302, Lowell, MA 01852",
+   "hours": "In-Person Intake Hours Monday, Tuesday, Wednesday and Thursday 9am-4pm (for holidays In-Person Intake Hours are Fridays 9am-4pm). Intake staff are at lunch from 1pm-2pm. Phone Intake Hours: Monday–Friday 9am–1pm",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. The page prints one phone (978-458-1465) to request legal services; walk-ins welcome.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.northeastlegalaid.org/contact-us"
+  },
+  {
+   "state": "MA",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Northeast Legal Aid - Lynn Office",
+   "organization": "Northeast Legal Aid",
+   "phone": "978-458-1465",
+   "other_phones": [],
+   "address": "181 Union Street, Suite 201A, Lynn, MA 01901",
+   "hours": "In-Person Intake Hours Monday, Tuesday, Wednesday and Thursday 9am-4pm (for holidays In-Person Intake Hours are Fridays 9am-4pm). Intake staff are at lunch from 1pm-2pm. Phone Intake Hours: Monday–Friday 9am–1pm",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. The page prints one phone (978-458-1465) to request legal services; walk-ins welcome.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.northeastlegalaid.org/contact-us"
+  },
+  {
+   "state": "MA",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Northeast Legal Aid - Haverhill Outreach Office",
+   "organization": "Northeast Legal Aid",
+   "phone": "978-458-1465",
+   "other_phones": [],
+   "address": "10 Welcome Street, Haverhill, MA 01830",
+   "hours": "In-Person Intake Hours: Monday 9 am to 2 pm, Tuesdays 9 am to 1 pm, Wednesday 9 am to 1 pm",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. The page prints one phone (978-458-1465) to request legal services.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.northeastlegalaid.org/contact-us"
+  },
+  {
+   "state": "MA",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Greater Boston Legal Services - Main Office",
+   "organization": "Greater Boston Legal Services",
+   "phone": "617-371-1234",
+   "other_phones": [
+    "800-323-3205"
+   ],
+   "address": "197 Friend Street, Boston, MA 02114",
+   "hours": "Intake line Monday through Friday, 9:30AM-12:30PM",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Greater Boston area; listed cities and towns including Boston, Cambridge, Somerville, Quincy, Newton and others. Intake line (617) 371-1234. Massachusetts Relay 711. Services for elders (over 60) only in towns marked with an asterisk (such as Acton, Bedford, Concord, Lexington).",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.gbls.org/document/gbls-brochure-english.pdf"
+  },
+  {
+   "state": "MA",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Greater Boston Legal Services - Cambridge/Somerville Office",
+   "organization": "Greater Boston Legal Services",
+   "phone": "617-603-2700",
+   "other_phones": [],
+   "address": "60 Gore Street, Suite 203, Cambridge, MA 02141",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Greater Boston area. Intake line for the organization is (617) 371-1234, Monday through Friday, 9:30AM-12:30PM.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.gbls.org/document/gbls-brochure-english.pdf"
+  }
+ ]
+}

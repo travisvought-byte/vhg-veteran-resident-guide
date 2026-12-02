@@ -1,0 +1,75 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.mdhs.ms.gov/contact/",
+ "source_title": "Mississippi long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted) (long pages cut at the character cap). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.mdhs.ms.gov/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 29295,
+   "cut": true,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.mdhs.ms.gov/wp-content/uploads/2025/10/MDHS_AAS_LTCOM_ACF-Annual-Report.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 5146,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.mdhs.ms.gov/wp-content/uploads/2026/04/MDHS_AAS_LTCOM_ACF-Annual-Report-2025.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 4656,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MS",
+   "county": null,
+   "category": "ombudsman",
+   "name": "State Long-Term Care Ombudsman",
+   "organization": "Mississippi Department of Human Services",
+   "phone": "601-359-4927",
+   "other_phones": [
+    "888-844-0041"
+   ],
+   "address": "200 S. Lamar | Jackson, MS 39201",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Annual report FFY 2024; page 3 (FFY 2025 report) lists the same state office and phone numbers.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.mdhs.ms.gov/wp-content/uploads/2025/10/MDHS_AAS_LTCOM_ACF-Annual-Report.pdf"
+  },
+  {
+   "state": "MS",
+   "county": null,
+   "category": "ombudsman",
+   "name": "State Long-Term Care Ombudsman",
+   "organization": "Mississippi Department of Human Services",
+   "phone": "601-359-4927",
+   "other_phones": [
+    "888-844-0041"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. FFY 2025 annual report; same state office as printed on page 2.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.mdhs.ms.gov/wp-content/uploads/2026/04/MDHS_AAS_LTCOM_ACF-Annual-Report-2025.pdf"
+  }
+ ]
+}

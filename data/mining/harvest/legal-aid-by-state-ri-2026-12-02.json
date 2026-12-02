@@ -1,0 +1,67 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://lsc.gov/rhode-island",
+ "source_title": "Rhode Island civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://lsc.gov/rhode-island",
+   "ok": true,
+   "kind": "html",
+   "chars": 6244,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://rils.org/contact.cfm",
+   "ok": true,
+   "kind": "html",
+   "chars": 1180,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "RI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Rhode Island Legal Services - Providence",
+   "organization": "Rhode Island Legal Services",
+   "phone": "401-274-2652",
+   "other_phones": [
+    "800-662-5034"
+   ],
+   "address": "56 Pine Street, Fourth Floor, Providence, RI 02903",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Page does not say which counties this office serves.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://rils.org/contact.cfm"
+  },
+  {
+   "state": "RI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Rhode Island Legal Services - Newport",
+   "organization": "Rhode Island Legal Services",
+   "phone": "401-846-2264",
+   "other_phones": [
+    "800-637-4529"
+   ],
+   "address": "50 Washington Square, Newport, RI 02840",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Page does not say which counties this office serves.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://rils.org/contact.cfm"
+  }
+ ]
+}

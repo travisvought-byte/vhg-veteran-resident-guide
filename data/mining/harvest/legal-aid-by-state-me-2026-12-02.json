@@ -1,0 +1,239 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://lsc.gov/grants/our-grantees?st=MA",
+ "source_title": "Maine civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://lsc.gov/grants/our-grantees?st=MA",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.ptla.org/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 8686,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.ptla.org/local-offices",
+   "ok": true,
+   "kind": "html",
+   "chars": 4594,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://mainelse.org/content/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 536,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://mainelse.org/content/legal-services-maine-elders-helpline",
+   "ok": true,
+   "kind": "html",
+   "chars": 1193,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Pine Tree Legal Assistance statewide call-in line",
+   "organization": "Pine Tree Legal Assistance",
+   "phone": "207-942-8322",
+   "other_phones": [],
+   "address": null,
+   "hours": "Mondays 12:00 pm – 2:30 pm; Tuesdays 9:00 am – 11:30 am; Thursdays 9:00 am – 11:30 am",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Call-in hours for legal help; if busy, try an office number. The page prints the number without an area code and also as 207-942-8322. Interpreters provided free.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.ptla.org/contact-us"
+  },
+  {
+   "state": "ME",
+   "county": "Aroostook",
+   "category": "legal_aid",
+   "name": "Pine Tree Legal Assistance - Aroostook County Office",
+   "organization": "Pine Tree Legal Assistance",
+   "phone": "207-764-4349",
+   "other_phones": [],
+   "address": "373 Main Street, Presque Isle ME 04769",
+   "hours": "Monday through Friday, 9:00 am to 4:00 pm (general business hours; offices may have varying hours)",
+   "confidence": "clear",
+   "note": "Presque Isle walk-in hours are on the Contact page: Mondays, Wednesdays, and Fridays 9:00 - 11:00am.",
+   "scope": "county",
+   "service_area": [
+    "Aroostook"
+   ],
+   "source_url": "https://www.ptla.org/local-offices"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Pine Tree Legal Assistance - Washington and Hancock Counties Office",
+   "organization": "Pine Tree Legal Assistance",
+   "phone": "207-255-8656",
+   "other_phones": [],
+   "address": "13 Cooper Street, Suite 1, P.O. Box 278, Machias, Maine 04654",
+   "hours": "Monday through Friday, 9:00 am to 4:00 pm (general business hours; offices may have varying hours)",
+   "confidence": "clear",
+   "note": "Machias walk-in hours are on the Contact page: Mondays 9:00 – 11:30 am.",
+   "scope": "regional",
+   "service_area": [
+    "Washington",
+    "Hancock"
+   ],
+   "source_url": "https://www.ptla.org/local-offices"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Pine Tree Legal Assistance - Penobscot, Piscataquis, and Waldo Counties Office",
+   "organization": "Pine Tree Legal Assistance",
+   "phone": "207-942-8241",
+   "other_phones": [],
+   "address": "115 Main Street, 2nd floor, Bangor ME 04401",
+   "hours": "Monday through Friday, 9:00 am to 4:00 pm (general business hours; offices may have varying hours)",
+   "confidence": "clear",
+   "note": "Bangor walk-in hours are on the Contact page: Wednesdays 9:00 – 11:30 am.",
+   "scope": "regional",
+   "service_area": [
+    "Penobscot",
+    "Piscataquis",
+    "Waldo"
+   ],
+   "source_url": "https://www.ptla.org/local-offices"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Pine Tree Legal Assistance - Kennebec, Somerset, Knox, and Lincoln Counties Office",
+   "organization": "Pine Tree Legal Assistance",
+   "phone": "207-622-4731",
+   "other_phones": [],
+   "address": "39 Green Street, P.O. Box 2429, Augusta ME 04338",
+   "hours": "Monday through Friday, 9:00 am to 4:00 pm (general business hours; offices may have varying hours)",
+   "confidence": "clear",
+   "note": "Augusta walk-in hours are on the Contact page: Mondays 9:00 – 11:30 am.",
+   "scope": "regional",
+   "service_area": [
+    "Kennebec",
+    "Somerset",
+    "Knox",
+    "Lincoln"
+   ],
+   "source_url": "https://www.ptla.org/local-offices"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Pine Tree Legal Assistance - Androscoggin, Oxford and Franklin Counties Office",
+   "organization": "Pine Tree Legal Assistance",
+   "phone": "207-784-1558",
+   "other_phones": [],
+   "address": "95 Park Street, 3rd Floor, PO Box 398, Lewiston, ME 04243",
+   "hours": "Monday through Friday, 9:00 am to 4:00 pm (general business hours; offices may have varying hours)",
+   "confidence": "clear",
+   "note": "Lewiston walk-in hours are on the Contact page: Fridays 9:00 - 11:30 am.",
+   "scope": "regional",
+   "service_area": [
+    "Androscoggin",
+    "Oxford",
+    "Franklin"
+   ],
+   "source_url": "https://www.ptla.org/local-offices"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Pine Tree Legal Assistance - Cumberland, York, and Sagadahoc Counties Office",
+   "organization": "Pine Tree Legal Assistance",
+   "phone": "207-774-8211",
+   "other_phones": [],
+   "address": "88 Federal Street, Portland, ME 04101 (mailing: PO Box 547, Portland, ME 04112)",
+   "hours": "Monday through Friday, 9:00 am to 4:00 pm (general business hours; offices may have varying hours)",
+   "confidence": "clear",
+   "note": "Portland walk-in hours are on the Contact page: Wednesdays 9:00 – 11:30 am.",
+   "scope": "regional",
+   "service_area": [
+    "Cumberland",
+    "York",
+    "Sagadahoc"
+   ],
+   "source_url": "https://www.ptla.org/local-offices"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Services for Maine Elders Helpline",
+   "organization": "Legal Services for Maine Elders",
+   "phone": "800-750-5353",
+   "other_phones": [
+    "207-623-1797"
+   ],
+   "address": "5 Wabon Street, Augusta ME 04330",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. The helpline is for legal assistance or information; the address is the administrative office. The page prints 1-800-750-5353 as the in-state number. Page 5 describes it as the entry point for help, with brief services by telephone.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://mainelse.org/content/contact-us"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Services for Maine Elders Administrative Office",
+   "organization": "Legal Services for Maine Elders",
+   "phone": "207-621-0087",
+   "other_phones": [],
+   "address": "5 Wabon Street, Augusta ME 04330",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. For general information and inquiries.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://mainelse.org/content/contact-us"
+  },
+  {
+   "state": "ME",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Medicare Part D Appeals Unit",
+   "organization": "Legal Services for Maine Elders",
+   "phone": "877-774-7772",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. For help with Medicare Part D plans and prescription drugs.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://mainelse.org/content/contact-us"
+  }
+ ]
+}

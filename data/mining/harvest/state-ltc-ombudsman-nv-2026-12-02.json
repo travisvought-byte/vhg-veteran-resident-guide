@@ -1,0 +1,63 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.adsd.nv.gov/siteassets/content/programs/seniors/ltcombudsman/LTC_Ombudsman_Program_Poster_1.pdf",
+ "source_title": "Nevada long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.adsd.nv.gov/siteassets/content/programs/seniors/ltcombudsman/LTC_Ombudsman_Program_Poster_1.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 1262,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://adsd.nv.gov/Programs/Seniors/LTCOmbudsman/LTCOmbudsProg/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4375,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NV",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Nevada State Long Term Care Ombudsman Program",
+   "organization": "Aging and Disability Services Division (ADSD)",
+   "phone": "888-282-1155",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Printed as the LTCOP Helpline; the page also offers an online complaint form.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://adsd.nv.gov/Programs/Seniors/LTCOmbudsman/LTCOmbudsProg/"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long-Term Care Ombudsman Program (toll-free line)",
+   "organization": "State of Nevada Aging and Disability Services Division",
+   "phone": "888-282-1155",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Poster says services are free and confidential. The same page also lists the Division's Carson City, Elko, Las Vegas and Reno offices, but does not say those offices run the ombudsman program or which counties they serve.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.adsd.nv.gov/siteassets/content/programs/seniors/ltcombudsman/LTC_Ombudsman_Program_Poster_1.pdf"
+  }
+ ]
+}

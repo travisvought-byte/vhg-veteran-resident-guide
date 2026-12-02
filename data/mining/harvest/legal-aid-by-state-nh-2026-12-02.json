@@ -1,0 +1,175 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.603legalaid.org/contact-us/",
+ "source_title": "New Hampshire civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.603legalaid.org/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 605,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.nhla.org/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 2454,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "603 Legal Aid",
+   "organization": "603 Legal Aid",
+   "phone": "603-224-3333",
+   "other_phones": [
+    "800-639-5290"
+   ],
+   "address": "93 North State Street, Suite 200, Concord, NH 03301",
+   "hours": "Apply online anytime or call us from 9:00 AM–12:30 PM on Monday through Wednesday. Online applications can be submitted 24/7.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Page does not say what area it serves. Online applications accepted 24/7.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.603legalaid.org/contact-us/"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "New Hampshire Legal Assistance (NHLA) - Administration",
+   "organization": "New Hampshire Legal Assistance (NHLA)",
+   "phone": "603-224-4107",
+   "other_phones": [
+    "800-562-3174"
+   ],
+   "address": "117 North State Street, Concord, NH 03301",
+   "hours": "8:30am — 5:00pm Monday through Friday",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page says NHLA serves all of New Hampshire from five offices. 1-800-562-3174 is the toll-free line for all offices. TTY 7-1-1 or 1-800-735-2964.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.nhla.org/contact-us"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "New Hampshire Legal Assistance (NHLA) - Berlin",
+   "organization": "New Hampshire Legal Assistance (NHLA)",
+   "phone": "603-752-1102",
+   "other_phones": [
+    "800-562-3174"
+   ],
+   "address": "38 Glen Avenue, Berlin, NH 03570",
+   "hours": "8:30am — 5:00pm Monday through Friday",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page says NHLA serves all of New Hampshire from five offices. 1-800-562-3174 is the toll-free line for all offices.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.nhla.org/contact-us"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "New Hampshire Legal Assistance (NHLA) - Claremont",
+   "organization": "New Hampshire Legal Assistance (NHLA)",
+   "phone": "603-542-8795",
+   "other_phones": [
+    "800-562-3174"
+   ],
+   "address": "24 Opera House Square, Suite 206, Claremont, NH 03743",
+   "hours": "8:30am — 5:00pm Monday through Friday",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page says NHLA serves all of New Hampshire from five offices. 1-800-562-3174 is the toll-free line for all offices.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.nhla.org/contact-us"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "New Hampshire Legal Assistance (NHLA) - Concord",
+   "organization": "New Hampshire Legal Assistance (NHLA)",
+   "phone": "603-223-9750",
+   "other_phones": [
+    "800-562-3174"
+   ],
+   "address": "6 Loudon Road, Suite 501, Concord, NH 03301",
+   "hours": "8:30am — 5:00pm Monday through Friday",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page says NHLA serves all of New Hampshire from five offices. 1-800-562-3174 is the toll-free line for all offices.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.nhla.org/contact-us"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "New Hampshire Legal Assistance (NHLA) - Manchester",
+   "organization": "New Hampshire Legal Assistance (NHLA)",
+   "phone": "603-668-2900",
+   "other_phones": [
+    "800-562-3174"
+   ],
+   "address": "1850 Elm Street, Suite 7, Manchester, NH 03104",
+   "hours": "8:30am — 5:00pm Monday through Friday",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page says NHLA serves all of New Hampshire from five offices. 1-800-562-3174 is the toll-free line for all offices.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.nhla.org/contact-us"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "New Hampshire Legal Assistance (NHLA) - Portsmouth",
+   "organization": "New Hampshire Legal Assistance (NHLA)",
+   "phone": "603-431-7411",
+   "other_phones": [
+    "800-562-3174"
+   ],
+   "address": "154 High Street, Portsmouth, NH 03801",
+   "hours": "8:30am — 5:00pm Monday through Friday",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page says NHLA serves all of New Hampshire from five offices. 1-800-562-3174 is the toll-free line for all offices.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.nhla.org/contact-us"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Justice in Aging Project",
+   "organization": "New Hampshire Legal Assistance (NHLA)",
+   "phone": "888-353-9944",
+   "other_phones": [
+    "603-624-6000"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Listed on the NHLA contact page as a project; the page does not describe its service area.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.nhla.org/contact-us"
+  }
+ ]
+}

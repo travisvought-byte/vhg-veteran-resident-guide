@@ -1,0 +1,184 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees",
+ "source_title": "Nevada civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/grants/our-grantees/nevada-legal-services-inc-program-profile",
+   "ok": true,
+   "kind": "html",
+   "chars": 307,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 6091,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://nevadalegalservices.org/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2566,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lacsn.org/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 1760,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Las Vegas Office",
+   "organization": "Nevada Legal Services",
+   "phone": "702-386-0404",
+   "other_phones": [
+    "866-432-0404"
+   ],
+   "address": "530 S. 6th Street, Las Vegas, Nevada 89101",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Page 3 (brochure) prints this office at 530 S. 6th Street; the Las Vegas - Bridger Office (Administration) at 701 E. Bridger Ave. prints the same phone numbers. Page 4 (contact page) lists the Las Vegas office at 701 E. Bridger Ave., Suite 400. Tenants' Rights Center line printed on page 4: (702) 383-6095.",
+   "scope": "regional",
+   "service_area": [
+    "Clark",
+    "Lincoln",
+    "Nye",
+    "Esmeralda"
+   ],
+   "source_url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Las Vegas Office",
+   "organization": "Nevada Legal Services",
+   "phone": "702-386-0404",
+   "other_phones": [
+    "866-432-0404",
+    "702-383-6095"
+   ],
+   "address": "701 E. Bridger Ave., Suite 400, Las Vegas, NV 89101",
+   "hours": "Monday – Thursday 8:00 a.m. – 4:00 p.m.; Friday 8:00 a.m. – 12:00 p.m.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Closed for lunch Monday-Thursday 12:00 p.m.-1:00 p.m. Walk-ins accepted up to 30 minutes before closing Monday-Thursday; Fridays by appointment only. (702) 383-6095 is the Tenants' Rights Center line. Page 3 brochure says this office serves Clark, Lincoln, Nye and Esmeralda counties.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://nevadalegalservices.org/contact/"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Reno Office",
+   "organization": "Nevada Legal Services",
+   "phone": "775-284-3491",
+   "other_phones": [
+    "800-323-8666"
+   ],
+   "address": "449 S. Virginia St, 3rd Flr, Reno, NV 89501",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): All Nevada counties except Clark, Lincoln, Nye, and Esmeralda. Page 4 lists the same Reno office with hours: Monday – Thursday 8:00 a.m. – 4:00 p.m.; Friday 8:00 a.m. – 12:00 p.m. (closed for lunch Monday-Thursday 12:00 p.m. – 12:30 p.m.; walk-ins up to 30 minutes before closing Monday-Thursday; Fridays by appointment only).",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Carson City Office",
+   "organization": "Nevada Legal Services",
+   "phone": "775-883-0404",
+   "other_phones": [],
+   "address": "209 N. Pratt Ave., Carson City, NV 89701",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Page 4 says this office is open Tuesday & Thursday 9:30 a.m. – 1:30 p.m., closed Mon., Wed. & Fri., by appointment only (no walk-ins); for in-person appointments call the Reno office at 775-284-3491.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Yerington Office",
+   "organization": "Nevada Legal Services",
+   "phone": "775-463-1222",
+   "other_phones": [],
+   "address": "720 S. Main St. Unit A, Yerington, NV, 89447",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Elko Office",
+   "organization": "Nevada Legal Services",
+   "phone": "775-753-5880",
+   "other_phones": [],
+   "address": "285 10th Street, Elko, Nevada 89801",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not print these counties: White Pine. Check before publishing. Page 4 prints this office at a different address, 790 Commercial St., Suite B, Elko, NV 89801, with hours Monday – Thursday 8:00 a.m. – 4:00 p.m., closed Friday (closed for lunch 12:00 p.m. – 1:00 p.m.). Check which address is current.",
+   "scope": "regional",
+   "service_area": [
+    "Elko",
+    "Eureka",
+    "Humboldt",
+    "White Pine"
+   ],
+   "source_url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid Center of Southern Nevada, Inc.",
+   "organization": "Legal Aid Center of Southern Nevada, Inc.",
+   "phone": "702-386-1070",
+   "other_phones": [],
+   "address": "725 E. Charleston Blvd., Las Vegas, Nevada 89104",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Page prints this as the General Inquiries contact; TDD line 702-386-1059. The page does not state who is eligible or which counties it serves.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.lacsn.org/contact-us"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-publication-library/86-58_KnowYourRights_cap_12202021.pdf",
+ "source_title": "Oklahoma long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-publication-library/86-58_KnowYourRights_cap_12202021.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 11504,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://oklahoma.gov/okdhs/services/aging/titleiii.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 4911,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://oklahoma.gov/okdhs/contact-us/asdhome.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 558,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://oklahoma.gov/oag/about/divisions/ltco.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3376,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.soda-ok.org/home/aaa/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6924,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "OK",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long-Term Care Ombudsman",
+   "organization": "Oklahoma Attorney General's Office",
+   "phone": "405-521-6734",
+   "other_phones": [
+    "800-211-2116"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. State Ombudsman office; 1-800-211-2116 is printed as the number for volunteering and for filing a complaint with the Area Agency on Aging in your area.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://oklahoma.gov/oag/about/divisions/ltco.html"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Office of the State Long Term Care Ombudsman, Community Living, Aging and Protective Services Division",
+   "organization": "Oklahoma Department of Human Services",
+   "phone": "405-521-6734",
+   "other_phones": [
+    "800-211-2116"
+   ],
+   "address": "PO Box 53159, Oklahoma City, Oklahoma 73152",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Intake line email printed as ; 1-800-211-2116 is the toll-free number printed for the nearest Area Agency on Aging ombudsman.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-publication-library/86-58_KnowYourRights_cap_12202021.pdf"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long Term Care Ombudsman (Southern Oklahoma Area Agency on Aging)",
+   "organization": "Southern Oklahoma Development Association (SODA) Area Agency on Aging",
+   "phone": "800-211-2116",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "800-211-2116 is printed as the Senior Information Line for the SODA Area Agency on Aging; the page does not print a separate ombudsman phone.",
+   "scope": "regional",
+   "service_area": [
+    "Atoka",
+    "Bryan",
+    "Carter",
+    "Coal",
+    "Garvin",
+    "Johnston",
+    "Love",
+    "Marshall",
+    "Murray",
+    "Pontotoc"
+   ],
+   "source_url": "https://www.soda-ok.org/home/aaa/"
+  }
+ ]
+}

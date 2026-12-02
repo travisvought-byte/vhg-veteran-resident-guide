@@ -1,0 +1,192 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lscd.com/node/490/contact-us",
+ "source_title": "Delaware civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lscd.com/node/490/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 1129,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lscd.com/node/295/important-phone-numbers",
+   "ok": true,
+   "kind": "html",
+   "chars": 2153,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.declasi.org/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3676,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.declasi.org/legal-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3062,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.dvls.org/get-legal-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3142,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "DE",
+   "county": "New Castle",
+   "category": "legal_aid",
+   "name": "Legal Services Corporation of Delaware - New Castle County",
+   "organization": "Legal Services Corporation of Delaware, Inc.",
+   "phone": null,
+   "other_phones": [],
+   "address": "100 West 10th Street, Suite 203, Wilmington, DE 19801",
+   "hours": "Monday to Friday 9AM - 5PM",
+   "confidence": "uncertain",
+   "note": "No public phone found on the page. Call to see if you qualify; intake specialist by county.",
+   "scope": "county",
+   "service_area": [
+    "New Castle"
+   ],
+   "source_url": "https://www.lscd.com/node/490/contact-us"
+  },
+  {
+   "state": "DE",
+   "county": "Kent",
+   "category": "legal_aid",
+   "name": "Legal Services Corporation of Delaware - Kent County",
+   "organization": "Legal Services Corporation of Delaware, Inc.",
+   "phone": "302-734-8820",
+   "other_phones": [],
+   "address": "24A Hiawatha Lane, Dover, DE 19904",
+   "hours": "Monday to Friday 9AM - 5PM",
+   "confidence": "clear",
+   "note": null,
+   "scope": "county",
+   "service_area": [
+    "Kent"
+   ],
+   "source_url": "https://www.lscd.com/node/490/contact-us"
+  },
+  {
+   "state": "DE",
+   "county": "Sussex",
+   "category": "legal_aid",
+   "name": "Legal Services Corporation of Delaware - Sussex County",
+   "organization": "Legal Services Corporation of Delaware, Inc.",
+   "phone": null,
+   "other_phones": [],
+   "address": null,
+   "hours": "Monday to Friday 9AM - 5PM",
+   "confidence": "uncertain",
+   "note": "No public phone found on the page. No Sussex office address printed; callers use the same number as New Castle County.",
+   "scope": "county",
+   "service_area": [
+    "Sussex"
+   ],
+   "source_url": "https://www.lscd.com/node/490/contact-us"
+  },
+  {
+   "state": "DE",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Help Link",
+   "organization": "Legal Help Link",
+   "phone": "302-478-8850",
+   "other_phones": [
+    "800-773-0606"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Listed for help with all landlord-tenant problems.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.lscd.com/node/295/important-phone-numbers"
+  },
+  {
+   "state": "DE",
+   "county": "New Castle",
+   "category": "legal_aid",
+   "name": "Community Legal Aid Society, Inc. (CLASI) - New Castle County Office (Wilmington)",
+   "organization": "Community Legal Aid Society, Inc.",
+   "phone": "302-575-0660",
+   "other_phones": [
+    "800-292-7980",
+    "302-575-0666",
+    "302-575-0690",
+    "302-575-0696"
+   ],
+   "address": "Community Service Building, 100 W. 10th St., Suite 801, Wilmington, DE 19801",
+   "hours": "Monday – Friday, 9 a.m. to 5 p.m.",
+   "confidence": "clear",
+   "note": "800-292-7980 is toll free.",
+   "scope": "county",
+   "service_area": [
+    "New Castle"
+   ],
+   "source_url": "https://www.declasi.org/contact-us/"
+  },
+  {
+   "state": "DE",
+   "county": "Kent",
+   "category": "legal_aid",
+   "name": "Community Legal Aid Society, Inc. (CLASI) - Kent County Office (Dover)",
+   "organization": "Community Legal Aid Society, Inc.",
+   "phone": "302-674-8500",
+   "other_phones": [
+    "800-537-8383",
+    "302-674-9430"
+   ],
+   "address": "840 Walker Road, Dover, DE 19904",
+   "hours": "Monday – Friday, 8:30 a.m. to 4:30 p.m.",
+   "confidence": "clear",
+   "note": "800-537-8383 is toll free.",
+   "scope": "county",
+   "service_area": [
+    "Kent"
+   ],
+   "source_url": "https://www.declasi.org/contact-us/"
+  },
+  {
+   "state": "DE",
+   "county": "Sussex",
+   "category": "legal_aid",
+   "name": "Community Legal Aid Society, Inc. (CLASI) - Sussex County Office (Georgetown)",
+   "organization": "Community Legal Aid Society, Inc.",
+   "phone": "302-856-0038",
+   "other_phones": [
+    "800-462-7070",
+    "302-856-7491"
+   ],
+   "address": "Georgetown Professional Park, 20151 Office Circle, Georgetown, DE 19947",
+   "hours": "Monday – Friday, 8:30 a.m. to 4:30 p.m.",
+   "confidence": "clear",
+   "note": "800-462-7070 is toll free.",
+   "scope": "county",
+   "service_area": [
+    "Sussex"
+   ],
+   "source_url": "https://www.declasi.org/contact-us/"
+  }
+ ]
+}

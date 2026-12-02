@@ -1,0 +1,55 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://ctlegal.org/get-help/",
+ "source_title": "Connecticut civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://www.ctbarfdn.org/grants/grantees.html (did not load (URLError)). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://ctlegal.org/get-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1611,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://ctlawhelp.org/en/legal-assistance-elders-connecticut",
+   "ok": true,
+   "kind": "html",
+   "chars": 1622,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.ctbarfdn.org/grants/grantees.html",
+   "ok": false,
+   "why": "did not load (URLError)",
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "CT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Statewide Legal Services",
+   "organization": "Statewide Legal Services",
+   "phone": "800-453-3320",
+   "other_phones": [
+    "860-300-3845"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Connecticut's legal aid hotline; can tell you if you qualify for free legal aid and connect you with a legal aid lawyer. You can also apply by texting APPLY to 860-300-3845. Page notes it is a different agency than Connecticut Legal Services.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://ctlegal.org/get-help/"
+  }
+ ]
+}
