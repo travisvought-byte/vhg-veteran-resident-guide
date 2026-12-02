@@ -368,7 +368,7 @@ def run_state(code, cfg, today, run, zip_file, dry_run=False):
         urls, use = [p['url'] for p in prior['pages'] if p.get('ok')], {'stopped': None}
         lines += [f'Pages read again from {earlier}, with no new search.']
     else:
-        client = __import__('anthropic').Anthropic()
+        client = accounts.client()
         d = cfg['discover']
         tools = [{'type': d['tool'], 'name': 'web_search', 'max_uses': d['max_searches']}]
         system, user = search_prompt(state, cfg, sorted({f"{r['name']} ({r.get('city', '')})" for r in mine}))

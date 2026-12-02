@@ -15,6 +15,8 @@ ACCOUNTS = c.MINING / 'claude-accounts.json'
 DEFAULT_KEY = 'ANTHROPIC_API_KEY'
 # The secrets as the workflow passed them in, read once, before any account is switched on.
 _SECRETS = {}
+# The account pick() switched on.
+_ON = {}
 
 
 def accounts():
@@ -63,9 +65,19 @@ def pick(ledger, today, reserve, skip=()):
     for a, why in room(ledger, today, reserve, skip):
         if not why:
             os.environ['ANTHROPIC_API_KEY'] = _secret(a['secret'])
+            _ON['account'] = a
             return a, []
         reasons.append(f"{a['secret']}: {why}")
     return None, reasons
+
+
+def client():
+    """An Anthropic client for the account pick() switched on. A key made at the organization level, not inside a
+    workspace, must name a workspace on every request: the account's workspace_id goes in the anthropic-workspace-id
+    header. A workspace ID is not a secret; it does nothing without the key."""
+    import anthropic
+    workspace = _ON.get('account', {}).get('workspace_id')
+    return anthropic.Anthropic(default_headers={'anthropic-workspace-id': workspace} if workspace else None)
 
 
 def out_of_credit(error):

@@ -4,7 +4,8 @@ name: Claude bingo
 # data/mining/claude-accounts.json (repository secrets ANTHROPIC_API_KEY and ANTHROPIC_API_KEY_200). The script keeps
 # only values each page prints, merges them with scripts/bingo_pipeline.py and rebuilds the site; every run is added to
 # the shared spend ledger, data/mining/claude-harvest-spend.json. docs/BINGO-PIPELINE.md, "The Claude bingo job", explains.
-# A push to a claude/ branch that changes the settings runs its queue and commits the lists back to the branch.
+# A push to a claude/ branch that changes the settings or the Console keys' settings runs its queue and commits the
+# lists back to the branch.
 # A manual run from Actions pushes a mining/bingo-<state>-<date> branch and opens a draft PR. A person reviews before
 # anything is published.
 on:
@@ -16,7 +17,7 @@ on:
         default: ''
   push:
     branches: ['claude/**']
-    paths: [data/bingo-sources/claude-bingo.json]
+    paths: [data/bingo-sources/claude-bingo.json, data/mining/claude-accounts.json]
 permissions:
   contents: write
   pull-requests: write

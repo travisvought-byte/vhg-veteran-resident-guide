@@ -87,7 +87,9 @@ credits cover; the `@claude` and mining-review jobs run Claude Code, which those
 - `data/mining/claude-accounts.json` lists each key with its `budget_usd`, kept under its credit, and `stop_on`, the
   credit's last day. Keys are used in that order; a state bills to the first key with room for `state_reserve_usd`,
   and when the API says a key's credit is used up the state is tried once on the next key. Find Bingo's Claude job
-  (docs/BINGO-PIPELINE.md) shares the keys and the spend ledger.
+  (docs/BINGO-PIPELINE.md) shares the keys and the spend ledger. A key made at the organization level rather than inside
+  a workspace needs that account's `workspace_id` (the Console's Settings, Workspaces page lists it; it is not a
+  secret): the jobs send it as the `anthropic-workspace-id` header, which the API requires for such a key.
 - `data/mining/claude-harvest.json` holds the model (Sonnet), each state's settings and the per-call cap
   (`max_cost_usd`: the job counts the tokens first and makes no listing call when the most it could cost is over it).
 - For a state marked `discover`, Claude's web search names, for each county that still shows only the statewide line,

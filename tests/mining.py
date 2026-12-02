@@ -182,6 +182,8 @@ for a in accts:
     need(0 < a['budget_usd'] < a['credit_usd'] and a['stop_on'] <= '2026-12-15',
          f"Claude account {a['secret']}: budget under its credit and a stop date by the credit's end")
     need(claude_accounts.spent(ledger, a['secret']) <= a['budget_usd'], f"Claude account {a['secret']}: spend within budget")
+    need(re.fullmatch(r'wrkspc_[A-Za-z0-9]+', a.get('workspace_id', 'wrkspc_x')),
+         f"Claude account {a['secret']}: a workspace_id, where set, is a Console workspace ID")
 need({claude_accounts.key_of(r) for r in ledger['runs']} <= {a['secret'] for a in accts},
      'Claude spend ledger: every run names a configured key')
 need(claude_accounts.out_of_credit('Your credit balance is too low to access the Anthropic API.')

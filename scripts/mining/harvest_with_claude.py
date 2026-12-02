@@ -462,7 +462,7 @@ def create(client, **request):
 
 def call_claude(cfg, system, messages, schema=SCHEMA, key='offices', max_out=None):
     import anthropic
-    client = anthropic.Anthropic()
+    client = accounts.client()
     model, max_out = cfg['model'], max_out or cfg['max_output_tokens']
     price = cfg['price_per_mtok']
     counted = client.messages.count_tokens(model=model, system=system, messages=messages).input_tokens
@@ -543,7 +543,7 @@ def discover(cfg, state_name, counties, run, unit='county'):
     """Ask Claude, with its web search tool, for each county's official veterans-service page, a few counties per call.
     Returns the leads and what the search cost; stops at the state's search cap."""
     d = cfg['discover']
-    client = __import__('anthropic').Anthropic()
+    client = accounts.client()
     tools = [{'type': d['tool'], 'name': 'web_search', 'max_uses': d['max_searches']}]
     leads, spent, searches, calls, why = [], 0.0, 0, 0, None
     step = d['counties_per_search']
@@ -609,7 +609,7 @@ Give each address exactly as the search returned it."""
 
 def discover_topic(cfg, state_name, t, run):
     d = cfg['discover']
-    client = __import__('anthropic').Anthropic()
+    client = accounts.client()
     tools = [{'type': d['tool'], 'name': 'web_search', 'max_uses': d['max_searches']}]
     system, user = topic_search_prompt(state_name, t)
     text, use = search(cfg, client, tools, system, user, run, d['max_cost_usd'])

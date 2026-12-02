@@ -1,5 +1,5 @@
 {
-  "about": "Claude Console keys the Claude jobs bill to (scripts/mining/claude_accounts.py), used in this order. Each secret is one Console organization's API key, set in the repository's Actions secrets by a person. budget_usd stays under the organization's promotional credit; stop_on is the UTC date the credit ends. Spend per key is counted from data/mining/claude-harvest-spend.json; a run with no key was on ANTHROPIC_API_KEY. Neither credit covers Claude Code, so only the jobs that call the Messages API directly use these.",
+  "about": "Claude Console keys the Claude jobs bill to (scripts/mining/claude_accounts.py), used in this order. Each secret is one Console organization's API key, set in the repository's Actions secrets by a person. budget_usd stays under the organization's promotional credit; stop_on is the UTC date the credit ends. Spend per key is counted from data/mining/claude-harvest-spend.json; a run with no key was on ANTHROPIC_API_KEY. Neither credit covers Claude Code, so only the jobs that call the Messages API directly use these. workspace_id, where set, is the workspace a key made at the organization level (not inside a workspace) bills to; the API refuses such a key without it.",
   "accounts": [
     {
       "secret": "ANTHROPIC_API_KEY",
@@ -13,7 +13,8 @@
       "console": "VHG Gmail Claude Console organization (API credit, Dec 1 to Dec 15, 2026)",
       "credit_usd": 200,
       "budget_usd": 195.0,
-      "stop_on": "2026-12-15"
+      "stop_on": "2026-12-15",
+      "workspace_id": "wrkspc_01MPUZBVoTB9V8PxChJQbRok"
     }
   ]
 }
