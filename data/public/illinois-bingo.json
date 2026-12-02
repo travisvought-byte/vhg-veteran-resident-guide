@@ -1,5 +1,47 @@
 [
   {
+    "id": "il-south-chicago-heights-senior-center",
+    "state": "IL",
+    "kind": "senior_center",
+    "name": "Senior Center",
+    "organizations": [
+      "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+    ],
+    "address": "3140 Enterprise Park, South Chicago Heights, IL 60411",
+    "city": "South Chicago Heights",
+    "zip": "60411",
+    "county": "Cook",
+    "phone": "708-755-1880",
+    "sessions": [
+      {
+        "day": 1,
+        "start": "10:30",
+        "label": "Morning bingo",
+        "organization": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+      },
+      {
+        "day": 5,
+        "start": "10:30",
+        "label": "Morning bingo",
+        "organization": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Open to seniors 60 and older."
+    ],
+    "source_url": "https://www.southchicagoheights.com/292/Senior-Caf",
+    "source_label": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.southchicagoheights.com/292/Senior-Caf",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Mondays, Fridays (start 10:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "il-american-legion-post-76-carol-stream",
     "state": "IL",
     "kind": "hall",
@@ -159,5 +201,41 @@
     ],
     "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
     "reviewed_on": "2026-11-23"
+  },
+  {
+    "id": "il-new-lenox-vfw-post-9545",
+    "state": "IL",
+    "kind": "hall",
+    "name": "VFW Post 9545",
+    "organizations": [
+      "New Lenox VFW Post 9545"
+    ],
+    "address": "323 Old Hickory Rd, New Lenox, IL 60451",
+    "city": "New Lenox",
+    "zip": "60451",
+    "county": "Will",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "18:00",
+        "label": "Tuesday night bingo",
+        "organization": "New Lenox VFW Post 9545"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Doors open at 4 p.m."
+    ],
+    "source_url": "https://vfwpost9545.org/",
+    "source_label": "New Lenox VFW Post 9545: Tuesday night bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://vfwpost9545.org/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays (start 18:00); address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
   }
 ]

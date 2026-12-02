@@ -56,7 +56,8 @@ FRATERNAL = re.compile(r'\b(elks?|b\.?\s?p\.?\s?o\.?\s?e|eagles?|aerie|moose|loy
 LISTING_SITES = ('allevents.', 'eventbrite.', 'evvnt.', 'meetup.', 'eventective.', '10times.', 'evensi.',
                  'happeningnext.', 'stayhappening.', 'localevents', 'tripadvisor.', 'groupon.', 'bingohalls',
                  'bingonearme', 'bingo-near', 'bingoplayers', 'bingofinder', 'findbingo.', 'ohiobingo.',
-                 'vethomeguard.', 'roadtrippers.', 'mapquest.', 'waze.', 'foursquare.', 'restaurantji.')
+                 'vethomeguard.', 'roadtrippers.', 'mapquest.', 'waze.', 'foursquare.', 'restaurantji.',
+                 'myresourcedirectory.', 'findhelp.', 'auntbertha.')
 NULLABLE = {'anyOf': [{'type': 'string'}, {'type': 'null'}]}
 GAMES_SCHEMA = {
     'type': 'object',
@@ -105,16 +106,24 @@ def day_printed(text, day):
 
 
 def time_printed(text, start):
-    """The page prints this start time in some ordinary form (6:30, 6:30 pm, 6 p.m., 18:30)."""
+    """The page prints this start time in some ordinary form (6:30 pm, 6 p.m., 18:30, or 6:30 with no am or pm).
+    An am or pm printed after the time must agree with it, and a time printed with neither is taken only from 8:00
+    on: bingo does not start before 8 in the morning, so a page's bare "6:00" is an evening game, never 06:00."""
     if not (start and fb.TIME.fullmatch(start)):
         return False
     hh, mm = int(start[:2]), int(start[3:])
-    h12 = hh % 12 or 12
-    low = text.lower()
-    ampm = r'\s*(?:a\.?\s?m\.?|p\.?\s?m\.?|o.?clock)'
-    if re.search(rf'(?<![\d:]){h12}:{mm:02d}(?!\d)', low) or re.search(rf'(?<![\d:]){hh:02d}:{mm:02d}(?!\d)', low):
+    h12, low = hh % 12 or 12, text.lower()
+    if hh >= 13 and re.search(rf'(?<![\d:]){hh}:{mm:02d}(?!\d)', low):  # 24-hour clock
         return True
-    return mm == 0 and bool(re.search(rf'(?<![\d:]){h12}{ampm}', low))
+    clock = rf'(?<![\d:]){h12}:{mm:02d}(?!\d)' + ('|' + rf'(?<![\d:]){h12}(?=\s*(?:[ap]\.?\s?m\b|o.?clock))' if mm == 0 else '')
+    for m in re.finditer(rf'(?:{clock})\s*([ap])?\.?\s?(m\b)?', low):
+        marker = m.group(1) if m.group(2) else None
+        if marker:
+            if (marker == 'p') == (hh >= 12):
+                return True
+        elif hh >= 8:
+            return True
+    return False
 
 
 def government_site(url):

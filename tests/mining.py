@@ -256,6 +256,13 @@ need(set(bcfg['queue']) <= {k for k, v in cover.items() if v in ('none', 'starte
 need(bcfg['state_reserve_usd'] >= bcfg['discover']['max_cost_usd'], 'bingo job: the state reserve covers its search')
 need(bwc.listing_site('https://www.eventbrite.com/e/bingo-123') and bwc.listing_site('https://www.findbingo.org/x')
      and not bwc.listing_site('https://www.vfwpost1234.org/bingo'), 'bingo job: listing sites are never read')
+need(bwc.listing_site('https://tari.myresourcedirectory.com/index.php/component/cpx/?task=resource.view&id=1'),
+     'bingo job: resource directories are never read as a group\'s own page')
+need(bwc.time_printed('Doors open at 4:30 pm. Bingo 6:00', '18:00') and not bwc.time_printed('Doors open at 4:30 pm. Bingo 6:00', '06:00')
+     and not bwc.time_printed('Bingo at 6:00 pm', '06:00') and bwc.time_printed('Bingo 10:00 a.m.', '10:00')
+     and not bwc.time_printed('Bingo 10:00 a.m.', '22:00') and bwc.time_printed('bingo 18:30', '18:30')
+     and bwc.time_printed('bingo at 7 o\'clock', '19:00') and not bwc.time_printed('room 106:00', '18:00'),
+     'bingo job: a start time must agree with the am or pm the page prints, and a bare early hour is an evening game')
 bwc.fb._load_zip_states(ROOT)
 bzips = _json.loads((ROOT / 'findbingo-site/zips.json').read_text())
 bzip = next(z for z in sorted(bzips) if bwc.fb._state_of_zip(z) == 'AL')

@@ -238,7 +238,13 @@
         "IA",
         "MS",
         "NJ"
-      ]
+      ],
+      "passes": {
+        "AZ": 2,
+        "MA": 2,
+        "NH": 2,
+        "SD": 2
+      }
     },
     "legal_aid": {
       "label": "civil legal aid programs",
@@ -546,7 +552,8 @@
       "pages": [],
       "discover": true,
       "linked_from": "https://veterans.alaska.gov/vso/",
-      "unit": "borough"
+      "unit": "borough",
+      "pass": 2
     },
     "TX": {
       "agency": "Texas county veterans offices",
@@ -568,7 +575,8 @@
     "GA": {
       "agency": "Georgia county veterans offices",
       "pages": [],
-      "discover": true
+      "discover": true,
+      "pass": 2
     },
     "AR": {
       "agency": "Arkansas county veterans offices",
@@ -582,17 +590,20 @@
       "linked_from": "https://wyomingveteranscommission.com/",
       "official_hosts": [
         "wyomingveteranscommission.com"
-      ]
+      ],
+      "pass": 2
     },
     "WV": {
       "agency": "West Virginia county veterans offices",
       "pages": [],
-      "discover": true
+      "discover": true,
+      "pass": 2
     },
     "TN": {
       "agency": "Tennessee county veterans offices",
       "pages": [],
-      "discover": true
+      "discover": true,
+      "pass": 2
     },
     "ME": {
       "agency": "Maine county veterans offices",
@@ -613,7 +624,8 @@
     "VA": {
       "agency": "Virginia county veterans offices",
       "pages": [],
-      "discover": true
+      "discover": true,
+      "pass": 2
     },
     "NY": {
       "agency": "New York county veterans offices",
@@ -628,7 +640,8 @@
     "MI": {
       "agency": "Michigan county veterans offices",
       "pages": [],
-      "discover": true
+      "discover": true,
+      "pass": 2
     }
   }
 }

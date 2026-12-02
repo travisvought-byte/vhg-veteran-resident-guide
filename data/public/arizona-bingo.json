@@ -1,5 +1,50 @@
 [
   {
+    "id": "az-apache-junction-vfw-post-7968",
+    "state": "AZ",
+    "kind": "hall",
+    "name": "VFW Post 7968",
+    "organizations": [
+      "VFW Post 7968"
+    ],
+    "address": "250 S Phelps Dr, Apache Junction, AZ 85120",
+    "city": "Apache Junction",
+    "zip": "85120",
+    "county": "Maricopa",
+    "phone": "480-671-6239",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "14:00",
+        "label": "Tuesday bingo",
+        "organization": "VFW Post 7968"
+      },
+      {
+        "day": 5,
+        "start": "14:00",
+        "label": "Friday bingo",
+        "organization": "VFW Post 7968"
+      },
+      {
+        "day": 0,
+        "start": "16:00",
+        "label": "Sunday bingo",
+        "organization": "VFW Post 7968"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "source_url": "https://vfw7968.org/",
+    "source_label": "VFW Post 7968: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://vfw7968.org/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Sundays, Tuesdays, Fridays (start 14:00, 16:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "az-chandler-senior-center-chandler",
     "state": "AZ",
     "kind": "senior_center",
