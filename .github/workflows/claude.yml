@@ -2,7 +2,7 @@ name: Claude (@claude in issues and PRs)
 # Answers "@claude ..." in an issue, an issue or PR comment, or a PR review comment, and works on an issue labeled
 # "claude". It runs on the Veteran Home Guardians Claude Console organization: the owner adds that org's API key as the
 # repository secret ANTHROPIC_API_KEY. Without the secret it skips. Only people with write access can start it.
-# Optional repository variable CLAUDE_MODEL picks the model (default claude-opus-5-5; claude-sonnet-5-5 costs half).
+# Optional repository variable CLAUDE_MODEL picks the model (default claude-sonnet-5-5, the owner's choice; claude-opus-5-5 costs twice as much).
 on:
   issue_comment:
     types: [created]
@@ -57,6 +57,6 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           # Cost caps: at most 40 turns per job. Claude reads CLAUDE.md for the repository's rules.
           claude_args: >-
-            --model ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
             --max-turns 40
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3:*),Bash(node:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
