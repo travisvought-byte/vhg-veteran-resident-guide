@@ -36,5 +36,47 @@
         "scope": "Group's own page: bingo on Thursdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
       }
     ]
+  },
+  {
+    "id": "md-ocean-city-columbus-hall",
+    "state": "MD",
+    "kind": "hall",
+    "name": "Columbus Hall",
+    "organizations": [
+      "Knights of Columbus Council #9053 Ocean City"
+    ],
+    "address": "9901 Coastal Highway, Ocean City, MD 21842",
+    "city": "Ocean City",
+    "zip": "21842",
+    "county": "Worcester",
+    "phone": "410-524-7994",
+    "sessions": [
+      {
+        "day": 5,
+        "start": null,
+        "label": "Friday evening bingo",
+        "organization": "Knights of Columbus Council #9053 Ocean City"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Doors open at 5 p.m. on Fridays.",
+      "Play every game for $25."
+    ],
+    "source_url": "https://koc9053.com/",
+    "source_label": "Knights of Columbus Council #9053 Ocean City: Friday evening bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://koc9053.com/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Fridays; phone; read by the Claude bingo job, every value checked against the page text"
+      },
+      {
+        "url": "https://koc9053.com/contact/",
+        "reviewed_on": "2026-12-02",
+        "scope": "The same group's own contact page: address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
   }
 ]

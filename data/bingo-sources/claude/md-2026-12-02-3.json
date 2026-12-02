@@ -1,0 +1,113 @@
+{
+ "state": "MD",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7440,
+   "cut": false
+  },
+  {
+   "url": "https://koc9053.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5270,
+   "cut": false
+  },
+  {
+   "url": "https://www.vfchalfway.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 6483,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://www.rockvillemoose.com/contact/",
+   "ok": true,
+   "for_page": "https://www.rockvillemoose.com/rockville-bingo/"
+  },
+  {
+   "url": "https://koc9053.com/contact/",
+   "ok": true,
+   "for_page": "https://koc9053.com/"
+  },
+  {
+   "url": "https://www.vfchalfway.org/contact-us",
+   "ok": true,
+   "for_page": "https://www.vfchalfway.org/bingo"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://carrollcountytourism.org/event/weekly-bingo/2026-12-01/",
+   "why": "a listing, directory or social site, not the group's own page"
+  }
+ ],
+ "listed": [
+  "md-ocean-city-columbus-hall"
+ ],
+ "held": [
+  {
+   "name": "Rockville Moose Lodge",
+   "city": "Rockville",
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "why": "the street, city or ZIP given is not printed on the page"
+  },
+  {
+   "name": "Halfway Bingo / Special Events Building",
+   "city": "Hagerstown",
+   "url": "https://www.vfchalfway.org/bingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "md-ocean-city-columbus-hall",
+   "state": "MD",
+   "kind": "hall",
+   "name": "Columbus Hall",
+   "organizations": [
+    "Knights of Columbus Council #9053 Ocean City"
+   ],
+   "address": "9901 Coastal Highway, Ocean City, MD 21842",
+   "city": "Ocean City",
+   "zip": "21842",
+   "county": "",
+   "phone": "410-524-7994",
+   "sessions": [
+    {
+     "day": 5,
+     "start": null,
+     "label": "Friday evening bingo",
+     "organization": "Knights of Columbus Council #9053 Ocean City"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5 p.m. on Fridays.",
+    "Play every game for $25."
+   ],
+   "source_url": "https://koc9053.com/",
+   "source_label": "Knights of Columbus Council #9053 Ocean City: Friday evening bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://koc9053.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays; phone; read by the Claude bingo job, every value checked against the page text"
+    },
+    {
+     "url": "https://koc9053.com/contact/",
+     "reviewed_on": "2026-12-02",
+     "scope": "The same group's own contact page: address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

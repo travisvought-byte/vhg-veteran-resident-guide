@@ -1,0 +1,114 @@
+{
+ "state": "FL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://legionpost171.org/bingo-at-american-legion-post-171/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2061,
+   "cut": false
+  },
+  {
+   "url": "https://elks829.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1481,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofalachua.com/536/Weekly-Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 2046,
+   "cut": false
+  },
+  {
+   "url": "https://sanfordfl.gov/bingo-at-the-senior-center/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1469,
+   "cut": false
+  },
+  {
+   "url": "https://www.ocoee.org/174/Senior-Programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 1941,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://legionpost171.org/contact-us/",
+   "ok": true,
+   "for_page": "https://legionpost171.org/bingo-at-american-legion-post-171/"
+  },
+  {
+   "url": "https://elks829.com/about-the-elks/",
+   "ok": true,
+   "for_page": "https://elks829.com/"
+  },
+  {
+   "url": "https://elks829.com/about-the-elks/the-beginning/",
+   "ok": true,
+   "for_page": "https://elks829.com/"
+  },
+  {
+   "url": "https://elks829.com/about-the-elks/lodge-officers/",
+   "ok": true,
+   "for_page": "https://elks829.com/"
+  },
+  {
+   "url": "https://www.cityofalachua.com/directory.aspx",
+   "ok": true,
+   "for_page": "https://www.cityofalachua.com/536/Weekly-Activities"
+  },
+  {
+   "url": "https://www.cityofalachua.com/308/About-Us",
+   "ok": true,
+   "for_page": "https://www.cityofalachua.com/536/Weekly-Activities"
+  },
+  {
+   "url": "https://sanfordfl.gov/government/fire/contact-information-fire/",
+   "ok": true,
+   "for_page": "https://sanfordfl.gov/bingo-at-the-senior-center/"
+  },
+  {
+   "url": "https://www.ocoee.org/Faq.aspx?QID=162",
+   "ok": true,
+   "for_page": "https://www.ocoee.org/174/Senior-Programs"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "St. Augustine Elks Lodge 829",
+   "city": "St. Augustine",
+   "url": "https://elks829.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Legacy Park Multipurpose Center",
+   "city": null,
+   "url": "https://www.cityofalachua.com/536/Weekly-Activities",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Sanford Senior Center",
+   "city": null,
+   "url": "https://sanfordfl.gov/bingo-at-the-senior-center/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Tom Ison Seniors and Veterans Center",
+   "city": null,
+   "url": "https://www.ocoee.org/174/Senior-Programs",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

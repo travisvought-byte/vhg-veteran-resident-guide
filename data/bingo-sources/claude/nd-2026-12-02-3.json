@@ -1,0 +1,52 @@
+{
+ "state": "ND",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://rugbynorthdakota.com/events/bingo-at-senior-citizen-center/",
+   "ok": true,
+   "kind": "html",
+   "chars": 263,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://rugbynorthdakota.com/about/contact/",
+   "ok": true,
+   "for_page": "https://rugbynorthdakota.com/events/bingo-at-senior-citizen-center/"
+  },
+  {
+   "url": "https://rugbynorthdakota.com/about/",
+   "ok": true,
+   "for_page": "https://rugbynorthdakota.com/events/bingo-at-senior-citizen-center/"
+  },
+  {
+   "url": "https://rugbynorthdakota.com/about/board-of-directors/",
+   "ok": true,
+   "for_page": "https://rugbynorthdakota.com/events/bingo-at-senior-citizen-center/"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.gfseniorcenter.org/bingoandothergames",
+   "why": "already the source of a listing"
+  },
+  {
+   "url": "https://www.willistonseniors.org/home",
+   "why": "already the source of a listing"
+  }
+ ],
+ "listed": [],
+ "held": [
+  {
+   "name": "Rugby Senior Citizen Center",
+   "city": "Rugby",
+   "url": "https://rugbynorthdakota.com/events/bingo-at-senior-citizen-center/",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}
