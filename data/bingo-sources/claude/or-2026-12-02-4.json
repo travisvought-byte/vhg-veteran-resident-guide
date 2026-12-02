@@ -1,0 +1,95 @@
+{
+ "state": "OR",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.foe2081.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3168,
+   "cut": false
+  },
+  {
+   "url": "https://medfordseniorcenter.org/bingo-medford-oregon-seniors/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1096,
+   "cut": false
+  },
+  {
+   "url": "https://northbendseniorcenter.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2647,
+   "cut": false
+  },
+  {
+   "url": "https://redmondseniors.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1923,
+   "cut": false
+  },
+  {
+   "url": "https://lapineseniors.com/quarter-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2405,
+   "cut": false
+  },
+  {
+   "url": "https://spencercreekgrange.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2854,
+   "cut": false
+  },
+  {
+   "url": "https://bgbingo.org/",
+   "ok": false,
+   "why": "HTTP 410"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/LodgeFacilities.cfm?LodgeNumber=2105",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [],
+ "held": [
+  {
+   "name": "Willamette Aerie #2081",
+   "city": "Keizer",
+   "url": "https://www.foe2081.com/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Medford Senior Center",
+   "city": "Medford",
+   "url": "https://medfordseniorcenter.org/bingo-medford-oregon-seniors/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "North Bend Senior Center",
+   "city": "North Bend",
+   "url": "https://northbendseniorcenter.org/",
+   "why": "no weekday it gives is printed on the page"
+  },
+  {
+   "name": "Initiative Brewing",
+   "city": "Redmond",
+   "url": "https://redmondseniors.org/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "La Pine Senior Activity Center",
+   "city": null,
+   "url": "https://lapineseniors.com/quarter-bingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

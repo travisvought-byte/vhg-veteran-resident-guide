@@ -1,0 +1,63 @@
+{
+ "state": "IA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://stludmila.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://centralcitygo.org/event/american-legion-bingo-61/",
+   "ok": true,
+   "kind": "html",
+   "chars": 759,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ia-central-city-american-legion-post-421"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "ia-central-city-american-legion-post-421",
+   "state": "IA",
+   "kind": "hall",
+   "name": "American Legion – Post 421",
+   "organizations": [
+    "American Legion – Post 421"
+   ],
+   "address": "6 Central City Rd, Central City, IA 52214",
+   "city": "Central City",
+   "zip": "52214",
+   "county": "",
+   "phone": "319-438-2246",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:30",
+     "label": "Tuesday night bingo",
+     "organization": "American Legion – Post 421"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 4:30 pm."
+   ],
+   "source_url": "https://centralcitygo.org/event/american-legion-bingo-61/",
+   "source_label": "American Legion – Post 421: Tuesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://centralcitygo.org/event/american-legion-bingo-61/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

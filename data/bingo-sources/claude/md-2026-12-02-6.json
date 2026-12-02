@@ -1,0 +1,96 @@
+{
+ "state": "MD",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7440,
+   "cut": false
+  },
+  {
+   "url": "https://annapolismoose.org/events",
+   "ok": true,
+   "kind": "html",
+   "chars": 766,
+   "cut": false
+  },
+  {
+   "url": "https://www.salisburyelks.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3101,
+   "cut": false
+  },
+  {
+   "url": "https://www.kofc2577.com/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://themacpastorate.org/knights-of-columbus",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://foe3509.square.site/calendar-of-events",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.baltimorecountymd.gov/departments/aging/centers/arbutus",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.baltimorecountymd.gov/departments/aging/centers/bykota",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=2283",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=1624",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=0378",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1866",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=2309",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/NewsStory.cfm?StoryID=144954&LodgeNumber=684",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [],
+ "held": [
+  {
+   "name": "Rockville Moose Lodge",
+   "city": "Rockville",
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Annapolis Moose Lodge #296",
+   "city": "Annapolis",
+   "url": "https://annapolismoose.org/events",
+   "why": "a lodge's page that does not say the public may play"
+  }
+ ],
+ "records": []
+}

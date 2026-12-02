@@ -1,0 +1,189 @@
+{
+ "state": "NH",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.londonderrynh.gov/597/Weekly-Member-Events",
+   "ok": true,
+   "kind": "html",
+   "chars": 4061,
+   "cut": false
+  },
+  {
+   "url": "https://www.wolfeboronh.us/293/Senior-Program-Information",
+   "ok": true,
+   "kind": "html",
+   "chars": 3179,
+   "cut": false
+  },
+  {
+   "url": "https://www.newbostonnh.gov/pages/seniors",
+   "ok": true,
+   "kind": "html",
+   "chars": 3601,
+   "cut": false
+  },
+  {
+   "url": "https://nashuaseniorcenter.org/mc-events/bingo/",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://cnhcs.org/directors-corner/",
+   "ok": false,
+   "why": "did not load (TimeoutError)"
+  },
+  {
+   "url": "https://thekeeneseniorcenter.org/programs",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "http://townofcanaan.comcastbiz.net/senior_center/index.html",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://news.rochesternh.gov/2004-u-s-olympic-gold-medalist-rhi-jeffrey-visits-senior-center-bingo-program/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3429,
+   "cut": false
+  },
+  {
+   "url": "https://www.laconianh.gov/DocumentCenter/View/9728/August-2023-Newsletter-MOW-2",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 6340,
+   "cut": false
+  },
+  {
+   "url": "https://uknight.org/CouncilSite/about.asp?CNO=4442",
+   "ok": true,
+   "kind": "html",
+   "chars": 16834,
+   "cut": true
+  },
+  {
+   "url": "https://irp.cdn-website.com/5e4b9e75/files/uploaded/final.LASS.JULY.2026.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 5690,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nh-new-boston-new-boston-recreation-office",
+  "nh-lincoln-linwood-area-senior-center"
+ ],
+ "held": [
+  {
+   "name": "Londonderry Senior Center",
+   "city": "Londonderry",
+   "url": "https://www.londonderrynh.gov/597/Weekly-Member-Events",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Wolfeboro Town Hall - Great Hall",
+   "city": "Wolfeboro",
+   "url": "https://www.wolfeboronh.us/293/Senior-Program-Information",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "James W. Foley Memorial Community Center",
+   "city": "Rochester",
+   "url": "https://news.rochesternh.gov/2004-u-s-olympic-gold-medalist-rhi-jeffrey-visits-senior-center-bingo-program/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Laconia Senior Center",
+   "city": "Laconia",
+   "url": "https://www.laconianh.gov/DocumentCenter/View/9728/August-2023-Newsletter-MOW-2",
+   "why": "the page shows the game with an old date"
+  },
+  {
+   "name": "VFW Hall",
+   "city": "Hudson",
+   "url": "https://uknight.org/CouncilSite/about.asp?CNO=4442",
+   "why": "the newest year the page prints is 2023"
+  }
+ ],
+ "records": [
+  {
+   "id": "nh-new-boston-new-boston-recreation-office",
+   "state": "NH",
+   "kind": "hall",
+   "name": "New Boston Recreation Office",
+   "organizations": [
+    "New Boston Recreation Department"
+   ],
+   "address": "5 Meetinghouse Hill Rd., New Boston, NH 03070",
+   "city": "New Boston",
+   "zip": "03070",
+   "county": "",
+   "phone": "603-487-2880",
+   "sessions": [
+    {
+     "day": 4,
+     "start": null,
+     "label": "Nickel Ante Bingo",
+     "organization": "New Boston Recreation Department"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Bingo runs Noon to 3 PM after the senior lunch.",
+    "Canceled if school is delayed or canceled."
+   ],
+   "source_url": "https://www.newbostonnh.gov/pages/seniors",
+   "source_label": "New Boston Recreation Department: Nickel Ante Bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.newbostonnh.gov/pages/seniors",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nh-lincoln-linwood-area-senior-center",
+   "state": "NH",
+   "kind": "senior_center",
+   "name": "LinWood Area Senior Center",
+   "organizations": [
+    "Grafton County Senior Citizens Council"
+   ],
+   "address": "194 Pollard Rd, Lincoln, NH 03251",
+   "city": "Lincoln",
+   "zip": "03251",
+   "county": "",
+   "phone": "603-745-4705",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "12:30",
+     "label": "Bingo with snacks & great prizes",
+     "organization": "Grafton County Senior Citizens Council"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Bingo with snacks and prizes."
+   ],
+   "source_url": "https://irp.cdn-website.com/5e4b9e75/files/uploaded/final.LASS.JULY.2026.pdf",
+   "source_label": "Grafton County Senior Citizens Council: Bingo with snacks & great prizes",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://irp.cdn-website.com/5e4b9e75/files/uploaded/final.LASS.JULY.2026.pdf",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 12:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "state": "GA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.covingtonelkslodge1806.org/events/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1009,
+   "cut": false
+  },
+  {
+   "url": "http://augustaelks.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4529,
+   "cut": false
+  },
+  {
+   "url": "https://lake-oconee-ga-2849.elks.club/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://allsaintsdunwoody.org/programs-events/senior-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1333,
+   "cut": false
+  },
+  {
+   "url": "https://www.whitfieldcountyga.com/government/departments/senior_center.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 1996,
+   "cut": false
+  },
+  {
+   "url": "https://sowegacoa.org/event/early-co-senior-activities/2026-09-29/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://cherokeecountyga.gov/Senior-Services/_resources/calendars/Canton-June.pdf",
+   "ok": true,
+   "kind": "html",
+   "chars": 2376,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1820",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=1820",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=728",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1806",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/CalendarDetail.cfm?EventID=1548634&LodgeNumber=1883",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=0183",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://allsaintsdunwoody.org/programs-events/bingo-dinner/",
+   "why": "already the source of a listing"
+  }
+ ],
+ "listed": [],
+ "held": [
+  {
+   "name": "Covington Elks Lodge 1806",
+   "city": "Covington",
+   "url": "https://www.covingtonelkslodge1806.org/events/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Whitfield County Senior Center",
+   "city": "Dalton",
+   "url": "https://www.whitfieldcountyga.com/government/departments/senior_center.php",
+   "why": "the street, city or ZIP given is not printed on the page"
+  },
+  {
+   "name": "All Saints Catholic Church",
+   "city": "Atlanta",
+   "url": "https://allsaintsdunwoody.org/programs-events/senior-bingo/",
+   "why": "id already listed; same street and ZIP as ga-atlanta-all-saints-catholic-church: add its sessions there instead"
+  }
+ ],
+ "records": []
+}
