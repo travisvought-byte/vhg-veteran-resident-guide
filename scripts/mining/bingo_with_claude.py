@@ -327,7 +327,7 @@ def search_prompt(state, cfg, listed):
     user = f"""Find pages that show a regular bingo game open to the public in {state['name']}, with the day of the week it is played (every week, or a set week of each month). {s.get('note', '')}
 {state['about']}
 
-Spread the search across the state: different cities and towns, and different kinds of groups. Prefer a page that also prints the address. Give at most {cfg['discover']['max_leads']} pages.{skip}
+Spread the search across the state: different cities and towns, and different kinds of groups. Search one query at a time and read its results before the next; you have {cfg['discover']['max_searches']} searches in all, so name every page that fits as you find it. Prefer a page that also prints the address. Give at most {cfg['discover']['max_leads']} pages.{skip}
 
 End your reply with one JSON object and nothing after it:
 {{"pages": [{{"url": "<page address>", "group": "<who runs the game>", "city": "<town>"}}]}}

@@ -1,5 +1,5 @@
 {
-  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search, or addresses equal to that pass to read again, with no new search, the pages of the games its earlier runs held for want of a street address, each with the same website's contact, location or home page (max_chars_contact caps each). Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state; max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
+  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search, or addresses equal to that pass to read again, with no new search, the pages of the games its earlier runs held for want of a street address, each with the same website's contact, location or home page (max_chars_contact caps each). Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state (the plain web_search_20250305 tool: with dynamic filtering, a search could spend every search in one script and lose the results); max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -15,7 +15,7 @@
   "state_reserve_usd": 3.0,
   "max_minutes": 90,
   "discover": {
-    "tool": "web_search_20260209",
+    "tool": "web_search_20250305",
     "max_searches": 15,
     "max_output_tokens": 4000,
     "max_cost_usd": 1.5,
@@ -73,12 +73,11 @@
     },
     "ME": {
       "note": "In Maine bingo is often called beano.",
-      "pass": 2
+      "pass": 3
     },
     "DC": {
       "note": "Look in Washington, DC itself only.",
-      "pages_from": "data/bingo-sources/claude/dc-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "AL": {
       "pages_from": "data/bingo-sources/claude/al-2026-12-02.json",
@@ -90,8 +89,7 @@
       "pass": 2
     },
     "CO": {
-      "pages_from": "data/bingo-sources/claude/co-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "CT": {
       "pages_from": "data/bingo-sources/claude/ct-2026-12-02.json",
@@ -116,8 +114,7 @@
       "pass": 2
     },
     "LA": {
-      "pages_from": "data/bingo-sources/claude/la-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "MD": {
       "pages_from": "data/bingo-sources/claude/md-2026-12-02.json",
@@ -135,8 +132,7 @@
       "addresses": 3
     },
     "NE": {
-      "pages_from": "data/bingo-sources/claude/ne-2026-12-02.json",
-      "pass": 2
+      "pass": 3
     },
     "NV": {
       "pages_from": "data/bingo-sources/claude/nv-2026-12-02.json",
@@ -154,7 +150,7 @@
       "pass": 2
     },
     "NJ": {
-      "pass": 2
+      "pass": 3
     },
     "OK": {
       "pass": 3,
@@ -171,7 +167,7 @@
       "pass": 2
     },
     "AR": {
-      "pass": 2
+      "pass": 3
     },
     "FL": {
       "pass": 2,
@@ -196,6 +192,18 @@
     "WV": {
       "pass": 2,
       "addresses": 2
+    },
+    "NY": {
+      "pass": 2
+    },
+    "KY": {
+      "pass": 2
+    },
+    "WA": {
+      "pass": 2
+    },
+    "IA": {
+      "pass": 2
     }
   },
   "max_chars_contact": 6000
