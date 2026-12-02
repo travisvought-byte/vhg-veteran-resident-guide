@@ -99,8 +99,15 @@ credit covers; the `@claude` and mining-review jobs run Claude Code, which that 
   page text, drops fax and cell lines and emails, and marks a row `uncertain` when it has no phone or the page does not
   name its county. The harvest records every page read, skipped or not taken and says Claude did the search and the
   listing.
+- `topic_queue` entries (`MI:legal_aid`) harvest one kind of program for one state, as set under `topics`
+  (independent living centers, long-term care ombudsman programs, civil legal aid). A state that already publishes
+  records of that kind is passed over at no cost. Each topic reads its fixed `pages` (the ILRU directory for centers
+  for independent living) and, when it is marked `discover` or none of them loads, searches for official pages. A
+  topic marked `own_sites` also reads a program's own website (never a directory, social or review site); a row from
+  one is `uncertain` unless the page is the program's own and prints its name. A row lists only the state's counties
+  that the page prints, and is `uncertain` when the page names none and does not say the program is statewide.
 - Every run, with its searches, calls and cost, goes into `data/mining/claude-harvest-spend.json`. The job runs each
-  state in `queue` that the ledger does not yet show at that state's `pass` (raise `pass` to search a state again),
+  state in `queue` and entry in `topic_queue` that the ledger does not yet show at its `pass` (raise `pass` to search again),
   and stops before a state when the total plus `state_reserve_usd` would pass `budget_usd`, on `stop_on`, or after
   `max_minutes`.
 - Run it from Actions ("Run workflow", with a state code), which pushes a `mining/harvest-<state>-<date>` branch and

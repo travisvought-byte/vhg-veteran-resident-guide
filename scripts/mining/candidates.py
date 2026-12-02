@@ -82,7 +82,7 @@ def rows():
                 'confidence': row.get('confidence') or '', 'source_id': h['source_id'],
                 'source_url': row.get('source_url') or h['source_url'], 'source_title': h['source_title'],
                 'retrieved_on': h['retrieved_on'], 'dedupe_key': key, 'published_match': match or '',
-                'note': row.get('note') or '',
+                'note': row.get('note') or '', 'harvest_file': path.name,
             })
     return out
 
@@ -93,7 +93,7 @@ def main():
     args = ap.parse_args()
     table = rows()
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator='\n')
+    w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator='\n', extrasaction='ignore')
     w.writeheader()
     w.writerows(table)
     ok = c.check_or_write(c.MINING / 'candidates.csv', buf.getvalue(), args.check)

@@ -1,5 +1,5 @@
 {
-  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state again. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
+  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every entry in queue (veterans offices) and topic_queue (state:topic) that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state (or a topic) again. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -10,7 +10,7 @@
   "max_output_tokens": 6000,
   "max_chars_per_page": 15000,
   "batch_chars": 60000,
-  "budget_usd": 30.0,
+  "budget_usd": 35.0,
   "state_reserve_usd": 3.0,
   "stop_on": "2026-12-11",
   "discover": {
@@ -49,6 +49,68 @@
     "NM",
     "MI"
   ],
+  "topic_queue": [
+    "IN:independent_living",
+    "KY:independent_living",
+    "MI:independent_living",
+    "UT:independent_living",
+    "WV:independent_living",
+    "AZ:ombudsman",
+    "GA:ombudsman",
+    "MI:ombudsman",
+    "NY:ombudsman",
+    "SC:ombudsman",
+    "WA:ombudsman",
+    "IN:legal_aid",
+    "KY:legal_aid",
+    "MI:legal_aid",
+    "UT:legal_aid",
+    "WV:legal_aid"
+  ],
+  "topics": {
+    "independent_living": {
+      "label": "Centers for Independent Living",
+      "source_id": "ilru-cil-directory",
+      "review_method": "published_directory",
+      "pages": [
+        "https://www.ilru.org/cil-directory/{code}"
+      ],
+      "discover_if_unread": true,
+      "own_sites": true,
+      "official_hosts": [
+        "ilru.org"
+      ],
+      "max_chars_per_page": 60000,
+      "max_output_tokens": 12000,
+      "list": "every Center for Independent Living (a disability-led nonprofit that helps people of any age live in the community) and each of its branch offices",
+      "find": "the official list of {state}'s Centers for Independent Living, with each center's phone and the counties it serves: from the ILRU national directory (ilru.org), the state's independent living council or vocational rehabilitation agency, or each center's own website."
+    },
+    "ombudsman": {
+      "label": "long-term care ombudsman programs",
+      "source_id": "state-ltc-ombudsman",
+      "review_method": "full_official_page_text",
+      "discover": true,
+      "own_sites": true,
+      "official_hosts": [
+        "ltcombudsman.org",
+        "theconsumervoice.org"
+      ],
+      "max_output_tokens": 8000,
+      "list": "every local or regional long-term care ombudsman program (the free advocate for residents of nursing homes and assisted living), and the state ombudsman office",
+      "find": "the official page or PDF that lists {state}'s local or regional long-term care ombudsman programs with the phone and the counties each serves: from the state's aging or ombudsman office, the state ombudsman program's own website, or the {state} residents' rights brochure from the National Long-Term Care Ombudsman Resource Center (ltcombudsman.org)."
+    },
+    "legal_aid": {
+      "label": "civil legal aid programs",
+      "source_id": "legal-aid-by-state",
+      "review_method": "full_official_page_text",
+      "discover": true,
+      "own_sites": true,
+      "official_hosts": [],
+      "max_output_tokens": 8000,
+      "list": "every free civil legal aid program for people with low incomes or older adults (a Legal Services Corporation grantee, a senior legal hotline or a statewide legal aid intake line)",
+      "find": "the free civil legal aid programs that serve {state} (its Legal Services Corporation grantees and any statewide senior legal hotline): each program's own apply or contact page that gives its intake phone and the counties it serves."
+    }
+  },
   "states": {
     "AZ": {
       "agency": "Arizona Department of Veterans’ Services",

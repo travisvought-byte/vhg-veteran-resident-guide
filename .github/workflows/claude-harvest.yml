@@ -1,5 +1,5 @@
 name: Claude harvest
-# Has Claude draft harvest files from official veterans-office pages, through the Messages API on the
+# Has Claude draft harvest files from official pages (county veterans offices, and the topics in that file), through the Messages API on the
 # ANTHROPIC_API_KEY secret (the Veteran Home Guardians Claude Console organization's key; direct API calls are what its
 # promotional credit covers). Settings, caps and the total budget are in data/mining/claude-harvest.json, and every run
 # is added to data/mining/claude-harvest-spend.json; docs/MINING.md, "The Claude harvest job", explains.
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       state:
-        description: 'State code from data/mining/claude-harvest.json, such as AZ (blank: its queue)'
+        description: 'State code, or state:topic, from data/mining/claude-harvest.json, such as AZ or MI:legal_aid (blank: its queues)'
         required: false
         default: ''
   push:
@@ -52,7 +52,7 @@ jobs:
           if ! git status --porcelain data/mining | grep -q .; then echo 'Nothing changed.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          msg="Claude harvest: ${CODE:-queue} official veterans-office pages ($(date -u +%F))"
+          msg="Claude harvest: ${CODE:-queue} official pages ($(date -u +%F))"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             git add data/mining/harvest data/mining/candidates.csv data/mining/claude-harvest-spend.json
             git commit -m "$msg"

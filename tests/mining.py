@@ -160,8 +160,46 @@ for code, sc in hc['states'].items():
     need(any(s['code'] == code for s in c.registry()), f'Claude harvest {code}: a registered state')
     need(sc.get('skip') or sc.get('discover') or sc['pages'], f'Claude harvest {code}: pages to read or a search')
     need(all(u.startswith('https://') for u in sc['pages']), f'Claude harvest {code}: https pages')
+for name, t in hc.get('topics', {}).items():
+    src = next((x for x in reg['sources'] if x['id'] == t['source_id']), {})
+    need(src.get('category') == name, f'Claude harvest topic {name}: its source is registered under that category')
+    need(t['review_method'] in c.METHOD_LEVEL, f'Claude harvest topic {name}: review method on the evidence ladder')
+    need(all(u.startswith('https://') for u in t.get('pages', [])), f'Claude harvest topic {name}: https pages')
+    need(t.get('pages') or t.get('discover'), f'Claude harvest topic {name}: pages to read or a search')
+for item in hc.get('topic_queue', []):
+    code, _, name = item.partition(':')
+    need(any(s['code'] == code for s in c.registry()) and name in hc.get('topics', {}),
+         f'Claude harvest topic queue {item}: a registered state and a configured topic')
 ledger = c.read(hwc.LEDGER)
 need(hwc.spent(ledger) <= hc['budget_usd'], 'Claude harvest spend ledger is within its budget')
+need(hwc.parse_topic_leads('Here.\n{"pages": [{"url": "https://a.gov/x", "covers": "all"}, {"url": "https://a.gov/x"}, '
+                           '{"covers": "none"}]}') == ['https://a.gov/x'], 'topic search leads are page addresses, once')
+need(hwc.aggregator('https://www.facebook.com/legalaid') and not hwc.aggregator('https://www.legalaidwv.org/apply'),
+     'topic search never reads a social or directory company page as a program site')
+omb = ('Region 4 Ombudsman\nServing Adams, Brown and Clay counties\nCall 614-555-0142\nFax 614-555-0143\n'
+       'Statewide office 800-555-0100')
+prow = hwc.to_topic_row({'page': 1, 'name': 'Region 4 Ombudsman', 'organization': None, 'own_site': False,
+                         'phone': '614-555-0143', 'other_phones': ['614-555-0142'], 'address': None, 'hours': None,
+                         'statewide': False, 'counties': ['Adams County', 'Brown', 'Clay', 'Gotham'],
+                         'area_printed': None, 'note': None},
+                        [{'url': 'https://aging.example.gov/omb', 'text': omb}], 'OH', 'ombudsman',
+                        ['Adams', 'Brown', 'Clay', 'Dark'])
+need(prow['phone'] == '614-555-0142' and prow['service_area'] == ['Adams', 'Brown', 'Clay'] and
+     prow['confidence'] == 'clear' and prow['county'] is None and 'Gotham' in prow['note'],
+     'topic row keeps public lines and the printed counties of the state, and drops other names')
+prow = hwc.to_topic_row({'page': 1, 'name': 'Region 4 Ombudsman', 'organization': None, 'own_site': False,
+                         'phone': '614-555-0142', 'other_phones': [], 'address': None, 'hours': None,
+                         'statewide': False, 'counties': ['Adams', 'Dark'], 'area_printed': None, 'note': None},
+                        [{'url': 'https://aging.example.gov/omb', 'text': omb}], 'OH', 'ombudsman',
+                        ['Adams', 'Brown', 'Clay', 'Dark'])
+need(prow['confidence'] == 'uncertain' and 'Dark' in prow['note'],
+     'topic row with a county the page does not print is uncertain')
+prow = hwc.to_topic_row({'page': 1, 'name': 'State Ombudsman', 'organization': None, 'own_site': False,
+                         'phone': '800-555-0100', 'other_phones': [], 'address': None, 'hours': None,
+                         'statewide': True, 'counties': [], 'area_printed': None, 'note': None},
+                        [{'url': 'https://aging.example.gov/omb', 'text': omb}], 'OH', 'ombudsman', ['Adams'])
+need(prow['confidence'] == 'clear' and prow['scope'] == 'statewide' and prow['service_area'] == [],
+     'topic row for a statewide line is clear with no county list')
 leads = hwc.parse_leads('Found these.\n{"pages": [{"county": "Ada County", "url": "https://adacounty.id.gov/veterans"}, '
                         '{"county": "Nowhere", "url": "https://x.gov"}, {"county": "Gem", "url": "https://gem.example.com/v"}]}',
                         ['Ada', 'Gem'])
