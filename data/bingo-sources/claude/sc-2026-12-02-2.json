@@ -1,0 +1,116 @@
+{
+ "state": "SC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://americanlegionpost193.com/index.php?id=52",
+   "ok": true,
+   "kind": "html",
+   "chars": 695,
+   "cut": false
+  },
+  {
+   "url": "https://americanlegionpost193.com/regularly-scheduled-meetings-and-events",
+   "ok": true,
+   "kind": "html",
+   "chars": 2244,
+   "cut": false
+  },
+  {
+   "url": "http://www.sclegionpost178.org/index.php?id=17",
+   "ok": true,
+   "kind": "html",
+   "chars": 6508,
+   "cut": false
+  },
+  {
+   "url": "https://marionsc.gov/events/senior-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 915,
+   "cut": false
+  },
+  {
+   "url": "https://myrtlebeachmooselodge1959.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4141,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1988",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "sc-chapin-chapin-american-legion-post-193"
+ ],
+ "held": [
+  {
+   "name": "American Legion Post 178",
+   "city": "Murrells Inlet",
+   "url": "http://www.sclegionpost178.org/index.php?id=17",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "CD Joyner Annex",
+   "city": "Marion",
+   "url": "https://marionsc.gov/events/senior-bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Myrtle Beach Moose Lodge 1959",
+   "city": "Myrtle Beach",
+   "url": "https://myrtlebeachmooselodge1959.com/",
+   "why": "members only"
+  }
+ ],
+ "records": [
+  {
+   "id": "sc-chapin-chapin-american-legion-post-193",
+   "state": "SC",
+   "kind": "hall",
+   "name": "Chapin American Legion Post 193",
+   "organizations": [
+    "Chapin American Legion Post 193"
+   ],
+   "address": "230 Amicks Ferry Road, Chapin, SC 29036",
+   "city": "Chapin",
+   "zip": "29036",
+   "county": "",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "19:00",
+     "label": "Bingo, first Thursday of each month",
+     "organization": "Chapin American Legion Post 193"
+    },
+    {
+     "day": 2,
+     "start": "19:00",
+     "label": "Bingo, third Tuesday of each month",
+     "organization": "Chapin American Legion Post 193"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5:30 pm.",
+    "Cash only."
+   ],
+   "source_url": "https://americanlegionpost193.com/index.php?id=52",
+   "source_label": "Chapin American Legion Post 193: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://americanlegionpost193.com/index.php?id=52",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Thursdays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "state": "MD",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://mountairymd.gov/Calendar.aspx?EID=5553",
+   "ok": true,
+   "kind": "html",
+   "chars": 184,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityoflaurel.org/Calendar.aspx?EID=2014",
+   "ok": true,
+   "kind": "html",
+   "chars": 193,
+   "cut": false
+  },
+  {
+   "url": "https://boonsborolegion.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 416,
+   "cut": false
+  },
+  {
+   "url": "https://perryhallamericanlegion.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1295,
+   "cut": false
+  },
+  {
+   "url": "https://www.hagerstownelks378.com/weekly-events-and-specials",
+   "ok": true,
+   "kind": "html",
+   "chars": 3096,
+   "cut": false
+  },
+  {
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7440,
+   "cut": false
+  },
+  {
+   "url": "https://koc9053.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5270,
+   "cut": false
+  },
+  {
+   "url": "https://carrollcountytourism.org/event/weekly-bingo/2026-12-01/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1994,
+   "cut": false
+  },
+  {
+   "url": "https://www.vfchalfway.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 6483,
+   "cut": false
+  },
+  {
+   "url": "https://www.gbvfc.org/events/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1210,
+   "cut": false
+  },
+  {
+   "url": "https://www.pittsvillefire.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5202,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "md-perry-hall-post-130-main-hall"
+ ],
+ "held": [
+  {
+   "name": "Rockville Moose Lodge",
+   "city": "Rockville",
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Columbus Hall",
+   "city": "Ocean City",
+   "url": "https://koc9053.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Gamber & Community Fire Company",
+   "city": "Finksburg",
+   "url": "https://carrollcountytourism.org/event/weekly-bingo/2026-12-01/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Halfway Bingo / Special Events Building",
+   "city": null,
+   "url": "https://www.vfchalfway.org/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "The Kevin \"POP\" Reilly Lodge",
+   "city": "Glen Burnie",
+   "url": "https://www.gbvfc.org/events/bingo/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Pittsville Fire Hall",
+   "city": "Pittsville",
+   "url": "https://www.pittsvillefire.com/",
+   "why": "no weekday it gives is printed on the page"
+  }
+ ],
+ "records": [
+  {
+   "id": "md-perry-hall-post-130-main-hall",
+   "state": "MD",
+   "kind": "hall",
+   "name": "Post 130 Main Hall",
+   "organizations": [
+    "Overlea-Perry Hall Post #130"
+   ],
+   "address": "8666 Silver Lake Drive, Perry Hall, MD 21128",
+   "city": "Perry Hall",
+   "zip": "21128",
+   "county": "",
+   "phone": "410-870-0625",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "19:00",
+     "label": "Thursday night bingo",
+     "organization": "Overlea-Perry Hall Post #130"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 5:00 pm.",
+    "Food served before the game."
+   ],
+   "source_url": "https://perryhallamericanlegion.org/bingo",
+   "source_label": "Overlea-Perry Hall Post #130: Thursday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://perryhallamericanlegion.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

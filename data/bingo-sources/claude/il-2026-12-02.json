@@ -1,0 +1,230 @@
+{
+ "state": "IL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://vfwpost9545.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5173,
+   "cut": false
+  },
+  {
+   "url": "http://columbia-legion.org/bingo/index.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3027,
+   "cut": false
+  },
+  {
+   "url": "https://oaklawnvfw.com/bingo.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1007,
+   "cut": false
+  },
+  {
+   "url": "https://shiloheagles545.com/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 665,
+   "cut": false
+  },
+  {
+   "url": "https://belvideremoose.org/events",
+   "ok": true,
+   "kind": "html",
+   "chars": 4042,
+   "cut": false
+  },
+  {
+   "url": "https://mooselodgeofwauconda.org/events/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.mooselodge1388.com/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://mystgianna.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.holycrosscatholic.org/events-1/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1294,
+   "cut": false
+  },
+  {
+   "url": "https://www.olgparish.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 925,
+   "cut": false
+  },
+  {
+   "url": "https://copernicuscenter.org/saturday-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3644,
+   "cut": false
+  },
+  {
+   "url": "https://www.southchicagoheights.com/292/Senior-Caf",
+   "ok": true,
+   "kind": "html",
+   "chars": 1134,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofmonticello.net/1079/BINGO",
+   "ok": true,
+   "kind": "html",
+   "chars": 1148,
+   "cut": false
+  },
+  {
+   "url": "https://www.centralilseniors.org/activities_programs_events.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 3187,
+   "cut": false
+  },
+  {
+   "url": "https://gepark.org/adults-seniors/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7660,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "il-new-lenox-vfw-post-9545",
+  "il-south-chicago-heights-senior-center"
+ ],
+ "held": [
+  {
+   "name": "Shiloh Eagles",
+   "city": "Shiloh",
+   "url": "https://shiloheagles545.com/bingo/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Belvidere Moose Lodge",
+   "city": "Belvidere",
+   "url": "https://belvideremoose.org/events",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "St. Anne Church Cleary Hall",
+   "city": "East Moline",
+   "url": "https://www.olgparish.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Copernicus Center Annex",
+   "city": "Chicago",
+   "url": "https://copernicuscenter.org/saturday-bingo/",
+   "why": "the newest year the page prints is 2016"
+  },
+  {
+   "name": "Senior Services of Central Illinois",
+   "city": null,
+   "url": "https://www.centralilseniors.org/activities_programs_events.htm",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "American Legion Post 581",
+   "city": "Columbia",
+   "url": "http://columbia-legion.org/bingo/index.html",
+   "why": "source_url (https) and source_label are required; each source needs an https url, a scope and reviewed_on"
+  }
+ ],
+ "records": [
+  {
+   "id": "il-new-lenox-vfw-post-9545",
+   "state": "IL",
+   "kind": "hall",
+   "name": "VFW Post 9545",
+   "organizations": [
+    "New Lenox VFW Post 9545"
+   ],
+   "address": "323 Old Hickory Rd, New Lenox, IL 60451",
+   "city": "New Lenox",
+   "zip": "60451",
+   "county": "",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:00",
+     "label": "Tuesday night bingo",
+     "organization": "New Lenox VFW Post 9545"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4 p.m."
+   ],
+   "source_url": "https://vfwpost9545.org/",
+   "source_label": "New Lenox VFW Post 9545: Tuesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfwpost9545.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "il-south-chicago-heights-senior-center",
+   "state": "IL",
+   "kind": "senior_center",
+   "name": "Senior Center",
+   "organizations": [
+    "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+   ],
+   "address": "3140 Enterprise Park, South Chicago Heights, IL 60411",
+   "city": "South Chicago Heights",
+   "zip": "60411",
+   "county": "",
+   "phone": "708-755-1880",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "10:30",
+     "label": "Morning bingo",
+     "organization": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+    },
+    {
+     "day": 5,
+     "start": "10:30",
+     "label": "Morning bingo",
+     "organization": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Open to seniors 60 and older."
+   ],
+   "source_url": "https://www.southchicagoheights.com/292/Senior-Caf",
+   "source_label": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.southchicagoheights.com/292/Senior-Caf",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Fridays (start 10:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

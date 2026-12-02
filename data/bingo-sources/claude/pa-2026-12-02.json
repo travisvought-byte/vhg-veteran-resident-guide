@@ -1,0 +1,78 @@
+{
+ "state": "PA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://m.victoryfirebingo.com/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.dioceseofscranton.org/events/weekly-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1266,
+   "cut": false
+  },
+  {
+   "url": "https://vfw7505.org/di/vfw/v2/default.asp?pid=146799",
+   "ok": true,
+   "kind": "html",
+   "chars": 930,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "pa-mars-vfw-post-7505"
+ ],
+ "held": [
+  {
+   "name": "Visitation of the Blessed Virgin Mary Church",
+   "city": "Dickson City",
+   "url": "https://www.dioceseofscranton.org/events/weekly-bingo/",
+   "why": "the newest year the page prints is 2019"
+  }
+ ],
+ "records": [
+  {
+   "id": "pa-mars-vfw-post-7505",
+   "state": "PA",
+   "kind": "hall",
+   "name": "VFW Post 7505",
+   "organizations": [
+    "Mars VFW Post 7505"
+   ],
+   "address": "331 Mars-Valencia Rd., Mars, PA 16046",
+   "city": "Mars",
+   "zip": "16046",
+   "county": "",
+   "phone": "724-625-1910",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "19:00",
+     "label": "Tuesday Bingo",
+     "organization": "Mars VFW Post 7505"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 6:00 PM.",
+    "Season begins September 8, 2026."
+   ],
+   "source_url": "https://vfw7505.org/di/vfw/v2/default.asp?pid=146799",
+   "source_label": "Mars VFW Post 7505: Tuesday Bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfw7505.org/di/vfw/v2/default.asp?pid=146799",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

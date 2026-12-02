@@ -1,0 +1,138 @@
+{
+ "state": "OR",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://bendelks.org/bingo/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.ocelks1189.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 605,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofpilotrock.org/senior-center/page/bingo-senior-center",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://sutherlinseniorcenter.org/events",
+   "ok": true,
+   "kind": "html",
+   "chars": 3491,
+   "cut": false
+  },
+  {
+   "url": "https://roseburgseniorcenter.org/template-2-3/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.klamathseniorcenter.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2140,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1371",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/LodgeFacilities.cfm?LodgeNumber=1858",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/LodgeFacilities.cfm?LodgeNumber=2105",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "or-klamath-falls-klamath-basin-senior-citizens-center"
+ ],
+ "held": [
+  {
+   "name": "Oregon City Elks Lodge #1189",
+   "city": "Oregon City",
+   "url": "https://www.ocelks1189.com/",
+   "why": "members only"
+  },
+  {
+   "name": "Sutherlin Senior Center",
+   "city": "Sutherlin",
+   "url": "https://sutherlinseniorcenter.org/events",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "or-klamath-falls-klamath-basin-senior-citizens-center",
+   "state": "OR",
+   "kind": "senior_center",
+   "name": "Klamath Basin Senior Citizens' Center",
+   "organizations": [
+    "Klamath Basin Senior Citizens' Center"
+   ],
+   "address": "2045 Arthur St, Klamath Falls, OR 97603",
+   "city": "Klamath Falls",
+   "zip": "97603",
+   "county": "",
+   "phone": "541-883-7171",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "13:00",
+     "label": "Golden Age Club bingo",
+     "organization": "Klamath Basin Senior Citizens' Center"
+    },
+    {
+     "day": 4,
+     "start": "06:00",
+     "label": "Thursday fundraising bingo",
+     "organization": "Klamath Basin Senior Citizens' Center"
+    },
+    {
+     "day": 4,
+     "start": "13:00",
+     "label": "Golden Age Club bingo",
+     "organization": "Klamath Basin Senior Citizens' Center"
+    },
+    {
+     "day": 6,
+     "start": "18:00",
+     "label": "Saturday fundraising bingo",
+     "organization": "Klamath Basin Senior Citizens' Center"
+    },
+    {
+     "day": 6,
+     "start": "11:30",
+     "label": "Saturday social nickel bingo",
+     "organization": "Klamath Basin Senior Citizens' Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Golden Age Club requires members to be 45 or older.",
+    "Fundraising bingo doors open at 4:30 pm."
+   ],
+   "source_url": "https://www.klamathseniorcenter.com/bingo",
+   "source_label": "Klamath Basin Senior Citizens' Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.klamathseniorcenter.com/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Thursdays, Saturdays (start 06:00, 11:30, 13:00, 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

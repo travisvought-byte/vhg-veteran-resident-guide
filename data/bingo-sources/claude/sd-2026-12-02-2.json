@@ -1,0 +1,78 @@
+{
+ "state": "SD",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://vfw2118.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2648,
+   "cut": false
+  },
+  {
+   "url": "https://hartfordsd.us/index.asp?DE=%7BDF060903-E022-4F16-830F-16E3FE63BF53%7D&SEC=%7B561FF2AA-6D02-4041-B8FA-7E2DAB03761D%7D&Type=B_BASIC",
+   "ok": true,
+   "kind": "html",
+   "chars": 2584,
+   "cut": false
+  },
+  {
+   "url": "https://givinghopesf.org/lets-play/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3177,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "sd-brookings-vfw-george-dokken-post-2118"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "sd-brookings-vfw-george-dokken-post-2118",
+   "state": "SD",
+   "kind": "hall",
+   "name": "VFW George Dokken Post 2118",
+   "organizations": [
+    "VFW George Dokken Post 2118"
+   ],
+   "address": "520 Main Ave, Brookings, SD 57006",
+   "city": "Brookings",
+   "zip": "57006",
+   "county": "",
+   "phone": "605-692-6771",
+   "sessions": [
+    {
+     "day": 3,
+     "start": null,
+     "label": "Wednesday bingo",
+     "organization": "VFW George Dokken Post 2118"
+    },
+    {
+     "day": 5,
+     "start": null,
+     "label": "Friday bingo",
+     "organization": "VFW George Dokken Post 2118"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5PM; cards handed out at 6:30."
+   ],
+   "source_url": "https://vfw2118.org/",
+   "source_label": "VFW George Dokken Post 2118: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfw2118.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Fridays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

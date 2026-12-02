@@ -1,0 +1,147 @@
+{
+ "state": "OK",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.cityofmoore.com/community-resources/brand-senior-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 4084,
+   "cut": false
+  },
+  {
+   "url": "https://bingocityokc.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3291,
+   "cut": false
+  },
+  {
+   "url": "https://ckokc.org/events/21up-bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://americanlegionshawnee.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3054,
+   "cut": false
+  },
+  {
+   "url": "https://archokc.org/news/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ok-oklahoma-city-bingo-city",
+  "ok-shawnee-american-legion-shawnee"
+ ],
+ "held": [
+  {
+   "name": "Brand Senior Center",
+   "city": "Moore",
+   "url": "https://www.cityofmoore.com/community-resources/brand-senior-center",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ok-oklahoma-city-bingo-city",
+   "state": "OK",
+   "kind": "hall",
+   "name": "Bingo City",
+   "organizations": [
+    "Bingo City"
+   ],
+   "address": "4443 NW 50th St, Oklahoma City, OK 73112",
+   "city": "Oklahoma City",
+   "zip": "73112",
+   "county": "",
+   "phone": "405-949-2767",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "17:00",
+     "label": "Wednesday bingo",
+     "organization": "Bingo City"
+    },
+    {
+     "day": 4,
+     "start": "17:00",
+     "label": "Thursday bingo",
+     "organization": "Bingo City"
+    },
+    {
+     "day": 5,
+     "start": "17:00",
+     "label": "Friday bingo",
+     "organization": "Bingo City"
+    },
+    {
+     "day": 6,
+     "start": "17:00",
+     "label": "Saturday bingo",
+     "organization": "Bingo City"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 3PM.",
+    "No experience required."
+   ],
+   "source_url": "https://bingocityokc.com/",
+   "source_label": "Bingo City: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://bingocityokc.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Thursdays, Fridays, Saturdays (start 17:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ok-shawnee-american-legion-shawnee",
+   "state": "OK",
+   "kind": "hall",
+   "name": "American Legion Shawnee",
+   "organizations": [
+    "American Legion Shawnee"
+   ],
+   "address": "522 W Saratoga St, Shawnee, OK 74804",
+   "city": "Shawnee",
+   "zip": "74804",
+   "county": "",
+   "phone": "405-765-7628",
+   "sessions": [
+    {
+     "day": 6,
+     "start": "19:00",
+     "label": "Saturday bingo",
+     "organization": "American Legion Shawnee"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 5:30 PM; food and drinks served by the ladies auxiliary.",
+    "Kids welcome with parents."
+   ],
+   "source_url": "https://americanlegionshawnee.com/",
+   "source_label": "American Legion Shawnee: Saturday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://americanlegionshawnee.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Saturdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

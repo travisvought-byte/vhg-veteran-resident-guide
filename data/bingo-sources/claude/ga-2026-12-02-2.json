@@ -1,0 +1,112 @@
+{
+ "state": "GA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://legion127.us/events/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2235,
+   "cut": false
+  },
+  {
+   "url": "https://cityofgrayson.org/events/community-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1156,
+   "cut": false
+  },
+  {
+   "url": "https://cityofgrayson.org/events/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 959,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ga-sugar-hill-american-legion-post-127",
+  "ga-grayson-grayson-senior-center"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "ga-sugar-hill-american-legion-post-127",
+   "state": "GA",
+   "kind": "hall",
+   "name": "American Legion Post 127",
+   "organizations": [
+    "American Legion Post 127"
+   ],
+   "address": "6196 Suwanee Dam Road, Sugar Hill, GA 30518",
+   "city": "Sugar Hill",
+   "zip": "30518",
+   "county": "",
+   "phone": "470-589-1689",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:30",
+     "label": "Tuesday night bingo (Early Bird game)",
+     "organization": "American Legion Post 127"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4:00 PM, with food and drinks available.",
+    "No membership required."
+   ],
+   "source_url": "https://legion127.us/events/bingo/",
+   "source_label": "American Legion Post 127: Tuesday night bingo (Early Bird game)",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://legion127.us/events/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-grayson-grayson-senior-center",
+   "state": "GA",
+   "kind": "senior_center",
+   "name": "Grayson Senior Center",
+   "organizations": [
+    "City of Grayson"
+   ],
+   "address": "475 Grayson Parkway, Grayson, GA 30017",
+   "city": "Grayson",
+   "zip": "30017",
+   "county": "",
+   "phone": "770-963-8017",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "13:00",
+     "label": "Community Bingo, last Friday of each month",
+     "organization": "City of Grayson"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "No bingo in December."
+   ],
+   "source_url": "https://cityofgrayson.org/events/community-bingo/",
+   "source_label": "City of Grayson: Community Bingo, last Friday of each month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://cityofgrayson.org/events/community-bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

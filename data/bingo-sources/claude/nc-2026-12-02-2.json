@@ -1,0 +1,182 @@
+{
+ "state": "NC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://americanlegionncpost70.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1855,
+   "cut": false
+  },
+  {
+   "url": "https://www.nclegion10.org/events/bingo-2026-02-17-18-30",
+   "ok": true,
+   "kind": "html",
+   "chars": 369,
+   "cut": false
+  },
+  {
+   "url": "https://vfw9337.org/di/vfw/v2/default.asp?pid=120782",
+   "ok": true,
+   "kind": "html",
+   "chars": 1508,
+   "cut": false
+  },
+  {
+   "url": "https://www.raleighmooselodge.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 3062,
+   "cut": false
+  },
+  {
+   "url": "https://www.kofc10852.org/activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 16771,
+   "cut": true
+  },
+  {
+   "url": "https://bingoinjefferson.com/bingo-in-jefferson",
+   "ok": true,
+   "kind": "html",
+   "chars": 696,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nc-asheville-american-legion-post-70",
+  "nc-gastonia-vfw-post-9337",
+  "nc-charlotte-south-charlotte-banquet-center"
+ ],
+ "held": [
+  {
+   "name": "Raleigh Moose Lodge",
+   "city": "Raleigh",
+   "url": "https://www.raleighmooselodge.com/bingo",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Bingo in Jefferson",
+   "city": null,
+   "url": "https://bingoinjefferson.com/bingo-in-jefferson",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "nc-asheville-american-legion-post-70",
+   "state": "NC",
+   "kind": "hall",
+   "name": "American Legion Post 70",
+   "organizations": [
+    "American Legion NC Post 70"
+   ],
+   "address": "103 Reddick road, Asheville, NC 28805",
+   "city": "Asheville",
+   "zip": "28805",
+   "county": "",
+   "phone": "828-299-8463",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "19:00",
+     "label": "Tuesday night bingo",
+     "organization": "American Legion NC Post 70"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5 p.m.",
+    "Smoke-free facility, no alcohol."
+   ],
+   "source_url": "https://americanlegionncpost70.org/bingo/",
+   "source_label": "American Legion NC Post 70: Tuesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://americanlegionncpost70.org/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nc-gastonia-vfw-post-9337",
+   "state": "NC",
+   "kind": "hall",
+   "name": "VFW Post 9337",
+   "organizations": [
+    "VFW Post 9337"
+   ],
+   "address": "3300 W Franklin Blvd, Gastonia, NC 28053",
+   "city": "Gastonia",
+   "zip": "28053",
+   "county": "",
+   "phone": "704-864-7321",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Friday bingo",
+     "organization": "VFW Post 9337"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open 5:30pm; early bingo at 6:30pm.",
+    "Food and drinks are sold."
+   ],
+   "source_url": "https://vfw9337.org/di/vfw/v2/default.asp?pid=120782",
+   "source_label": "VFW Post 9337: Friday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfw9337.org/di/vfw/v2/default.asp?pid=120782",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nc-charlotte-south-charlotte-banquet-center",
+   "state": "NC",
+   "kind": "hall",
+   "name": "South Charlotte Banquet Center",
+   "organizations": [
+    "Knights of Columbus Council 10852"
+   ],
+   "address": "9009 Bryant Farms Road, Charlotte, NC 28277",
+   "city": "Charlotte",
+   "zip": "28277",
+   "county": "",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "19:00",
+     "label": "Monday night bingo",
+     "organization": "Knights of Columbus Council 10852"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Early Bird game at 6:45 p.m.; sales begin 6:00 p.m.",
+    "Must buy a $10 Regular Game Pack to be seated."
+   ],
+   "source_url": "https://www.kofc10852.org/activities",
+   "source_label": "Knights of Columbus Council 10852: Monday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.kofc10852.org/activities",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "state": "VT",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://castletonamericanlegion.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 664,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "vt-castleton-american-legion-castleton-vermont"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "vt-castleton-american-legion-castleton-vermont",
+   "state": "VT",
+   "kind": "hall",
+   "name": "American Legion - Castleton, Vermont",
+   "organizations": [
+    "Castleton Vermont American Legion"
+   ],
+   "address": "378 Route 4A, Castleton, VT 05735",
+   "city": "Castleton",
+   "zip": "05735",
+   "county": "",
+   "phone": "802-468-8962",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:45",
+     "label": "Tuesday night bingo",
+     "organization": "Castleton Vermont American Legion"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 4:00pm."
+   ],
+   "source_url": "https://castletonamericanlegion.com/",
+   "source_label": "Castleton Vermont American Legion: Tuesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://castletonamericanlegion.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

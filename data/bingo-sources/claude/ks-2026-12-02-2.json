@@ -1,0 +1,131 @@
+{
+ "state": "KS",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.dorseylegion14.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3108,
+   "cut": false
+  },
+  {
+   "url": "https://www.eagles3124.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 546,
+   "cut": false
+  },
+  {
+   "url": "https://kofc2217.org/event/knights-of-columbus-bingo-2/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1498,
+   "cut": false
+  },
+  {
+   "url": "https://emporialegion.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1853,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ks-lawrence-dorsey-liberty-american-legion-post-14",
+  "ks-emporia-american-legion-post-5"
+ ],
+ "held": [
+  {
+   "name": "Wheatland Aerie #3124",
+   "city": "Garden City",
+   "url": "https://www.eagles3124.org/bingo",
+   "why": "a lodge's page that does not say the public may play"
+  }
+ ],
+ "records": [
+  {
+   "id": "ks-lawrence-dorsey-liberty-american-legion-post-14",
+   "state": "KS",
+   "kind": "hall",
+   "name": "Dorsey-Liberty American Legion Post 14",
+   "organizations": [
+    "Dorsey-Liberty American Legion Post 14"
+   ],
+   "address": "3408 W. 6th Street, Lawrence, KS 66049",
+   "city": "Lawrence",
+   "zip": "66049",
+   "county": "",
+   "phone": "785-842-3415",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:45",
+     "label": "Lawrence Bingo, Wednesday",
+     "organization": "Dorsey-Liberty American Legion Post 14"
+    },
+    {
+     "day": 6,
+     "start": "18:45",
+     "label": "Lawrence Bingo, Saturday",
+     "organization": "Dorsey-Liberty American Legion Post 14"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4:30pm.",
+    "Pull-tabs start at 4:45."
+   ],
+   "source_url": "https://www.dorseylegion14.org/",
+   "source_label": "Dorsey-Liberty American Legion Post 14: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.dorseylegion14.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Saturdays (start 18:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ks-emporia-american-legion-post-5",
+   "state": "KS",
+   "kind": "hall",
+   "name": "American Legion Post 5",
+   "organizations": [
+    "American Legion Post 5 (Ball-McColm Post 5)"
+   ],
+   "address": "2921 W 12th Ave., Emporia, KS 66801",
+   "city": "Emporia",
+   "zip": "66801",
+   "county": "",
+   "phone": "620-342-1119",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "19:00",
+     "label": "Bingo Thursdays",
+     "organization": "American Legion Post 5 (Ball-McColm Post 5)"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Early games start at 5:30 P.M."
+   ],
+   "source_url": "https://emporialegion.org/",
+   "source_label": "American Legion Post 5 (Ball-McColm Post 5): Bingo Thursdays",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://emporialegion.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

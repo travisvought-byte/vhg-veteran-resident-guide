@@ -1,0 +1,109 @@
+{
+ "state": "WV",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://shepherdstownfiredepartment.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2482,
+   "cut": false
+  },
+  {
+   "url": "https://southberkeleyfire.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2362,
+   "cut": false
+  },
+  {
+   "url": "https://stjosephwv.org/events/knights-of-columbus-bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://marionseniors.org/events/tag/bingo/page/2/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1794,
+   "cut": false
+  },
+  {
+   "url": "https://www.bccoawv.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1213,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=1135",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "wv-shepherdstown-shepherdstown-fire-department"
+ ],
+ "held": [
+  {
+   "name": "South Berkeley Volunteer Fire Company",
+   "city": "Inwood",
+   "url": "https://southberkeleyfire.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "North Marion Center",
+   "city": null,
+   "url": "https://marionseniors.org/events/tag/bingo/page/2/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Fairmont Senior Center",
+   "city": "Fairmont",
+   "url": "https://marionseniors.org/events/tag/bingo/page/2/",
+   "why": "same street and ZIP as wv-fairmont-senior-center-fairmont: add its sessions there instead"
+  }
+ ],
+ "records": [
+  {
+   "id": "wv-shepherdstown-shepherdstown-fire-department",
+   "state": "WV",
+   "kind": "hall",
+   "name": "Shepherdstown Fire Department",
+   "organizations": [
+    "Shepherdstown Fire Department"
+   ],
+   "address": "8052 Martinsburg Pike, Shepherdstown, WV 25443",
+   "city": "Shepherdstown",
+   "zip": "25443",
+   "county": "",
+   "phone": "304-876-2311",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:30",
+     "label": "Wednesday night bingo",
+     "organization": "Shepherdstown Fire Department"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 4:30PM.",
+    "Arrive early; crowd often waiting by 5:30PM."
+   ],
+   "source_url": "https://shepherdstownfiredepartment.com/",
+   "source_label": "Shepherdstown Fire Department: Wednesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://shepherdstownfiredepartment.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

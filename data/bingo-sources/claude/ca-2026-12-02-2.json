@@ -1,0 +1,218 @@
+{
+ "state": "CA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://westsacvfw.com/bingo-nights-1",
+   "ok": true,
+   "kind": "html",
+   "chars": 1124,
+   "cut": false
+  },
+  {
+   "url": "https://elks1952.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4339,
+   "cut": false
+  },
+  {
+   "url": "https://sanbruno.ca.gov/332/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2940,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2756,
+   "cut": false
+  },
+  {
+   "url": "https://www.ci.lathrop.ca.us/parksrec/page/park-and-play-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1712,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ca-west-sacramento-west-sacramento-vfw-post-8762",
+  "ca-garden-grove-garden-grove-elks-lodge",
+  "ca-san-bruno-san-bruno-senior-center",
+  "ca-lathrop-lathrop-senior-center-parking-lot"
+ ],
+ "held": [
+  {
+   "name": "Marina Senior Center (Community Center)",
+   "city": "Marina",
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "why": "members only"
+  }
+ ],
+ "records": [
+  {
+   "id": "ca-west-sacramento-west-sacramento-vfw-post-8762",
+   "state": "CA",
+   "kind": "hall",
+   "name": "West Sacramento VFW Post 8762",
+   "organizations": [
+    "West Sacramento VFW Post 8762"
+   ],
+   "address": "905 Drever St, West Sacramento, CA 95691",
+   "city": "West Sacramento",
+   "zip": "95691",
+   "county": "",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:30",
+     "label": "Wednesday night bingo",
+     "organization": "West Sacramento VFW Post 8762"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Eight rounds, final round Blackout with cash payout up to $100."
+   ],
+   "source_url": "https://westsacvfw.com/bingo-nights-1",
+   "source_label": "West Sacramento VFW Post 8762: Wednesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://westsacvfw.com/bingo-nights-1",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 18:30); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-garden-grove-garden-grove-elks-lodge",
+   "state": "CA",
+   "kind": "hall",
+   "name": "Garden Grove Elks Lodge",
+   "organizations": [
+    "Garden Grove Lodge #1952"
+   ],
+   "address": "11551 Trask Avenue, Garden Grove, CA 92843",
+   "city": "Garden Grove",
+   "zip": "92843",
+   "county": "",
+   "phone": "714-534-1952",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:00",
+     "label": "Tuesday evening Bingo Night",
+     "organization": "Garden Grove Lodge #1952"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 3:30 PM.",
+    "Proceeds go to Elks bingo charities."
+   ],
+   "source_url": "https://elks1952.org/",
+   "source_label": "Garden Grove Lodge #1952: Tuesday evening Bingo Night",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://elks1952.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-san-bruno-san-bruno-senior-center",
+   "state": "CA",
+   "kind": "senior_center",
+   "name": "San Bruno Senior Center",
+   "organizations": [
+    "Nutrition Site Council, San Bruno Senior Center"
+   ],
+   "address": "1555 Crystal Springs Road, San Bruno, CA 94066",
+   "city": "San Bruno",
+   "zip": "94066",
+   "county": "",
+   "phone": "650-616-7150",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "13:10",
+     "label": "Friendly Bingo",
+     "organization": "Nutrition Site Council, San Bruno Senior Center"
+    },
+    {
+     "day": 3,
+     "start": "13:10",
+     "label": "Friendly Bingo; Big Bingo on 2nd Wednesday",
+     "organization": "Nutrition Site Council, San Bruno Senior Center"
+    },
+    {
+     "day": 5,
+     "start": "13:10",
+     "label": "Friendly Bingo; Big Bingo on last Friday",
+     "organization": "Nutrition Site Council, San Bruno Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Ticket sales end at 1:00pm."
+   ],
+   "source_url": "https://sanbruno.ca.gov/332/Bingo",
+   "source_label": "Nutrition Site Council, San Bruno Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://sanbruno.ca.gov/332/Bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Wednesdays, Fridays (start 13:10); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-lathrop-lathrop-senior-center-parking-lot",
+   "state": "CA",
+   "kind": "senior_center",
+   "name": "Lathrop Senior Center Parking Lot",
+   "organizations": [
+    "City of Lathrop Parks & Recreation"
+   ],
+   "address": "15707 5th St, Lathrop, CA 95330",
+   "city": "Lathrop",
+   "zip": "95330",
+   "county": "",
+   "phone": "209-941-7380",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "13:30",
+     "label": "Park and Play Bingo",
+     "organization": "City of Lathrop Parks & Recreation"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Played from your car in the parking lot."
+   ],
+   "source_url": "https://www.ci.lathrop.ca.us/parksrec/page/park-and-play-bingo",
+   "source_label": "City of Lathrop Parks & Recreation: Park and Play Bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.ci.lathrop.ca.us/parksrec/page/park-and-play-bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 13:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

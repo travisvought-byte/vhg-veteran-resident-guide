@@ -1,0 +1,66 @@
+{
+ "state": "NV",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.carsoncityseniorcenter.org/bingo-thursdays",
+   "ok": true,
+   "kind": "html",
+   "chars": 762,
+   "cut": false
+  },
+  {
+   "url": "https://whitepinecounty.net/Calendar.aspx?EID=675",
+   "ok": true,
+   "kind": "html",
+   "chars": 178,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nv-carson-city-carson-city-senior-center"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "nv-carson-city-carson-city-senior-center",
+   "state": "NV",
+   "kind": "senior_center",
+   "name": "Carson City Senior Center",
+   "organizations": [
+    "Meals on Wheels Carson City"
+   ],
+   "address": "911 Beverly Drive, Carson City, NV 89706",
+   "city": "Carson City",
+   "zip": "89706",
+   "county": "",
+   "phone": "775-883-0703",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "13:15",
+     "label": "Thursday afternoon bingo",
+     "organization": "Meals on Wheels Carson City"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 1:00 PM.",
+    "Thirteen games on slider cards, including a Progressive Jackpot and Blackout."
+   ],
+   "source_url": "https://www.carsoncityseniorcenter.org/bingo-thursdays",
+   "source_label": "Meals on Wheels Carson City: Thursday afternoon bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.carsoncityseniorcenter.org/bingo-thursdays",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 13:15); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}
