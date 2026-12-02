@@ -1,0 +1,75 @@
+{
+ "state": "NC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://americanlegionncpost70.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1431,
+   "cut": false
+  },
+  {
+   "url": "https://www.nclegion10.org/events/bingo-2026-02-17-18-30",
+   "ok": true,
+   "kind": "html",
+   "chars": 183,
+   "cut": false
+  },
+  {
+   "url": "https://vfw9337.org/di/vfw/v2/default.asp?pid=120782",
+   "ok": true,
+   "kind": "html",
+   "chars": 1452,
+   "cut": false
+  },
+  {
+   "url": "https://www.raleighmooselodge.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 3062,
+   "cut": false
+  },
+  {
+   "url": "https://www.kofc10852.org/activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 16636,
+   "cut": true
+  },
+  {
+   "url": "https://bingoinjefferson.com/bingo-in-jefferson",
+   "ok": true,
+   "kind": "html",
+   "chars": 696,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nc-gastonia-vfw-post-9337",
+  "nc-charlotte-south-charlotte-banquet-center"
+ ],
+ "held": [
+  {
+   "name": "American Legion Post 70",
+   "city": "Asheville",
+   "url": "https://americanlegionncpost70.org/bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Raleigh Moose Lodge",
+   "city": "Raleigh",
+   "url": "https://www.raleighmooselodge.com/bingo",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Bingo in Jefferson",
+   "city": "Jefferson",
+   "url": "https://bingoinjefferson.com/bingo-in-jefferson",
+   "why": "the page does not print a full street address"
+  }
+ ]
+}

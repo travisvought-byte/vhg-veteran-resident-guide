@@ -1,0 +1,55 @@
+{
+ "state": "GA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://legion127.us/events/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1316,
+   "cut": false
+  },
+  {
+   "url": "https://collegeparkjohnblatimerpost217.org/bingo",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.claytoncountyga.gov/events/senior-bingo/",
+   "ok": false,
+   "why": "HTTP 307"
+  },
+  {
+   "url": "https://cityofgrayson.org/events/community-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 973,
+   "cut": false
+  },
+  {
+   "url": "https://cityofgrayson.org/events/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 776,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "American Legion Post 127",
+   "city": "Sugar Hill",
+   "url": "https://legion127.us/events/bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Grayson Senior Center",
+   "city": "Grayson",
+   "url": "https://cityofgrayson.org/events/community-bingo/",
+   "why": "the page does not print a full street address"
+  }
+ ]
+}

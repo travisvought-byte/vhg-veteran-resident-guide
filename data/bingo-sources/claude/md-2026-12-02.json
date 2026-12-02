@@ -1,0 +1,150 @@
+{
+ "state": "MD",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://mountairymd.gov/Calendar.aspx?EID=5553",
+   "ok": true,
+   "kind": "html",
+   "chars": 184,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityoflaurel.org/Calendar.aspx?EID=2014",
+   "ok": true,
+   "kind": "html",
+   "chars": 193,
+   "cut": false
+  },
+  {
+   "url": "https://boonsborolegion.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 333,
+   "cut": false
+  },
+  {
+   "url": "https://perryhallamericanlegion.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1108,
+   "cut": false
+  },
+  {
+   "url": "https://www.hagerstownelks378.com/weekly-events-and-specials",
+   "ok": true,
+   "kind": "html",
+   "chars": 3096,
+   "cut": false
+  },
+  {
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7217,
+   "cut": false
+  },
+  {
+   "url": "https://themacpastorate.org/events/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://koc9053.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5156,
+   "cut": false
+  },
+  {
+   "url": "https://carrollcountytourism.org/event/weekly-bingo/2026-12-01/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1474,
+   "cut": false
+  },
+  {
+   "url": "https://www.vfchalfway.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 5970,
+   "cut": false
+  },
+  {
+   "url": "https://www.gbvfc.org/events/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 747,
+   "cut": false
+  },
+  {
+   "url": "https://csvfc.org/bingo-faq/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.pittsvillefire.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5202,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2645",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1866",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/NewsStory.cfm?StoryID=73518&LodgeNumber=1624",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "md-perry-hall-post-130-main-hall"
+ ],
+ "held": [
+  {
+   "name": "Rockville Moose Lodge",
+   "city": "Rockville",
+   "url": "https://www.rockvillemoose.com/rockville-bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Columbus Hall",
+   "city": "Ocean City",
+   "url": "https://koc9053.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Gamber & Community Fire Company",
+   "city": "Finksburg",
+   "url": "https://carrollcountytourism.org/event/weekly-bingo/2026-12-01/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Bingo / Special Events Building",
+   "city": null,
+   "url": "https://www.vfchalfway.org/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "The Kevin \"POP\" Reilly Lodge",
+   "city": "Glen Burnie",
+   "url": "https://www.gbvfc.org/events/bingo/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Pittsville Fire Company",
+   "city": "Pittsville",
+   "url": "https://www.pittsvillefire.com/",
+   "why": "no weekday it gives is printed on the page"
+  }
+ ]
+}

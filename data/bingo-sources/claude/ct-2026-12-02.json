@@ -1,0 +1,127 @@
+{
+ "state": "CT",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://ctlegion.org/events/unit-165-bingo/",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "http://www.kofc3928.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1225,
+   "cut": false
+  },
+  {
+   "url": "https://manchesterelks.org/events/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 323,
+   "cut": false
+  },
+  {
+   "url": "https://windhamct.gov/276/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 633,
+   "cut": false
+  },
+  {
+   "url": "https://www.stmargaretmaryshelton.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 531,
+   "cut": false
+  },
+  {
+   "url": "https://sjjenfield.org/events/bingo-1",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.easthartfordbingo.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2315,
+   "cut": false
+  },
+  {
+   "url": "https://coventry-ct.gov/calendar.aspx?EID=10135",
+   "ok": true,
+   "kind": "html",
+   "chars": 171,
+   "cut": false
+  },
+  {
+   "url": "https://kentct.myrec.com/info/activities/program_details.aspx?ProgramID=29841",
+   "ok": true,
+   "kind": "html",
+   "chars": 321,
+   "cut": false
+  },
+  {
+   "url": "https://northbranfordct.myrec.com/info/activities/program_details.aspx?ProgramID=30015",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://easthamptonct.gov/calendar.aspx?CID=22",
+   "ok": true,
+   "kind": "html",
+   "chars": 190,
+   "cut": false
+  },
+  {
+   "url": "https://www.stelizabethofthetrinity.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 917,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/1311",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ct-east-hartford-st-mary-s-bingo"
+ ],
+ "held": [
+  {
+   "name": "East Creek Landing",
+   "city": "Guilford",
+   "url": "http://www.kofc3928.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Elks Lodge #1893",
+   "city": "Manchester",
+   "url": "https://manchesterelks.org/events/bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Windham Senior Center",
+   "city": "Windham",
+   "url": "https://windhamct.gov/276/Bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "St. Margaret Mary Parish",
+   "city": "Shelton",
+   "url": "https://www.stmargaretmaryshelton.org/bingo",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "St. Therese Church",
+   "city": "North Haven",
+   "url": "https://www.stelizabethofthetrinity.org/bingo",
+   "why": "the page does not print a full street address"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "state": "CA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://westsacvfw.com/bingo-nights-1",
+   "ok": true,
+   "kind": "html",
+   "chars": 1124,
+   "cut": false
+  },
+  {
+   "url": "https://elks1952.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4112,
+   "cut": false
+  },
+  {
+   "url": "https://kc5803.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://ollcalcity.org/events/bingo-knights-of-columbus",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://sjauburncatholic.com/events/knights-of-columbus-bingo-night",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/community-centers/senior-center/activities",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://sanbruno.ca.gov/332/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2558,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2350,
+   "cut": false
+  },
+  {
+   "url": "https://www.ci.lathrop.ca.us/parksrec/page/park-and-play-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1712,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgeNews.cfm?lodgenumber=439",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ca-west-sacramento-west-sacramento-vfw-post-8762",
+  "ca-san-bruno-san-bruno-senior-center",
+  "ca-lathrop-lathrop-senior-center-parking-lot"
+ ],
+ "held": [
+  {
+   "name": "Garden Grove Elks Lodge #1952",
+   "city": "Garden Grove",
+   "url": "https://elks1952.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Community Center",
+   "city": "Marina",
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "why": "members only"
+  }
+ ]
+}
