@@ -516,9 +516,10 @@ for (const s of states) {
   assert.equal(JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent)['@type'], 'BreadcrumbList');
   assert(text.includes("vhg-guide.goatcounter.com/count"), slug + ' counts page views');
   assert.equal(d.querySelectorAll('script[src]').length, 0, 'no outside scripts');
-  // Hall and group names can hold numbers ("Elks Lodge 1229 Hall B"), so they are left out of this check.
+  // Hall and group names can hold numbers ("Elks Lodge 1229 Hall B"), and so can the notes copied from a group's own
+  // page ("Up to 30 games each Wednesday"), so they are left out of this check.
   const plain = d.body.cloneNode(true);
-  for (const e of plain.querySelectorAll('#listings article h3, #listings .org, #listings .small, #listings .address')) e.remove();
+  for (const e of plain.querySelectorAll('#listings article h3, #listings .org, #listings .small, #listings .address, #listings article details')) e.remove();
   assert(!countWords.test(plain.textContent), slug + ': no counts on the site');
   const form = d.querySelector('form.zip-box');
   assert.equal(form.getAttribute('action'), '../');

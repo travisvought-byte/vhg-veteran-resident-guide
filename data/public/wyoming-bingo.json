@@ -1,5 +1,43 @@
 [
   {
+    "id": "wy-casper-casper-senior-center",
+    "state": "WY",
+    "kind": "senior_center",
+    "name": "Casper Senior Center",
+    "organizations": [
+      "Casper Senior Center"
+    ],
+    "address": "1831 E 4th, Casper, WY 82601",
+    "city": "Casper",
+    "zip": "82601",
+    "county": "Natrona",
+    "phone": "307-265-4678",
+    "sessions": [
+      {
+        "day": 3,
+        "start": "13:30",
+        "label": "Jackpot Bingo",
+        "organization": "Casper Senior Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Cards cost $0.25 each for one game.",
+      "Up to 30 games each Wednesday."
+    ],
+    "source_url": "https://casperseniorcenter.com/",
+    "source_label": "Casper Senior Center: Jackpot Bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://casperseniorcenter.com/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Wednesdays (start 13:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "wy-casper-troopers-bingo",
     "state": "WY",
     "kind": "hall",
