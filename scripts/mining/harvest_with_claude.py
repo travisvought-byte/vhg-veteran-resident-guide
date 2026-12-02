@@ -819,6 +819,12 @@ def run_state(code, cfg, today, run, dry_run=False):
     return run
 
 
+def topic_pass(cfg, code, topic):
+    """A topic's pass for one state: its "passes" entry for that state, else the topic's "pass" (default 1)."""
+    t = cfg.get('topics', {}).get(topic, {})
+    return t.get('passes', {}).get(code, t.get('pass', 1))
+
+
 def run_topic(code, topic, cfg, today, run, dry_run=False):
     """Find, read and list one state's programs of one topic (ombudsman, independent living, legal aid)."""
     entry = next((s for s in c.registry() if s['code'] == code), None)
@@ -840,7 +846,8 @@ def run_topic(code, topic, cfg, today, run, dry_run=False):
              + cfg['states'].get(code, {}).get('official_hosts', []))
 
     max_chars = t.get('max_chars_per_page', cfg['max_chars_per_page'])
-    pages = read_pages([{'url': u.format(code=code.lower()), 'found_by': 'config'} for u in t.get('pages', [])],
+    pages = read_pages([{'url': u.format(code=code.lower()), 'found_by': 'config'}
+                        for u in t.get('pages', []) + t.get('state_pages', {}).get(code, [])],
                        max_chars)
     wanted, not_taken = [], []
     search_now = t.get('discover') or (t.get('discover_if_unread') and not any(p['ok'] for p in pages))
@@ -950,7 +957,7 @@ def main():
     ledger = read_ledger()
     def done(item):  # a state (or state:topic) runs once per "pass" set in its settings
         code, _, topic = item.partition(':')
-        want = (cfg.get('topics', {}).get(topic, {}) if topic else cfg['states'].get(code, {})).get('pass', 1)
+        want = topic_pass(cfg, code, topic) if topic else cfg['states'].get(code, {}).get('pass', 1)
         return any(r['state'] == code and r.get('topic', '') == topic and r.get('pass', 1) >= want
                    and r.get('status') != 'error' for r in ledger['runs'])
     if args.state:
@@ -976,7 +983,7 @@ def main():
             break
         run = {'state': code, 'date': today, 'calls': 0, 'searches': 0, 'cost_usd': 0.0}
         if topic:
-            run.update(topic=topic, **{'pass': cfg.get('topics', {}).get(topic, {}).get('pass', 1)})
+            run.update(topic=topic, **{'pass': topic_pass(cfg, code, topic)})
         else:
             run['pass'] = cfg['states'].get(code, {}).get('pass', 1)
         try:

@@ -166,6 +166,9 @@ for name, t in hc.get('topics', {}).items():
     need(t['review_method'] in c.METHOD_LEVEL, f'Claude harvest topic {name}: review method on the evidence ladder')
     need(all(u.startswith('https://') for u in t.get('pages', [])), f'Claude harvest topic {name}: https pages')
     need(t.get('pages') or t.get('discover'), f'Claude harvest topic {name}: pages to read or a search')
+    need(all(u.startswith('https://') and code in {x['code'] for x in c.registry()}
+             for code, us in t.get('state_pages', {}).items() for u in us),
+         f'Claude harvest topic {name}: state pages are https and name registered states')
 for item in hc.get('topic_queue', []):
     code, _, name = item.partition(':')
     need(any(s['code'] == code for s in c.registry()) and name in hc.get('topics', {}),

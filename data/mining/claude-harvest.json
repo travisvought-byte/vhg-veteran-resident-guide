@@ -1,5 +1,5 @@
 {
-  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every entry in queue (veterans offices) and topic_queue (state:topic) that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state (or a topic) again. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
+  "about": "Settings for .github/workflows/claude-harvest.yml and scripts/mining/harvest_with_claude.py; see docs/MINING.md, 'The Claude harvest job'. A push to a claude/ branch that changes this file runs every entry in queue (veterans offices) and topic_queue (state:topic) that the spend ledger (claude-harvest-spend.json) does not yet show at that state's \"pass\" (default 1); raise pass to search a state (or a topic) again; a topic's \"passes\" sets it for one state, and its \"state_pages\" adds pages for one state. max_cost_usd caps each listing call; budget_usd caps the ledger's total, which stays well under the Veteran Home Guardians Console's $40 promotional credit; stop_on is the credit's last day.",
   "model": "claude-sonnet-5-5",
   "price_per_mtok": {
     "input": 2.0,
@@ -65,7 +65,17 @@
     "KY:legal_aid",
     "MI:legal_aid",
     "UT:legal_aid",
-    "WV:legal_aid"
+    "WV:legal_aid",
+    "PR:independent_living",
+    "GU:independent_living",
+    "VI:independent_living",
+    "AS:independent_living",
+    "MP:independent_living",
+    "PR:legal_aid",
+    "GU:legal_aid",
+    "VI:legal_aid",
+    "AS:legal_aid",
+    "MP:legal_aid"
   ],
   "topics": {
     "independent_living": {
@@ -108,7 +118,15 @@
       "official_hosts": [],
       "max_output_tokens": 8000,
       "list": "every free civil legal aid program for people with low incomes or older adults (a Legal Services Corporation grantee, a senior legal hotline or a statewide legal aid intake line)",
-      "find": "the free civil legal aid programs that serve {state} (its Legal Services Corporation grantees and any statewide senior legal hotline): each program's own apply or contact page that gives its intake phone and the counties it serves."
+      "find": "the free civil legal aid programs that serve {state} (its Legal Services Corporation grantees and any statewide senior legal hotline): each program's own apply or contact page that gives its intake phone and the counties it serves.",
+      "state_pages": {
+        "IN": [
+          "https://www.indianalegalservices.org/"
+        ]
+      },
+      "passes": {
+        "IN": 2
+      }
     }
   },
   "states": {
