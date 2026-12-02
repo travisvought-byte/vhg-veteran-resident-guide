@@ -1,0 +1,68 @@
+{
+ "place": "FR",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.agefiph.fr/personne-en-situation-de-handicap",
+   "ok": true,
+   "kind": "html",
+   "chars": 1134,
+   "cut": false
+  },
+  {
+   "url": "https://www.capemploi.info/qui-sommes-nous/vous-etes-une-personne-en-situation-de-handicap-decouvrez-les-missions-des-cap-emploi.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3085,
+   "cut": false
+  },
+  {
+   "url": "https://www.monparcourshandicap.gouv.fr/principaux-interlocuteurs/cap-emploi",
+   "ok": true,
+   "kind": "html",
+   "chars": 3919,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "FR",
+   "family": "world-work",
+   "section": "work",
+   "name": "Agefiph - employment support for disabled people",
+   "org": "Agefiph",
+   "what": "Offers solutions to reconcile employment and disability, including building a career project, training, job searching, working, starting or taking over a business, and compensating for disability.",
+   "how": "Call 0 800 11 10 09 (9am to 6pm, free service and call), send a message, or use the directory to find organizations that can support you in your department.",
+   "phone": "0 800 11 10 09",
+   "url": "https://www.agefiph.fr/personne-en-situation-de-handicap",
+   "sources": [
+    "https://www.agefiph.fr/personne-en-situation-de-handicap"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on agefiph.fr by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "FR",
+   "family": "world-work",
+   "section": "work",
+   "name": "Cap emploi",
+   "org": "Cap emploi network",
+   "what": "Supports disabled people in returning to work and in keeping their jobs, including career and training projects, job search, recruitment, workplace adaptation, and mobilizing financial and technical aids.",
+   "how": "To be supported you need a disability beneficiary status issued by the MDPH or social security, or be in the process of obtaining it; the page says Cap emploi is present in France Travail agencies across France.",
+   "phone": "",
+   "url": "https://www.capemploi.info/qui-sommes-nous/vous-etes-une-personne-en-situation-de-handicap-decouvrez-les-missions-des-cap-emploi.html",
+   "sources": [
+    "https://www.capemploi.info/qui-sommes-nous/vous-etes-une-personne-en-situation-de-handicap-decouvrez-les-missions-des-cap-emploi.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on capemploi.info by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

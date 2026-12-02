@@ -1,0 +1,40 @@
+{
+ "place": "NL",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.uwv.nl/en/individuals/disability-support",
+   "ok": true,
+   "kind": "html",
+   "chars": 5342,
+   "cut": false
+  },
+  {
+   "url": "https://www.uwv.nl/en/individuals/occupational-disability",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.uwv.nl/en/individuals/occupational-disability/wajong-benefit",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.uwv.nl/en/individuals",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "UWV disability support for work and study",
+   "url": "https://www.uwv.nl/en/individuals/disability-support",
+   "why": "the page does not print the name or organization Claude gave"
+  }
+ ],
+ "rows": []
+}

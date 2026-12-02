@@ -1,0 +1,51 @@
+{
+ "place": "CA",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.canada.ca/en/employment-social-development/programs/opportunity-fund-disability.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2504,
+   "cut": false
+  },
+  {
+   "url": "https://www.canada.ca/en/employment-social-development/programs/disability-inclusion-action-plan/employment-strategy.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 64590,
+   "cut": true
+  },
+  {
+   "url": "https://www.guichetemplois.gc.ca/embauche/personnes-handicapees",
+   "ok": true,
+   "kind": "html",
+   "chars": 13809,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CA",
+   "family": "world-work",
+   "section": "work",
+   "name": "Opportunities Fund for Persons with Disabilities",
+   "org": "Employment and Social Development Canada (ESDC)",
+   "what": "This program funds projects run by third-party organizations in communities across Canada that give persons with disabilities skills training, self-employment activities, job placements and other employment supports. The services are delivered by the funded organizations, not by the Fund itself.",
+   "how": "In Quebec, you can phone the ministère du Travail, de l'Emploi et de la Solidarité sociale (French only) at 1-877-767-8773, or email the program at ESDC.NA-OPPORTUNITIES.FUND-FONDS.DINTEGRATION.EDSC@hrsdc-rhdcc.gc.ca.",
+   "phone": "1-877-767-8773",
+   "url": "https://www.canada.ca/en/employment-social-development/programs/opportunity-fund-disability.html",
+   "sources": [
+    "https://www.canada.ca/en/employment-social-development/programs/opportunity-fund-disability.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on canada.ca by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}
