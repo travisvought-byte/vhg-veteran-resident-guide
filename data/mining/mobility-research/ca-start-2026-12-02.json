@@ -1,0 +1,75 @@
+{
+ "place": "CA",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://www.canada.ca/en/services/benefits/disability.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2073,
+   "cut": false
+  },
+  {
+   "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/apply.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 8037,
+   "cut": false
+  },
+  {
+   "url": "https://www.canada.ca/fr/services/prestations/handicap/prestation-canadienne-personnes-situation-handicap/contact.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 4738,
+   "cut": false
+  },
+  {
+   "url": "https://www.canada.ca/en/employment-social-development/programs/social-development-partnerships/disabilities/organizations-benefits.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 9680,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CA",
+   "family": "world-start",
+   "section": "start",
+   "name": "Canada Disability Benefit general inquiries line (Service Canada)",
+   "org": "Service Canada",
+   "what": "Service Canada representatives answer general questions about the Canada Disability Benefit and how it works, by phone, TTY, video relay service, callback request or in person at Service Canada offices.",
+   "how": "Call 1-833-486-3007 (8:30 to 16:30 local time, Monday to Friday), use the TTY line, request a callback online, or visit a Service Canada office.",
+   "phone": "1-833-486-3007",
+   "url": "https://www.canada.ca/fr/services/prestations/handicap/prestation-canadienne-personnes-situation-handicap/contact.html",
+   "sources": [
+    "https://www.canada.ca/fr/services/prestations/handicap/prestation-canadienne-personnes-situation-handicap/contact.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on canada.ca by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "CA",
+   "family": "world-start",
+   "section": "start",
+   "name": "Disability Benefit Navigation program",
+   "org": "Employment and Social Development Canada (ESDC)",
+   "what": "The program funds not-for-profit organizations that give accessible, one-to-one help with disability benefits such as the Disability Tax Credit and the Canada Disability Benefit, for persons with disabilities and their families and caregivers.",
+   "how": "Contact any of the listed national organizations from any province or territory, for example Inclusion Canada by phone at 1-855-661-9611 (listed on the page as toll-free).",
+   "phone": "",
+   "url": "https://www.canada.ca/en/employment-social-development/programs/social-development-partnerships/disabilities/organizations-benefits.html",
+   "sources": [
+    "https://www.canada.ca/en/employment-social-development/programs/social-development-partnerships/disabilities/organizations-benefits.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on canada.ca by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

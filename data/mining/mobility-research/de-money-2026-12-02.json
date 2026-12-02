@@ -1,0 +1,44 @@
+{
+ "place": "DE",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Kurz-vor-der-Rente/Wie-beantrage-ich-meine-Rente/Wie-beantrage-ich-meine-Rente_detailseite?nn=6a097dc7ca84ce5471c18e0e",
+   "ok": true,
+   "kind": "html",
+   "chars": 8095,
+   "cut": false
+  },
+  {
+   "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/Formularpakete/01_versicherte/02_rente/_DRV_Paket_Rente_Erwerbsminderung.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 8403,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "DE",
+   "family": "world-money",
+   "section": "money",
+   "name": "Pension application (including reduced earning capacity pension)",
+   "org": "German Pension Insurance (Deutsche Rentenversicherung)",
+   "what": "The page explains how to apply for pensions from the statutory pension insurance, including a reduced earning capacity pension (Erwerbsminderungsrente), which is only paid on application. It lists the documents needed, such as a list of health impairments and details of treating doctors, and notes that severely disabled people should submit their disability card and assessment notice for old-age pensions.",
+   "how": "A person can apply online from their computer, or fill in the forms themselves and hand them in or mail them, or get help and have applications accepted at the pension insurance's information and advice offices, insurance advisers, insurance offices and municipal administrations.",
+   "phone": "",
+   "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Kurz-vor-der-Rente/Wie-beantrage-ich-meine-Rente/Wie-beantrage-ich-meine-Rente_detailseite?nn=6a097dc7ca84ce5471c18e0e",
+   "sources": [
+    "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Kurz-vor-der-Rente/Wie-beantrage-ich-meine-Rente/Wie-beantrage-ich-meine-Rente_detailseite?nn=6a097dc7ca84ce5471c18e0e"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on deutsche-rentenversicherung.de by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

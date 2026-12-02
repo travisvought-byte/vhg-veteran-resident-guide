@@ -1,0 +1,51 @@
+{
+ "place": "TG",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://cnss.tg/prestations/pensions/",
+   "ok": true,
+   "kind": "html",
+   "chars": 11205,
+   "cut": false
+  },
+  {
+   "url": "https://cnss.tg/espace-assures/formulaires-assures/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1841,
+   "cut": false
+  },
+  {
+   "url": "https://service-public.gouv.tg/service/62197bd433c0179346497a21/sante-protection-sociale/demande-dune-pension-de-vieillesse-ou-dinvalidite-2",
+   "ok": true,
+   "kind": "html",
+   "chars": 3287,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TG",
+   "family": "world-money",
+   "section": "money",
+   "name": "Application for an old-age or disability pension",
+   "org": "National Social Security Fund (CNSS)",
+   "what": "Old-age and disability pensions are replacement income equal to a share of the worker's salary, compensating for inactivity due to age or disability. An insured person who becomes disabled before age 60 and has at least 120 months of insurance (including 6 of the last 12 months) is entitled to a disability pension.",
+   "how": "The page says this procedure is not yet online and the person must go to the CNSS physical counter (Route d'Atakpamé, Lomé), or call the number given.",
+   "phone": "22 25 96 96",
+   "url": "https://service-public.gouv.tg/service/62197bd433c0179346497a21/sante-protection-sociale/demande-dune-pension-de-vieillesse-ou-dinvalidite-2",
+   "sources": [
+    "https://service-public.gouv.tg/service/62197bd433c0179346497a21/sante-protection-sociale/demande-dune-pension-de-vieillesse-ou-dinvalidite-2"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on service-public.gouv.tg by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

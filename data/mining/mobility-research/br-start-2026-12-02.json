@@ -1,0 +1,51 @@
+{
+ "place": "BR",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.gov.br/mdh/pt-br/acesso-a-informacao/participacao-social/orgaos-colegiados/conade/conselho-nacional-dos-direitos-da-pessoa-com-deficiencia-conade",
+   "ok": true,
+   "kind": "html",
+   "chars": 228,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos",
+   "ok": true,
+   "kind": "html",
+   "chars": 9835,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-com-deficiencia/publicacoes/copy_of_Relatorio_CGIE_PCD_.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 95265,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BR",
+   "family": "world-start",
+   "section": "start",
+   "name": "Human Rights Hotline - Dial 100",
+   "org": "Ministry of Human Rights and Citizenship",
+   "what": "A public-utility service that receives, analyzes and forwards reports of human rights violations, including those against people with disabilities, and shares information on rights and protection services. It runs every day, 24 hours, and anyone can report a violation they suffer or know about.",
+   "how": "Dial 100 free of charge from any landline or mobile phone anywhere in Brazil, or use the website chat with Libras video calls, WhatsApp, Telegram, or the email ouvidoria@mdh.gov.br.",
+   "phone": "100",
+   "url": "https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos",
+   "sources": [
+    "https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gov.br by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

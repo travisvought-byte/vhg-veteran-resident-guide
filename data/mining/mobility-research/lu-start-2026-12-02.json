@@ -1,0 +1,51 @@
+{
+ "place": "LU",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://info-handicap.lu/fr/le-info-conseil/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2811,
+   "cut": false
+  },
+  {
+   "url": "https://info-handicap.lu/fr/mentions-legales/",
+   "ok": true,
+   "kind": "html",
+   "chars": 361,
+   "cut": false
+  },
+  {
+   "url": "https://mfsva.gouvernement.lu/en/le-ministere/attributions/personnes-handicapees/organismes-consultatifs/conseil-national-des-personnes-handicapees-cnph.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1284,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LU",
+   "family": "world-start",
+   "section": "start",
+   "name": "Info-Handicap Info-Conseil advice service",
+   "org": "Info-Handicap – National Council of Disabled People",
+   "what": "A free advice and information service that answers questions on disability, including work, the status of employees with disabilities, inclusive work workshops, reclassification, school, guardianship, transport and accessibility. It listens, explains and looks for solutions with the person, who then decides what to do.",
+   "how": "Call 366 466, write to info@iha.lu, or make an appointment by phone or email to visit the office at 65, Avenue de la Gare, L-1611 Luxembourg, open Monday to Friday 9:00-12:00 and 14:00-16:30.",
+   "phone": "366 466",
+   "url": "https://info-handicap.lu/fr/le-info-conseil/",
+   "sources": [
+    "https://info-handicap.lu/fr/le-info-conseil/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on info-handicap.lu by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

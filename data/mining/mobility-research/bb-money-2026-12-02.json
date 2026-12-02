@@ -1,0 +1,49 @@
+{
+ "place": "BB",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nis.gov.bb/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3605,
+   "cut": false
+  },
+  {
+   "url": "https://www.nis.gov.bb/wp-content/uploads/2023/05/A-Guide-to-Benefits-2023.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 164862,
+   "cut": true
+  },
+  {
+   "url": "https://govtech-bb.github.io/nisss-benefits/benefits.html",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BB",
+   "family": "world-money",
+   "section": "money",
+   "name": "Invalidity Benefit",
+   "org": "National Insurance and Social Security Service (NISSS), Barbados",
+   "what": "The page lists Invalidity Benefit (or Grant) among the benefits paid under the Barbados National Insurance Scheme, which covers working people who are self-employed or employed under a contract of service. Benefits are paid by cheque, bank lodgement or banker's draft.",
+   "how": "A person can claim at the National Insurance Office, Frank Walcott Building, Culloden Road, St. Michael, whose Customer Service section is on the ground floor, or phone the NIS at 431-7400 or 467-4647.",
+   "phone": "",
+   "url": "https://www.nis.gov.bb/wp-content/uploads/2023/05/A-Guide-to-Benefits-2023.pdf",
+   "sources": [
+    "https://www.nis.gov.bb/wp-content/uploads/2023/05/A-Guide-to-Benefits-2023.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nis.gov.bb by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

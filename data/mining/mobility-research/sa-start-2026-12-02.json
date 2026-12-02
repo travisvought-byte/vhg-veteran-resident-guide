@@ -1,0 +1,56 @@
+{
+ "place": "SA",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.apd.gov.sa/",
+   "ok": true,
+   "kind": "html",
+   "chars": 709,
+   "cut": false
+  },
+  {
+   "url": "https://apd.gov.sa/en/get-in-touch",
+   "ok": true,
+   "kind": "html",
+   "chars": 1515,
+   "cut": false
+  },
+  {
+   "url": "https://my.gov.sa/ar/agencies/17906",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9",
+   "ok": true,
+   "kind": "html",
+   "chars": 10042,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "SA",
+   "family": "world-start",
+   "section": "start",
+   "name": "Disability Authority (APD) contact channels",
+   "org": "Disability Rights Authority",
+   "what": "The Authority's contact page lists its Riyadh address, an inquiry form, an email address, a social media list, a frequently asked questions page, and a video-call support centre (Amer) for deaf beneficiaries. It also lists the Amer beneficiary interaction centre for general inquiries about government e-services.",
+   "how": "A person can write to info@apd.gov.sa or use the contact form, available Sunday to Thursday from 8:00 to 16:00 with a response time of 5 working days.",
+   "phone": "",
+   "url": "https://apd.gov.sa/en/get-in-touch",
+   "sources": [
+    "https://apd.gov.sa/en/get-in-touch"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on apd.gov.sa by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

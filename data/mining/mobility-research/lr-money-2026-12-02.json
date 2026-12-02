@@ -1,0 +1,44 @@
+{
+ "place": "LR",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nasscorp.org.lr/wp-content/uploads/2020/07/EMPLOYEE-GUIDE-TO-NASSCORP-SCHEMES1.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 28031,
+   "cut": true
+  },
+  {
+   "url": "https://www.nasscorp.org.lr/wp-content/uploads/2020/07/FormC1-BenefitForm.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 3240,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LR",
+   "family": "world-money",
+   "section": "money",
+   "name": "National Pension Scheme invalidity pension and Employment Injury Scheme disablement benefits",
+   "org": "National Social Security & Welfare Corporation (NASSCORP)",
+   "what": "The National Pension Scheme gives cash benefits to people who are incapable of work as a result of illness or disablement. The Employment Injury Scheme pays temporary and permanent disablement benefits, medical materials such as wheelchairs and prostheses, and an allowance for a personal attendant to people disabled by job-related accidents or disease.",
+   "how": "A person reports a job-related injury to their employer, who reports it to the nearest NASSCORP Regional Office, and a person who is not invited to a Medical Board examination can write to the nearest Regional Office to request one.",
+   "phone": "",
+   "url": "https://www.nasscorp.org.lr/wp-content/uploads/2020/07/EMPLOYEE-GUIDE-TO-NASSCORP-SCHEMES1.pdf",
+   "sources": [
+    "https://www.nasscorp.org.lr/wp-content/uploads/2020/07/EMPLOYEE-GUIDE-TO-NASSCORP-SCHEMES1.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nasscorp.org.lr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

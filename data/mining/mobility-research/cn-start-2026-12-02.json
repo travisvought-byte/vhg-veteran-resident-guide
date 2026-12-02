@@ -1,0 +1,75 @@
+{
+ "place": "CN",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.cdpf.org.cn/lxwm/index.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 454,
+   "cut": false
+  },
+  {
+   "url": "http://english.cdpf.org.cn/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1964,
+   "cut": false
+  },
+  {
+   "url": "http://english.cdpf.org.cn/2023-08/29/c_914622.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 3010,
+   "cut": false
+  },
+  {
+   "url": "https://www.cdpf.org.cn/ywpd/wq/wq_xfgz/f3ed26c37384401abbe4b6c93af0c65c.htm",
+   "ok": true,
+   "kind": "html",
+   "chars": 4202,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CN",
+   "family": "world-start",
+   "section": "start",
+   "name": "National Disabled Persons' Service Hotline 12385",
+   "org": "China Disabled Persons' Federation",
+   "what": "The page presents 12385 as the national service hotline for disabled people, run by the China Disabled Persons' Federation. It also gives the Federation's postal address in Beijing.",
+   "how": "Call the national disabled persons' service hotline 12385, which the page prints as the Federation's service hotline.",
+   "phone": "12385",
+   "url": "https://www.cdpf.org.cn/lxwm/index.htm",
+   "sources": [
+    "https://www.cdpf.org.cn/lxwm/index.htm"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on cdpf.org.cn by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "CN",
+   "family": "world-start",
+   "section": "start",
+   "name": "China Disabled Persons' Federation main line",
+   "org": "China Disabled Persons' Federation",
+   "what": "The page describes the Federation as a national umbrella organization for persons with disabilities that provides comprehensive services, represents their interests and safeguards their rights.",
+   "how": "Call the Federation's main line 010-66580000, or write to No 186 Xizhimen South Street, Xicheng District, Beijing, postal code 100034.",
+   "phone": "010-66580000",
+   "url": "http://english.cdpf.org.cn/2023-08/29/c_914622.htm",
+   "sources": [
+    "http://english.cdpf.org.cn/2023-08/29/c_914622.htm"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on english.cdpf.org.cn by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

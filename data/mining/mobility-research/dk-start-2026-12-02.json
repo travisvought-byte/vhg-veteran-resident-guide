@@ -1,0 +1,51 @@
+{
+ "place": "DK",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.sbst.dk/viso/om-visos-raadgivning/raadgivning-til-borgere",
+   "ok": true,
+   "kind": "html",
+   "chars": 2557,
+   "cut": false
+  },
+  {
+   "url": "https://dch.dk/kontakt",
+   "ok": true,
+   "kind": "html",
+   "chars": 623,
+   "cut": false
+  },
+  {
+   "url": "https://www.sbst.dk/viso/kontakt-og-henvendelse",
+   "ok": true,
+   "kind": "html",
+   "chars": 2630,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "DK",
+   "family": "world-start",
+   "section": "start",
+   "name": "VISO counselling for citizens",
+   "org": "Social- og Boligstyrelsen (Danish Agency for Social Services and Housing), VISO",
+   "what": "Citizens can seek counselling from VISO on social issues, for example how to handle everyday life with a disability, about their own situation or as a close relative of a child or adult. The counselling consists of at most three meetings, online or at the person's home, and ends with a report of recommendations for what the person can do themselves.",
+   "how": "A person can call VISO on 72 42 40 00 on Monday, Tuesday, Thursday or Friday 9-11.30 for a non-binding conversation, and request a counselling course through the digital inquiry form.",
+   "phone": "72 42 40 00",
+   "url": "https://www.sbst.dk/viso/om-visos-raadgivning/raadgivning-til-borgere",
+   "sources": [
+    "https://www.sbst.dk/viso/om-visos-raadgivning/raadgivning-til-borgere"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on sbst.dk by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

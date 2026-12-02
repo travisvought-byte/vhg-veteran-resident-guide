@@ -1,0 +1,68 @@
+{
+ "place": "NO",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nav.no/hjelpemidler",
+   "ok": true,
+   "kind": "html",
+   "chars": 3135,
+   "cut": false
+  },
+  {
+   "url": "https://www.nav.no/om-hjelpemidler",
+   "ok": true,
+   "kind": "html",
+   "chars": 23255,
+   "cut": true
+  },
+  {
+   "url": "https://www.bufdir.no/en/about-us/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 307,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "NO",
+   "family": "world-start",
+   "section": "start",
+   "name": "Nav assistive technology and accommodation (Nav hjelpemidler og tilrettelegging)",
+   "org": "Norwegian Labour and Welfare Administration (Nav)",
+   "what": "Gives information on who can get assistive aids, how to apply, and accommodation at work, in education, in kindergarten and school, and at home. People with reduced functional ability can ask questions through chat, written messages or phone.",
+   "how": "Call 55 55 11 11 on weekdays 9-11.15 and 12.15-14.30, use the chatbot, or send a written question through nav.no.",
+   "phone": "55 55 11 11",
+   "url": "https://www.nav.no/hjelpemidler",
+   "sources": [
+    "https://www.nav.no/hjelpemidler"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nav.no by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "NO",
+   "family": "world-start",
+   "section": "start",
+   "name": "Nav assistive technology centre (Nav hjelpemiddelsentral)",
+   "org": "Norwegian Labour and Welfare Administration (Nav)",
+   "what": "People with permanently reduced functional ability can borrow assistive aids and get advice on accommodation at work, kindergarten, school and daily life. It also offers guide dogs, reading and secretary help, interpreting and support for cars.",
+   "how": "You apply to Nav, can get help from the assistive technology centre in your region to fill in the application, and can log in at nav.no to check your case.",
+   "phone": "",
+   "url": "https://www.nav.no/om-hjelpemidler",
+   "sources": [
+    "https://www.nav.no/om-hjelpemidler"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nav.no by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

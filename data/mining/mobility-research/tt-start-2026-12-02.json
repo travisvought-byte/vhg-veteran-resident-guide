@@ -1,0 +1,56 @@
+{
+ "place": "TT",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.social.gov.tt/disability-affairs-unit/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4473,
+   "cut": false
+  },
+  {
+   "url": "https://www.social.gov.tt/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2940,
+   "cut": false
+  },
+  {
+   "url": "https://www.social.gov.tt/disability-assistance-grant-adults/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1453,
+   "cut": false
+  },
+  {
+   "url": "https://health.tha.gov.tt/disability-affairs-unit/",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TT",
+   "family": "world-start",
+   "section": "start",
+   "name": "Disability Affairs Unit",
+   "org": "Ministry of Social Development and Family Services",
+   "what": "The Unit is a resource and referral center on disability matters. It provides technical support and referral for persons with disabilities, their families and others, advocates for their rights, and collects and shares information on disability.",
+   "how": "A person can phone 623-2608 Ext 1153 or 1155-1158, email disabilityaffairs@social.gov.tt, or visit the Nahous Building, 45A-C St. Vincent Street.",
+   "phone": "623-2608",
+   "url": "https://www.social.gov.tt/disability-affairs-unit/",
+   "sources": [
+    "https://www.social.gov.tt/disability-affairs-unit/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on social.gov.tt by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

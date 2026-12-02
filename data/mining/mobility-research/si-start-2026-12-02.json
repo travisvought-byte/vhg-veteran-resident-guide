@@ -1,0 +1,49 @@
+{
+ "place": "SI",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://www.mddsz.gov.si/si/delovna_podrocja/invalidi_vzv/svet_za_invalide_republike_slovenije/",
+   "ok": false,
+   "why": "redirected to another site (www.gov.si)"
+  },
+  {
+   "url": "https://www.gov.si/zbirke/delovna-telesa/svet-za-invalide-republike-slovenije/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6580,
+   "cut": false
+  },
+  {
+   "url": "https://nsios.si/",
+   "ok": true,
+   "kind": "html",
+   "chars": 14057,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "SI",
+   "family": "world-start",
+   "section": "start",
+   "name": "Council for Disabled Persons of the Republic of Slovenia",
+   "org": "Ministry of Demography, Family and Social Affairs",
+   "what": "An independent tripartite body of disability organizations, expert institutions and government representatives that serves as the mandatory consultative forum on disability policy. It monitors disability programs, comments on laws, and gives initiatives and recommendations to the Government.",
+   "how": "The page lists the Council's contact point at the Ministry of Demography, Family and Social Affairs, Štukljeva cesta 44, Ljubljana, phone 01 369 77 59.",
+   "phone": "01 369 77 59",
+   "url": "https://www.gov.si/zbirke/delovna-telesa/svet-za-invalide-republike-slovenije/",
+   "sources": [
+    "https://www.gov.si/zbirke/delovna-telesa/svet-za-invalide-republike-slovenije/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gov.si by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

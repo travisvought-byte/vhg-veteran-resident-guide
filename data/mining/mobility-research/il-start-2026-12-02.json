@@ -1,0 +1,32 @@
+{
+ "place": "IL",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.gov.il/he/departments/moj_disability_rights",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.gov.il/he/pages/disabilities_contact_us",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.justice.gov.il/En/Units/CommissionEqualRightsPersonsDisabilities/Pages/About-the-Commission-for-Equal-Rights-of-Persons-With-Disablities.aspx",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.justice.gov.il/En/Units/CommissionEqualRightsPersonsDisabilities/Contact_Us/Pages/Contact-Details-and-Directions.aspx",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

@@ -1,0 +1,51 @@
+{
+ "place": "MA",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.anss.gov.ma/en/asd-sociales-directes",
+   "ok": true,
+   "kind": "html",
+   "chars": 2467,
+   "cut": false
+  },
+  {
+   "url": "https://anss.gov.ma/en/faq",
+   "ok": true,
+   "kind": "html",
+   "chars": 5567,
+   "cut": false
+  },
+  {
+   "url": "https://anss.gov.ma/en/raison-d-etre",
+   "ok": true,
+   "kind": "html",
+   "chars": 1396,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MA",
+   "family": "world-money",
+   "section": "money",
+   "name": "Direct Social Assistance (support for families with children with severe disabilities)",
+   "org": "National Agency for Social Support (ANSS)",
+   "what": "Monthly direct social assistance for vulnerable families, with reinforced support for families and widowed mothers without a pension who have children with severe disabilities.",
+   "how": "Families apply for direct social assistance through the portal www.asd.ma, after registering in the National Population Registry and the Unified Social Registry, and can track the application there.",
+   "phone": "",
+   "url": "https://www.anss.gov.ma/en/asd-sociales-directes",
+   "sources": [
+    "https://www.anss.gov.ma/en/asd-sociales-directes"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on anss.gov.ma by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

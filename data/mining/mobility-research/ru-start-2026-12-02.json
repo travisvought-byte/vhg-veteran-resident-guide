@@ -1,0 +1,56 @@
+{
+ "place": "RU",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mintrud.gov.ru/ministry/contacts",
+   "ok": true,
+   "kind": "html",
+   "chars": 2221,
+   "cut": false
+  },
+  {
+   "url": "https://fbmse.ru/appeals/citizens/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://sfr.gov.ru/contacts/ed/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2921,
+   "cut": false
+  },
+  {
+   "url": "https://sfr.gov.ru/en/contacts/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2784,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "RU",
+   "family": "world-start",
+   "section": "start",
+   "name": "Unified Contact Center for citizen interaction on social issues",
+   "org": "Ministry of Labour and Social Protection of the Russian Federation",
+   "what": "Citizens can ask general questions or get personal consultations on matters handled by the Social Fund of Russia, medical and social expertise bodies, social protection authorities, and labour relations. Consultation is also available by text message through a service on the ministry's website.",
+   "how": "Call the toll-free number 8 800 1 000 001, or send a text message through the service in the lower right corner of the Ministry's website.",
+   "phone": "8 800 1 000 001",
+   "url": "https://mintrud.gov.ru/ministry/contacts",
+   "sources": [
+    "https://mintrud.gov.ru/ministry/contacts"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mintrud.gov.ru by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

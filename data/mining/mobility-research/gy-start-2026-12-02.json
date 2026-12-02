@@ -1,0 +1,44 @@
+{
+ "place": "GY",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.ncdguyana.org/about/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2998,
+   "cut": false
+  },
+  {
+   "url": "https://portal.gov.gy/agencies/national-commission-on-disability",
+   "ok": true,
+   "kind": "html",
+   "chars": 2847,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GY",
+   "family": "world-start",
+   "section": "start",
+   "name": "National Commission on Disability",
+   "org": "National Commission on Disability (part of the Ministry of Health)",
+   "what": "The national focal point on disability matters in Guyana, it protects and promotes the rights of persons with disabilities, helps them obtain redress when their rights are breached, and provides information and referral. Persons with disabilities and their organisations register with it as required by the Persons with Disabilities Act.",
+   "how": "A person can phone (592) 226-4566 or WhatsApp +592 650-2953, or visit the office at 49 Croal Street, Georgetown.",
+   "phone": "226-4566",
+   "url": "https://portal.gov.gy/agencies/national-commission-on-disability",
+   "sources": [
+    "https://portal.gov.gy/agencies/national-commission-on-disability"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on portal.gov.gy by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}
