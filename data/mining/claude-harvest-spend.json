@@ -2821,6 +2821,36 @@
    "added": 0,
    "held": 1,
    "status": "harvested"
+  },
+  {
+   "job": "bingo",
+   "state": "AL",
+   "date": "2026-12-02",
+   "calls": 0,
+   "searches": 0,
+   "cost_usd": 0.0,
+   "pass": 2,
+   "key": "ANTHROPIC_API_KEY_200",
+   "pages_found": 3,
+   "pages_read": 3,
+   "leads_not_taken": 0,
+   "status": "error",
+   "error": "BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add the header, or use an API key that is scoped to a workspace.'}"
+  },
+  {
+   "job": "bingo",
+   "state": "CA",
+   "date": "2026-12-02",
+   "calls": 0,
+   "searches": 0,
+   "cost_usd": 0.0,
+   "pass": 2,
+   "key": "ANTHROPIC_API_KEY_200",
+   "pages_found": 5,
+   "pages_read": 5,
+   "leads_not_taken": 0,
+   "status": "error",
+   "error": "BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add the header, or use an API key that is scoped to a workspace.'}"
   }
  ]
 }
