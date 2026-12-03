@@ -1076,6 +1076,26 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
   assert(home.querySelector('.chooser a[href="shop/"]') && home.querySelector('footer a[href="shop/"]'), 'the home page links the shop');
 }
 
+// Change bingo laws (owner direction, December 3, 2026): rules that serve no one, state by state, each citing the
+// state's own code and its read date. The page links out and never sends anything or asks for personal details.
+{
+  const lawHtml = fs.readFileSync(path.join(site, 'change-bingo-laws/index.html'), 'utf8');
+  assert.equal(lawHtml, unAd(fs.readFileSync(path.join(root, 'bingo-site/findbingo/change-bingo-laws/index.html'), 'utf8')), 'law page copies match');
+  const law = new JSDOM(lawHtml).window.document;
+  const text = law.querySelector('main').textContent;
+  assert.equal(law.querySelector('link[rel=canonical]').href, 'https://www.findbingo.org/change-bingo-laws/');
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'data/findbingo-advocacy.json'), 'utf8'));
+  for (const st of data.states) {
+    assert(law.getElementById('law-' + st.code.toLowerCase()), 'the law page has ' + st.code);
+    for (const r of st.rules) assert(law.querySelector(`a[href="${r.url}"]`) && text.includes(r.title), 'cites ' + r.title);
+  }
+  assert(!law.querySelector('main form, main input, main textarea'), 'no form: the page never sends anything');
+  assert(text.includes('not legal advice') && text.includes('does not support or oppose any candidate'));
+  assert(!countWords.test(text), 'no counts on the law page');
+  assert(sitemap.includes('<loc>https://www.findbingo.org/change-bingo-laws/</loc>'), 'the law page is in the sitemap');
+  assert(home.querySelector('footer a[href="change-bingo-laws/"]') && hallsDoc.querySelector('main a[href="../change-bingo-laws/"]'), 'home and halls pages link it');
+}
+
 // Find Bingo Live (owner direction, November 29, 2026): findbingo.org/play/, one free game every 15 minutes that
 // everyone on the page plays together. The bingo-hall server (ohio-cannabis-directory, tools/bingo-hall) deals and checks;
 // the page works out the balls with live-core.js, a copy of the server's core.js, so both must give the same numbers.

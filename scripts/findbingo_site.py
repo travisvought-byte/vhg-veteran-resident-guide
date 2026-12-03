@@ -402,6 +402,8 @@ Lists updated {_date_label(generated_on)}.
     pages['learn/index.html'] = moved_page('how-to-play-bingo', 'The bingo class', style, analytics, generated_on)
     pages['halls/index.html'] = _info_page('halls', *halls_page(states), style.replace('</style>', HALL_CSS + '</style>'), analytics, generated_on)
     pages['shop/index.html'] = _info_page('shop', *shop_page(load_shop(root)), style.replace('</style>', SHOP_CSS + '</style>'), analytics, generated_on)
+    pages['change-bingo-laws/index.html'] = _info_page('change-bingo-laws', *advocacy_page(load_advocacy(root)),
+                                                       style.replace('</style>', ADVOCACY_CSS + '</style>'), analytics, generated_on)
     # Find Bingo Live (owner direction, November 29, 2026): one free game every 15 minutes, played by everyone on the page.
     pages['play/index.html'] = _info_page('play', *play_page(root, load_facts(root)),
                                           style.replace('</style>', (root / 'templates/findbingo/live.css').read_text() + '</style>'),
@@ -741,6 +743,7 @@ def halls_page(states):
             + rows
             + '<h2>Every other state</h2><p>We have not summarized these states’ rules yet. Each state page names who licenses bingo there and how to send us your game times: '
             + rest + '.</p>'
+            '<h2 id="change-the-law">Rules that keep your game from running</h2><p>Some bingo laws protect no one and only make games harder to staff, fill and keep open. <a href="../change-bingo-laws/">See the rules worth changing and how to speak up</a></p>'
             '<h2 id="suppliers">Bingo suppliers and distributors</h2><p>Paper, electronics, pull-tabs, daubers, software: if you sell to halls, you can reach them and their players here with a labeled ad. '
             '<a href="../advertise/">Advertise on Find Bingo</a></p>')
     # Written to the hall volunteer or manager trying to fill seats (owner direction, November 23, 2026).
@@ -750,6 +753,90 @@ def halls_page(states):
             'Volunteer or manager trying to fill seats on bingo night? List your games free so people searching near you find them, then see what else can help and what your state’s rules say about bingo money and ads.',
             body)
 
+
+
+# findbingo.org/change-bingo-laws/ (owner direction, December 3, 2026: "we should be able to use findbingo.org to impact and
+# change laws, or get people advocating for changes to bingos that don't serve any purpose or don't serve the people who are
+# actually putting the time into it"). data/findbingo-advocacy.json names each state's rules that keep games from running,
+# the law each comes from and the date it was read. The page never sends anything for anyone: it links to the state's own
+# legislator finder and to the campaign page, and lets people tell us about a rule by email.
+ADVOCACY_FILE = 'data/findbingo-advocacy.json'
+ADVOCACY_RULE_KEYS = {'title', 'rule', 'hurts', 'change', 'law', 'url'}
+
+
+def load_advocacy(root):
+    advocacy = json.loads((root / ADVOCACY_FILE).read_text())
+    validate_advocacy(advocacy)
+    return advocacy
+
+
+def validate_advocacy(advocacy):
+    codes = set()
+    for st in advocacy['states']:
+        assert st['code'] in STATES, st['code']
+        assert st['code'] not in codes, ('a state twice', st['code'])
+        codes.add(st['code'])
+        assert date.fromisoformat(st['reviewed_on']).isoformat() == st['reviewed_on'], 'reviewed_on is a date'
+        assert st['intro'].strip() and st['rules'], st['code']
+        assert st['campaign']['url'].startswith('https://') and st['campaign']['label'].strip(), st['code']
+        for key in ('sign_on', 'letter'):
+            assert st[key].startswith('https://'), (st['code'], key)
+        assert st['find_legislators'] and all(x['url'].startswith('https://') and x['label'].strip() for x in st['find_legislators']), st['code']
+        for r in st['rules']:
+            assert set(r) == ADVOCACY_RULE_KEYS, r.get('title')
+            assert all(r[k].strip() for k in r) and r['url'].startswith('https://'), r['title']
+            # Every rule cites the state's own code site, never a summary of it.
+            assert st['code'] != 'OH' or r['url'].startswith('https://codes.ohio.gov/'), r['url']
+
+
+def advocacy_page(advocacy):
+    """findbingo.org/change-bingo-laws/: bingo rules that serve no one, what to change and how to speak up."""
+    sections = ''
+    for st in advocacy['states']:
+        name = escape(STATES[st['code']])
+        rules = ''.join(
+            f'<li><h4>{escape(r["title"])}</h4><p><strong>The rule:</strong> {escape(r["rule"])}</p>'
+            f'<p><strong>Who it hurts:</strong> {escape(r["hurts"])}</p>'
+            f'<p><strong>What to change:</strong> {escape(r["change"])}</p>'
+            f'<p class="small">Source: {_out(r["url"], r["law"])}</p></li>' for r in st['rules'])
+        finders = ' · '.join(_out(x['url'], x['label']) for x in st['find_legislators'])
+        sections += (
+            f'<section aria-labelledby="law-{st["code"].lower()}"><h2 id="law-{st["code"].lower()}">{name}</h2>'
+            f'<p>{escape(st["intro"])}</p>'
+            f'<p>Read the whole case, the proposed wording and the letters on {_out(st["campaign"]["url"], st["campaign"]["label"])}.</p>'
+            f'<h3>The rules that need to change</h3><ol class="law-rules">{rules}</ol>'
+            f'<p class="small">Checked {_date_label(st["reviewed_on"])} against the state’s own code. This is not legal advice.</p>'
+            f'<h3>Speak up in {name}</h3><ul>'
+            f'<li><strong>Add your name.</strong> {_out(st["sign_on"], "Sign on to the change")}</li>'
+            f'<li><strong>Write your own legislators.</strong> Start from {_out(st["letter"], "the sample letter")}, then find yours: {finders}</li>'
+            '<li><strong>Tell your story.</strong> Lawmakers listen to the people who run the games: how many nights you cut, '
+            'how many volunteers you have left, and what the money would do if the game could stay open.</li></ul></section>')
+    flag = _mailto('A bingo rule that needs changing',
+                   'State:\nThe rule:\nWhat it does to your game:\nWhere it is written (if you know):\n')
+    body = ('<p>Bingo raises money for posts, lodges, parishes and fire companies, and the people who run it give up their nights to do it. '
+            'Some of the rules they work under keep honest games from running and keep new groups out, and nobody can say what they protect. '
+            'Here they are, state by state, with what to change and how to speak up.</p>'
+            + sections +
+            '<h2 id="your-state">A rule in your state</h2>'
+            '<p>Run a game somewhere else and fighting a rule that does nothing but get in the way? '
+            f'<a href="{escape(flag)}">Tell us about it</a>. We read the law ourselves before a state is added here.</p>'
+            '<p>To reach your own legislators, search your state legislature’s website for “find my legislator”. '
+            'A short note in your own words, with what the rule costs your game, carries more weight than a form letter.</p>'
+            '<h2>How this page works</h2>'
+            '<p>We never send anything in your name, and nothing here asks for your personal details. '
+            'Every link opens the official page or the campaign page, where you decide what to send. '
+            'FindBingo.org is run by Veteran Home Guardians, a 501(c)(3) nonprofit that speaks up on laws affecting the groups it serves '
+            'and does not support or oppose any candidate.</p>'
+            '<p><a href="../halls/">More help for bingo halls</a></p>')
+    return ('Change Bingo Laws That Keep Games From Running | FindBingo.org',
+            'Some bingo laws keep honest games from running and new groups out, while protecting no one. See them by state, what to change, and how to speak up.',
+            'Bingo rules that serve no one',
+            'Some bingo laws keep honest games from running and new groups out, while protecting no one. Here they are, with what to change and how to speak up.',
+            body)
+
+
+ADVOCACY_CSS = ('.law-rules{padding-left:1.4em}.law-rules>li{margin:0 0 18px}.law-rules h4{font-size:21px;margin:12px 0 6px}'
+                '.law-rules p{margin:4px 0}')
 
 # What each state page says to the person who lands on it (owner direction, November 23, 2026: "every landing page should
 # be specific to who's there looking for it"). data/findbingo-landing.json holds a heading, title, description and a short
@@ -1566,7 +1653,7 @@ def _footer(generated_on, up='../'):
             f'<p class="noprint">{LIVE_LINE.format(up=up)}</p>'
             f'<p class="noprint">Questions or corrections: <a href="mailto:{EMAIL}?subject=FindBingo.org">{EMAIL}</a> · Made by <a href="https://travisvought.com/">Travis Vought</a></p>'
             f'<p class="noprint">{GUIDE_LINKS.format(up=up)}</p>'
-            f'<p class="noprint"><a href="{up}about/">About and contact</a> · <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms of use</a> · <a href="{up}advertise/">Advertise on Find Bingo</a> · <a href="{up}halls/">For bingo halls</a> · <a href="{up}shop/">Bingo gear and gifts</a></p>'
+            f'<p class="noprint"><a href="{up}about/">About and contact</a> · <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms of use</a> · <a href="{up}advertise/">Advertise on Find Bingo</a> · <a href="{up}halls/">For bingo halls</a> · <a href="{up}shop/">Bingo gear and gifts</a> · <a href="{up}change-bingo-laws/">Change bingo laws</a></p>'
             f'<p class="noprint">Lists updated {_date_label(generated_on)}.</p></footer>')
 
 
@@ -1683,7 +1770,7 @@ def events_html(events, up, heading='Featured bingo events'):
 ADS_FILE = 'data/findbingo-ads.json'
 AD_KEYS = {'slot', 'sponsor', 'text', 'url', 'image', 'alt', 'start', 'end'}
 # The bingo class, About, Privacy, Terms, Advertise, halls, shop and live bingo pages, linked from every footer and listed in the sitemap.
-INFO_PAGES = ('how-to-play-bingo/', 'bingo-terms/', 'pull-tabs/', 'bingo-age-by-state/', 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/', 'shop/', 'play/', 'solitaire/', 'word-search/')
+INFO_PAGES = ('how-to-play-bingo/', 'bingo-terms/', 'pull-tabs/', 'bingo-age-by-state/', 'about/', 'privacy/', 'terms/', 'advertise/', 'halls/', 'shop/', 'change-bingo-laws/', 'play/', 'solitaire/', 'word-search/')
 # Dated ads are written hidden; this shows the one whose dates include today, so a page built before an ad
 # starts or after it ends never shows it on the wrong day. Without JavaScript a dated ad stays hidden.
 AD_DATES_SCRIPT = ("<script>(function(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),"
