@@ -1,0 +1,56 @@
+{
+ "place": "ZA",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://dwypd.gov.za/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5569,
+   "cut": false
+  },
+  {
+   "url": "http://www.sassa.gov.za/index.php/social-grants/disability-grant",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.dsd.gov.za/index.php/19-contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 1379,
+   "cut": false
+  },
+  {
+   "url": "https://dwypd.gov.za/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4606,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ZA",
+   "family": "world-start",
+   "section": "start",
+   "name": "Department of Women, Youth and Persons with Disabilities",
+   "org": "Department of Women, Youth and Persons with Disabilities",
+   "what": "The national department leads on the empowerment and participation of women, youth and persons with disabilities through mainstreaming, advocacy, monitoring and evaluation. The page also lists an SMS help line for persons with disabilities.",
+   "how": "Call the switchboard on 012 359 0000 (Mon-Fri 8.00 am-16.30 pm), email media@dwypd.gov.za, or visit the head office at 268 Lillian Ngoyi Street, Fedsure Building, 1st Floor, Pretoria.",
+   "phone": "012 359 0000",
+   "url": "https://dwypd.gov.za/contact-us/",
+   "sources": [
+    "https://dwypd.gov.za/contact-us/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on dwypd.gov.za by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

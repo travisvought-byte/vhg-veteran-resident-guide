@@ -1,0 +1,49 @@
+{
+ "place": "MX",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://abriendoespacios.gob.mx/swb/Abriendo_Espacios/Que_es_Abriendo_Espacios",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.stps.gob.mx/gobmx/cgsne/index.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2989,
+   "cut": false
+  },
+  {
+   "url": "https://www.gob.mx/stps/prensa/presenta-stps-portal-de-empleo-orientado-a-personas-con-discapacidad-y-adultos-mayores",
+   "ok": true,
+   "kind": "html",
+   "chars": 3032,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MX",
+   "family": "world-work",
+   "section": "work",
+   "name": "Abriendo Espacios job portal",
+   "org": "National Employment Service (SNE), Secretariat of Labor and Social Welfare",
+   "what": "A job-search website for people with visual, hearing, motor, mental and intellectual disabilities, and for older adults, compatible with screen readers. It lists public and private sector vacancies that can be searched by occupation, state and type of disability, without needing to register.",
+   "how": "Go to the website www.abriendoespacios.gob.mx and search for vacancies there.",
+   "phone": "",
+   "url": "https://www.gob.mx/stps/prensa/presenta-stps-portal-de-empleo-orientado-a-personas-con-discapacidad-y-adultos-mayores",
+   "sources": [
+    "https://www.gob.mx/stps/prensa/presenta-stps-portal-de-empleo-orientado-a-personas-con-discapacidad-y-adultos-mayores"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gob.mx by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

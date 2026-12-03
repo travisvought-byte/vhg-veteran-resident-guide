@@ -1,0 +1,33 @@
+{
+ "state": "DE",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://wyoming.delaware.gov/camden-wyoming-fire-company-fund-raisers",
+   "ok": true,
+   "kind": "html",
+   "chars": 1671,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://wyoming.delaware.gov/contact-information/",
+   "ok": true,
+   "for_page": "https://wyoming.delaware.gov/camden-wyoming-fire-company-fund-raisers"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Camden Wyoming Fire Company",
+   "city": null,
+   "url": "https://wyoming.delaware.gov/camden-wyoming-fire-company-fund-raisers",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

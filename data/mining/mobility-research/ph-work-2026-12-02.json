@@ -1,0 +1,36 @@
+{
+ "place": "PH",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://ble.dole.gov.ph/about-peso/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://ncda.gov.ph/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6170,
+   "cut": false
+  },
+  {
+   "url": "https://ncda.gov.ph/disability-laws/implementing-rules-and-regulations-irr/irr-of-ra-10524/",
+   "ok": true,
+   "kind": "html",
+   "chars": 22105,
+   "cut": true
+  },
+  {
+   "url": "https://dole.gov.ph/contact-us/",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

@@ -1,0 +1,352 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://lsc.gov/grants/our-grantees",
+ "source_title": "West Virginia civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for West Virginia's civil legal aid programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: http://www.wvseniorservices.gov/StayingSafe/WestVirginiaSeniorLegalAid/tabid/82/Default.aspx (no readable text). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://lsc.gov/grants/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "search"
+  },
+  {
+   "url": "https://legalaidwv.org/get-help/apply-for-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1595,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://legalaidwv.org/about-us/our-locations/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2329,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://mountainstatejustice.org/get-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2325,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "http://www.wvseniorservices.gov/StayingSafe/WestVirginiaSeniorLegalAid/tabid/82/Default.aspx",
+   "ok": false,
+   "why": "no readable text",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid of WV",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "866-255-4370",
+   "other_phones": [],
+   "address": null,
+   "hours": "Monday, Wednesday, Thursday, Friday – 8:30 am to 3:30 pm; Tuesday – 8:30 am to 12:30 pm",
+   "confidence": "clear",
+   "note": "Read from the program's own site (legalaidwv.org). Serves the whole state, as the page says. Statewide phone application line; hearing-impaired callers use 7-1-1 WV Relay; interpreters available.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://legalaidwv.org/get-help/apply-for-help/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Charleston (State Administrative Office)",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-343-4481",
+   "other_phones": [
+    "800-642-8279"
+   ],
+   "address": "123 Washington St. W, Suite 101, Charleston, WV 25302",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Boone",
+    "Braxton",
+    "Clay",
+    "Kanawha",
+    "Lincoln",
+    "Putnam",
+    "Webster"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Beckley",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-255-0561",
+   "other_phones": [
+    "800-319-4187"
+   ],
+   "address": "115 South Kanawha Street, Beckley, WV 25801",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Fayette",
+    "Nicholas",
+    "Raleigh"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Clarksburg",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-623-6649",
+   "other_phones": [
+    "866-401-6439"
+   ],
+   "address": "209 West Pike Street, Clarksburg, WV 26301",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Doddridge",
+    "Gilmer",
+    "Harrison",
+    "Lewis",
+    "Taylor"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Elkins",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-635-7600",
+   "other_phones": [
+    "866-400-0196"
+   ],
+   "address": "224 Third Street, PO Box 229, Elkins, WV 26241",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Barbour",
+    "Grant",
+    "Pendleton",
+    "Randolph",
+    "Tucker",
+    "Upshur"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Huntington",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-697-2070",
+   "other_phones": [
+    "866-313-6129"
+   ],
+   "address": "418 8th Street, 2nd Floor, Huntington, WV 25701",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Cabell",
+    "Mason",
+    "Wayne"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Lewisburg",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-645-3131",
+   "other_phones": [
+    "866-401-9391"
+   ],
+   "address": "125 Green Lane, Lewisburg, WV 24901",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Greenbrier",
+    "Monroe",
+    "Pocahontas",
+    "Summers"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Logan",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-752-4178",
+   "other_phones": [
+    "800-319-4203"
+   ],
+   "address": "229 Stratton Street, Suite 101, Logan, WV 25601",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Logan",
+    "Mingo"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Martinsburg",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-263-8871",
+   "other_phones": [
+    "866-401-8871"
+   ],
+   "address": "301 W. Burke Street, Suite B, Martinsburg, WV 25401",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Berkeley",
+    "Hardy",
+    "Hampshire",
+    "Jefferson",
+    "Mineral",
+    "Morgan"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Morgantown",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-296-0001",
+   "other_phones": [
+    "800-453-1939"
+   ],
+   "address": "165 Scott Avenue, Suite 209, Morgantown, WV 26508",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Marion",
+    "Monongalia",
+    "Preston"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Parkersburg",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-485-7522",
+   "other_phones": [
+    "800-675-7970"
+   ],
+   "address": "327 Ninth Street, Parkersburg, WV 26101",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Calhoun",
+    "Jackson",
+    "Pleasants",
+    "Ritchie",
+    "Roane",
+    "Wirt",
+    "Wood"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Princeton",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-487-1463",
+   "other_phones": [
+    "800-319-4202"
+   ],
+   "address": "1519 North Walker Street, Princeton, WV 24740",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Mercer",
+    "McDowell",
+    "Wyoming"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Wheeling",
+   "organization": "Legal Aid of West Virginia",
+   "phone": "304-232-1260",
+   "other_phones": [
+    "866-401-5460"
+   ],
+   "address": "48 14th Street, Suite 200, Wheeling, WV 26003-3421",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from legalaidwv.org, not a government or directory site, and not shown to be the program's own: check before publishing. Page says most people must Apply for Help rather than go to the local office; those with a hearing in 10 days or less can call the local office.",
+   "scope": "regional",
+   "service_area": [
+    "Brooke",
+    "Hancock",
+    "Marshall",
+    "Ohio",
+    "Tyler",
+    "Wetzel"
+   ],
+   "source_url": "https://legalaidwv.org/about-us/our-locations/"
+  }
+ ]
+}

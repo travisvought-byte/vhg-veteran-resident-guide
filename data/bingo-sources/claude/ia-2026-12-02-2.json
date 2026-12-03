@@ -1,0 +1,101 @@
+{
+ "state": "IA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://desmoines-ikes.com/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1408,
+   "cut": false
+  },
+  {
+   "url": "https://stludmila.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.grangeriowa.org/parks-and-recreation/page/senior-social-community-center-0",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.coonrapidsiowa.com/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.allsaintskeokuk.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 14476,
+   "cut": true
+  },
+  {
+   "url": "https://www.visitmoville.com/moville-senior-center.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 2129,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ia-des-moines-des-moines-izaak-walton-league"
+ ],
+ "held": [
+  {
+   "name": "Knights of Columbus Hall",
+   "city": "Keokuk",
+   "url": "https://www.allsaintskeokuk.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Moville Senior Center",
+   "city": "Moville",
+   "url": "https://www.visitmoville.com/moville-senior-center.php",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ia-des-moines-des-moines-izaak-walton-league",
+   "state": "IA",
+   "kind": "hall",
+   "name": "Des Moines Izaak Walton League",
+   "organizations": [
+    "Des Moines Chapter of the Izaak Walton League of America"
+   ],
+   "address": "4343 Geo. Flagg Pkwy, Des Moines, IA 50321",
+   "city": "Des Moines",
+   "zip": "50321",
+   "county": "",
+   "phone": "515-244-3773",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "17:45",
+     "label": "Wednesday night bingo",
+     "organization": "Des Moines Chapter of the Izaak Walton League of America"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Cash only, no credit cards.",
+    "Concessions are sold; no outside food."
+   ],
+   "source_url": "https://desmoines-ikes.com/bingo/",
+   "source_label": "Des Moines Chapter of the Izaak Walton League of America: Wednesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://desmoines-ikes.com/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 17:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "state": "CO",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.cortezelks.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1014,
+   "cut": false
+  },
+  {
+   "url": "https://www.auroraeagles3224.com/home",
+   "ok": true,
+   "kind": "html",
+   "chars": 2357,
+   "cut": false
+  },
+  {
+   "url": "https://eaglesaerie595.com/activities/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://foe143.org/bingo-and-poker",
+   "ok": true,
+   "kind": "html",
+   "chars": 2497,
+   "cut": false
+  },
+  {
+   "url": "https://www.mooselodgegrandjunction.com/events-2-1/bingo-open-to-the-public-1",
+   "ok": true,
+   "kind": "html",
+   "chars": 497,
+   "cut": false
+  },
+  {
+   "url": "https://www.kofc3434.org/&gsessionid=5F9iRaM9kX2sOw0K4v1wg1OzKvh4XLBzinndiOuyoFySbDiU_YuaTA",
+   "ok": true,
+   "kind": "html",
+   "chars": 2053,
+   "cut": false
+  },
+  {
+   "url": "https://trinidadcatholic.org/events/kofc-bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://stjosephparish-pueblo.com/index.php/bingo-nights",
+   "ok": true,
+   "kind": "html",
+   "chars": 3136,
+   "cut": false
+  },
+  {
+   "url": "https://www.apostlepaulpw.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1768,
+   "cut": false
+  },
+  {
+   "url": "https://longmontbingo.com/",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=1319",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1777",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=808",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1053",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1297",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?LodgeNumber=0309",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "co-cortez-cortez-elks-lodge-1789",
+  "co-pueblo-bingo-casino"
+ ],
+ "held": [
+  {
+   "name": "Aurora Eagles 3224",
+   "city": "Denver",
+   "url": "https://www.auroraeagles3224.com/home",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Fraternal Order of Eagles - Pikes Peak Aerie #143",
+   "city": "Colorado Springs",
+   "url": "https://foe143.org/bingo-and-poker",
+   "why": "the newest year the page prints is 2020"
+  },
+  {
+   "name": "Knights Hall",
+   "city": "Loveland",
+   "url": "https://www.kofc3434.org/&gsessionid=5F9iRaM9kX2sOw0K4v1wg1OzKvh4XLBzinndiOuyoFySbDiU_YuaTA",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "co-cortez-cortez-elks-lodge-1789",
+   "state": "CO",
+   "kind": "hall",
+   "name": "Cortez Elks Lodge 1789",
+   "organizations": [
+    "Cortez Elks Lodge 1789"
+   ],
+   "address": "2100 N. Dolores Rd., Cortez, CO 81321",
+   "city": "Cortez",
+   "zip": "81321",
+   "county": "",
+   "phone": "970-565-3557",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "18:30",
+     "label": "Thursday night bingo",
+     "organization": "Cortez Elks Lodge 1789"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 5pm, sales begin at 5:30pm.",
+    "Food and beverages available."
+   ],
+   "source_url": "https://www.cortezelks.org/bingo",
+   "source_label": "Cortez Elks Lodge 1789: Thursday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.cortezelks.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "co-pueblo-bingo-casino",
+   "state": "CO",
+   "kind": "hall",
+   "name": "Bingo Casino",
+   "organizations": [
+    "Saint Paul the Apostle Catholic Church (Knights of Columbus sponsored)"
+   ],
+   "address": "4109 Club Manor Drive, Pueblo, CO 81008",
+   "city": "Pueblo",
+   "zip": "81008",
+   "county": "",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "12:00",
+     "label": "Wednesday bingo",
+     "organization": "Saint Paul the Apostle Catholic Church (Knights of Columbus sponsored)"
+    },
+    {
+     "day": 0,
+     "start": "17:00",
+     "label": "Bingo, first Sunday of each month",
+     "organization": "Saint Paul the Apostle Catholic Church (Knights of Columbus sponsored)"
+    },
+    {
+     "day": 5,
+     "start": "12:00",
+     "label": "Friday bingo",
+     "organization": "Saint Paul the Apostle Catholic Church (Knights of Columbus sponsored)"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.apostlepaulpw.com/bingo",
+   "source_label": "Saint Paul the Apostle Catholic Church (Knights of Columbus sponsored): bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.apostlepaulpw.com/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Wednesdays, Fridays (start 12:00, 17:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

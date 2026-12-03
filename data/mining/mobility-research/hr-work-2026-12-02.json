@@ -1,0 +1,51 @@
+{
+ "place": "HR",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://osi.hzz.hr/kontakt/",
+   "ok": true,
+   "kind": "html",
+   "chars": 773,
+   "cut": false
+  },
+  {
+   "url": "https://www.hzz.hr/usluge/upis-u-evidenciju-nezaposlenih/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3889,
+   "cut": false
+  },
+  {
+   "url": "https://zosi.hr/zavod/poticaji/",
+   "ok": true,
+   "kind": "html",
+   "chars": 34684,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "HR",
+   "family": "world-work",
+   "section": "work",
+   "name": "Unemployment register and employment counselling",
+   "org": "Croatian Employment Service (HZZ)",
+   "what": "Registered job seekers get information on vacancies, help defining their work potential and employability, labour market information, workshops on writing a CV and presenting to employers, legal advice, and help with self-assessment and choosing education programmes, including determining remaining work capacity.",
+   "how": "A person registers in person at the office for their place of residence or online (using a bank token, e-ID card or FINA credential), and can then contact their employment counsellor in person, by phone, e-mail, chat or online inquiry, or reach HZZ at hzz@hzz.hr.",
+   "phone": "",
+   "url": "https://www.hzz.hr/usluge/upis-u-evidenciju-nezaposlenih/",
+   "sources": [
+    "https://www.hzz.hr/usluge/upis-u-evidenciju-nezaposlenih/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on hzz.hr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "state": "NE",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "http://www.kofc5667.com/bingo.php",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.waverlycommunityfoundation.org/cornhuskerbingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 994,
+   "cut": false
+  },
+  {
+   "url": "https://milfordne.gov/community/senior-center/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7466,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofalliance.net/503/Senior-Center",
+   "ok": true,
+   "kind": "html",
+   "chars": 3499,
+   "cut": false
+  },
+  {
+   "url": "https://cityofcrofton.com/senior-citizen-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 1688,
+   "cut": false
+  },
+  {
+   "url": "https://schuylernebraska.net/health/senior-center/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://parks.cityofomaha.org/montclair-senior-activities/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.lincoln.ne.gov/City/Departments/Aging-Partners/Staying-Involved/Senior-Centers/Firth-Center",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.lincoln.ne.gov/City/Departments/Aging-Partners/Staying-Involved/Senior-Centers/Hickman",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.lincoln.ne.gov/City/Departments/Aging-Partners/Staying-Involved/Senior-Centers/Bennet",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ne-milford-milford-senior-center",
+  "ne-alliance-senior-center",
+  "ne-crofton-crofton-senior-citizen-center"
+ ],
+ "held": [
+  {
+   "name": "Cornhusker Bingo",
+   "city": "Lincoln",
+   "url": "https://www.waverlycommunityfoundation.org/cornhuskerbingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ne-milford-milford-senior-center",
+   "state": "NE",
+   "kind": "senior_center",
+   "name": "Milford Senior Center",
+   "organizations": [
+    "Senior Center of Milford"
+   ],
+   "address": "105 South B Street, Milford, NE 68405",
+   "city": "Milford",
+   "zip": "68405",
+   "county": "",
+   "phone": "402-761-3367",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "12:45",
+     "label": "Bingo, first Wednesday of each month",
+     "organization": "Senior Center of Milford"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Prizes awarded."
+   ],
+   "source_url": "https://milfordne.gov/community/senior-center/",
+   "source_label": "Senior Center of Milford: Bingo, first Wednesday of each month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://milfordne.gov/community/senior-center/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 12:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ne-alliance-senior-center",
+   "state": "NE",
+   "kind": "senior_center",
+   "name": "Senior Center",
+   "organizations": [
+    "Alliance Senior Center"
+   ],
+   "address": "212 Yellowstone Avenue, Alliance, NE 69301",
+   "city": "Alliance",
+   "zip": "69301",
+   "county": "",
+   "phone": "308-762-1293",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "12:30",
+     "label": "Wednesday BINGO",
+     "organization": "Alliance Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public."
+   ],
+   "source_url": "https://www.cityofalliance.net/503/Senior-Center",
+   "source_label": "Alliance Senior Center: Wednesday BINGO",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.cityofalliance.net/503/Senior-Center",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 12:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ne-crofton-crofton-senior-citizen-center",
+   "state": "NE",
+   "kind": "senior_center",
+   "name": "Crofton Senior Citizen Center",
+   "organizations": [
+    "City of Crofton Senior Center"
+   ],
+   "address": "1008 W 2nd St, Crofton, NE 68730",
+   "city": "Crofton",
+   "zip": "68730",
+   "county": "",
+   "phone": "402-388-2365",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "13:00",
+     "label": "Monday bingo",
+     "organization": "City of Crofton Senior Center"
+    },
+    {
+     "day": 5,
+     "start": "13:00",
+     "label": "Friday bingo",
+     "organization": "City of Crofton Senior Center"
+    },
+    {
+     "day": 3,
+     "start": null,
+     "label": "Birthday Bingo, third Wednesday of each month",
+     "organization": "City of Crofton Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Monday and Friday bingo depends on player turnout."
+   ],
+   "source_url": "https://cityofcrofton.com/senior-citizen-center",
+   "source_label": "City of Crofton Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://cityofcrofton.com/senior-citizen-center",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Wednesdays, Fridays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

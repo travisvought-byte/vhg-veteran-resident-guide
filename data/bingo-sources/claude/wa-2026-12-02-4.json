@@ -1,0 +1,73 @@
+{
+ "state": "WA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://granthodgepost17.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1294,
+   "cut": false
+  },
+  {
+   "url": "https://www.legion149wa.org/?lightbox=imagew7l",
+   "ok": true,
+   "kind": "html",
+   "chars": 3531,
+   "cut": false
+  },
+  {
+   "url": "https://kcoakharbor.org/bingo.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 501,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "wa-oak-harbor-knights-club-of-oak-harbor"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "wa-oak-harbor-knights-club-of-oak-harbor",
+   "state": "WA",
+   "kind": "hall",
+   "name": "Knights Club of Oak Harbor",
+   "organizations": [
+    "Knights Club of Oak Harbor"
+   ],
+   "address": "3259 Old Goldie Road, Oak Harbor, WA 98277",
+   "city": "Oak Harbor",
+   "zip": "98277",
+   "county": "",
+   "phone": "360-675-6070",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:00",
+     "label": "Wednesday bingo",
+     "organization": "Knights Club of Oak Harbor"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5:30pm.",
+    "Kitchen open for orders."
+   ],
+   "source_url": "https://kcoakharbor.org/bingo.html",
+   "source_label": "Knights Club of Oak Harbor: Wednesday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://kcoakharbor.org/bingo.html",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

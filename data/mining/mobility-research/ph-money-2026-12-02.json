@@ -1,0 +1,44 @@
+{
+ "place": "PH",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.sss.gov.ph/disability-benefit/",
+   "ok": true,
+   "kind": "html",
+   "chars": 16948,
+   "cut": true
+  },
+  {
+   "url": "https://www.sss.gov.ph/download-forms-and-electronic-applications/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7438,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "PH",
+   "family": "world-money",
+   "section": "money",
+   "name": "Disability Benefit",
+   "org": "Social Security System (SSS)",
+   "what": "A cash benefit paid as a monthly pension or a lump sum to an SSS member who becomes permanently disabled, either totally or partially. Pensioners also receive additional benefits such as a P1,000 additional benefit, a P500 supplemental disability allowance, and a 13th month pension.",
+   "how": "A member files a disability claim application with the required documents at any SSS branch within ten years of the disability, or through a representative or branch dropbox where allowed.",
+   "phone": "",
+   "url": "https://www.sss.gov.ph/disability-benefit/",
+   "sources": [
+    "https://www.sss.gov.ph/disability-benefit/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on sss.gov.ph by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

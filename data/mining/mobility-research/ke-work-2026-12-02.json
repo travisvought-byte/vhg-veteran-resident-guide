@@ -1,0 +1,73 @@
+{
+ "place": "KE",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://ncpwd.go.ke/ncpwd-career-portal/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5956,
+   "cut": false
+  },
+  {
+   "url": "https://ncpwd.go.ke/ncpwd-career-portal-launched-9th-december-2020/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3824,
+   "cut": false
+  },
+  {
+   "url": "https://ncpwd.go.ke/persons-with-disabilities-national-policy/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://ncpwd.go.ke/about-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 11916,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "KE",
+   "family": "world-work",
+   "section": "work",
+   "name": "NCPWD Career Portal",
+   "org": "National Council for Persons with Disabilities (NCPWD), with the Innovation to Inclusion (i2i) programme and Fuzu",
+   "what": "A digital platform that registers qualified persons with disabilities in a database to link them to employers, with job listings, skills courses, personalized job recommendations and career guidance. It currently covers Nairobi, Kisumu and Mombasa.",
+   "how": "Register as a job seeker at https://ncpwd.fuzu.com using an NCPWD-provided disability card that matches your National Identity card.",
+   "phone": "",
+   "url": "https://ncpwd.go.ke/ncpwd-career-portal/",
+   "sources": [
+    "https://ncpwd.go.ke/ncpwd-career-portal/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpwd.go.ke by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "KE",
+   "family": "world-work",
+   "section": "work",
+   "name": "Job Placement Department",
+   "org": "National Council for Persons with Disabilities (NCPWD)",
+   "what": "Analyzes market information trends in order to share market intelligence with persons with disabilities.",
+   "how": "The page gives no separate way to apply; the Council's toll-free line is listed on its contact details.",
+   "phone": "",
+   "url": "https://ncpwd.go.ke/about-us/",
+   "sources": [
+    "https://ncpwd.go.ke/about-us/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpwd.go.ke by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "state": "GA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.americanlegionpost112.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 281,
+   "cut": false
+  },
+  {
+   "url": "https://vfw5408.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3127,
+   "cut": false
+  },
+  {
+   "url": "https://www.vfw5290.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4233,
+   "cut": false
+  },
+  {
+   "url": "http://lodge1550.moosepages.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2383,
+   "cut": false
+  },
+  {
+   "url": "https://www.greenecountyga.gov/DocumentCenter/View/2631/June-2025-Calendar",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 1282,
+   "cut": false
+  },
+  {
+   "url": "https://accgovga.myrec.com/info/activities/program_details.aspx?ProgramID=30238",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.augustaga.gov/3175/Recreation-Parks",
+   "ok": true,
+   "kind": "html",
+   "chars": 1469,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=0183",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ga-dalton-american-legion-post-112",
+  "ga-conyers-vfw-post-5290",
+  "ga-greensboro-greene-county-senior-center"
+ ],
+ "held": [
+  {
+   "name": "VFW Post 5408",
+   "city": null,
+   "url": "https://vfw5408.org/bingo/",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ga-dalton-american-legion-post-112",
+   "state": "GA",
+   "kind": "hall",
+   "name": "American Legion Post 112",
+   "organizations": [
+    "American Legion Post 112"
+   ],
+   "address": "1118 North Glenwood Avenue, Dalton, GA 30721",
+   "city": "Dalton",
+   "zip": "30721",
+   "county": "",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "18:30",
+     "label": "Friday bingo",
+     "organization": "American Legion Post 112"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 4pm."
+   ],
+   "source_url": "https://www.americanlegionpost112.org/bingo",
+   "source_label": "American Legion Post 112: Friday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.americanlegionpost112.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 18:30); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-conyers-vfw-post-5290",
+   "state": "GA",
+   "kind": "hall",
+   "name": "VFW Post 5290",
+   "organizations": [
+    "VFW Post 5290"
+   ],
+   "address": "1432 VFW Dr SW, Conyers, GA 30012",
+   "city": "Conyers",
+   "zip": "30012",
+   "county": "",
+   "phone": "770-483-7443",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:30",
+     "label": "Friday bingo",
+     "organization": "VFW Post 5290"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5 pm, early bird at 6:30 pm.",
+    "Snacks served."
+   ],
+   "source_url": "https://www.vfw5290.org/",
+   "source_label": "VFW Post 5290: Friday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.vfw5290.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 19:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ga-greensboro-greene-county-senior-center",
+   "state": "GA",
+   "kind": "senior_center",
+   "name": "Greene County Senior Center",
+   "organizations": [
+    "Greene County Senior Center"
+   ],
+   "address": "1031 Silver Drive, Greensboro, GA 30642",
+   "city": "Greensboro",
+   "zip": "30642",
+   "county": "",
+   "sessions": [
+    {
+     "day": 2,
+     "start": null,
+     "label": "Bingo (Site Bingo/House Bingo on Tuesdays)",
+     "organization": "Greene County Senior Center"
+    },
+    {
+     "day": 4,
+     "start": null,
+     "label": "Site Bingo, Thursday (not every week; check the schedule)",
+     "organization": "Greene County Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Activities start at 10:00am.",
+    "Open Monday-Friday."
+   ],
+   "source_url": "https://www.greenecountyga.gov/DocumentCenter/View/2631/June-2025-Calendar",
+   "source_label": "Greene County Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.greenecountyga.gov/DocumentCenter/View/2631/June-2025-Calendar",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Thursdays; address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

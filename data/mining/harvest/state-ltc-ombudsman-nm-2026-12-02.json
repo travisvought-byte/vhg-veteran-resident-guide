@@ -1,0 +1,127 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.aging.nm.gov/ombudsman/",
+ "source_title": "New Mexico long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.aging.nm.gov/ombudsman/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3199,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.aging.nm.gov/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2729,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.aging.nm.gov/ombudsman/program-and-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3175,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.aging.nm.gov/wp-content/uploads/2026/06/OMB-Rights-Brochure-June-2026-Rectangle.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 2749,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.nmlegis.gov/handouts/LHHS%20092115%20Item%209%20ALTSD%20brochure.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 14208,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NM",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long-Term Care Ombudsman Program",
+   "organization": "New Mexico Aging & Long-Term Services Department",
+   "phone": "866-451-2901",
+   "other_phones": [
+    "800-432-2080"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page 1 gives 1-866-451-2901 as the hotline to report abuse, neglect, exploitation. The page 3 and 4 materials list 800-432-2080 (the ADRC line) as statewide toll-free for the ombudsman program.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.aging.nm.gov/contact-us/"
+  },
+  {
+   "state": "NM",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long-Term Care Ombudsman - Santa Fe and Northeastern New Mexico",
+   "organization": "Aging and Long-Term Services Department",
+   "phone": "866-451-2901",
+   "other_phones": [
+    "505-476-4799"
+   ],
+   "address": "Toney Anaya Building, 2550 Cerrillos Road, Santa Fe, New Mexico 87505",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Santa Fe and Northeastern New Mexico. Brochure appears dated (lists former Governor/Secretary). 505-476-4799 is the Santa Fe Office main line; the ombudsman line is the toll-free number.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.nmlegis.gov/handouts/LHHS%20092115%20Item%209%20ALTSD%20brochure.pdf"
+  },
+  {
+   "state": "NM",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long-Term Care Ombudsman - Albuquerque and Northwestern New Mexico",
+   "organization": "Aging and Long-Term Services Department",
+   "phone": "866-842-9230",
+   "other_phones": [
+    "505-222-4500"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Albuquerque and Northwestern New Mexico. 505-222-4500 is the ALTSD Albuquerque Office main line. Brochure appears dated.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.nmlegis.gov/handouts/LHHS%20092115%20Item%209%20ALTSD%20brochure.pdf"
+  },
+  {
+   "state": "NM",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long-Term Care Ombudsman - Las Cruces and Southern New Mexico",
+   "organization": "Aging and Long-Term Services Department",
+   "phone": "800-762-8690",
+   "other_phones": [
+    "575-647-2023"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Las Cruces and Southern New Mexico. 575-647-2023 is the ALTSD Las Cruces Office main line. Brochure appears dated.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.nmlegis.gov/handouts/LHHS%20092115%20Item%209%20ALTSD%20brochure.pdf"
+  }
+ ]
+}

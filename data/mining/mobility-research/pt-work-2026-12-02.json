@@ -1,0 +1,71 @@
+{
+ "place": "PT",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.iefp.pt/en/reabilitacao-profissional",
+   "ok": true,
+   "kind": "html",
+   "chars": 40255,
+   "cut": true
+  },
+  {
+   "url": "https://www.iefp.pt/en/apoios-emprego",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www2.gov.pt/en/servicos/procurar-apoios-para-conseguir-um-emprego",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://iefponline.iefp.pt/IEFP/quotaEmpregoPD.jsp",
+   "ok": true,
+   "kind": "html",
+   "chars": 3198,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "PT",
+   "family": "world-work",
+   "section": "work",
+   "name": "Placement Support (job-finding support for people with disabilities)",
+   "org": "Institute of Employment and Vocational Training (IEFP), delivered through accredited Resource Centres for Qualification and Employment",
+   "what": "Helps disabled people find a job or create their own employment by assessing candidate profiles and job posts, helping search for suitable jobs, and giving technical support for integration such as workplace accessibility and adaptation. Lasts up to 12 months, and unemployed people can also receive financial support such as meal allowance, travel costs, dependent care and accommodation allowances, and insurance.",
+   "how": "The page says it is for disabled people, unemployed or employed, who are registered with and referred by the IEFP, and it provides a network of accredited CRQE centres to consult.",
+   "phone": "",
+   "url": "https://www.iefp.pt/en/reabilitacao-profissional",
+   "sources": [
+    "https://www.iefp.pt/en/reabilitacao-profissional"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on iefp.pt by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "PT",
+   "family": "world-work",
+   "section": "work",
+   "name": "Information, Assessment and Guidance for Qualification and Employment",
+   "org": "Institute of Employment and Vocational Training (IEFP), delivered through accredited Resource Centres for Qualification and Employment",
+   "what": "Helps disabled people choose their career path by giving information, assessing work capacity and needed adaptations, and guiding career choices, for up to 4 months. Unemployed people can also receive financial support such as meal allowance, travel costs, dependent care and accommodation allowances, and insurance.",
+   "how": "The page says it is for unemployed disabled people registered with and referred by the IEFP, and it provides a network of accredited CRQE centres to consult.",
+   "phone": "",
+   "url": "https://www.iefp.pt/en/reabilitacao-profissional",
+   "sources": [
+    "https://www.iefp.pt/en/reabilitacao-profissional"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on iefp.pt by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

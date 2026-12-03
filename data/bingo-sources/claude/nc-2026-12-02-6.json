@@ -1,0 +1,162 @@
+{
+ "state": "NC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.salisburyelks.org/programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 2748,
+   "cut": false
+  },
+  {
+   "url": "https://sanfordelks1241.square.site/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://greensboromoose685.com/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.townofspringlake.com/senior-enrichment-center/",
+   "ok": true,
+   "kind": "html",
+   "chars": 9222,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofws.org/1631/Recreation-Center-Programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 64263,
+   "cut": true
+  },
+  {
+   "url": "https://www.newtonnc.gov/departments/recreation/for_everyone.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 2413,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=1710",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=532",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "nc-salisbury-salisbury-elks-lodge",
+  "nc-spring-lake-spring-lake-senior-enrichment-center"
+ ],
+ "held": [
+  {
+   "name": "Carl H. Russell Recreation Center",
+   "city": "Winston-Salem",
+   "url": "https://www.cityofws.org/1631/Recreation-Center-Programs",
+   "why": "the page shows no sign the game is current"
+  },
+  {
+   "name": "Hanes Hosiery Recreation Center",
+   "city": "Winston-Salem",
+   "url": "https://www.cityofws.org/1631/Recreation-Center-Programs",
+   "why": "the page shows no sign the game is current"
+  },
+  {
+   "name": "Newton Recreation Center",
+   "city": "Newton",
+   "url": "https://www.newtonnc.gov/departments/recreation/for_everyone.php",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "nc-salisbury-salisbury-elks-lodge",
+   "state": "NC",
+   "kind": "hall",
+   "name": "Salisbury Elks Lodge",
+   "organizations": [
+    "Salisbury Elks Lodge #699"
+   ],
+   "address": "508 S. Main Street, Salisbury, NC 28144",
+   "city": "Salisbury",
+   "zip": "28144",
+   "county": "",
+   "phone": "704-636-1161",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "16:00",
+     "label": "Monday night bingo",
+     "organization": "Salisbury Elks Lodge #699"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Cash prizes awarded."
+   ],
+   "source_url": "https://www.salisburyelks.org/programs",
+   "source_label": "Salisbury Elks Lodge #699: Monday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.salisburyelks.org/programs",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 16:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nc-spring-lake-spring-lake-senior-enrichment-center",
+   "state": "NC",
+   "kind": "senior_center",
+   "name": "Spring Lake Senior Enrichment Center",
+   "organizations": [
+    "Spring Lake Senior Enrichment Center"
+   ],
+   "address": "301 Ruth Street, Spring Lake, NC 28390",
+   "city": "Spring Lake",
+   "zip": "28390",
+   "county": "",
+   "phone": "910-433-1121",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "12:00",
+     "label": "Tuesday bingo",
+     "organization": "Spring Lake Senior Enrichment Center"
+    },
+    {
+     "day": 4,
+     "start": "12:00",
+     "label": "Thursday bingo",
+     "organization": "Spring Lake Senior Enrichment Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Cost for bingo.",
+    "Senior center members should be over 55."
+   ],
+   "source_url": "https://www.townofspringlake.com/senior-enrichment-center/",
+   "source_label": "Spring Lake Senior Enrichment Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.townofspringlake.com/senior-enrichment-center/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Thursdays (start 12:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

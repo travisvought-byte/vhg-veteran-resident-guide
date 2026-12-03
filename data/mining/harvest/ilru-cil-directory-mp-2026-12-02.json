@@ -1,0 +1,41 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/mp",
+ "source_title": "Northern Mariana Islands Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/mp",
+   "ok": true,
+   "kind": "html",
+   "chars": 359,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MP",
+   "county": "Northern Mariana Islands",
+   "category": "independent_living",
+   "name": "Center for Living Independently in the CNMI",
+   "organization": "Center for Living Independently in the CNMI",
+   "phone": "670-322-4303",
+   "other_phones": [],
+   "address": "Capitol Hill House, #1367, Saipan, MP 96950",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Listed in the ILRU CIL Directory for Northern Mariana Islands; website printed as clicnmi.org.",
+   "scope": "county",
+   "service_area": [
+    "Northern Mariana Islands"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mp"
+  }
+ ]
+}

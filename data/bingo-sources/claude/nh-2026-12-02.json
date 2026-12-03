@@ -1,0 +1,33 @@
+{
+ "state": "NH",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.kofc6267pembroke.com/bingo.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 643,
+   "cut": false
+  },
+  {
+   "url": "https://www.londonderrynh.gov/597/Weekly-Member-Events",
+   "ok": true,
+   "kind": "html",
+   "chars": 4061,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Londonderry Senior Center",
+   "city": null,
+   "url": "https://www.londonderrynh.gov/597/Weekly-Member-Events",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

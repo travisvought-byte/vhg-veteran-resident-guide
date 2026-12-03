@@ -1,0 +1,44 @@
+{
+ "place": "ZA",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.gov.za/services/services-residents/health/get-assistive-device-wheelchairs-etc",
+   "ok": true,
+   "kind": "html",
+   "chars": 841,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.za/services/social-benefits/disability-grant",
+   "ok": true,
+   "kind": "html",
+   "chars": 6058,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ZA",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Get an assistive device (wheelchairs, etc)",
+   "org": "Department of Health",
+   "what": "People with disabilities can be assessed, prescribed and fitted with an assistive device such as a wheelchair, walking aid or hearing aid by a rehabilitation professional. New patients are referred by the hospital that treated them, and people with an old disability are referred by their nearest clinic or community health centre.",
+   "how": "Go to your nearest clinic or community health centre to be referred to the rehabilitation service, or contact the Department of Health on 012 395 8000.",
+   "phone": "012 395 8000",
+   "url": "https://www.gov.za/services/services-residents/health/get-assistive-device-wheelchairs-etc",
+   "sources": [
+    "https://www.gov.za/services/services-residents/health/get-assistive-device-wheelchairs-etc"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gov.za by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

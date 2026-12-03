@@ -1,0 +1,57 @@
+{
+ "state": "NE",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.kchallnorfolk.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1807,
+   "cut": false
+  },
+  {
+   "url": "https://vfwpost4502.com/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://burgcommunications.wixsite.com/polkcounty/senior-services",
+   "ok": true,
+   "kind": "html",
+   "chars": 3106,
+   "cut": false
+  },
+  {
+   "url": "https://communityactionmidne.com/senior-centers/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5368,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Polk Center",
+   "city": "Polk",
+   "url": "https://burgcommunications.wixsite.com/polkcounty/senior-services",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Shelby Center",
+   "city": "Shelby",
+   "url": "https://burgcommunications.wixsite.com/polkcounty/senior-services",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Stromsburg Center",
+   "city": "Stromsburg",
+   "url": "https://burgcommunications.wixsite.com/polkcounty/senior-services",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

@@ -1,0 +1,276 @@
+{
+ "state": "IL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://vfw4308.org/di/vfw/v2/default.asp?nid=1&d=y&subid=29038&x=x",
+   "ok": true,
+   "kind": "html",
+   "chars": 6040,
+   "cut": false
+  },
+  {
+   "url": "https://vfw2671.org/di/vfw/v2/default.asp?nid=1",
+   "ok": true,
+   "kind": "html",
+   "chars": 6275,
+   "cut": false
+  },
+  {
+   "url": "https://vfw367.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2063,
+   "cut": false
+  },
+  {
+   "url": "https://vfw2377.org/di/vfw/v2/default.asp?pid=144380",
+   "ok": true,
+   "kind": "html",
+   "chars": 5199,
+   "cut": false
+  },
+  {
+   "url": "https://alelginpost57.com/sunday-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1170,
+   "cut": false
+  },
+  {
+   "url": "https://www.ottawaalpost33.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 630,
+   "cut": false
+  },
+  {
+   "url": "https://staugustinemidlothian.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.cityofmonticello.net/1079/BINGO",
+   "ok": true,
+   "kind": "html",
+   "chars": 1148,
+   "cut": false
+  },
+  {
+   "url": "https://www.burbankparkdistrict.org/recreation/adult-programs/elementor-7951/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1995,
+   "cut": false
+  },
+  {
+   "url": "https://stjosephillinois.org/index.asp?SEC=FAA86480-ADD5-439C-A016-C5D3C38B0488",
+   "ok": true,
+   "kind": "html",
+   "chars": 831,
+   "cut": false
+  },
+  {
+   "url": "https://www.tinleypark.org/residents/senior_information.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 6116,
+   "cut": false
+  },
+  {
+   "url": "https://www.romeoville.org/452/Recreational-Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 5960,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "il-lake-villa-lake-villa-memorial-post-patriots-pub",
+  "il-glendale-heights-glendale-heights-vfw-post-2377",
+  "il-elgin-american-legion-post-57",
+  "il-ottawa-ottawa-american-legion-post-33"
+ ],
+ "held": [
+  {
+   "name": "Harry H. Kinman Post (American Legion Post 280 & VFW Post 2671)",
+   "city": "Benton",
+   "url": "https://vfw2671.org/di/vfw/v2/default.asp?nid=1",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Cantigny Post 367 VFW",
+   "city": "Joliet",
+   "url": "https://vfw367.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Fusion Recplex",
+   "city": "Burbank",
+   "url": "https://www.burbankparkdistrict.org/recreation/adult-programs/elementor-7951/",
+   "why": "the page shows no sign the game is current"
+  },
+  {
+   "name": "Tinley Park Senior Community Center",
+   "city": "Tinley Park",
+   "url": "https://www.tinleypark.org/residents/senior_information.php",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Romeoville Recreation Center",
+   "city": "Romeoville",
+   "url": "https://www.romeoville.org/452/Recreational-Activities",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "il-lake-villa-lake-villa-memorial-post-patriots-pub",
+   "state": "IL",
+   "kind": "hall",
+   "name": "Lake Villa Memorial Post (Patriots Pub)",
+   "organizations": [
+    "VFW Post 4308"
+   ],
+   "address": "130 E Grand Ave, Lake Villa, IL 60046",
+   "city": "Lake Villa",
+   "zip": "60046",
+   "county": "",
+   "phone": "847-356-9848",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "18:00",
+     "label": "Pub bingo, Thursday",
+     "organization": "VFW Post 4308"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "10 games with prizes each game."
+   ],
+   "source_url": "https://vfw4308.org/di/vfw/v2/default.asp?nid=1&d=y&subid=29038&x=x",
+   "source_label": "VFW Post 4308: Pub bingo, Thursday",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfw4308.org/di/vfw/v2/default.asp?nid=1&d=y&subid=29038&x=x",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "il-glendale-heights-glendale-heights-vfw-post-2377",
+   "state": "IL",
+   "kind": "hall",
+   "name": "Glendale Heights VFW Post 2377",
+   "organizations": [
+    "Glendale Heights VFW Post 2377"
+   ],
+   "address": "142 E Army Trail Rd, Glendale Heights, IL 60139",
+   "city": "Glendale Heights",
+   "zip": "60139",
+   "county": "",
+   "phone": "630-894-1358",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Lightning Bingo, Friday",
+     "organization": "Glendale Heights VFW Post 2377"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "No one under 18.",
+    "Tickets on sale at 6:30 PM."
+   ],
+   "source_url": "https://vfw2377.org/di/vfw/v2/default.asp?pid=144380",
+   "source_label": "Glendale Heights VFW Post 2377: Lightning Bingo, Friday",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://vfw2377.org/di/vfw/v2/default.asp?pid=144380",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "il-elgin-american-legion-post-57",
+   "state": "IL",
+   "kind": "hall",
+   "name": "American Legion Post 57",
+   "organizations": [
+    "American Legion Post 57"
+   ],
+   "address": "820 N. Liberty Street, Elgin, IL 60120",
+   "city": "Elgin",
+   "zip": "60120",
+   "county": "",
+   "phone": "847-741-2358",
+   "sessions": [
+    {
+     "day": 0,
+     "start": null,
+     "label": "Sunday bingo",
+     "organization": "American Legion Post 57"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Card sales 12:30 - 1:30 PM.",
+    "Food and drinks available in the Canteen."
+   ],
+   "source_url": "https://alelginpost57.com/sunday-bingo/",
+   "source_label": "American Legion Post 57: Sunday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://alelginpost57.com/sunday-bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "il-ottawa-ottawa-american-legion-post-33",
+   "state": "IL",
+   "kind": "hall",
+   "name": "Ottawa American Legion Post 33",
+   "organizations": [
+    "Ottawa American Legion Post 33"
+   ],
+   "address": "901 LaSalle Street, Ottawa, IL 61350",
+   "city": "Ottawa",
+   "zip": "61350",
+   "county": "",
+   "phone": "815-433-1191",
+   "sessions": [
+    {
+     "day": 6,
+     "start": null,
+     "label": "Saturday night bingo",
+     "organization": "Ottawa American Legion Post 33"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.ottawaalpost33.com/",
+   "source_label": "Ottawa American Legion Post 33: Saturday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.ottawaalpost33.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Saturdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

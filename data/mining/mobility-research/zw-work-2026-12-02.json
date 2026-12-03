@@ -1,0 +1,61 @@
+{
+ "place": "ZW",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://www.mpslsw.gov.zw/wp-content/uploads/2025/05/MoPSLSW-CLIENTS-SERVICE-CHARTER.-July-2023-1.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 32146,
+   "cut": true
+  },
+  {
+   "url": "https://mpslsw.gov.zw/?page_id=4460",
+   "ok": true,
+   "kind": "html",
+   "chars": 8980,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ZW",
+   "family": "world-work",
+   "section": "work",
+   "name": "Support for Vocational Training",
+   "org": "Department of Disability Affairs, Ministry of Public Service, Labour and Social Welfare",
+   "what": "Enrols candidates with disabilities in one of three National Vocational Training Centres (Ruwa, Lowden Lodge and Beatrice) or pays fees for candidates at privately owned tertiary institutions. The programme aims to build skills that prepare graduates for formal employment and/or income generating activities.",
+   "how": "Services can be accessed by applying through the Department of Social Welfare district offices spread throughout the country, with a birth certificate, national identity card and proof of disability from a government hospital.",
+   "phone": "",
+   "url": "https://mpslsw.gov.zw/?page_id=4460",
+   "sources": [
+    "https://mpslsw.gov.zw/?page_id=4460"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mpslsw.gov.zw by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "ZW",
+   "family": "world-work",
+   "section": "work",
+   "name": "Disability Empowerment Revolving Loan and Grant Facility",
+   "org": "Department of Disability Affairs, Ministry of Public Service, Labour and Social Welfare",
+   "what": "Provides financial capital to persons with disabilities below the poverty line who want to start businesses. Loans and special grants are available for individuals or groups of 5 to 10 persons with disabilities.",
+   "how": "Services can be accessed by applying through the Department of Social Welfare district offices spread throughout the country, with a birth certificate, national identity card and proof of disability from a government hospital.",
+   "phone": "",
+   "url": "https://mpslsw.gov.zw/?page_id=4460",
+   "sources": [
+    "https://mpslsw.gov.zw/?page_id=4460"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mpslsw.gov.zw by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://dhhs.ne.gov/Documents/Ombudsman-Contacts-Map.pdf",
+ "source_title": "Nebraska long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://enoa.org/how-to-get-involved/volunteer/ombudsman.html (did not load (URLError)). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://dhhs.ne.gov/Documents/Ombudsman-Contacts-Map.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 1774,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://dhhs.ne.gov/Medicaid%20SUA/LTCO%20Residents%20Rights%20Brochure.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 3018,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://enoa.org/how-to-get-involved/volunteer/ombudsman.html",
+   "ok": false,
+   "why": "did not load (URLError)",
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NE",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Nebraska Long-Term Care Ombudsman Program",
+   "organization": "Nebraska Department of Health and Human Services",
+   "phone": "402-802-5541",
+   "other_phones": [],
+   "address": "P.O. Box 95026, Lincoln, Nebraska 68509-5026",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. State office; directory page also lists regional ombudsmen by coverage area, but the map text does not clearly tie counties to each region, so no regional entries are given.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://dhhs.ne.gov/Documents/Ombudsman-Contacts-Map.pdf"
+  },
+  {
+   "state": "NE",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long-Term Care Ombudsman Program",
+   "organization": "Department of Health & Human Services",
+   "phone": "402-471-2307",
+   "other_phones": [
+    "800-942-7830"
+   ],
+   "address": "P.O. Box 95026, Lincoln, NE 68509-5026",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. State Office; brochure says local LTC Ombudsman Programs at Area Agencies on Aging serve specific regions.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://dhhs.ne.gov/Medicaid%20SUA/LTCO%20Residents%20Rights%20Brochure.pdf"
+  }
+ ]
+}

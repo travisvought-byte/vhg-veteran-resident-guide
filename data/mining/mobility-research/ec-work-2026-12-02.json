@@ -1,0 +1,58 @@
+{
+ "place": "EC",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.trabajo.gob.ec/inclusion-laboral-con-derechos-para-el-fomento-de-la-capacitacion-y-acceso-al-empleo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2410,
+   "cut": false
+  },
+  {
+   "url": "https://www.trabajo.gob.ec/el-nuevo-ecuador-es-inclusivo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2177,
+   "cut": false
+  },
+  {
+   "url": "https://www.consejodiscapacidades.gob.ec/la-insercion-laboral-para-personas-con-discapacidad-se-fortalece-con-la-firma-de-convenio-interinstitucional/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2411,
+   "cut": false
+  },
+  {
+   "url": "https://www.consejodiscapacidades.gob.ec/wp-content/uploads/downloads/2023/12/Literal-d-Servicios_que_ofrece_y_las_formas_de_acceder_a_ellos.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 33469,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "EC",
+   "family": "world-work",
+   "section": "work",
+   "name": "Labor Inclusion with Rights",
+   "org": "Ministry of Labor and Human Development",
+   "what": "A program offering specialized training for people with disabilities (young people aged 18 to 26, women, and adults aged 45 to 64) through the Ecuadorian Professional Training Service, plus support to join the labor market. Courses run 45 to 90 hours, virtual and in person, and the Ministry of Labor covers the cost of the training and certification.",
+   "how": "The courses are available on the Public Employment Service platform 'Encuentra Empleo' (encuentraempleo.trabajo..gob.ec), as printed on the page.",
+   "phone": "",
+   "url": "https://www.trabajo.gob.ec/inclusion-laboral-con-derechos-para-el-fomento-de-la-capacitacion-y-acceso-al-empleo/",
+   "sources": [
+    "https://www.trabajo.gob.ec/inclusion-laboral-con-derechos-para-el-fomento-de-la-capacitacion-y-acceso-al-empleo/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on trabajo.gob.ec by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

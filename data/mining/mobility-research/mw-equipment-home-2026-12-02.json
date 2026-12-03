@@ -1,0 +1,58 @@
+{
+ "place": "MW",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.macoda.mw/public/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4113,
+   "cut": false
+  },
+  {
+   "url": "https://www.macoda.mw/public/contact",
+   "ok": true,
+   "kind": "html",
+   "chars": 566,
+   "cut": false
+  },
+  {
+   "url": "https://macoda.mw/public/programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 2704,
+   "cut": false
+  },
+  {
+   "url": "https://www.macoda.mw/public/about/background",
+   "ok": true,
+   "kind": "html",
+   "chars": 2581,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MW",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Medical rehabilitation services for improved mobility",
+   "org": "Malawi Council for Disability Affairs (MACODA)",
+   "what": "MACODA provides or facilitates medical rehabilitation services for persons with disabilities whose disabilities require medical intervention to improve mobility or functional capacities. The page does not mention wheelchairs, assistive devices, home changes or transport specifically.",
+   "how": "The contact page lists MACODA's office in Limbe, Blantyre, the email info@macoda.mw, two telephone numbers, and an online message form, and the FAQ says nearly all districts have a MACODA office.",
+   "phone": "",
+   "url": "https://www.macoda.mw/public/about/background",
+   "sources": [
+    "https://www.macoda.mw/public/about/background"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on macoda.mw by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

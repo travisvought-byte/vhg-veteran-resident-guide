@@ -60,6 +60,41 @@ whatever the date. A failed page fetch is not evidence of closure, and a blocked
    refused you (`blocked_hosts`), and the state's next step. Note the batch in `docs/FINDBINGO.md`.
 7. **Pull request.** Small, one batch at a time; other sessions work in this repository too, so rebase before merging.
 
+## The Claude bingo job
+
+`.github/workflows/claude-bingo.yml` does step 3's organizer-schedule search and steps 4 and 5 for the states in
+`data/bingo-sources/claude-bingo.json`, through the Messages API on the Claude Console keys in
+`data/mining/claude-accounts.json` (the same keys, spend ledger and caps as the guide's harvest job: docs/MINING.md,
+"The Claude harvest job").
+
+- Claude's web search names pages on the groups' own websites; the script never reads a social, event listing or
+  bingo directory site, a host in `blocked_hosts`, or a page already behind a listing. It reads each page once and
+  skips one that fails, refuses or shows a bot check. A page's footer is kept apart from its body, because a group's
+  address is often only there: the name, address and phone may come from the footer, but the game itself (the word
+  bingo, its days and times, dates and notes) must be in the body, so a footer's copyright year never makes a game look
+  current, and a city or county site's footer address (its offices) is never taken as a game's address.
+- Claude lists the games from the page text. `scripts/mining/bingo_with_claude.py` then keeps a value only when the
+  page prints it: the name, the street, city and ZIP (a ZIP the site knows, in that state), each weekday and start
+  time, the phone (never a fax or cell line) and each note's quote; a note with a phone number is dropped. A game is
+  held, not listed, when its page prints no full address, shows a year before `current_from_year`, shows no sign it is
+  current, says it is paused, or is a lodge's game the page does not open to the public. Members-only games and
+  one-time events are left out.
+- What holds up goes through `bingo_pipeline.py merge`. A state with no list before becomes a starter state (the
+  three edits in step 4 are made for it). The run's pages, leads not taken, held games and the listings in full are
+  kept in `data/bingo-sources/claude/<state>-<date>.json`, and every run goes into
+  `data/mining/claude-harvest-spend.json` with job `bingo`. When the site checks fail after a run, the workflow still
+  commits those run records, so `python3 scripts/mining/bingo_with_claude.py --remerge <run record>...` merges the
+  listings again with no Claude call and no cost.
+- A push to a `claude/` branch that changes the settings runs every state in `queue` the ledger does not show at its
+  `pass`, and commits the lists back to that branch. A state given `pages_from` (an earlier run record) reads that run's
+  pages again with no new search, the cheap way to redo a state after the job changes. A state's `search_note` steers only its search (the kinds of groups
+  to look at on a later pass), never how its pages are read. A state whose `addresses` equals
+  its `pass` reads again the pages of the games its earlier runs held for want of a street address, each with the same
+  website's contact, location or home page (at most three pages tried, none on a listing site); an address taken from
+  there must be printed with the place's name, a city or county site's footer still does not count, and the listing
+  cites that page as a second source. A manual run (Actions, "Run workflow", a state code) pushes a
+  `mining/bingo-<state>-<date>` branch and opens a draft PR. A person reviews the branch before it is published.
+
 ## Rules that do not bend
 
 - Read only. Never email, message, call, submit a form or open an account to get a schedule.

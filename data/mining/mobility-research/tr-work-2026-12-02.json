@@ -1,0 +1,56 @@
+{
+ "place": "TR",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://engelsiz.iskur.gov.tr/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4008,
+   "cut": false
+  },
+  {
+   "url": "https://engelsiz.iskur.gov.tr/sikca-sorulan-sorular/",
+   "ok": true,
+   "kind": "html",
+   "chars": 51077,
+   "cut": true
+  },
+  {
+   "url": "https://www.iskur.gov.tr/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6876,
+   "cut": false
+  },
+  {
+   "url": "https://www.alo170.gov.tr/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TR",
+   "family": "world-work",
+   "section": "work",
+   "name": "Engelsiz İŞKUR Platform",
+   "org": "Turkish Employment Agency (İŞKUR)",
+   "what": "A single platform created to support disabled people in joining employment, giving access to İŞKUR job services and information. It offers programs such as the Engelsiz İşgücü Uyum Programı, disabled job coaching, job clubs and grant support to set up your own business.",
+   "how": "A person can register as a job seeker by applying in person to an İŞKUR unit with a document showing their ID number, or online at www.iskur.gov.tr, and can also apply for public jobs through the Alo 170 contact line.",
+   "phone": "",
+   "url": "https://engelsiz.iskur.gov.tr/",
+   "sources": [
+    "https://engelsiz.iskur.gov.tr/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on engelsiz.iskur.gov.tr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

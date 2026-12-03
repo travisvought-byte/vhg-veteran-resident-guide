@@ -1,0 +1,22 @@
+{
+ "state": "IA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.polkcountyiowa.gov/media/4d1g1nm2/all-sites-bingo-schedule-4-2018.pdf",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "http://www.elks.org/lodges/home.cfm?LodgeNumber=445",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [],
+ "held": [],
+ "records": []
+}

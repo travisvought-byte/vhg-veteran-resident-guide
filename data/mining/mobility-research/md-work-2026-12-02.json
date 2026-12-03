@@ -1,0 +1,58 @@
+{
+ "place": "MD",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://anofm.md/ro/node/20048",
+   "ok": true,
+   "kind": "html",
+   "chars": 4091,
+   "cut": false
+  },
+  {
+   "url": "https://anofm.md/ro/node/20667",
+   "ok": true,
+   "kind": "html",
+   "chars": 23696,
+   "cut": true
+  },
+  {
+   "url": "https://anofm.md/ro/node/20050",
+   "ok": true,
+   "kind": "html",
+   "chars": 4401,
+   "cut": false
+  },
+  {
+   "url": "https://anofm.md/ro/node/21207",
+   "ok": true,
+   "kind": "html",
+   "chars": 4123,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MD",
+   "family": "world-work",
+   "section": "work",
+   "name": "Employment of persons with disabilities with ANOFM support",
+   "org": "National Employment Agency (ANOFM)",
+   "what": "Through its territorial subdivisions, ANOFM lets job-seeking people with disabilities register as unemployed and use all employment measures, including labour market information, career guidance, job mediation, vocational rehabilitation, assisted employment, vocational training and transport subsidies for people with marked or severe disabilities who take up work.",
+   "how": "People with disabilities go to the offices of the territorial employment subdivisions with an identity document, education and qualification papers and, if applicable, the dismissal order from their last job, or they can get information on the ANOFM website or by calling the call centre.",
+   "phone": "0 8000 1000",
+   "url": "https://anofm.md/ro/node/20048",
+   "sources": [
+    "https://anofm.md/ro/node/20048"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on anofm.md by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

@@ -1,5 +1,49 @@
 [
   {
+    "id": "or-milwaukie-american-legion-milwaukie-post-180",
+    "state": "OR",
+    "kind": "hall",
+    "name": "American Legion Milwaukie Post 180",
+    "organizations": [
+      "American Legion Milwaukie Post 180"
+    ],
+    "address": "2146 SE Monroe St., Milwaukie, OR 97222",
+    "city": "Milwaukie",
+    "zip": "97222",
+    "county": "Clackamas",
+    "phone": "503-659-1300",
+    "sessions": [
+      {
+        "day": 3,
+        "start": "18:30",
+        "label": "Bingo, every other Wednesday (not every week; check the schedule)",
+        "organization": "American Legion Milwaukie Post 180"
+      },
+      {
+        "day": 0,
+        "start": "14:00",
+        "label": "Sunday bingo",
+        "organization": "American Legion Milwaukie Post 180"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Doors open at 1:00 PM on Sundays.",
+      "No smoking indoors."
+    ],
+    "source_url": "https://www.alpost180.org/bingo",
+    "source_label": "American Legion Milwaukie Post 180: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.alpost180.org/bingo",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Sundays, Wednesdays (start 14:00, 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "or-pioneer-community-center-oregon-city",
     "state": "OR",
     "kind": "senior_center",
@@ -37,6 +81,114 @@
         "url": "https://orcity.org/568/Newsletter",
         "scope": "Lists 2026 newsletters through November 2026 (November and October PDFs would not load)",
         "reviewed_on": "2026-11-23"
+      }
+    ]
+  },
+  {
+    "id": "or-sutherlin-sutherlin-senior-center",
+    "state": "OR",
+    "kind": "senior_center",
+    "name": "Sutherlin Senior Center",
+    "organizations": [
+      "Sutherlin Senior Center"
+    ],
+    "address": "202 East Central Ave., Sutherlin, OR 97479",
+    "city": "Sutherlin",
+    "zip": "97479",
+    "county": "Douglas",
+    "phone": "541-459-5320",
+    "sessions": [
+      {
+        "day": 1,
+        "start": null,
+        "label": "Monday afternoon bingo",
+        "organization": "Sutherlin Senior Center"
+      },
+      {
+        "day": 4,
+        "start": null,
+        "label": "Thursday night bingo & dinner",
+        "organization": "Sutherlin Senior Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Snacks and food available for purchase."
+    ],
+    "source_url": "https://sutherlinseniorcenter.org/events",
+    "source_label": "Sutherlin Senior Center: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://sutherlinseniorcenter.org/events",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Mondays, Thursdays; phone; read by the Claude bingo job, every value checked against the page text"
+      },
+      {
+        "url": "https://sutherlinseniorcenter.org/contact-us",
+        "reviewed_on": "2026-12-02",
+        "scope": "The same group's own contact page: address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "or-klamath-falls-klamath-basin-senior-citizens-center",
+    "state": "OR",
+    "kind": "senior_center",
+    "name": "Klamath Basin Senior Citizens' Center",
+    "organizations": [
+      "Klamath Basin Senior Citizens' Center"
+    ],
+    "address": "2045 Arthur St, Klamath Falls, OR 97603",
+    "city": "Klamath Falls",
+    "zip": "97603",
+    "county": "Klamath",
+    "phone": "541-883-7171",
+    "sessions": [
+      {
+        "day": 1,
+        "start": "13:00",
+        "label": "Golden Age Club bingo",
+        "organization": "Klamath Basin Senior Citizens' Center"
+      },
+      {
+        "day": 4,
+        "start": null,
+        "label": "Thursday fundraising bingo",
+        "organization": "Klamath Basin Senior Citizens' Center"
+      },
+      {
+        "day": 4,
+        "start": "13:00",
+        "label": "Golden Age Club bingo",
+        "organization": "Klamath Basin Senior Citizens' Center"
+      },
+      {
+        "day": 6,
+        "start": "11:30",
+        "label": "Saturday social nickel bingo",
+        "organization": "Klamath Basin Senior Citizens' Center"
+      },
+      {
+        "day": 6,
+        "start": "18:00",
+        "label": "Saturday fundraising bingo",
+        "organization": "Klamath Basin Senior Citizens' Center"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Golden Age Club requires members to be 45 or older.",
+      "Fundraising bingo doors open at 4:30 pm."
+    ],
+    "source_url": "https://www.klamathseniorcenter.com/bingo",
+    "source_label": "Klamath Basin Senior Citizens' Center: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.klamathseniorcenter.com/bingo",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Mondays, Thursdays, Saturdays (start 06:00, 11:30, 13:00, 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
       }
     ]
   },

@@ -1,0 +1,39 @@
+{
+ "source_id": "state-veterans-agency-county-directories",
+ "source_url": "https://veterans.ny.gov/location/new-york-state-department-veterans-services-elizabethtown",
+ "source_title": "New York county veterans offices: veterans office pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested a county government page for counties that showed only the statewide line; search results were treated as leads: addresses on a government host were read, a host carrying the county's name was read but its rows marked uncertain, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the offices from that text. The script then checked every phone, address and hours value against the page text: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or whose county the page does not name, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://veterans.ny.gov/location/new-york-state-department-veterans-services-elizabethtown",
+   "ok": true,
+   "kind": "html",
+   "chars": 190,
+   "cut": false,
+   "county_lead": "Essex",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NY",
+   "county": "Essex",
+   "category": "veterans_office",
+   "name": "New York State Department of Veterans' Services - Elizabethtown",
+   "organization": "Essex County",
+   "phone": "518-873-3488",
+   "other_phones": [],
+   "address": "7551 Court Street P.O. Box 217, Elizabethtown, NY 12932",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Essex.",
+   "scope": "county",
+   "source_url": "https://veterans.ny.gov/location/new-york-state-department-veterans-services-elizabethtown"
+  }
+ ]
+}

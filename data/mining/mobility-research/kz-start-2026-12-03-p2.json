@@ -1,0 +1,52 @@
+{
+ "place": "KZ",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://egov.kz/cms/en/categories/disabled_persons",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://egov.kz/cms/en/services/e_016",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://egov.kz/cms/en/services/pass153_mtszn",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.gov.kz/memleket/entities/enbek/contacts?lang=ru",
+   "ok": true,
+   "kind": "html",
+   "chars": 1255,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "KZ",
+   "family": "world-start",
+   "section": "start",
+   "name": "Ministry of Labour and Social Protection - consultations on protecting the rights of persons with disabilities",
+   "org": "Ministry of Labour and Social Protection of the Population of the Republic of Kazakhstan",
+   "what": "The ministry lists a consultation line for questions on protecting the rights of persons with disabilities, developing medical-social expertise and social services.",
+   "how": "Call the consultation numbers listed on the page, write to kense@enbek.gov.kz, or visit the office at Mangilik El Ave 8, House of Ministries, entrance 6, Astana.",
+   "phone": "+7 (7172) 74-34-92",
+   "url": "https://www.gov.kz/memleket/entities/enbek/contacts?lang=ru",
+   "sources": [
+    "https://www.gov.kz/memleket/entities/enbek/contacts?lang=ru"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gov.kz by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "state": "MN",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.brainerdvfw.org/weekly.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 7932,
+   "cut": false
+  },
+  {
+   "url": "http://www.brainerdeagles.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1341,
+   "cut": false
+  },
+  {
+   "url": "https://www.rochestermneaglesclub.com/gambling/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1411,
+   "cut": false
+  },
+  {
+   "url": "https://americanlegionnorthstpaul.com/index.html",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "http://www.nuamericanlegion.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2721,
+   "cut": false
+  },
+  {
+   "url": "http://kc889.org/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.post37.com/bingo.html",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.fridleyamericanlegion.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1977,
+   "cut": false
+  },
+  {
+   "url": "https://legionpost202.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1640,
+   "cut": false
+  },
+  {
+   "url": "https://moorheadlegion.com/gaming",
+   "ok": true,
+   "kind": "html",
+   "chars": 1061,
+   "cut": false
+  },
+  {
+   "url": "https://www.eagles269.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3596,
+   "cut": false
+  },
+  {
+   "url": "https://www.moundsviewmn.gov/residents/mounds_view_community_center/adult_programs/SeniorCenter.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 1602,
+   "cut": false
+  },
+  {
+   "url": "https://www.minnetonkamn.gov/our-city/senior-services/interest-groups",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.coonrapidsmn.gov/CivicSend/ViewMessage/message/191796",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.blainemn.gov/2936/Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 7872,
+   "cut": false
+  },
+  {
+   "url": "https://www.breckenridgemn.net/senior-citizens-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 4077,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "mn-brainerd-brainerd-vfw",
+  "mn-minneapolis-fridley-american-legion-post-303",
+  "mn-moorhead-american-legion-post-21",
+  "mn-blaine-mary-ann-young-center"
+ ],
+ "held": [
+  {
+   "name": "Rochester Eagles Club",
+   "city": "Rochester",
+   "url": "https://www.rochestermneaglesclub.com/gambling/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "New Ulm American Legion Post 132",
+   "city": "New Ulm",
+   "url": "http://www.nuamericanlegion.com/",
+   "why": "the newest year the page prints is 2023"
+  },
+  {
+   "name": "American Legion Post 202",
+   "city": "Hackensack",
+   "url": "https://legionpost202.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Mounds View Senior Center",
+   "city": "Mounds View",
+   "url": "https://www.moundsviewmn.gov/residents/mounds_view_community_center/adult_programs/SeniorCenter.php",
+   "why": "the address is only in a city or county website's footer, which may be its offices"
+  },
+  {
+   "name": "Breckenridge Senior Citizens Center",
+   "city": "Breckenridge",
+   "url": "https://www.breckenridgemn.net/senior-citizens-center",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Eagles Club 287",
+   "city": "Brainerd",
+   "url": "http://www.brainerdeagles.com/",
+   "why": "source_url (https) and source_label are required; each source needs an https url, a scope and reviewed_on"
+  }
+ ],
+ "records": [
+  {
+   "id": "mn-brainerd-brainerd-vfw",
+   "state": "MN",
+   "kind": "hall",
+   "name": "Brainerd VFW",
+   "organizations": [
+    "Brainerd VFW"
+   ],
+   "address": "309 South 6th Street, Brainerd, MN 56401",
+   "city": "Brainerd",
+   "zip": "56401",
+   "county": "",
+   "phone": "218-829-6393",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "18:00",
+     "label": "Monday bingo",
+     "organization": "Brainerd VFW"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Hamburgers served before bingo."
+   ],
+   "source_url": "https://www.brainerdvfw.org/weekly.html",
+   "source_label": "Brainerd VFW: Monday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.brainerdvfw.org/weekly.html",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "mn-minneapolis-fridley-american-legion-post-303",
+   "state": "MN",
+   "kind": "hall",
+   "name": "Fridley American Legion Post 303",
+   "organizations": [
+    "Fridley American Legion Post 303"
+   ],
+   "address": "7365 Central Ave NE, Minneapolis, MN 55432",
+   "city": "Minneapolis",
+   "zip": "55432",
+   "county": "",
+   "phone": "763-786-2150",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:30",
+     "label": "Wednesday bingo",
+     "organization": "Fridley American Legion Post 303"
+    },
+    {
+     "day": 4,
+     "start": "18:00",
+     "label": "Thursday music bingo",
+     "organization": "Fridley American Legion Post 303"
+    },
+    {
+     "day": 6,
+     "start": "13:00",
+     "label": "Saturday bingo",
+     "organization": "Fridley American Legion Post 303"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.fridleyamericanlegion.org/",
+   "source_label": "Fridley American Legion Post 303: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.fridleyamericanlegion.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Thursdays, Saturdays (start 13:00, 18:00, 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "mn-moorhead-american-legion-post-21",
+   "state": "MN",
+   "kind": "hall",
+   "name": "American Legion Post 21",
+   "organizations": [
+    "American Legion Post 21"
+   ],
+   "address": "303 30th St N, Moorhead, MN 56560",
+   "city": "Moorhead",
+   "zip": "56560",
+   "county": "",
+   "phone": "218-233-1297",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:30",
+     "label": "Tuesday bingo",
+     "organization": "American Legion Post 21"
+    },
+    {
+     "day": 4,
+     "start": "18:30",
+     "label": "Thursday bingo",
+     "organization": "American Legion Post 21"
+    },
+    {
+     "day": 6,
+     "start": null,
+     "label": "Bingo, second and fourth Saturday of each month",
+     "organization": "American Legion Post 21"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Late night bingo follows regular session on 2nd and 4th Saturdays."
+   ],
+   "source_url": "https://moorheadlegion.com/gaming",
+   "source_label": "American Legion Post 21: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://moorheadlegion.com/gaming",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Thursdays, Saturdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "mn-blaine-mary-ann-young-center",
+   "state": "MN",
+   "kind": "senior_center",
+   "name": "Mary Ann Young Center",
+   "organizations": [
+    "Mary Ann Young Center"
+   ],
+   "address": "9150 Central Avenue NE, Blaine, MN 55434",
+   "city": "Blaine",
+   "zip": "55434",
+   "county": "",
+   "phone": "763-786-9375",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "13:00",
+     "label": "Monday nickel bingo",
+     "organization": "Mary Ann Young Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Nickel per card per round, up to 8 cards per person per game."
+   ],
+   "source_url": "https://www.blainemn.gov/2936/Activities",
+   "source_label": "Mary Ann Young Center: Monday nickel bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.blainemn.gov/2936/Activities",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "place": "ZW",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mpslsw.gov.zw/?page_id=4460",
+   "ok": true,
+   "kind": "html",
+   "chars": 8980,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ZW",
+   "family": "world-money",
+   "section": "money",
+   "name": "Disability Affairs Department social protection programmes for persons with disabilities",
+   "org": "Ministry of Public Service, Labour and Social Welfare, Department of Disability Affairs",
+   "what": "The Department implements national social protection programmes for persons with disabilities, including medical assistance (AMTO vouchers), vocational training support, a disability empowerment loan and grant facility, school fees support under BEAM, and purchase of assistive technologies such as wheelchairs and crutches.",
+   "how": "Apply through the Department of Social Welfare district offices spread throughout the country, bringing a birth certificate, national identity card and proof of disability from a government hospital; parents or guardians can apply for children.",
+   "phone": "",
+   "url": "https://mpslsw.gov.zw/?page_id=4460",
+   "sources": [
+    "https://mpslsw.gov.zw/?page_id=4460"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mpslsw.gov.zw by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

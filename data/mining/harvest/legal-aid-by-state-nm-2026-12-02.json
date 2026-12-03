@@ -1,0 +1,148 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees?RNO=610020&Printable=True",
+ "source_title": "New Mexico civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://newmexicolegalaid.org/who-we-are/contact-us-client-survey.html (did not load (URLError)); https://newmexicolegalaid.org/who-we-are/locations.html (did not load (URLError)). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees?RNO=610020&Printable=True",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://newmexicolegalaid.org/who-we-are/contact-us-client-survey.html",
+   "ok": false,
+   "why": "did not load (URLError)",
+   "found_by": "config"
+  },
+  {
+   "url": "https://newmexicolegalaid.org/who-we-are/locations.html",
+   "ok": false,
+   "why": "did not load (URLError)",
+   "found_by": "config"
+  },
+  {
+   "url": "https://accesstojustice.nmcourts.gov/wp-content/uploads/sites/32/2023/11/CivilLegalServiceProviders.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 6393,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.sbnm.org/Portals/NMBAR/LREPFlyer_English_1.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 2406,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.aging.nm.gov/adult-protective-services/legal-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5955,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NM",
+   "county": null,
+   "category": "legal_aid",
+   "name": "New Mexico Legal Aid",
+   "organization": "New Mexico Legal Aid",
+   "phone": "866-416-1922",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Page 4 prints a different number for Central Administration: 833-545-4357.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://accesstojustice.nmcourts.gov/wp-content/uploads/sites/32/2023/11/CivilLegalServiceProviders.pdf"
+  },
+  {
+   "state": "NM",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Senior Citizens' Law Office",
+   "organization": "Senior Citizens' Law Office",
+   "phone": "505-265-2300",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Central New Mexico. Persons aged 60 and older in Bernalillo County; persons aged 60 and older with income restrictions in Torrance, Valencia, and Sandoval Counties.",
+   "scope": "regional",
+   "service_area": [
+    "Bernalillo",
+    "Torrance",
+    "Valencia",
+    "Sandoval"
+   ],
+   "source_url": "https://accesstojustice.nmcourts.gov/wp-content/uploads/sites/32/2023/11/CivilLegalServiceProviders.pdf"
+  },
+  {
+   "state": "NM",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Resources for the Elderly Program (LREP)",
+   "organization": "New Mexico State Bar Foundation",
+   "phone": "505-797-6005",
+   "other_phones": [
+    "800-876-6657"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Free legal helpline for New Mexico residents age 55 and older, no income restrictions.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://accesstojustice.nmcourts.gov/wp-content/uploads/sites/32/2023/11/CivilLegalServiceProviders.pdf"
+  },
+  {
+   "state": "NM",
+   "county": null,
+   "category": "legal_aid",
+   "name": "DNA People's Legal Services",
+   "organization": "DNA - People's Legal Services",
+   "phone": "833-362-1102",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Navajo, Hopi, and Jicarilla Apache Nations, and parts of New Mexico, Northern Arizona, and Southern Utah. Toll-free telephone intake. Office printed in New Mexico: Farmington.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://accesstojustice.nmcourts.gov/wp-content/uploads/sites/32/2023/11/CivilLegalServiceProviders.pdf"
+  },
+  {
+   "state": "NM",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Resources for the Elderly Program",
+   "organization": "New Mexico State Bar Foundation",
+   "phone": "505-797-6005",
+   "other_phones": [
+    "800-876-6657"
+   ],
+   "address": "P.O. Box 92860, Albuquerque, NM 87199-2860",
+   "hours": "Monday–Friday • 8 a.m.–5 p.m.",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Free statewide legal helpline for New Mexico residents 55 and older, regardless of income; no charge to speak with a staff attorney; not for criminal matters. Address is a mailing address (P.O. Box). Joint project of New Mexico Aging & Long Term Services and New Mexico State Bar Foundation.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.sbnm.org/Portals/NMBAR/LREPFlyer_English_1.pdf"
+  }
+ ]
+}

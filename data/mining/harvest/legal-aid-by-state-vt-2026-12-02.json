@@ -1,0 +1,169 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://vtlawhelp.org/how-we-can-help",
+ "source_title": "Vermont civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted) (long pages cut at the character cap). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://vtlawhelp.org/how-we-can-help",
+   "ok": true,
+   "kind": "html",
+   "chars": 3739,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.vtlawhelp.org/locations-and-contact-information",
+   "ok": true,
+   "kind": "html",
+   "chars": 5501,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.vtlegalaid.org/about-vla/get-help",
+   "ok": true,
+   "kind": "html",
+   "chars": 1164,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.vtlegalaid.org/sites/vtlegalaid/files/publications/vla-elder-law-project-brochure_0.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 3608,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.vtcourts.gov/self-help/finding-legal-help",
+   "ok": true,
+   "kind": "html",
+   "chars": 22028,
+   "cut": true,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees?RNO=805260",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "VT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Services Vermont",
+   "organization": "Legal Services Vermont",
+   "phone": "800-639-8857",
+   "other_phones": [
+    "800-889-2047"
+   ],
+   "address": "274 North Winooski Avenue, Burlington, VT 05401",
+   "hours": "Office open to the public: Monday - Friday, 9 a.m. - 1 p.m.",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. 1-800-889-2047 is the Statewide Helpline. The page says its services are free.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.vtlawhelp.org/locations-and-contact-information"
+  },
+  {
+   "state": "VT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Vermont Legal Aid – Burlington",
+   "organization": "Vermont Legal Aid",
+   "phone": "802-863-5620",
+   "other_phones": [
+    "800-889-2047"
+   ],
+   "address": "264 North Winooski Avenue, Burlington, VT 05401",
+   "hours": "Office open to the public: Tuesday, Wednesday and Thursday, 9 a.m. - 12 p.m. Office hours may change.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. 1-800-889-2047 is the Statewide Helpline. The page says its services are free.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.vtlawhelp.org/locations-and-contact-information"
+  },
+  {
+   "state": "VT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Vermont Legal Aid – Montpelier",
+   "organization": "Vermont Legal Aid",
+   "phone": "802-223-6377",
+   "other_phones": [
+    "800-889-2047"
+   ],
+   "address": "56 College Street, Montpelier, VT 05602",
+   "hours": "Office open to current clients by appointment only. Please call us.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. 1-800-889-2047 is the Statewide Helpline. The page says its services are free.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.vtlawhelp.org/locations-and-contact-information"
+  },
+  {
+   "state": "VT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Vermont Legal Aid – Rutland",
+   "organization": "Vermont Legal Aid",
+   "phone": "802-775-0021",
+   "other_phones": [
+    "800-889-2047"
+   ],
+   "address": "1085 Route 4 East, Suite 1A, Rutland, VT 05701",
+   "hours": "Office open to current clients by appointment only. Please call us.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. 1-800-889-2047 is the Statewide Helpline. The page says its services are free.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.vtlawhelp.org/locations-and-contact-information"
+  },
+  {
+   "state": "VT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Vermont Legal Aid – Springfield",
+   "organization": "Vermont Legal Aid",
+   "phone": "802-885-5181",
+   "other_phones": [
+    "800-889-2047"
+   ],
+   "address": "56 Main Street, Suite 208, Springfield, VT 05156",
+   "hours": "Office open to current clients by appointment only. Please call us.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. 1-800-889-2047 is the Statewide Helpline. The page says its services are free.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.vtlawhelp.org/locations-and-contact-information"
+  },
+  {
+   "state": "VT",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Elder Law Project",
+   "organization": "Vermont Legal Aid",
+   "phone": "800-889-2047",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Free civil legal services for Vermonters aged 60 and over; the helpline is managed by partner Legal Services Vermont.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.vtlegalaid.org/sites/vtlegalaid/files/publications/vla-elder-law-project-brochure_0.pdf"
+  }
+ ]
+}

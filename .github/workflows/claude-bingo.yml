@@ -1,0 +1,122 @@
+name: Claude bingo
+# Has Claude find and read the bingo schedules that groups publish on their own pages, for the Find Bingo states in
+# data/bingo-sources/claude-bingo.json, through the Messages API on the Claude Console keys in
+# data/mining/claude-accounts.json (repository secrets ANTHROPIC_API_KEY and ANTHROPIC_API_KEY_200). The script keeps
+# only values each page prints, merges them with scripts/bingo_pipeline.py and rebuilds the site; every run is added to
+# the shared spend ledger, data/mining/claude-harvest-spend.json. docs/BINGO-PIPELINE.md, "The Claude bingo job", explains.
+# A push to a claude/ branch that changes the settings or the Console keys' settings runs its queue and commits the
+# lists back to the branch.
+# A manual run from Actions pushes a mining/bingo-<state>-<date> branch and opens a draft PR. A person reviews before
+# anything is published.
+on:
+  workflow_dispatch:
+    inputs:
+      state:
+        description: 'State code from data/bingo-sources/claude-bingo.json, such as GA (blank: its queue)'
+        required: false
+        default: ''
+  push:
+    branches: ['claude/**']
+    paths: [data/bingo-sources/claude-bingo.json, data/mining/claude-accounts.json]
+permissions:
+  contents: write
+  pull-requests: write
+# Shared with the Claude harvest job: one Claude job at a time, so the spend ledger is never written twice at once.
+concurrency:
+  group: claude-harvest
+  cancel-in-progress: false
+jobs:
+  bingo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      # The branch as it is now, so the run starts from the ledger the last Claude job committed.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install the Anthropic SDK, a PDF text reader and the site test tools
+        run: |
+          python3 -m pip install --user --break-system-packages --quiet anthropic pypdf
+          npm ci
+      - name: Find and read the organizers' pages
+        id: bingo
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY_200: ${{ secrets.ANTHROPIC_API_KEY_200 }}
+          STATE: ${{ inputs.state }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY$ANTHROPIC_API_KEY_200" ]; then echo 'No Claude Console key secret.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          python3 scripts/mining/bingo_with_claude.py $STATE
+      - name: Rebuild the site and check
+        id: check
+        if: ${{ !cancelled() && steps.bingo.outcome != 'skipped' }}
+        run: |
+          python3 scripts/build_public.py
+          python3 scripts/build_public.py --check
+          python3 scripts/validate_public.py
+          python3 tests/bingo_pipeline.py
+          python3 tests/mining.py
+          python3 tests/adsense_scope.py
+          node tests/findbingo.cjs
+          node tests/findbingo-games.cjs
+          node tests/bingo-site.cjs
+      # Money spent is never lost: when the checks fail, the lists are kept as a run artifact, and the spend ledger
+      # and the run records (pages read, games held) are still committed.
+      - name: Keep the lists when the checks fail
+        if: ${{ !cancelled() && steps.check.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-bingo-${{ github.run_id }}
+          path: |
+            data/public/*bingo*.json
+            data/public/bingo-states.json
+            data/bingo-sources
+            scripts/findbingo_site.py
+            data/mining/claude-harvest-spend.json
+          retention-days: 30
+      - name: Commit the lists for review
+        if: ${{ !cancelled() && steps.bingo.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODES: ${{ steps.bingo.outputs.bingo_done }}
+          CHECK: ${{ steps.check.outcome }}
+        run: |
+          if ! git status --porcelain | grep -q .; then echo 'Nothing changed.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          msg="Find Bingo: organizers' own pages, ${CODES:-queue} ($(date -u +%F))"
+          if [ "$CHECK" != success ]; then
+            keep="$RUNNER_TEMP/keep"; mkdir -p "$keep"
+            cp data/mining/claude-harvest-spend.json "$keep/"
+            cp -r data/bingo-sources/claude "$keep/" 2>/dev/null || true
+            git reset -q --hard HEAD && git clean -fdq
+            cp "$keep/claude-harvest-spend.json" data/mining/
+            if [ -d "$keep/claude" ]; then mkdir -p data/bingo-sources && cp -r "$keep/claude" data/bingo-sources/; fi
+            git add data/mining/claude-harvest-spend.json data/bingo-sources/claude
+            git commit -m "Find Bingo: spend record and pages read only, checks failed ($(date -u +%F))"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+            echo "Checks failed: committed the spend ledger and run records only; the lists are in this run's artifact." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          git add -u
+          git add data/bingo-sources data/public findbingo-site bingo-site counties docs data/mining/claude-harvest-spend.json
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            git commit -m "$msg"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+            echo "Committed to $GITHUB_REF_NAME." >> "$GITHUB_STEP_SUMMARY"
+          else
+            first="${CODES%% *}"; branch="mining/bingo-${first,,}-$(date -u +%F)"
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then branch="$branch-$(date -u +%H%M)"; fi
+            git checkout -b "$branch"
+            git commit -m "$msg"
+            git push origin "$branch"
+            gh pr create --draft --base main --head "$branch" --title "$msg" \
+              --body "Drafted by the Claude bingo job for a person to check. The run summary lists every page read or skipped, each game listed or held and the cost. Each listing cites the group's own page." \
+              || echo "Pushed $branch; open a draft PR from it." >> "$GITHUB_STEP_SUMMARY"
+          fi

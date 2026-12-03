@@ -1,0 +1,73 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees",
+ "source_title": "Hawaii civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.legalaidhawaii.org/contact-us.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3700,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.legalaidhawaii.org/locations.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 4138,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://nativehawaiianlegalcorp.org/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 221,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://nativehawaiianlegalcorp.org/services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3411,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "HI",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid Society of Hawaii - Main Office",
+   "organization": "Legal Aid Society of Hawaii",
+   "phone": "808-536-4302",
+   "other_phones": [
+    "800-499-4302"
+   ],
+   "address": "924 Bethel Street, Honolulu, HI 96813",
+   "hours": "Monday-Friday from 9:00 am - 11:30 am and from 1:00 pm - 3:30 pm.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Phone 808-536-4302 is printed as the Intake Hotline and as the O‘ahu number; 1-800-499-4302 is printed for Neighbor Islands. Hours are printed for the intake hotline. The page does not print a service area. The Legal Aid Society of Hawaii is listed as the Hawaii grantee on the LSC grantee page (page 1). It does not help with criminal or personal injury matters.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.legalaidhawaii.org/contact-us.html"
+  }
+ ]
+}

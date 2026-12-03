@@ -1,0 +1,44 @@
+{
+ "place": "AO",
+ "section": "money",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://maptss.gov.ao/tutelados/inss/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2845,
+   "cut": false
+  },
+  {
+   "url": "https://siac.gov.ao/servico/inss-seguranca-social/",
+   "ok": true,
+   "kind": "html",
+   "chars": 11491,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "AO",
+   "family": "world-money",
+   "section": "money",
+   "name": "National Institute of Social Security (INSS)",
+   "org": "National Institute of Social Security (INSS)",
+   "what": "INSS manages the Social Security system and pays social benefits. It aims to ease the loss of income for workers when their capacity to work is lacking or reduced, and it has jurisdiction over provincial and municipal services across the national territory.",
+   "how": "The page lists a phone number, an email address (atendimento@inss.gov.ao) and an office address in Luanda for contacting INSS.",
+   "phone": "923190040",
+   "url": "https://maptss.gov.ao/tutelados/inss/",
+   "sources": [
+    "https://maptss.gov.ao/tutelados/inss/"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on maptss.gov.ao by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

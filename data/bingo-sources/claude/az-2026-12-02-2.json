@@ -1,0 +1,216 @@
+{
+ "state": "AZ",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.americanlegionazprescott.org/",
+   "ok": false,
+   "why": "redirected to another site (alpost06-lmzrt.wpcomstaging.com)"
+  },
+  {
+   "url": "https://www.asteraz.org/news/calendar.html/event/2026/10/14/1792006200/bingo-for-fun/496344",
+   "ok": true,
+   "kind": "html",
+   "chars": 8949,
+   "cut": false
+  },
+  {
+   "url": "https://www.peoriaaz.gov/government/departments/neighborhood-and-human-services/recreation-programs/active-adults/clubs-crafts-ongoing-activities",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://standrewsv.org/knights-of-columbus-4584",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.bullheadcityaz.gov/media/unwolvmr/march-newsletter-final-r-1.pdf",
+   "ok": false,
+   "why": "text could not be read (PdfReadError)"
+  },
+  {
+   "url": "https://porascw.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2912,
+   "cut": false
+  },
+  {
+   "url": "https://www.greenvalleyelks.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 491,
+   "cut": false
+  },
+  {
+   "url": "https://paysonelks.com/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.vfw9972.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1675,
+   "cut": false
+  },
+  {
+   "url": "https://vfw9399.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3833,
+   "cut": false
+  },
+  {
+   "url": "https://www.winslowaz.gov/events",
+   "ok": true,
+   "kind": "html",
+   "chars": 713,
+   "cut": false
+  },
+  {
+   "url": "https://www.az-nmmoose.com/about-the-aznmma/lodges/yuma-1627",
+   "ok": true,
+   "kind": "html",
+   "chars": 3331,
+   "cut": false
+  },
+  {
+   "url": "https://www.az-nmmoose.com/about-the-aznmma/lodges/south-phoenix-2072",
+   "ok": true,
+   "kind": "html",
+   "chars": 2953,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=2559",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=2532",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=330",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=2065",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=468",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "az-mesa-aster-senior-center-at-mesa-downtown",
+  "az-sun-city-west-r-h-johnson-social-hall"
+ ],
+ "held": [
+  {
+   "name": "Green Valley Elks Lodge 2592",
+   "city": null,
+   "url": "https://www.greenvalleyelks.org/bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "All American Post VFW 9399",
+   "city": "APACHE JUNCTION",
+   "url": "https://vfw9399.org/",
+   "why": "members only"
+  },
+  {
+   "name": "Yuma Moose Lodge 1627",
+   "city": "YUMA",
+   "url": "https://www.az-nmmoose.com/about-the-aznmma/lodges/yuma-1627",
+   "why": "members only"
+  },
+  {
+   "name": "South Phoenix Moose Lodge 2072",
+   "city": "PHOENIX",
+   "url": "https://www.az-nmmoose.com/about-the-aznmma/lodges/south-phoenix-2072",
+   "why": "members only"
+  }
+ ],
+ "records": [
+  {
+   "id": "az-mesa-aster-senior-center-at-mesa-downtown",
+   "state": "AZ",
+   "kind": "senior_center",
+   "name": "Aster Senior Center at Mesa Downtown",
+   "organizations": [
+    "Aster Aging, Inc."
+   ],
+   "address": "247 N. Macdonald Street, Mesa, AZ 85201",
+   "city": "Mesa",
+   "zip": "85201",
+   "county": "",
+   "phone": "480-962-5612",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "12:30",
+     "label": "Bingo! For Fun, every Wednesday",
+     "organization": "Aster Aging, Inc."
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "RSVP to the Center in advance; spots are limited."
+   ],
+   "source_url": "https://www.asteraz.org/news/calendar.html/event/2026/10/14/1792006200/bingo-for-fun/496344",
+   "source_label": "Aster Aging, Inc.: Bingo! For Fun, every Wednesday",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.asteraz.org/news/calendar.html/event/2026/10/14/1792006200/bingo-for-fun/496344",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 12:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "az-sun-city-west-r-h-johnson-social-hall",
+   "state": "AZ",
+   "kind": "hall",
+   "name": "R.H. Johnson Social Hall",
+   "organizations": [
+    "PORA (Property Owners and Residents Association of Sun City West)"
+   ],
+   "address": "19801 N R H Johnson Blvd, Sun City West, AZ 85375",
+   "city": "Sun City West",
+   "zip": "85375",
+   "county": "",
+   "phone": "623-584-4288",
+   "sessions": [
+    {
+     "day": 0,
+     "start": "16:00",
+     "label": "Sunday bingo",
+     "organization": "PORA (Property Owners and Residents Association of Sun City West)"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 2:30 PM.",
+    "Concessions with snacks and drinks are sold."
+   ],
+   "source_url": "https://porascw.org/bingo/",
+   "source_label": "PORA (Property Owners and Residents Association of Sun City West): Sunday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://porascw.org/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays (start 16:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

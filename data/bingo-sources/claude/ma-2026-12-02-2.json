@@ -1,0 +1,138 @@
+{
+ "state": "MA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.kofcwhitman.com/bingo-every-monday-night",
+   "ok": true,
+   "kind": "html",
+   "chars": 3004,
+   "cut": false
+  },
+  {
+   "url": "https://www.somervillema.gov/events/2026/04/21/bingo-ralph-jenny-council-aging",
+   "ok": true,
+   "kind": "html",
+   "chars": 2422,
+   "cut": false
+  },
+  {
+   "url": "https://www.amesburyma.gov/323/Council-on-Aging",
+   "ok": true,
+   "kind": "html",
+   "chars": 34841,
+   "cut": true
+  },
+  {
+   "url": "https://www.mansfieldma.com/174/Council-on-Aging-COA",
+   "ok": true,
+   "kind": "html",
+   "chars": 6026,
+   "cut": false
+  },
+  {
+   "url": "https://www.wakefieldma.gov/Calendar.aspx?EID=4280",
+   "ok": true,
+   "kind": "html",
+   "chars": 163,
+   "cut": false
+  },
+  {
+   "url": "https://town.pepperell.ma.us/Calendar.aspx?EID=5526",
+   "ok": true,
+   "kind": "html",
+   "chars": 207,
+   "cut": false
+  },
+  {
+   "url": "https://newtonma.myrec.com/info/activities/program_details.aspx?ProgramID=29925",
+   "ok": true,
+   "kind": "html",
+   "chars": 325,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ma-amesbury-amesbury-council-on-aging",
+  "ma-mansfield-mansfield-council-on-aging"
+ ],
+ "held": [
+  {
+   "name": "Knights of Columbus Function Center 347",
+   "city": "Whitman",
+   "url": "https://www.kofcwhitman.com/bingo-every-monday-night",
+   "why": "the newest year the page prints is 2023"
+  }
+ ],
+ "records": [
+  {
+   "id": "ma-amesbury-amesbury-council-on-aging",
+   "state": "MA",
+   "kind": "senior_center",
+   "name": "Amesbury Council on Aging",
+   "organizations": [
+    "Amesbury Council on Aging"
+   ],
+   "address": "68 Elm Street, Amesbury, MA 01913",
+   "city": "Amesbury",
+   "zip": "01913",
+   "county": "",
+   "phone": "978-388-8138",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "12:15",
+     "label": "Tuesday bingo",
+     "organization": "Amesbury Council on Aging"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.amesburyma.gov/323/Council-on-Aging",
+   "source_label": "Amesbury Council on Aging: Tuesday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.amesburyma.gov/323/Council-on-Aging",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 12:15); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ma-mansfield-mansfield-council-on-aging",
+   "state": "MA",
+   "kind": "senior_center",
+   "name": "Mansfield Council on Aging",
+   "organizations": [
+    "Mansfield Council on Aging"
+   ],
+   "address": "255 Hope Street, Mansfield, MA 02048",
+   "city": "Mansfield",
+   "zip": "02048",
+   "county": "",
+   "phone": "508-261-7368",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "12:20",
+     "label": "Weekly Thursday bingo",
+     "organization": "Mansfield Council on Aging"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.mansfieldma.com/174/Council-on-Aging-COA",
+   "source_label": "Mansfield Council on Aging: Weekly Thursday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.mansfieldma.com/174/Council-on-Aging-COA",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 12:20); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

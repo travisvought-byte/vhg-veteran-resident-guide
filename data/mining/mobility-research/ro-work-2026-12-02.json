@@ -1,0 +1,58 @@
+{
+ "place": "RO",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.anofm.ro/oportunitati-de-incadrare-in-munca-a-persoanelor-cu-dizabilitati/",
+   "ok": true,
+   "kind": "html",
+   "chars": 303,
+   "cut": false
+  },
+  {
+   "url": "https://www.anofm.ro/lista-sediilor-ajofm-agentii-locale-puncte-de-lucru-date-de-contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 43647,
+   "cut": true
+  },
+  {
+   "url": "https://www.anofm.ro/medierea-muncii/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2441,
+   "cut": false
+  },
+  {
+   "url": "https://www.anofm.ro/subventionarea-locurilor-de-munca-pentru-persoane-cu-handicap/",
+   "ok": true,
+   "kind": "html",
+   "chars": 10230,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "RO",
+   "family": "world-work",
+   "section": "work",
+   "name": "Employment mediation (job-matching services)",
+   "org": "National Agency for Employment (ANOFM) and its county employment agencies",
+   "what": "Employment agencies give job seekers free information on vacancies, electronic matching of job requests and offers, and preselection of candidates according to their training, skills, experience and interests. Each job seeker gets an individual mediation plan.",
+   "how": "A person submits a request to an employment agency to be registered for mediation (a request form for registration and one for mediation services are provided on the page); unemployed people without benefits must renew the request every 6 months.",
+   "phone": "",
+   "url": "https://www.anofm.ro/medierea-muncii/",
+   "sources": [
+    "https://www.anofm.ro/medierea-muncii/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on anofm.ro by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

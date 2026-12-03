@@ -1,0 +1,66 @@
+{
+ "place": "MN",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mlsp.gov.mn/content/detail/3163",
+   "ok": true,
+   "kind": "html",
+   "chars": 2220,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.mn/mn/organization/gadpwd",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://mlsp.gov.mn/content/detail/1623",
+   "ok": true,
+   "kind": "html",
+   "chars": 8195,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MN",
+   "family": "world-start",
+   "section": "start",
+   "name": "Remote Advice and Support Center (call center, 1800-0724)",
+   "org": "Ministry of Labor and Social Protection",
+   "what": "A one-stop remote center, open 24 hours a day all week, that takes calls, messages and voice messages and handles requests and complaints on social insurance, welfare, pensions, benefits, vocational training and job placement. Its operators also help people with disabilities reach banks and legal services, with sign language interpretation for deaf callers and screen-reader and Braille support for blind callers.",
+   "how": "Call the special number 1800-0724, or message through Facebook, Twitter or Viber; deaf and hard-of-hearing people can make a video call with a sign language interpreter via the duudlaga.mn website or app.",
+   "phone": "1800-0724",
+   "url": "https://mlsp.gov.mn/content/detail/1623",
+   "sources": [
+    "https://mlsp.gov.mn/content/detail/1623"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mlsp.gov.mn by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "MN",
+   "family": "world-start",
+   "section": "start",
+   "name": "Labor and Social Protection Sector Call and Information Center",
+   "org": "Ministry of Labor and Social Protection",
+   "what": "Gives citizens information on the services of the labor and social protection sector, including social insurance, rehabilitation, development of people with disabilities, social welfare, employment and legal matters, and delivers some services from this one point. Experts give advice during working hours.",
+   "how": "Call the special number 1800-0724, or use web chat, social media or messages; deaf and hard-of-hearing people can make a video call with a sign language interpreter via the web or a mobile app.",
+   "phone": "1800-0724",
+   "url": "https://mlsp.gov.mn/content/detail/3163",
+   "sources": [
+    "https://mlsp.gov.mn/content/detail/3163"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mlsp.gov.mn by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

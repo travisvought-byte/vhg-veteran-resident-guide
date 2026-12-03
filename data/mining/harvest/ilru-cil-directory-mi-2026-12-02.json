@@ -1,0 +1,387 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/mi",
+ "source_title": "Michigan Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/mi",
+   "ok": true,
+   "kind": "html",
+   "chars": 5992,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Advocates of Kent County",
+   "organization": "Disability Advocates of Kent County",
+   "phone": "616-949-1100",
+   "other_phones": [],
+   "address": "160 68th St, SW, Ste 125, Grand Rapids, MI 49548",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Ionia",
+    "Kent",
+    "Mecosta",
+    "Montcalm",
+    "Osceola"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "disAbility Connections",
+   "organization": "disAbility Connections",
+   "phone": "517-782-6054",
+   "other_phones": [],
+   "address": "409 Linden Avenue, Jackson, MI 49203",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Hillsdale",
+    "Jackson",
+    "Lenawee"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Capital Area (DNCAP)",
+   "organization": "Disability Network Capital Area (DNCAP)",
+   "phone": "517-999-2760",
+   "other_phones": [
+    "877-652-0403"
+   ],
+   "address": "901 E Mt Hope Ave, Lansing, MI 48910",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Clinton",
+    "Eaton",
+    "Ingham",
+    "Shiawassee"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Eastern Michigan - Thumb Region (DNEM)",
+   "organization": "Disability Network Eastern Michigan - Thumb Region (DNEM)",
+   "phone": "810-987-9337",
+   "other_phones": [],
+   "address": "4040 24th Avenue, Fort Gratiot, MI 48059",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Huron",
+    "Lapeer",
+    "Macomb",
+    "Oakland",
+    "Sanilac",
+    "St. Clair",
+    "Tuscola"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Eastern Michigan (DNEM)",
+   "organization": "Disability Network Eastern Michigan (DNEM)",
+   "phone": "586-268-4160",
+   "other_phones": [],
+   "address": "1709 John R Road, Troy, MI 48083",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Huron",
+    "Lapeer",
+    "Macomb",
+    "Oakland",
+    "Sanilac",
+    "St. Clair",
+    "Tuscola"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Lakeshore",
+   "organization": "Disability Network Lakeshore",
+   "phone": "616-396-5326",
+   "other_phones": [
+    "800-656-5245"
+   ],
+   "address": "442 Century Lane, Holland, MI 49423",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Allegan",
+    "Ottawa"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Mid-Michigan (DNMM)",
+   "organization": "Disability Network Mid-Michigan (DNMM)",
+   "phone": "989-835-4041",
+   "other_phones": [
+    "800-782-4160"
+   ],
+   "address": "1705 South Saginaw Road, Midland, MI 48640",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Alcona",
+    "Arenac",
+    "Bay",
+    "Clare",
+    "Gladwin",
+    "Gratiot",
+    "Iosco",
+    "Isabella",
+    "Midland",
+    "Ogemaw",
+    "Roscommon",
+    "Saginaw"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Northern Michigan (DNNM)",
+   "organization": "Disability Network Northern Michigan (DNNM)",
+   "phone": "231-922-0903",
+   "other_phones": [
+    "866-869-8600",
+    "231-922-2359"
+   ],
+   "address": "415 East Eighth Street, Traverse City, MI 49686",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not print these counties: Grand Traverse. Check before publishing. Page prints 'Grand, Traverse' split; read as Grand Traverse. (231) 922-2359 is listed as the accessible line.",
+   "scope": "regional",
+   "service_area": [
+    "Alpena",
+    "Antrim",
+    "Benzie",
+    "Charlevoix",
+    "Cheboygan",
+    "Crawford",
+    "Emmet",
+    "Grand Traverse",
+    "Kalkaska",
+    "Leelanau",
+    "Manistee",
+    "Missaukee",
+    "Montmorency",
+    "Oscoda",
+    "Otsego",
+    "Presque Isle",
+    "Wexford"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Southwest Michigan",
+   "organization": "Disability Network Southwest Michigan",
+   "phone": "269-345-1516",
+   "other_phones": [
+    "800-674-5209"
+   ],
+   "address": "517 East Crosstown Parkway, Kalamazoo, MI 49001",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Barry",
+    "Berrien",
+    "Branch",
+    "Calhoun",
+    "Cass",
+    "Kalamazoo",
+    "St. Joseph",
+    "Van Buren"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Southwest Michigan - Berrien/Cass",
+   "organization": "Disability Network Southwest Michigan - Berrien/Cass",
+   "phone": "269-982-0111",
+   "other_phones": [],
+   "address": "2900 Lakeview Avenue, St. Joseph, MI 49085",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Berrien",
+    "Cass"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network Washtenaw Monroe Livingston (DNWML)",
+   "organization": "Disability Network Washtenaw Monroe Livingston (DNWML)",
+   "phone": "734-971-0277",
+   "other_phones": [
+    "734-971-0310"
+   ],
+   "address": "3941 Research Park Drive, Ste A, Ann Arbor, MI 48108",
+   "hours": null,
+   "confidence": "clear",
+   "note": "(734) 971-0310 is listed as the accessible line.",
+   "scope": "regional",
+   "service_area": [
+    "Livingston",
+    "Monroe",
+    "Washtenaw"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": "Wayne",
+   "category": "independent_living",
+   "name": "Disability Network Wayne County Detroit (DNWCD)",
+   "organization": "Disability Network Wayne County Detroit (DNWCD)",
+   "phone": "313-923-1655",
+   "other_phones": [],
+   "address": "7800 Outer Dr W, LL01 - Lower Level, Detroit, MI 48235",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "county",
+   "service_area": [
+    "Wayne"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "Disability Network West Michigan (DNWM)",
+   "organization": "Disability Network West Michigan (DNWM)",
+   "phone": "231-722-0088",
+   "other_phones": [],
+   "address": "27 East Clay Avenue, Muskegon, MI 49442",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Lake",
+    "Mason",
+    "Muskegon",
+    "Newaygo",
+    "Oceana"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "independent_living",
+   "name": "SAIL Disability Network (SAIL)",
+   "organization": "SAIL Disability Network (SAIL)",
+   "phone": "906-228-5744",
+   "other_phones": [
+    "800-379-7245"
+   ],
+   "address": "1025 W Washington Street, Suite C, Marquette, MI 49855",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Alger",
+    "Baraga",
+    "Chippewa",
+    "Delta",
+    "Dickinson",
+    "Gogebic",
+    "Houghton",
+    "Iron",
+    "Keweenaw",
+    "Luce",
+    "Mackinac",
+    "Marquette",
+    "Menominee",
+    "Ontonagon",
+    "Schoolcraft"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  },
+  {
+   "state": "MI",
+   "county": "Genesee",
+   "category": "independent_living",
+   "name": "The Disability Network (TDN)",
+   "organization": "The Disability Network (TDN)",
+   "phone": "810-742-1800",
+   "other_phones": [
+    "810-742-7647"
+   ],
+   "address": "2050 S. Linden Road, #100, Flint, MI 48532",
+   "hours": null,
+   "confidence": "clear",
+   "note": "(810) 742-7647 is listed as the accessible line.",
+   "scope": "county",
+   "service_area": [
+    "Genesee"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/mi"
+  }
+ ]
+}

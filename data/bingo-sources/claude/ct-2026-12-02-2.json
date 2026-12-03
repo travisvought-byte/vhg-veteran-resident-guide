@@ -1,0 +1,190 @@
+{
+ "state": "CT",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "http://www.kofc3928.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1401,
+   "cut": false
+  },
+  {
+   "url": "https://manchesterelks.org/events/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 866,
+   "cut": false
+  },
+  {
+   "url": "https://windhamct.gov/276/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 976,
+   "cut": false
+  },
+  {
+   "url": "https://www.stmargaretmaryshelton.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1018,
+   "cut": false
+  },
+  {
+   "url": "https://www.easthartfordbingo.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2442,
+   "cut": false
+  },
+  {
+   "url": "https://coventry-ct.gov/calendar.aspx?EID=10135",
+   "ok": true,
+   "kind": "html",
+   "chars": 171,
+   "cut": false
+  },
+  {
+   "url": "https://kentct.myrec.com/info/activities/program_details.aspx?ProgramID=29841",
+   "ok": true,
+   "kind": "html",
+   "chars": 321,
+   "cut": false
+  },
+  {
+   "url": "https://easthamptonct.gov/calendar.aspx?CID=22",
+   "ok": true,
+   "kind": "html",
+   "chars": 190,
+   "cut": false
+  },
+  {
+   "url": "https://www.stelizabethofthetrinity.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 917,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "ct-shelton-st-margaret-mary-parish",
+  "ct-east-hartford-st-mary-s-bingo"
+ ],
+ "held": [
+  {
+   "name": "East Creek Landing",
+   "city": "Guilford",
+   "url": "http://www.kofc3928.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Elks Lodge #1893",
+   "city": "Manchester",
+   "url": "https://manchesterelks.org/events/bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Windham Senior Center",
+   "city": null,
+   "url": "https://windhamct.gov/276/Bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "St. Therese Church",
+   "city": "North Haven",
+   "url": "https://www.stelizabethofthetrinity.org/bingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ct-shelton-st-margaret-mary-parish",
+   "state": "CT",
+   "kind": "hall",
+   "name": "St. Margaret Mary Parish",
+   "organizations": [
+    "St. Margaret Mary Parish"
+   ],
+   "address": "50 Donovan Lane, Shelton, CT 06484",
+   "city": "Shelton",
+   "zip": "06484",
+   "county": "",
+   "phone": "203-924-4929",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:45",
+     "label": "Tuesday evening bingo",
+     "organization": "St. Margaret Mary Parish"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5:30 PM.",
+    "Food available for sale or bring your own."
+   ],
+   "source_url": "https://www.stmargaretmaryshelton.org/bingo",
+   "source_label": "St. Margaret Mary Parish: Tuesday evening bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.stmargaretmaryshelton.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:45); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ct-east-hartford-st-mary-s-bingo",
+   "state": "CT",
+   "kind": "hall",
+   "name": "St. Mary's Bingo",
+   "organizations": [
+    "North American Martyrs Parish"
+   ],
+   "address": "30 Maplewood Avenue, East Hartford, CT 06108",
+   "city": "East Hartford",
+   "zip": "06108",
+   "county": "",
+   "phone": "860-291-0056",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "18:30",
+     "label": "Thursday night bingo",
+     "organization": "North American Martyrs Parish"
+    },
+    {
+     "day": 5,
+     "start": "18:30",
+     "label": "Friday night bingo",
+     "organization": "North American Martyrs Parish"
+    },
+    {
+     "day": 6,
+     "start": "18:30",
+     "label": "Saturday night bingo",
+     "organization": "North American Martyrs Parish"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Non-smoking facility.",
+    "Doors open at 4PM."
+   ],
+   "source_url": "https://www.easthartfordbingo.com/",
+   "source_label": "North American Martyrs Parish: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.easthartfordbingo.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays, Fridays, Saturdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+  "about": "Settings for scripts/mining/bingo_with_claude.py (docs/BINGO-PIPELINE.md, 'The Claude bingo job'). A push to a claude/ branch that changes this file runs every state in queue that the spend ledger (data/mining/claude-harvest-spend.json, job bingo) does not yet show at that state's pass (default 1); raise a state's pass to search it again, and give it pages_from (an earlier run record in data/bingo-sources/claude/) to read that run's pages again with no new search, or addresses equal to that pass to read again, with no new search, the pages of the games its earlier runs held for want of a street address, each with the same website's contact, location or home page (max_chars_contact caps each). Each state bills to the first key in data/mining/claude-accounts.json with room for state_reserve_usd. discover caps the web search per state (the plain web_search_20250305 tool: with dynamic filtering, a search could spend every search in one script and lose the results); max_cost_usd caps each reading call; a game is listed only when its page prints a year of current_from_year or later, or Claude reads it as a standing weekly schedule. Hawaii (no paid bingo) and Tennessee (no weekly bingo) are left out on purpose, and so are the states whose list comes from the regulator. A state's \"search_note\" steers only its search (the kinds of groups or places to look at this pass), never how its pages are read.",
+  "model": "claude-sonnet-5-5",
+  "price_per_mtok": {
+    "input": 2.0,
+    "output": 10.0
+  },
+  "price_per_search_usd": 0.01,
+  "max_cost_usd": 0.4,
+  "max_output_tokens": 8000,
+  "max_chars_per_page": 12000,
+  "batch_chars": 48000,
+  "max_pages": 40,
+  "current_from_year": 2025,
+  "state_reserve_usd": 3.0,
+  "max_minutes": 90,
+  "discover": {
+    "tool": "web_search_20250305",
+    "max_searches": 15,
+    "max_output_tokens": 4000,
+    "max_cost_usd": 1.5,
+    "max_continuations": 3,
+    "max_leads": 40
+  },
+  "blocked_hosts": [
+    "elks.org"
+  ],
+  "queue": [
+    "AL",
+    "CA",
+    "CO",
+    "CT",
+    "DC",
+    "DE",
+    "GA",
+    "ID",
+    "KS",
+    "LA",
+    "MA",
+    "MD",
+    "NC",
+    "ND",
+    "NE",
+    "NV",
+    "VT",
+    "WY",
+    "AK",
+    "ME",
+    "NJ",
+    "OK",
+    "RI",
+    "SC",
+    "SD",
+    "AR",
+    "IL",
+    "IA",
+    "NY",
+    "KY",
+    "MN",
+    "OR",
+    "FL",
+    "AZ",
+    "NH",
+    "WV",
+    "WA",
+    "PA"
+  ],
+  "states": {
+    "MA": {
+      "note": "In Massachusetts bingo is often called beano.",
+      "pass": 3
+    },
+    "ME": {
+      "note": "In Maine bingo is often called beano.",
+      "pass": 3
+    },
+    "DC": {
+      "note": "Look in Washington, DC itself only.",
+      "pass": 3
+    },
+    "AL": {
+      "pass": 4
+    },
+    "CA": {
+      "pass": 5,
+      "search_note": "This time search mainly VFW and American Legion posts, Eagles lodges and community centers, in towns not already listed below."
+    },
+    "CO": {
+      "pass": 5,
+      "search_note": "This time search mainly Elks, Eagles and Moose lodges and Catholic parishes, in towns not already listed below."
+    },
+    "CT": {
+      "pass": 5,
+      "search_note": "This time search mainly Catholic parishes, volunteer fire departments and VFW posts, in towns not already listed below."
+    },
+    "DE": {
+      "pass": 4
+    },
+    "GA": {
+      "pass": 5,
+      "search_note": "This time search mainly Catholic parishes, Elks and Eagles lodges and community centers, in towns not already listed below."
+    },
+    "ID": {
+      "pass": 3
+    },
+    "KS": {
+      "pass": 4,
+      "search_note": "This time search mainly VFW and American Legion posts, Eagles lodges and senior centers, in towns not already listed below."
+    },
+    "LA": {
+      "pass": 3
+    },
+    "MD": {
+      "pass": 6,
+      "search_note": "This time search mainly senior centers, Moose and Elks lodges and Knights of Columbus councils, in towns not already listed below."
+    },
+    "NC": {
+      "pass": 6,
+      "search_note": "This time search mainly Moose and Elks lodges, Catholic parishes and community centers, in towns not already listed below."
+    },
+    "ND": {
+      "pass": 4
+    },
+    "NE": {
+      "pass": 4,
+      "search_note": "This time search mainly Catholic parishes, VFW and American Legion posts and senior centers, in towns not already listed below."
+    },
+    "NV": {
+      "pass": 3
+    },
+    "VT": {
+      "pass": 3
+    },
+    "WY": {
+      "pass": 3
+    },
+    "AK": {
+      "pass": 3
+    },
+    "NJ": {
+      "pass": 5,
+      "search_note": "This time search mainly senior centers, American Legion posts and Knights of Columbus councils, in towns not already listed below."
+    },
+    "OK": {
+      "pass": 5,
+      "search_note": "This time search mainly VFW and American Legion posts and senior centers, in towns not already listed below."
+    },
+    "RI": {
+      "pass": 3
+    },
+    "SC": {
+      "pass": 4
+    },
+    "SD": {
+      "pass": 3
+    },
+    "AR": {
+      "pass": 3
+    },
+    "FL": {
+      "pass": 4,
+      "search_note": "This time search mainly Moose and Eagles lodges, VFW and American Legion posts and senior centers, in towns not already listed below."
+    },
+    "IL": {
+      "pass": 4,
+      "search_note": "This time search mainly VFW and American Legion posts, Catholic parishes and senior centers, in towns not already listed below."
+    },
+    "MN": {
+      "pass": 5,
+      "search_note": "This time search mainly Eagles and Moose lodges, Knights of Columbus councils and Catholic parishes, in towns not already listed below."
+    },
+    "NH": {
+      "pass": 3,
+      "addresses": 2,
+      "search_note": "This time search mainly American Legion and VFW posts, Catholic parishes and senior centers, in towns not already listed below."
+    },
+    "OR": {
+      "pass": 4,
+      "search_note": "This time search mainly Eagles and Moose lodges, granges and senior centers, in towns not already listed below."
+    },
+    "WV": {
+      "pass": 4,
+      "search_note": "This time search mainly volunteer fire departments and VFW and American Legion posts, in towns not already listed below."
+    },
+    "NY": {
+      "pass": 3,
+      "search_note": "This time search mainly volunteer fire departments, Catholic parishes and VFW and American Legion posts, in towns not already listed below."
+    },
+    "KY": {
+      "pass": 3,
+      "search_note": "This time search mainly Catholic parishes, VFW posts and volunteer fire departments, in towns not already listed below."
+    },
+    "WA": {
+      "pass": 4,
+      "search_note": "This time search mainly American Legion posts, Moose lodges and Catholic parishes, in towns not already listed below."
+    },
+    "IA": {
+      "pass": 3,
+      "search_note": "This time search mainly Catholic parishes, VFW and American Legion posts and senior centers, in towns not already listed below."
+    },
+    "PA": {
+      "pass": 4,
+      "search_note": "This time search mainly senior centers, American Legion posts, Moose lodges and social clubs, in towns not already listed below."
+    },
+    "AZ": {
+      "pass": 3,
+      "search_note": "This time search mainly senior centers, VFW and American Legion posts and Moose lodges, in towns not already listed below."
+    }
+  },
+  "max_chars_contact": 6000
+}

@@ -1,0 +1,56 @@
+{
+ "place": "BE",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://handicap.belgium.be/fr/contact",
+   "ok": true,
+   "kind": "html",
+   "chars": 5898,
+   "cut": false
+  },
+  {
+   "url": "https://www.vaph.be/hebt-u-een-vraag",
+   "ok": true,
+   "kind": "html",
+   "chars": 333,
+   "cut": false
+  },
+  {
+   "url": "https://www.aviq.be",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://handicap.brussels",
+   "ok": true,
+   "kind": "html",
+   "chars": 3542,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BE",
+   "family": "world-start",
+   "section": "start",
+   "name": "Directorate-General for Persons with Disabilities (My Handicap and contact service)",
+   "org": "Federal Public Service Social Security",
+   "what": "The federal disability directorate lets people submit a disability allowance application, view their file and report changes through the My Handicap platform, and answers questions about procedures and personal files.",
+   "how": "People can use the online contact form or the My Handicap platform, call 02/202 02 02, or go to their municipality, CPAS, health insurance fund, a disability recognition centre or a social worker's office hours.",
+   "phone": "02/202 02 02",
+   "url": "https://handicap.belgium.be/fr/contact",
+   "sources": [
+    "https://handicap.belgium.be/fr/contact"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on handicap.belgium.be by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

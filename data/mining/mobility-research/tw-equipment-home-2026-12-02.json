@@ -1,0 +1,47 @@
+{
+ "place": "TW",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://newrepat.sfaa.gov.tw/home/gov-repat-service/wlfrIntro2",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.mohw.gov.tw/cp-88-235-1.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1905,
+   "cut": false
+  },
+  {
+   "url": "https://newrepat.sfaa.gov.tw/home/gov-repat-service/wlfrIntro3",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TW",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Assistive Technology Resource Portal (online consultation and hotline)",
+   "org": "Social and Family Affairs Administration, Ministry of Health and Welfare",
+   "what": "Provides assistive device information, including government assistive device services and subsidies, rental and donation resources, and application rules. People can ask questions through an online consultation form.",
+   "how": "Use the online consultation section of the portal or call the portal's hotline at 02-28743415.",
+   "phone": "02-28743415",
+   "url": "https://www.mohw.gov.tw/cp-88-235-1.html",
+   "sources": [
+    "https://www.mohw.gov.tw/cp-88-235-1.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mohw.gov.tw by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

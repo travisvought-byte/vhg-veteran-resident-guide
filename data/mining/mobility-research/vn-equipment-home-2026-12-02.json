@@ -1,0 +1,34 @@
+{
+ "place": "VN",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://dvcbtxh.molisa.gov.vn/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2635,
+   "cut": false
+  },
+  {
+   "url": "https://thutuc.dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=300985",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://btxh.moh.gov.vn/danh-muc-tin/chuyen-tu-y-te-cham-soc-sang-xa-hoi-hoa-nhap-cho-nguoi-khuyet-tat_t114c4n1786",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=297057",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

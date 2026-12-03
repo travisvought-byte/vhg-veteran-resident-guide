@@ -1,0 +1,70 @@
+{
+ "state": "AL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.homewoodparks.com/senior-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 3848,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=108",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "al-homewood-homewood-senior-center"
+ ],
+ "held": [],
+ "records": [
+  {
+   "id": "al-homewood-homewood-senior-center",
+   "state": "AL",
+   "kind": "senior_center",
+   "name": "Homewood Senior Center",
+   "organizations": [
+    "Homewood Parks & Recreation"
+   ],
+   "address": "816 Oak Grove Road, Homewood, AL 35209",
+   "city": "Homewood",
+   "zip": "35209",
+   "county": "",
+   "phone": "205-332-6500",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "10:30",
+     "label": "Tuesday bingo",
+     "organization": "Homewood Parks & Recreation"
+    },
+    {
+     "day": 4,
+     "start": "10:30",
+     "label": "Thursday bingo",
+     "organization": "Homewood Parks & Recreation"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Cards cost a nickel per game; cover-all games a dime.",
+    "Large-print cards available."
+   ],
+   "source_url": "https://www.homewoodparks.com/senior-center",
+   "source_label": "Homewood Parks & Recreation: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.homewoodparks.com/senior-center",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Thursdays (start 10:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "place": "AE",
+ "section": "money",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.moce.gov.ae/en/w/social-welfare",
+   "ok": true,
+   "kind": "html",
+   "chars": 11894,
+   "cut": false
+  },
+  {
+   "url": "https://www.mocd.gov.ae/en/services/request-for-social-financial-assistance.aspx",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.cda.gov.ae/ar/socialcare/PeopleWithDisabilities/Pages/DeterminedOnesBenefits.aspx",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "AE",
+   "family": "world-money",
+   "section": "money",
+   "name": "Social Welfare Application",
+   "org": "Ministry of Community Empowerment",
+   "what": "A federal program giving monthly financial assistance to low-income Emirati families, including People of Determination (persons with disabilities) whose income is below the minimum income limit and individuals with certified health disabilities. It also offers complementary housing and academic excellence allowances.",
+   "how": "Apply free of charge on the MOCE website by signing up with UAE Pass or creating an account, submitting the application and attaching the required documents; for help, call toll-free 800623.",
+   "phone": "800623",
+   "url": "https://www.moce.gov.ae/en/w/social-welfare",
+   "sources": [
+    "https://www.moce.gov.ae/en/w/social-welfare"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on moce.gov.ae by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

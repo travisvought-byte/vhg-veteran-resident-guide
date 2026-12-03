@@ -1,0 +1,51 @@
+{
+ "place": "KN",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://directory.gov.kn/single-category/youth-aging-disabilities/",
+   "ok": true,
+   "kind": "html",
+   "chars": 757,
+   "cut": false
+  },
+  {
+   "url": "https://directory.gov.kn/ministry-of-education-youth-social-development-gender-affairs-aging-and-disabilities/",
+   "ok": true,
+   "kind": "html",
+   "chars": 901,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.kn/government-ministries-and-departments/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5766,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "KN",
+   "family": "world-start",
+   "section": "start",
+   "name": "Ministry of Education, Youth, Social Development, Gender Affairs, Aging and Disabilities",
+   "org": "Government of St. Kitts and Nevis",
+   "what": "The ministry is responsible for aging and disabilities, among other portfolios, and the page lists its contact details and its Permanent Secretary.",
+   "how": "A person can phone the ministry at (869) 467-1112 / 1107, email moeskn@moe.edu.kn, or visit The Cable Building, Cayon Street, Basseterre, St. Kitts.",
+   "phone": "467-1112",
+   "url": "https://directory.gov.kn/ministry-of-education-youth-social-development-gender-affairs-aging-and-disabilities/",
+   "sources": [
+    "https://directory.gov.kn/ministry-of-education-youth-social-development-gender-affairs-aging-and-disabilities/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on directory.gov.kn by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

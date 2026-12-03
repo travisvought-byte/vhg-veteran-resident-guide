@@ -1,0 +1,42 @@
+{
+ "place": "BS",
+ "section": "money",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://cares.gov.bs/?page_id=87",
+   "ok": true,
+   "kind": "html",
+   "chars": 1750,
+   "cut": false
+  },
+  {
+   "url": "https://nibonline.nib-bahamas.com/",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BS",
+   "family": "world-money",
+   "section": "money",
+   "name": "Disability Allowance",
+   "org": "Disability Affairs Division",
+   "what": "A cash allowance for adults and children with disabilities. The Division also offers financial assistance for assistive devices and for medical services, travel and supplies for people with excessive medical expenses.",
+   "how": "A person can call or visit the Disability Affairs Division, provide all required documents, and complete intake to request an application.",
+   "phone": "325-2252",
+   "url": "https://cares.gov.bs/?page_id=87",
+   "sources": [
+    "https://cares.gov.bs/?page_id=87"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on cares.gov.bs by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

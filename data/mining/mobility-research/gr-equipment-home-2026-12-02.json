@@ -1,0 +1,56 @@
+{
+ "place": "GR",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.gov.gr/ipiresies/ugeia-kai-pronoia/atoma-me-anaperies-kai-khronies-patheseis/programma-eniskhuses-amea-prosbasimoteta-kat-oikon",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://oikogeneia.gov.gr/programs/deltio-metakinisis-amea-2025/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7035,
+   "cut": false
+  },
+  {
+   "url": "https://www.eopyy.gov.gr/media/khil5dg3/odigies-hrisis-ekpy.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 52859,
+   "cut": true
+  },
+  {
+   "url": "https://amea.gov.gr/legislation/20/143",
+   "ok": true,
+   "kind": "html",
+   "chars": 12142,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GR",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Disability Travel Card (free or 50% reduced fare transport)",
+   "org": "Ministry of Social Cohesion and Family (Family Policy Portal)",
+   "what": "Issues cards or vouchers for free or 50% reduced-fare travel for people with disabilities of 67% or more, or recipients of OPEKA welfare allowances, who live permanently and legally in Greece. Free travel on Athens (OASA) and Thessaloniki (OSET) urban transport, and 50% off on intercity KTEL buses nationwide; elsewhere a yearly voucher on the local urban KTEL.",
+   "how": "The page lists the regional units (Public Health and Social Welfare Directorates) and the KEP citizen service centres as the points of service, and says the programme runs nationwide, but it gives no phone, email or online form.",
+   "phone": "",
+   "url": "https://oikogeneia.gov.gr/programs/deltio-metakinisis-amea-2025/",
+   "sources": [
+    "https://oikogeneia.gov.gr/programs/deltio-metakinisis-amea-2025/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on oikogeneia.gov.gr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

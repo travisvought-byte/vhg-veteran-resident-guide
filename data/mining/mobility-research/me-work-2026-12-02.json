@@ -1,0 +1,58 @@
+{
+ "place": "ME",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.zzzcg.me/zaposljavanje-lica-sa-invaliditetom/",
+   "ok": true,
+   "kind": "html",
+   "chars": 16240,
+   "cut": true
+  },
+  {
+   "url": "https://www.zzzcg.me/wp-content/uploads/2016/11/Vodic-lica-sa-invaditetom.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 26840,
+   "cut": true
+  },
+  {
+   "url": "https://www.zzzcg.me/poziv-za-finansiranje-projekata-zaposljavanja-lica-sa-invaliditetom-grant-sema-8/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1570,
+   "cut": false
+  },
+  {
+   "url": "https://www.zzzcg.me/podsticaji-zaposljavanja-lica-sa-invaliditetom-kroz-grant-seme/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4155,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ME",
+   "family": "world-work",
+   "section": "work",
+   "name": "Professional rehabilitation and employment support for persons with disabilities",
+   "org": "Employment Agency of Montenegro",
+   "what": "Unemployed or employed persons with disabilities who cannot successfully enter or stay in the labour market can get professional rehabilitation, including counselling, assessment of remaining work capacity, help finding a suitable job, training for a specific workplace and follow-up after employment.",
+   "how": "A person with a disability submits a request on the prescribed form to the Agency's labour office where they are registered as unemployed or where they work, with proof of disability status and expert findings.",
+   "phone": "+382 20 405-272",
+   "url": "https://www.zzzcg.me/wp-content/uploads/2016/11/Vodic-lica-sa-invaditetom.pdf",
+   "sources": [
+    "https://www.zzzcg.me/wp-content/uploads/2016/11/Vodic-lica-sa-invaditetom.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on zzzcg.me by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "state": "NJ",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://alpost455nj.org/home.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 2255,
+   "cut": false
+  },
+  {
+   "url": "https://www.northbergen.org/departments/senior-programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 4662,
+   "cut": false
+  },
+  {
+   "url": "https://www.guttenbergnj.org/Departments/senior-citizen-department",
+   "ok": true,
+   "kind": "html",
+   "chars": 5108,
+   "cut": false
+  },
+  {
+   "url": "https://www.denvillenj.gov/departments/senior_center.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 7861,
+   "cut": false
+  },
+  {
+   "url": "https://tomsrivertownship.com/221/Senior-Services",
+   "ok": true,
+   "kind": "html",
+   "chars": 4235,
+   "cut": false
+  },
+  {
+   "url": "https://www.plainfieldnjseniorcenter.com/activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 232,
+   "cut": false
+  },
+  {
+   "url": "https://www.morristwp.com/196/4233/Senior-Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 3891,
+   "cut": false
+  },
+  {
+   "url": "https://saddlebrooknj.us/saddle-brook-senior-center/home/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6778,
+   "cut": false
+  },
+  {
+   "url": "https://mtnj.org/departments/senior_center/",
+   "ok": true,
+   "kind": "html",
+   "chars": 8178,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nj-new-egypt-american-legion-post-455",
+  "nj-denville-denville-senior-center",
+  "nj-toms-river-toms-river-senior-center",
+  "nj-saddle-brook-saddle-brook-senior-center",
+  "nj-manalapan-manalapan-township-community-center"
+ ],
+ "held": [
+  {
+   "name": "North Bergen Senior Center",
+   "city": "North Bergen",
+   "url": "https://www.northbergen.org/departments/senior-programs",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Guttenberg Senior Center",
+   "city": "Guttenberg",
+   "url": "https://www.guttenbergnj.org/Departments/senior-citizen-department",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "136 69th St",
+   "city": "Guttenberg",
+   "url": "https://www.guttenbergnj.org/Departments/senior-citizen-department",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Plainfield Senior Center",
+   "city": "Plainfield",
+   "url": "https://www.plainfieldnjseniorcenter.com/activities",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Morris Mews",
+   "city": null,
+   "url": "https://www.morristwp.com/196/4233/Senior-Activities",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "nj-new-egypt-american-legion-post-455",
+   "state": "NJ",
+   "kind": "hall",
+   "name": "American Legion Post 455",
+   "organizations": [
+    "American Legion Post 455"
+   ],
+   "address": "2 Meadowbrook Lane, New Egypt, NJ 08533",
+   "city": "New Egypt",
+   "zip": "08533",
+   "county": "",
+   "phone": "609-758-8131",
+   "sessions": [
+    {
+     "day": 0,
+     "start": "14:00",
+     "label": "Sunday afternoon bingo",
+     "organization": "American Legion Post 455"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 1:00 PM.",
+    "Progressive jackpots, 50/50, refreshments sold."
+   ],
+   "source_url": "https://alpost455nj.org/home.php",
+   "source_label": "American Legion Post 455: Sunday afternoon bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://alpost455nj.org/home.php",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays (start 14:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nj-denville-denville-senior-center",
+   "state": "NJ",
+   "kind": "senior_center",
+   "name": "Denville Senior Center",
+   "organizations": [
+    "Denville Senior Center"
+   ],
+   "address": "Route 53 & Hall Road, Denville, NJ 07834",
+   "city": "Denville",
+   "zip": "07834",
+   "county": "",
+   "phone": "973-625-9842",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "18:00",
+     "label": "Friday Bingo Night",
+     "organization": "Denville Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4:30 PM."
+   ],
+   "source_url": "https://www.denvillenj.gov/departments/senior_center.php",
+   "source_label": "Denville Senior Center: Friday Bingo Night",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.denvillenj.gov/departments/senior_center.php",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nj-toms-river-toms-river-senior-center",
+   "state": "NJ",
+   "kind": "senior_center",
+   "name": "Toms River Senior Center",
+   "organizations": [
+    "Toms River Township Senior Services"
+   ],
+   "address": "652 Garfield Avenue, Toms River, NJ 08753",
+   "city": "Toms River",
+   "zip": "08753",
+   "county": "",
+   "sessions": [
+    {
+     "day": 2,
+     "start": null,
+     "label": "Tuesday bingo",
+     "organization": "Toms River Township Senior Services"
+    },
+    {
+     "day": 5,
+     "start": null,
+     "label": "Friday bingo",
+     "organization": "Toms River Township Senior Services"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Programs are for those over age 60."
+   ],
+   "source_url": "https://tomsrivertownship.com/221/Senior-Services",
+   "source_label": "Toms River Township Senior Services: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://tomsrivertownship.com/221/Senior-Services",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Fridays; address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nj-saddle-brook-saddle-brook-senior-center",
+   "state": "NJ",
+   "kind": "senior_center",
+   "name": "Saddle Brook Senior Center",
+   "organizations": [
+    "Saddle Brook Senior Center"
+   ],
+   "address": "8 Caldwell Avenue, Saddle Brook, NJ 07663",
+   "city": "Saddle Brook",
+   "zip": "07663",
+   "county": "",
+   "phone": "201-845-4594",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "13:00",
+     "label": "Wednesday bingo",
+     "organization": "Saddle Brook Senior Center"
+    },
+    {
+     "day": 5,
+     "start": "13:00",
+     "label": "Friday bingo",
+     "organization": "Saddle Brook Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Open to all residents 55 and older without obligation to join."
+   ],
+   "source_url": "https://saddlebrooknj.us/saddle-brook-senior-center/home/",
+   "source_label": "Saddle Brook Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://saddlebrooknj.us/saddle-brook-senior-center/home/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Fridays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "nj-manalapan-manalapan-township-community-center",
+   "state": "NJ",
+   "kind": "senior_center",
+   "name": "Manalapan Township Community Center",
+   "organizations": [
+    "Manalapan Township Senior Citizens' Center"
+   ],
+   "address": "114 Route 33 West, Manalapan, NJ 07726",
+   "city": "Manalapan",
+   "zip": "07726",
+   "county": "",
+   "phone": "732-446-8401",
+   "sessions": [
+    {
+     "day": 3,
+     "start": null,
+     "label": "Bingo on specified Wednesdays each month",
+     "organization": "Manalapan Township Senior Citizens' Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Must register in advance.",
+    "Serves residents 60 or older."
+   ],
+   "source_url": "https://mtnj.org/departments/senior_center/",
+   "source_label": "Manalapan Township Senior Citizens' Center: Bingo on specified Wednesdays each month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://mtnj.org/departments/senior_center/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

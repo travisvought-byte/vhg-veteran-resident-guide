@@ -1,0 +1,87 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees",
+ "source_title": "Arkansas civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://arlegalaid.org/what-we-do/eligibility-guidelines.html (did not load (URLError)). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://arlegalaid.org/fair-housing-contact-us/contact-us.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 905,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://arlegalaid.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2556,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://arlegalaid.org/what-we-do/eligibility-guidelines.html",
+   "ok": false,
+   "why": "did not load (URLError)",
+   "found_by": "config"
+  },
+  {
+   "url": "https://a.arlawhelp.org/call-the-helpline-apply-online/apply-online",
+   "ok": true,
+   "kind": "html",
+   "chars": 5576,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "AR",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid of Arkansas",
+   "organization": "Legal Aid of Arkansas, Inc.",
+   "phone": "800-952-9243",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Printed as 1-800-9 LAW AID (1-800-952-9243). Page 2 says it serves all 75 counties in Arkansas. Funded by Legal Services Corporation. Free civil legal help for low-income Arkansans.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://arlegalaid.org/"
+  },
+  {
+   "state": "AR",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Fair Housing Project (Fair Housing Office)",
+   "organization": "Legal Aid of Arkansas",
+   "phone": "870-338-9834",
+   "other_phones": [
+    "800-952-9243"
+   ],
+   "address": "320 Executive Court, Suite 201, Little Rock, AR 72205",
+   "hours": "Office M-F: 8:30 a.m. - 5 p.m.; Helpline M-Th.: 9-11 a.m. & 1-3 p.m., Tues. 5:15-7:15 p.m.",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Fair housing helpline; serves all of Arkansas regardless of income or location. The general Legal Aid helpline 1-800-952-9243 is for other civil legal issues.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://arlegalaid.org/fair-housing-contact-us/contact-us.html"
+  }
+ ]
+}

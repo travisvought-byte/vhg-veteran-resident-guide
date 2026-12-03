@@ -1,0 +1,51 @@
+{
+ "place": "AD",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.govern.ad/ca/tematiques/ocupacio-i-treball/servei-d-ocupacio/persones",
+   "ok": true,
+   "kind": "html",
+   "chars": 7087,
+   "cut": false
+  },
+  {
+   "url": "https://www.govern.ad/ca/tematiques/ocupacio-i-treball/servei-d-ocupacio/empreses",
+   "ok": true,
+   "kind": "html",
+   "chars": 4175,
+   "cut": false
+  },
+  {
+   "url": "https://www.e-tramits.ad/tramits/ca/inscripcio-com-a-demandant-docupacio/p/GV001575",
+   "ok": true,
+   "kind": "html",
+   "chars": 174,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "AD",
+   "family": "world-work",
+   "section": "work",
+   "name": "Employment Service - job seeker registration and career guidance",
+   "org": "Government of Andorra",
+   "what": "Offers information, guidance, training and support in looking for work to people legally resident in Andorra, including personalized career guidance with a specialist and free training and workshops. The page also describes a support service for the labor inclusion of people with disabilities in ordinary workplaces, and job seekers can inform the service of a recognized disability.",
+   "how": "Send the registration documents by email to inscripcio.ocupacio@govern.ad or bring them in person to the Employment Service office at Av. Tarragona, 58-62, ed. Les Columnes, Andorra la Vella (8 to 13 h, Monday to Friday), and they will contact you within 48 working hours to arrange an appointment.",
+   "phone": "885 888",
+   "url": "https://www.govern.ad/ca/tematiques/ocupacio-i-treball/servei-d-ocupacio/persones",
+   "sources": [
+    "https://www.govern.ad/ca/tematiques/ocupacio-i-treball/servei-d-ocupacio/persones"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on govern.ad by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

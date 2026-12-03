@@ -1,0 +1,51 @@
+{
+ "place": "HR",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://hzzo.hr/pitanja-i-odgovori/10",
+   "ok": true,
+   "kind": "html",
+   "chars": 2697,
+   "cut": false
+  },
+  {
+   "url": "https://hzzo.hr/obvezno-zdravstveno-osiguranje-0/pravo-na-zdravstvenu-zastitu-iz-obveznoga-zdravstvenog",
+   "ok": true,
+   "kind": "html",
+   "chars": 16072,
+   "cut": true
+  },
+  {
+   "url": "https://hzzo.hr/kontakt/zagreb",
+   "ok": true,
+   "kind": "html",
+   "chars": 3665,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "HR",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Right to orthopedic and other assistive devices",
+   "org": "Croatian Health Insurance Fund (HZZO)",
+   "what": "Insured persons can get orthopedic and other assistive devices from the basic and supplementary lists, based on a medical indication and the right medical documentation. A prescription comes from the person's doctor, and some devices need approval from an HZZO doctor or medical committee.",
+   "how": "The person's doctor prescribes the device on the proper form, and the insured person submits it with the medical documentation to the HZZO regional office, area service or branch office for approval where approval is needed.",
+   "phone": "",
+   "url": "https://hzzo.hr/pitanja-i-odgovori/10",
+   "sources": [
+    "https://hzzo.hr/pitanja-i-odgovori/10"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on hzzo.hr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

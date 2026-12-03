@@ -1,0 +1,29 @@
+{
+ "place": "BN",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.japem.gov.bn/bahagian-orang-kelainan-upaya/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3044,
+   "cut": false
+  },
+  {
+   "url": "http://www.japem.gov.bn/Perkhidmatan/Pendaftaran%20Kebangsaan%20Orang%20Kurang%20Upaya.aspx",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.jobcentrebrunei.gov.bn/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

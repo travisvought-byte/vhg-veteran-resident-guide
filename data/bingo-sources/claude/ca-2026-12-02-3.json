@@ -1,0 +1,373 @@
+{
+ "state": "CA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.cityofduarte.ca.gov/Home/Components/Calendar/Event/13601/223",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2756,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofsouthelmonte.org/275/Recreation-Leisure-Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 1303,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofripon.org/299/Senior-Center",
+   "ok": true,
+   "kind": "html",
+   "chars": 2398,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofredding.gov/government/departments/parks_and_recreation/community_services_/senior_center.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 3211,
+   "cut": false
+  },
+  {
+   "url": "https://www.reddingseniorcenter.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 595,
+   "cut": false
+  },
+  {
+   "url": "https://calexicorecreation.org/seniors-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 305,
+   "cut": false
+  },
+  {
+   "url": "https://www.californiacitychamber.com/seniors",
+   "ok": true,
+   "kind": "html",
+   "chars": 801,
+   "cut": false
+  },
+  {
+   "url": "https://elkgroveelks2577.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2581,
+   "cut": false
+  },
+  {
+   "url": "https://simivalleyelks.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3304,
+   "cut": false
+  },
+  {
+   "url": "https://santacruzelks.org/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://lakewoodelks.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1011,
+   "cut": false
+  },
+  {
+   "url": "https://www.americanlegionpost12.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2482,
+   "cut": false
+  },
+  {
+   "url": "https://vfw6309.org/di/vfw/v2/default.asp?nid=2",
+   "ok": true,
+   "kind": "html",
+   "chars": 5174,
+   "cut": false
+  },
+  {
+   "url": "https://arcadiaelks.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1398,
+   "cut": false
+  },
+  {
+   "url": "https://www.redlands.gov/bingo-2/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1221,
+   "cut": false
+  },
+  {
+   "url": "https://uknight.org/CouncilSite/CouncilNews.asp?CNO=7950",
+   "ok": true,
+   "kind": "html",
+   "chars": 13545,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1980",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/SharedElksOrg/lodges/files/1419_BingoPoster2026_redwhiteblue.pdf",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=439",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "http://www.elks.org/lodges/LodgeFacilities.cfm?LodgeNumber=2444",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2121",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ca-ripon-ripon-senior-center",
+  "ca-calexico-seniors-hall",
+  "ca-california-city-mable-davis-senior-center",
+  "ca-simi-valley-simi-valley-elks-lodge-2492"
+ ],
+ "held": [
+  {
+   "name": "Community Center",
+   "city": "Marina",
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "why": "members only"
+  },
+  {
+   "name": "South El Monte Senior Center",
+   "city": null,
+   "url": "https://www.cityofsouthelmonte.org/275/Recreation-Leisure-Activities",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "South El Monte Senior Center",
+   "city": null,
+   "url": "https://www.cityofsouthelmonte.org/275/Recreation-Leisure-Activities",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Redding Senior Center",
+   "city": null,
+   "url": "https://www.reddingseniorcenter.com/bingo",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Elk Grove Elks 2577",
+   "city": "Elk Grove",
+   "url": "https://elkgroveelks2577.com/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Lakewood Elks Lodge 1777",
+   "city": null,
+   "url": "https://lakewoodelks.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Gilroy Veterans Hall",
+   "city": "Gilroy",
+   "url": "https://vfw6309.org/di/vfw/v2/default.asp?nid=2",
+   "why": "the newest year the page prints is 2010"
+  },
+  {
+   "name": "Arcadia Elks Lodge",
+   "city": "Arcadia",
+   "url": "https://arcadiaelks.org/bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Joslyn Senior Center",
+   "city": "Redlands",
+   "url": "https://www.redlands.gov/bingo-2/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Our Lady of the Lake Catholic Church, Parish Hall",
+   "city": "Lake Arrowhead",
+   "url": "https://uknight.org/CouncilSite/CouncilNews.asp?CNO=7950",
+   "why": "the newest year the page prints is 2009"
+  }
+ ],
+ "records": [
+  {
+   "id": "ca-ripon-ripon-senior-center",
+   "state": "CA",
+   "kind": "senior_center",
+   "name": "Ripon Senior Center",
+   "organizations": [
+    "Ripon Senior Center"
+   ],
+   "address": "433 S Wilma Avenue, Ripon, CA 95366",
+   "city": "Ripon",
+   "zip": "95366",
+   "county": "",
+   "phone": "209-599-7441",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "12:30",
+     "label": "Grocery Bingo",
+     "organization": "Ripon Senior Center"
+    },
+    {
+     "day": 2,
+     "start": "17:00",
+     "label": "Bingo Night, 3rd Tuesday of each month",
+     "organization": "Ripon Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Grocery Bingo costs $1 per card."
+   ],
+   "source_url": "https://www.cityofripon.org/299/Senior-Center",
+   "source_label": "Ripon Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.cityofripon.org/299/Senior-Center",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Wednesdays (start 12:30, 17:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-calexico-seniors-hall",
+   "state": "CA",
+   "kind": "senior_center",
+   "name": "Seniors Hall",
+   "organizations": [
+    "Seniors Hall"
+   ],
+   "address": "707 Dool Ave., Calexico, CA 92231",
+   "city": "Calexico",
+   "zip": "92231",
+   "county": "",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "09:00",
+     "label": "Seniors Bingo Tuesday",
+     "organization": "Seniors Hall"
+    },
+    {
+     "day": 4,
+     "start": "09:00",
+     "label": "Seniors Bingo Thursday",
+     "organization": "Seniors Hall"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Age 55+.",
+    "Free to play."
+   ],
+   "source_url": "https://calexicorecreation.org/seniors-bingo",
+   "source_label": "Seniors Hall: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://calexicorecreation.org/seniors-bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays, Thursdays (start 09:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-california-city-mable-davis-senior-center",
+   "state": "CA",
+   "kind": "senior_center",
+   "name": "Mable Davis Senior Center",
+   "organizations": [
+    "Mable Davis Senior Center"
+   ],
+   "address": "10221 Heather Ave, California City, CA 93505",
+   "city": "California City",
+   "zip": "93505",
+   "county": "",
+   "phone": "760-373-1006",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "13:00",
+     "label": "Friday BINGO",
+     "organization": "Mable Davis Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Sales begin at 12:30pm.",
+    "All games cost $10."
+   ],
+   "source_url": "https://www.californiacitychamber.com/seniors",
+   "source_label": "Mable Davis Senior Center: Friday BINGO",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.californiacitychamber.com/seniors",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-simi-valley-simi-valley-elks-lodge-2492",
+   "state": "CA",
+   "kind": "hall",
+   "name": "Simi Valley Elks Lodge #2492",
+   "organizations": [
+    "Simi Valley Elks Lodge #2492"
+   ],
+   "address": "1561 Kuehner Drive, Simi Valley, CA 93063",
+   "city": "Simi Valley",
+   "zip": "93063",
+   "county": "",
+   "phone": "805-522-2492",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "18:00",
+     "label": "Wednesday bingo",
+     "organization": "Simi Valley Elks Lodge #2492"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public."
+   ],
+   "source_url": "https://simivalleyelks.com/",
+   "source_label": "Simi Valley Elks Lodge #2492: Wednesday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://simivalleyelks.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "place": "RW",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.loda.gov.rw/contact",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.loda.gov.rw/vup",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://loda.gov.rw/index.php?amp=&amp=&amp=&eID=dumpFile&f=59172&t=f&token=a4f84cbb1d0808901131479f7d37e9a05ce31fae",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 138911,
+   "cut": true
+  },
+  {
+   "url": "https://www.ncpd.gov.rw/11/news-detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=41600&cHash=9e4aee26fd8c8fd8d6bae0089845d9f9",
+   "ok": true,
+   "kind": "html",
+   "chars": 3323,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Disability grant (Direct Support) under the Vision Umurenge Programme",
+   "url": "https://loda.gov.rw/index.php?amp=&amp=&amp=&eID=dumpFile&f=59172&t=f&token=a4f84cbb1d0808901131479f7d37e9a05ce31fae",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": []
+}

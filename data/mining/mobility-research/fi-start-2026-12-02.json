@@ -1,0 +1,58 @@
+{
+ "place": "FI",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.kela.fi/disability-allowance-for-children",
+   "ok": true,
+   "kind": "html",
+   "chars": 17800,
+   "cut": true
+  },
+  {
+   "url": "https://www.kela.fi/interpreter-service-for-the-disabled-contact-information",
+   "ok": true,
+   "kind": "html",
+   "chars": 2822,
+   "cut": false
+  },
+  {
+   "url": "https://www.kela.fi/documents/d/guest/pocket-guide-call-kela",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 1270,
+   "cut": false
+  },
+  {
+   "url": "https://www.kela.fi/vammaisten-tulkkauspalvelu-asiakastietolomake",
+   "ok": true,
+   "kind": "html",
+   "chars": 8062,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "FI",
+   "family": "world-start",
+   "section": "start",
+   "name": "Kela phone service in English (disability matters)",
+   "org": "Kela (Finnish Social Insurance Institution)",
+   "what": "Kela can be called in English, Monday to Friday 9.00 to 16.00, to handle Kela-related matters. Matters concerning disability, the Kela card, rehabilitation, sickness and pensioners are handled through the number 020 635 3500.",
+   "how": "Call 020 635 3500 for disability-related matters (calls in English are taken Monday to Friday 9.00 to 16.00), or write to Kela, PL 10, 00056 KELA.",
+   "phone": "020 635 3500",
+   "url": "https://www.kela.fi/documents/d/guest/pocket-guide-call-kela",
+   "sources": [
+    "https://www.kela.fi/documents/d/guest/pocket-guide-call-kela"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on kela.fi by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

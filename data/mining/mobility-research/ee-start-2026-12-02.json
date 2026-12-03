@@ -1,0 +1,58 @@
+{
+ "place": "EE",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://sotsiaalkindlustusamet.ee/en/disability-and-welfare-services/determination-disabilities",
+   "ok": true,
+   "kind": "html",
+   "chars": 5509,
+   "cut": false
+  },
+  {
+   "url": "https://sotsiaalkindlustusamet.ee/en/disability-and-welfare-services/benefits-disabled-people",
+   "ok": true,
+   "kind": "html",
+   "chars": 3450,
+   "cut": false
+  },
+  {
+   "url": "https://sotsiaalkindlustusamet.ee/en/disability-and-welfare-services/benefits-disabled-people/allowance-disabled-child",
+   "ok": true,
+   "kind": "html",
+   "chars": 1550,
+   "cut": false
+  },
+  {
+   "url": "https://sotsiaalkindlustusamet.ee/puude-tuvastamine-ja-toovoime-hindamine-lihtsas-keeles",
+   "ok": true,
+   "kind": "html",
+   "chars": 13713,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "EE",
+   "family": "world-start",
+   "section": "start",
+   "name": "Determination of disabilities (Social Insurance Board)",
+   "org": "Social Insurance Board",
+   "what": "Determines the severity of a person's disability and issues a disability card. Disabled people can then receive monthly social benefits and discounts on services such as public transport, ferries, museums and theatres.",
+   "how": "Apply to the Social Insurance Board through the online self-service, by emailing a digitally signed application, by post to Paldiski mnt 80, 15092 Tallinn, or at the Board's customer service.",
+   "phone": "",
+   "url": "https://sotsiaalkindlustusamet.ee/en/disability-and-welfare-services/determination-disabilities",
+   "sources": [
+    "https://sotsiaalkindlustusamet.ee/en/disability-and-welfare-services/determination-disabilities"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on sotsiaalkindlustusamet.ee by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

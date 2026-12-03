@@ -1,0 +1,84 @@
+{
+ "state": "MN",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://hutchlegion.org/index.php?id=52",
+   "ok": false,
+   "why": "redirected to another site (sistersagainstabusesociety.org)"
+  },
+  {
+   "url": "https://www.staugustaamericanlegion.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1931,
+   "cut": false
+  },
+  {
+   "url": "https://www.rochestermneaglesclub.com/gambling/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1411,
+   "cut": false
+  },
+  {
+   "url": "https://www.osseomn.gov/community-center/page/senior-center-bingo-1-330pm",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.breckenridgemn.net/senior-citizens-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 4077,
+   "cut": false
+  },
+  {
+   "url": "https://brainerdcatholic.org/news/knights-of-columbus-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1990,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=1161",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=1685",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [],
+ "held": [
+  {
+   "name": "St. Augusta American Legion",
+   "city": "St. Augusta",
+   "url": "https://www.staugustaamericanlegion.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Rochester Eagles Club",
+   "city": "Rochester",
+   "url": "https://www.rochestermneaglesclub.com/gambling/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Breckenridge Senior Citizens Center",
+   "city": "Breckenridge",
+   "url": "https://www.breckenridgemn.net/senior-citizens-center",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "St. Francis Social Hall",
+   "city": "Brainerd",
+   "url": "https://brainerdcatholic.org/news/knights-of-columbus-bingo",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

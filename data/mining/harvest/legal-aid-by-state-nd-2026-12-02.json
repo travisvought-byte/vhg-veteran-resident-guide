@@ -1,0 +1,73 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/about-lsc/our-grantees",
+ "source_title": "North Dakota civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/grants/our-grantees/legal-services-north-dakota-program-profile",
+   "ok": true,
+   "kind": "html",
+   "chars": 316,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://lsnd.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7901,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://lsnd.org/senior-legal-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2890,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.ndcourts.gov/legal-self-help/finding-a-lawyer",
+   "ok": true,
+   "kind": "html",
+   "chars": 8895,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "ND",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Services of North Dakota",
+   "organization": "Legal Services of North Dakota",
+   "phone": "800-634-5263",
+   "other_phones": [
+    "866-621-9886"
+   ],
+   "address": null,
+   "hours": "Mon. – Thurs., 9 am – 3 pm Central",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. 1-800-634-5263 is the line for under age 60; 1-866-621-9886 is for age 60+ (Senior Legal Hotline). Page says it serves low-income and elderly North Dakotans and is an LSC grantee; no counties or statewide coverage explicitly stated.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://lsnd.org/"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "state": "ID",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://eagles576.com/eagles-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 534,
+   "cut": false
+  },
+  {
+   "url": "https://www.ifsccc.org/activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 1963,
+   "cut": false
+  },
+  {
+   "url": "https://www.nampaparksandrecreation.org/179/Senior-Center",
+   "ok": true,
+   "kind": "html",
+   "chars": 4705,
+   "cut": false
+  },
+  {
+   "url": "https://eagles486.com/member-information/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1999,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "id-nampa-nampa-senior-center"
+ ],
+ "held": [
+  {
+   "name": "Idaho Falls Eagles #576",
+   "city": "Idaho Falls",
+   "url": "https://eagles576.com/eagles-bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Idaho Falls Senior Citizens Community Center",
+   "city": null,
+   "url": "https://www.ifsccc.org/activities",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Coeur d'Alene Eagles Aerie #486",
+   "city": "Coeur d'Alene",
+   "url": "https://eagles486.com/member-information/",
+   "why": "a lodge's page that does not say the public may play"
+  }
+ ],
+ "records": [
+  {
+   "id": "id-nampa-nampa-senior-center",
+   "state": "ID",
+   "kind": "senior_center",
+   "name": "Nampa Senior Center",
+   "organizations": [
+    "Nampa Senior Center"
+   ],
+   "address": "131 Constitution Way, Nampa, ID 83686",
+   "city": "Nampa",
+   "zip": "83686",
+   "county": "",
+   "phone": "208-467-7266",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "13:00",
+     "label": "Monday bingo",
+     "organization": "Nampa Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "$0.25 charge per Bingo card."
+   ],
+   "source_url": "https://www.nampaparksandrecreation.org/179/Senior-Center",
+   "source_label": "Nampa Senior Center: Monday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.nampaparksandrecreation.org/179/Senior-Center",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

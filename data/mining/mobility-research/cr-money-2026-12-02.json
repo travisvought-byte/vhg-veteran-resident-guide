@@ -1,0 +1,47 @@
+{
+ "place": "CR",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://aissfa.ccss.sa.cr/tramites",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://pensiones.ccss.sa.cr/wappivm/(S(1penlzfrc11202w5wx4wuhsx))/Public/Formularios/RNC/Solicitud%20de%20Pension%20Ley%208769.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 8062,
+   "cut": false
+  },
+  {
+   "url": "https://www.ccss.sa.cr/pensionados",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CR",
+   "family": "world-money",
+   "section": "money",
+   "name": "Non-Contributory Pension Scheme (disability pension under Law 7125 as reformed by Law 8769)",
+   "org": "Costa Rican Social Security Fund (CCSS)",
+   "what": "A pension application for people with conditions such as profound cerebral palsy, autism, myelomeningocele or similar conditions. The page says the person must be in poverty status in SINIRUBE and that the process is free.",
+   "how": "Submit the completed application form with the required documents to the responsible administrative unit or digitally, including by email to RNC-Servicios@ccss.sa.cr.",
+   "phone": "",
+   "url": "https://pensiones.ccss.sa.cr/wappivm/(S(1penlzfrc11202w5wx4wuhsx))/Public/Formularios/RNC/Solicitud%20de%20Pension%20Ley%208769.pdf",
+   "sources": [
+    "https://pensiones.ccss.sa.cr/wappivm/(S(1penlzfrc11202w5wx4wuhsx))/Public/Formularios/RNC/Solicitud%20de%20Pension%20Ley%208769.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on pensiones.ccss.sa.cr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

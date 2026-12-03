@@ -1,0 +1,54 @@
+{
+ "place": "TR",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3257,
+   "cut": false
+  },
+  {
+   "url": "https://alo144.aile.gov.tr/bilgi-bankasi/engelli-hizmetleri",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://alo144.aile.gov.tr/pages/hakkinda/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.sgk.gov.tr/Content/Post/27975768-7895-4236-8c5a-6b97abb17afb/Tibbi-Cihaz-Nedir-Nasil-Temin-Edilir-2025-03-12-02-22-22",
+   "ok": true,
+   "kind": "html",
+   "chars": 7041,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TR",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Social Security Institution (SGK) medical device and wheelchair supply",
+   "org": "Social Security Institution (SGK)",
+   "what": "SGK pays for prescribed medical devices such as prostheses, orthoses, hearing aids and glasses, which are supplied through contracted centres. Returnable devices, including battery-powered wheelchairs, are issued to insured people from SGK stock on a health board report.",
+   "how": "A person applies to their Provincial Directorate of Social Security (Sosyal Güvenlik İl Müdürlüğü) with a health board report, or applies to their Health Social Security Centre with the required invoice and documents if they bought the device themselves.",
+   "phone": "",
+   "url": "https://www.sgk.gov.tr/Content/Post/27975768-7895-4236-8c5a-6b97abb17afb/Tibbi-Cihaz-Nedir-Nasil-Temin-Edilir-2025-03-12-02-22-22",
+   "sources": [
+    "https://www.sgk.gov.tr/Content/Post/27975768-7895-4236-8c5a-6b97abb17afb/Tibbi-Cihaz-Nedir-Nasil-Temin-Edilir-2025-03-12-02-22-22"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on sgk.gov.tr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

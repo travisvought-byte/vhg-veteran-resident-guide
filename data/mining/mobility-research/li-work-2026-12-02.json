@@ -1,0 +1,51 @@
+{
+ "place": "LI",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.ahv.li/leistungen/iv/allgemeines",
+   "ok": true,
+   "kind": "html",
+   "chars": 2258,
+   "cut": false
+  },
+  {
+   "url": "https://www.ahv.li/ueber-uns/kontakt",
+   "ok": true,
+   "kind": "html",
+   "chars": 2576,
+   "cut": false
+  },
+  {
+   "url": "https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/AHV-IV-FAK-MB-3-01--Leistungen_IV.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 13077,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LI",
+   "family": "world-work",
+   "section": "work",
+   "name": "Vocational integration measures of the Disability Insurance (IV)",
+   "org": "Liechtenstein AHV-IV-FAK Institutions",
+   "what": "Offers people with disabilities career and occupational counselling, job placement support, and coverage of costs for initial training, retraining, further training and training courses. Under special conditions it also gives capital aid to start self-employment.",
+   "how": "People living in Liechtenstein register directly with the AHV-IV-FAK Institutions, using forms downloadable from the website or available at their offices and municipal cashiers, before the measures start.",
+   "phone": "238 28 33",
+   "url": "https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/AHV-IV-FAK-MB-3-01--Leistungen_IV.pdf",
+   "sources": [
+    "https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/AHV-IV-FAK-MB-3-01--Leistungen_IV.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ahv.li by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

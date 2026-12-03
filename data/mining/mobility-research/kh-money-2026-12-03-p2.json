@@ -1,0 +1,33 @@
+{
+ "place": "KH",
+ "section": "money",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mosvy.gov.kh/wp-content/uploads/2026/09/%E1%9E%90%E1%9E%9C%E1%9E%B7%E1%9E%80%E1%9E%B6%E1%9E%96%E1%9E%9B%E1%9E%9A%E1%9E%8A%E1%9F%92%E1%9E%8B_%E1%9F%A2%E1%9F%A0%E1%9F%A2%E1%9F%A6Citizen_Budget_Fiscal_Year_2026.pdf",
+   "ok": true,
+   "kind": "html",
+   "chars": 156,
+   "cut": false
+  },
+  {
+   "url": "https://mosvy.gov.kh/%E1%9E%95%E1%9F%82%E1%9E%93%E1%9E%80%E1%9E%B6%E1%9E%9A%E1%9E%99%E1%9E%BB%E1%9E%91%E1%9F%92%E1%9E%92%E1%9E%9F%E1%9E%B6%E1%9E%9F%E1%9F%92%E1%9E%9A%E1%9F%92%E1%9E%8F%E1%9E%87%E1%9E%B6%E1%9E%8F%E1%9E%B7",
+   "ok": true,
+   "kind": "html",
+   "chars": 156,
+   "cut": false
+  },
+  {
+   "url": "https://mosvy.gov.kh/%E1%9E%85%E1%9F%92%E1%9E%94%E1%9E%B6%E1%9E%94%E1%9F%8B%E1%9E%9F%E1%9F%92%E1%9E%8F%E1%9E%B8%E1%9E%96%E1%9E%B8%E1%9E%80%E1%9E%B7%E1%9E%85%E1%9F%92%E1%9E%85%E1%9E%80%E1%9E%B6%E1%9E%9A%E1%9E%96%E1%9E%B6",
+   "ok": true,
+   "kind": "html",
+   "chars": 156,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

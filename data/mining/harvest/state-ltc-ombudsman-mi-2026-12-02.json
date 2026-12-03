@@ -1,0 +1,167 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://mltcop.org/contact-your-local-ombudsman",
+ "source_title": "Michigan long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for Michigan's long-term care ombudsman programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://ltcombudsman.org/uploads/files/support/mi-index-of-factsheets.pdf (HTTP 404). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://mltcop.org/contact-your-local-ombudsman",
+   "ok": true,
+   "kind": "html",
+   "chars": 459,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://mltcop.org/contact",
+   "ok": true,
+   "kind": "html",
+   "chars": 647,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://mltcop.org/ombudsman/region-8",
+   "ok": true,
+   "kind": "html",
+   "chars": 332,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://mltcop.org/ombudsman/faiza-najar",
+   "ok": true,
+   "kind": "html",
+   "chars": 205,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://mltcop.org/ombudsman/laura-foerster",
+   "ok": true,
+   "kind": "html",
+   "chars": 186,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.ageways.org/senior-services/ombudsman/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7195,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://ltcombudsman.org/uploads/files/support/mi-index-of-factsheets.pdf",
+   "ok": false,
+   "why": "HTTP 404",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MI",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Michigan Long Term Care Ombudsman Program",
+   "organization": "MLTCOP - MEJI",
+   "phone": "517-827-8040",
+   "other_phones": [
+    "866-485-9393"
+   ],
+   "address": "15851 S. US 27, Suite 73, Lansing. MI 48906",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (mltcop.org). Serves the whole state, as the page says. Address is printed as the mailing address. 1-866-485-9393 is the number to reach a local ombudsman.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://mltcop.org/contact"
+  },
+  {
+   "state": "MI",
+   "county": "Kent",
+   "category": "ombudsman",
+   "name": "Area Agency on Aging Western Michigan",
+   "organization": "Area Agency on Aging Western Michigan",
+   "phone": "616-226-2702",
+   "other_phones": [],
+   "address": "3215 Eaglecrest Drive, NE, Grand Rapids, MI 49525",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from mltcop.org, not a government or directory site, and not shown to be the program's own: check before publishing. Local ombudsman listing on the MLTCOP site (region 8); page also lists ZIP codes served.",
+   "scope": "county",
+   "service_area": [
+    "Kent"
+   ],
+   "source_url": "https://mltcop.org/ombudsman/region-8"
+  },
+  {
+   "state": "MI",
+   "county": "Wayne",
+   "category": "ombudsman",
+   "name": "Detroit Area Agency on Aging",
+   "organization": "Detroit Area Agency on Aging",
+   "phone": "313-396-5492",
+   "other_phones": [],
+   "address": "1333 Brewery Park, Suite 200, Detroit, MI 48207",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from mltcop.org, not a government or directory site, and not shown to be the program's own: check before publishing. Serves (as printed): Wayne - Detroit. Page lists Wayne - Detroit with ZIP codes 48216, 48226, 48230, 48233, 48243.",
+   "scope": "county",
+   "service_area": [
+    "Wayne"
+   ],
+   "source_url": "https://mltcop.org/ombudsman/faiza-najar"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region IV Area Agency on Aging",
+   "organization": "Region IV Area Agency on Aging",
+   "phone": "269-235-0291",
+   "other_phones": [],
+   "address": "2900 Lakeview Ave, St. Joseph, MI 49085",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from mltcop.org, not a government or directory site, and not shown to be the program's own: check before publishing. Local ombudsman listing on the MLTCOP site.",
+   "scope": "regional",
+   "service_area": [
+    "Cass",
+    "Van Buren"
+   ],
+   "source_url": "https://mltcop.org/ombudsman/laura-foerster"
+  },
+  {
+   "state": "MI",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long Term Care Ombudsman Program (AgeWays)",
+   "organization": "AgeWays",
+   "phone": "800-852-7795",
+   "other_phones": [
+    "866-485-9393"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (ageways.org). AgeWays hosts the program for these counties as part of the statewide MLTCOP. The page also prints 1-866-458-9393 in one FAQ answer, which differs from the 866-485-9393 printed elsewhere on the page; verify before use.",
+   "scope": "regional",
+   "service_area": [
+    "Livingston",
+    "Macomb",
+    "Monroe",
+    "Oakland",
+    "St. Clair",
+    "Washtenaw"
+   ],
+   "source_url": "https://www.ageways.org/senior-services/ombudsman/"
+  }
+ ]
+}

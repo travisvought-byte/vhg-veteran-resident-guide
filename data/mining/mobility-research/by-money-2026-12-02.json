@@ -1,0 +1,52 @@
+{
+ "place": "BY",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mintrud.gov.by/ru/pensii-po-invalidnosti-ru",
+   "ok": false,
+   "why": "did not load (TimeoutError)"
+  },
+  {
+   "url": "https://www.mintrud.gov.by/ru/sroki-naznachenia-ru",
+   "ok": false,
+   "why": "did not load (TimeoutError)"
+  },
+  {
+   "url": "https://www.mintrud.gov.by/ru/pensii-deti-invalidy-ru",
+   "ok": false,
+   "why": "did not load (TimeoutError)"
+  },
+  {
+   "url": "https://psz.gov.by/benefits/36",
+   "ok": true,
+   "kind": "html",
+   "chars": 3882,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BY",
+   "family": "world-money",
+   "section": "money",
+   "name": "Disability pension",
+   "org": "District (city) department/office for labour, employment and social protection at the applicant's place of registration (residence)",
+   "what": "A pension paid for the period of disability set by the medical-rehabilitation expert commission (MRÉK), at 75% (group I), 65% (group II) or 40% (group III) of average monthly earnings, subject to minimum amounts. It is free of charge and the application is to be decided within 10 days of receiving all required documents.",
+   "how": "The person applies to the labour, employment and social protection body at their place of residence (registration) with an application, passport, work record and other required documents.",
+   "phone": "",
+   "url": "https://psz.gov.by/benefits/36",
+   "sources": [
+    "https://psz.gov.by/benefits/36"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on psz.gov.by by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

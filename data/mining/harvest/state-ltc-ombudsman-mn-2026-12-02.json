@@ -1,0 +1,39 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://mn.gov/ooltc/about-us/staff/directory/",
+ "source_title": "Minnesota long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://mn.gov/ooltc/about-us/staff/directory/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2567,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MN",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Minnesota Office of Ombudsman for Long-Term Care (OOLTC)",
+   "organization": "Minnesota Office of Ombudsman for Long-Term Care",
+   "phone": "800-657-3591",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Page names this as the intake line to be directed to the Regional Ombudsman in your area. The state ombudsman's own listed phone is a person's line and is omitted; staff directory page prints no statewide statement or counties.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://mn.gov/ooltc/about-us/staff/directory/"
+  }
+ ]
+}

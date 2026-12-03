@@ -1,0 +1,58 @@
+{
+ "place": "ID",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://majalahsenta.kemnaker.go.id/artikel/uld-bidang-ketenagakerjaan-dan-pemenuhan-hak-disabilitas",
+   "ok": true,
+   "kind": "html",
+   "chars": 5775,
+   "cut": false
+  },
+  {
+   "url": "https://kemnaker.go.id/news/detail/kemnaker-fasilitasi-penempatan-tenaga-kerja-disabilitas-melalui-ekosistem-siapkerja",
+   "ok": true,
+   "kind": "html",
+   "chars": 3195,
+   "cut": false
+  },
+  {
+   "url": "https://kemnaker.go.id/news/detail/kemnaker-apresiasi-uld-ketenagakerjaan-lampaui-target-penempatan-penyandang-disabilitas",
+   "ok": true,
+   "kind": "html",
+   "chars": 2167,
+   "cut": false
+  },
+  {
+   "url": "https://kemnaker.go.id/news/detail/menaker-perkuat-akses-pelatihan-dan-penempatan-kerja-bagi-disabilitas",
+   "ok": true,
+   "kind": "html",
+   "chars": 2646,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ID",
+   "family": "world-work",
+   "section": "work",
+   "name": "SIAPkerja platform (job placement for workers with disabilities)",
+   "org": "Ministry of Manpower (Kemnaker)",
+   "what": "Through the SIAPkerja ecosystem, Kemnaker makes it easier for workers with disabilities to access job placement, alongside inclusive job exchanges, vocational training, and support before and after placement.",
+   "how": "The page says job placement access for workers with disabilities is provided through the SIAPkerja platform, but it gives no specific address, application steps, or contact details.",
+   "phone": "",
+   "url": "https://kemnaker.go.id/news/detail/kemnaker-fasilitasi-penempatan-tenaga-kerja-disabilitas-melalui-ekosistem-siapkerja",
+   "sources": [
+    "https://kemnaker.go.id/news/detail/kemnaker-fasilitasi-penempatan-tenaga-kerja-disabilitas-melalui-ekosistem-siapkerja"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on kemnaker.go.id by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "state": "PA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.monaghanfire.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4280,
+   "cut": false
+  },
+  {
+   "url": "https://sainttheresaparish.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://saintmark.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.spnparish.org/activities/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 315,
+   "cut": false
+  },
+  {
+   "url": "https://northpennvfw676.com/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 428,
+   "cut": false
+  },
+  {
+   "url": "https://visitgreene.org/event/vfw-4793-bingo-36/",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://hallsteadfire.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1391,
+   "cut": false
+  },
+  {
+   "url": "https://www.ringinghillfireco.org/content/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1304,
+   "cut": false
+  },
+  {
+   "url": "https://walnutportfire.com/about/",
+   "ok": true,
+   "kind": "html",
+   "chars": 38312,
+   "cut": true
+  },
+  {
+   "url": "https://www.stonycreekccpa.gov/event/riverside-bingo/2027-06-25/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1262,
+   "cut": false
+  },
+  {
+   "url": "https://www.dauphin-38-fire.com/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.londonderryfire.com/index.php/monthly-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 3014,
+   "cut": false
+  },
+  {
+   "url": "https://www.koc12886.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5687,
+   "cut": false
+  },
+  {
+   "url": "https://www.extonkofc.us/news",
+   "ok": true,
+   "kind": "html",
+   "chars": 2513,
+   "cut": false
+  },
+  {
+   "url": "https://gsparish.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2951,
+   "cut": false
+  },
+  {
+   "url": "https://raystown.org/event/bingo-at-the-mill-creek-fire-hall/986/",
+   "ok": true,
+   "kind": "html",
+   "chars": 395,
+   "cut": false
+  },
+  {
+   "url": "https://www.swedesburgfire.com/apps/public/news/newsView.cfm?News_ID=68",
+   "ok": true,
+   "kind": "html",
+   "chars": 2157,
+   "cut": false
+  },
+  {
+   "url": "https://lehightownshipfire.com/",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://sites.google.com/site/woodlynfirecompany/home",
+   "why": "a listing, directory or social site, not the group's own page"
+  }
+ ],
+ "listed": [
+  "pa-dillsburg-monaghan-township-volunteer-fire-company",
+  "pa-glenside-north-penn-vfw-post-676",
+  "pa-pottstown-ringing-hill-fire-company"
+ ],
+ "held": [
+  {
+   "name": "Londonderry Fire Company No. 1",
+   "city": null,
+   "url": "https://www.londonderryfire.com/index.php/monthly-bingo",
+   "why": "the newest year the page prints is 2021"
+  },
+  {
+   "name": "Exton Knights of Columbus Council #5671",
+   "city": "West Chester",
+   "url": "https://www.extonkofc.us/news",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "pa-dillsburg-monaghan-township-volunteer-fire-company",
+   "state": "PA",
+   "kind": "hall",
+   "name": "Monaghan Township Volunteer Fire Company",
+   "organizations": [
+    "Monaghan Twp. Vol. Fire Company"
+   ],
+   "address": "245 W. Siddonsburg Rd., Dillsburg, PA 17019",
+   "city": "Dillsburg",
+   "zip": "17019",
+   "county": "",
+   "phone": "717-697-8012",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "18:30",
+     "label": "Tuesday night bingo",
+     "organization": "Monaghan Twp. Vol. Fire Company"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5:00 pm.",
+    "Cash only, no ATM on site."
+   ],
+   "source_url": "https://www.monaghanfire.org/",
+   "source_label": "Monaghan Twp. Vol. Fire Company: Tuesday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.monaghanfire.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "pa-glenside-north-penn-vfw-post-676",
+   "state": "PA",
+   "kind": "hall",
+   "name": "North Penn VFW Post 676",
+   "organizations": [
+    "North Penn VFW Post 676"
+   ],
+   "address": "2519 Jenkintown Rd., Glenside, PA 19038",
+   "city": "Glenside",
+   "zip": "19038",
+   "county": "",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "19:00",
+     "label": "Thursday night bingo",
+     "organization": "North Penn VFW Post 676"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 6pm and close at 6:45pm.",
+    "Food is not provided."
+   ],
+   "source_url": "https://northpennvfw676.com/bingo/",
+   "source_label": "North Penn VFW Post 676: Thursday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://northpennvfw676.com/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "pa-pottstown-ringing-hill-fire-company",
+   "state": "PA",
+   "kind": "hall",
+   "name": "Ringing Hill Fire Company",
+   "organizations": [
+    "Ringing Hill Fire Company"
+   ],
+   "address": "815 White Pine Lane, Pottstown, PA 19464",
+   "city": "Pottstown",
+   "zip": "19464",
+   "county": "",
+   "phone": "610-323-0474",
+   "sessions": [
+    {
+     "day": 6,
+     "start": "18:00",
+     "label": "Saturday night bingo",
+     "organization": "Ringing Hill Fire Company"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Must be 18 to play.",
+    "All sessions non-smoking."
+   ],
+   "source_url": "https://www.ringinghillfireco.org/content/bingo/",
+   "source_label": "Ringing Hill Fire Company: Saturday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.ringinghillfireco.org/content/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Saturdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

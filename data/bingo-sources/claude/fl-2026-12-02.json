@@ -1,0 +1,311 @@
+{
+ "state": "FL",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.vfwpost5405.org/bingo",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.floridalegion.org/event/chapter-8-alr-dinner-night-2/2026-12-04/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2536,
+   "cut": false
+  },
+  {
+   "url": "https://legionpost171.org/bingo-at-american-legion-post-171/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2061,
+   "cut": false
+  },
+  {
+   "url": "https://elks829.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1481,
+   "cut": false
+  },
+  {
+   "url": "https://www.brandonelks.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 380,
+   "cut": false
+  },
+  {
+   "url": "https://mooselodge904.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 560,
+   "cut": false
+  },
+  {
+   "url": "https://www.mooselodge1223.org/event-details/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1835,
+   "cut": false
+  },
+  {
+   "url": "https://www.northportflamoose.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2827,
+   "cut": false
+  },
+  {
+   "url": "https://surfsidebeachmooselodge.com/calendar/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1678,
+   "cut": false
+  },
+  {
+   "url": "https://knightsdmoj17249.org/home",
+   "ok": true,
+   "kind": "html",
+   "chars": 2217,
+   "cut": false
+  },
+  {
+   "url": "https://www.kofc10169.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2314,
+   "cut": false
+  },
+  {
+   "url": "https://sanmarcoknights.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4793,
+   "cut": false
+  },
+  {
+   "url": "https://holynamechurch.org/events/knights-of-columbus-bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.cityofalachua.com/536/Weekly-Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 2046,
+   "cut": false
+  },
+  {
+   "url": "https://www.fwb.org/506/Senior-Programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 5176,
+   "cut": false
+  },
+  {
+   "url": "https://sanfordfl.gov/bingo-at-the-senior-center/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1469,
+   "cut": false
+  },
+  {
+   "url": "https://www.pinellaspark.gov/Calendar.aspx",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.wellingtonfl.gov/Calendar.aspx?EID=2978",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.ocoee.org/174/Senior-Programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 1941,
+   "cut": false
+  },
+  {
+   "url": "https://miccosukee.com/casino/bingo/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "http://hurricanebingopb.com/programs/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3102,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=1830",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "fl-lakeland-parish-hall-at-resurrection-catholic-church",
+  "fl-fort-walton-beach-fort-walton-beach-senior-center"
+ ],
+ "held": [
+  {
+   "name": "Winter Haven American Legion Post 8",
+   "city": "Winter Haven",
+   "url": "https://www.floridalegion.org/event/chapter-8-alr-dinner-night-2/2026-12-04/",
+   "why": "no weekday it gives is printed on the page"
+  },
+  {
+   "name": "American Legion Post 171",
+   "city": null,
+   "url": "https://legionpost171.org/bingo-at-american-legion-post-171/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "St. Augustine Elks Lodge 829",
+   "city": "St. Augustine",
+   "url": "https://elks829.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Brandon Elks Lodge",
+   "city": null,
+   "url": "https://www.brandonelks.org/bingo",
+   "why": "the page does not say bingo"
+  },
+  {
+   "name": "Moose Lodge 904",
+   "city": null,
+   "url": "https://mooselodge904.org/bingo/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Moose Lodge 1223",
+   "city": "Bradenton",
+   "url": "https://www.mooselodge1223.org/event-details/bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "North Port Moose Lodge 764",
+   "city": null,
+   "url": "https://www.northportflamoose.com/",
+   "why": "members only"
+  },
+  {
+   "name": "Surfside Beach Moose Lodge #2351",
+   "city": null,
+   "url": "https://surfsidebeachmooselodge.com/calendar/",
+   "why": "members only"
+  },
+  {
+   "name": "Legacy Park Multipurpose Center",
+   "city": "Alachua",
+   "url": "https://www.cityofalachua.com/536/Weekly-Activities",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Sanford Senior Center",
+   "city": "Sanford",
+   "url": "https://sanfordfl.gov/bingo-at-the-senior-center/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Tom Ison Seniors and Veterans Center",
+   "city": "Ocoee",
+   "url": "https://www.ocoee.org/174/Senior-Programs",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Hurricane Bingo Palm Bay",
+   "city": "Palm Bay",
+   "url": "http://hurricanebingopb.com/programs/",
+   "why": "the newest year the page prints is 2018"
+  }
+ ],
+ "records": [
+  {
+   "id": "fl-lakeland-parish-hall-at-resurrection-catholic-church",
+   "state": "FL",
+   "kind": "hall",
+   "name": "Parish Hall at Resurrection Catholic Church",
+   "organizations": [
+    "Parish Hall at Resurrection Catholic Church"
+   ],
+   "address": "3720 Old Rd. 37, Lakeland, FL 33813",
+   "city": "Lakeland",
+   "zip": "33813",
+   "county": "",
+   "phone": "863-686-9086",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "18:30",
+     "label": "Thursday night bingo",
+     "organization": "Parish Hall at Resurrection Catholic Church"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4:00 p.m. and sales start at 5:00 p.m.",
+    "Cash only, no credit cards."
+   ],
+   "source_url": "https://www.kofc10169.org/bingo",
+   "source_label": "Parish Hall at Resurrection Catholic Church: Thursday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.kofc10169.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "fl-fort-walton-beach-fort-walton-beach-senior-center",
+   "state": "FL",
+   "kind": "senior_center",
+   "name": "Fort Walton Beach Senior Center",
+   "organizations": [
+    "Fort Walton Beach Senior Center"
+   ],
+   "address": "132 Jet Drive, Fort Walton Beach, FL 32548",
+   "city": "Fort Walton Beach",
+   "zip": "32548",
+   "county": "",
+   "phone": "850-833-9587",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "13:00",
+     "label": "Monday bingo",
+     "organization": "Fort Walton Beach Senior Center"
+    },
+    {
+     "day": 4,
+     "start": "13:00",
+     "label": "Thursday bingo",
+     "organization": "Fort Walton Beach Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "For seniors ages 60 and over."
+   ],
+   "source_url": "https://www.fwb.org/506/Senior-Programs",
+   "source_label": "Fort Walton Beach Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.fwb.org/506/Senior-Programs",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Thursdays (start 13:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

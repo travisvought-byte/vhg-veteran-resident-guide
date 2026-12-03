@@ -25,7 +25,7 @@ ORDER = list(STATES)
 # One file of organizer-published schedules per starter state (coverage "starter").
 STARTER_FILES = {'PA': 'pennsylvania-bingo.json', 'NY': 'new-york-bingo.json', 'FL': 'florida-bingo.json', 'UT': 'utah-bingo.json',
                  'KY': 'kentucky-bingo.json', 'WV': 'west-virginia-bingo.json', 'WA': 'washington-bingo.json',
-                 'MN': 'minnesota-bingo.json', 'IL': 'illinois-bingo.json', 'IA': 'iowa-bingo.json', 'OR': 'oregon-bingo.json', 'CO': 'colorado-bingo.json', 'AZ': 'arizona-bingo.json', 'NH': 'new-hampshire-bingo.json'}
+                 'MN': 'minnesota-bingo.json', 'IL': 'illinois-bingo.json', 'IA': 'iowa-bingo.json', 'OR': 'oregon-bingo.json', 'CO': 'colorado-bingo.json', 'AZ': 'arizona-bingo.json', 'NH': 'new-hampshire-bingo.json', 'AK': 'alaska-bingo.json', 'CA': 'california-bingo.json', 'CT': 'connecticut-bingo.json', 'DE': 'delaware-bingo.json', 'GA': 'georgia-bingo.json', 'ID': 'idaho-bingo.json', 'KS': 'kansas-bingo.json', 'MA': 'massachusetts-bingo.json', 'MD': 'maryland-bingo.json', 'NC': 'north-carolina-bingo.json', 'ND': 'north-dakota-bingo.json', 'NV': 'nevada-bingo.json', 'OK': 'oklahoma-bingo.json', 'SC': 'south-carolina-bingo.json', 'SD': 'south-dakota-bingo.json', 'VT': 'vermont-bingo.json', 'WY': 'wyoming-bingo.json', 'LA': 'louisiana-bingo.json', 'NE': 'nebraska-bingo.json', 'NJ': 'new-jersey-bingo.json', 'AL': 'alabama-bingo.json'}
 # State lists that give each game's day and hours: Michigan's weekly bingo licenses, the Texas hall locator,
 # Virginia's directory of sessions, Missouri's Find Local Bingo Games page and Wisconsin's Active Bingo Occasion Search.
 TIMES_FILES = {'MI': 'michigan-weekly-bingo.json', 'TX': 'texas-bingo-halls.json', 'VA': 'virginia-bingo-sessions.json',
@@ -787,15 +787,18 @@ def landing_words(s, rows, landing):
     """The state's heading, title, description and welcome, with {towns}, {days} and {kinds} filled from its own listings."""
     entry = landing[s['code']]
     towns = sorted(Counter(r['city'] for r in rows).items(), key=lambda x: (-x[1], x[0]))
-    fill = {'towns': _and([c for c, _ in towns[:3]]) if towns else None,
-            'days': _days_phrase({x['day'] for r in rows for x in r.get('sessions', [])}) if any(r.get('sessions') for r in rows) else None,
+    fill = {'days': _days_phrase({x['day'] for r in rows for x in r.get('sessions', [])}) if any(r.get('sessions') for r in rows) else None,
             'kinds': _and(sorted(KIND_WORDS[k] for k in {r['kind'] for r in rows if r.get('kind')})) if any(r.get('kind') for r in rows) else None}
     out = {}
     for key in LANDING_KEYS:
-        text = entry[key]
-        for name in re.findall(r'\{(\w+)\}', text):
-            assert key not in ('h1', 'title') and fill.get(name), (s['code'], key, name)
-            text = text.replace('{' + name + '}', fill[name])
+        for most in (3, 2, 1):  # name fewer towns when long town names would run the text past its limit
+            fill['towns'] = _and([c for c, _ in towns[:most]]) if towns else None
+            text = entry[key]
+            for name in re.findall(r'\{(\w+)\}', text):
+                assert key not in ('h1', 'title') and fill.get(name), (s['code'], key, name)
+                text = text.replace('{' + name + '}', fill[name])
+            if len(text) <= LANDING_LIMITS[key]:
+                break
         assert '{' not in text and '}' not in text and len(text) <= LANDING_LIMITS[key], (s['code'], key, len(text))
         assert not COUNT_WORDS.search(text), (s['code'], key, 'no counts')
         out[key] = text

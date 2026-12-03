@@ -1,0 +1,49 @@
+{
+ "place": "EE",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://sotsiaalkindlustusamet.ee/en/disability-welfare-services/technical-aids-people-need",
+   "ok": true,
+   "kind": "html",
+   "chars": 12775,
+   "cut": false
+  },
+  {
+   "url": "https://sotsiaalkindlustusamet.ee/et/puue-ja-hoolekanne/abivahendid/keskkonna-kohandamine-erivajadustega-inimestele",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://sotsiaalkindlustusamet.ee/en",
+   "ok": true,
+   "kind": "html",
+   "chars": 2205,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "EE",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Technical aids with a state discount",
+   "org": "Social Insurance Board",
+   "what": "Residents of Estonia with a verified need can buy or rent technical aids such as wheelchairs, hearing aids, prostheses and crutches with the state covering part of the cost (90% for children under 18, 95% for subsistence benefit recipients). The state can also grant exceptions, such as a reduced co-payment or a higher ceiling price, in justified cases.",
+   "how": "Get a technical aid certificate from a doctor or other specialist and take it with an identity document to a technical aid company that has a contract with the Social Insurance Board, or apply for an exception through the Board's self-service, by email, by post or at its customer service.",
+   "phone": "",
+   "url": "https://sotsiaalkindlustusamet.ee/en/disability-welfare-services/technical-aids-people-need",
+   "sources": [
+    "https://sotsiaalkindlustusamet.ee/en/disability-welfare-services/technical-aids-people-need"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on sotsiaalkindlustusamet.ee by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

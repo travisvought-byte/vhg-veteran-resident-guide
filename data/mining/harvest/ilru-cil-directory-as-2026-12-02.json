@@ -1,0 +1,57 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/as",
+ "source_title": "American Samoa Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/as",
+   "ok": true,
+   "kind": "html",
+   "chars": 621,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "AS",
+   "county": null,
+   "category": "independent_living",
+   "name": "Samoa Center for Independent Living",
+   "organization": "Samoa Center for Independent Living",
+   "phone": "684-699-1372",
+   "other_phones": [
+    "684-699-1381"
+   ],
+   "address": "P.O. Box 4561, Pago Pago, AS 96799",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Manu'a, Tutuila. The (684) 699-1381 line is listed as 'Accessible'. Page lists two offices with the same name; this is the first one.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.ilru.org/cil-directory/as"
+  },
+  {
+   "state": "AS",
+   "county": null,
+   "category": "independent_living",
+   "name": "Samoa Center for Independent Living",
+   "organization": "Samoa Center for Independent Living",
+   "phone": "684-633-1804",
+   "other_phones": [],
+   "address": "P.O. Box 3492, Pago Pago, AS 96799",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Manu'a, Tutuila. Second listing with the same name on the page, with a different address and phone.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.ilru.org/cil-directory/as"
+  }
+ ]
+}

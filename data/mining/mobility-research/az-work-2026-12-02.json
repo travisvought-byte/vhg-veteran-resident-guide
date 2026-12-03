@@ -1,0 +1,51 @@
+{
+ "place": "AZ",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://dma.gov.az/ozunemesgulluq",
+   "ok": true,
+   "kind": "html",
+   "chars": 14633,
+   "cut": false
+  },
+  {
+   "url": "https://dma.gov.az/media/xeberler/hessas-qruplar",
+   "ok": true,
+   "kind": "html",
+   "chars": 1487,
+   "cut": false
+  },
+  {
+   "url": "https://dost.gov.az/en/page/dost-job-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 2305,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "AZ",
+   "family": "world-work",
+   "section": "work",
+   "name": "Self-employment program",
+   "org": "State Employment Agency",
+   "what": "The agency's self-employment program trains participants in organizing and managing a small business and provides goods and materials so they can set up their own small enterprise. The pages state that vulnerable groups, including persons with disabilities, are prioritized and that thousands of persons with disabilities have set up small farms and businesses under it.",
+   "how": "The page lists the program's services and news for citizens but does not give a specific application route or contact details, so the page gives no direct way to apply.",
+   "phone": "",
+   "url": "https://dma.gov.az/ozunemesgulluq",
+   "sources": [
+    "https://dma.gov.az/ozunemesgulluq"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on dma.gov.az by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/wv",
+ "source_title": "West Virginia Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/wv",
+   "ok": true,
+   "kind": "html",
+   "chars": 2491,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "WV",
+   "county": null,
+   "category": "independent_living",
+   "name": "Appalachian Center for Independent Living",
+   "organization": "Appalachian Center for Independent Living",
+   "phone": "304-965-0376",
+   "other_phones": [
+    "800-642-3003"
+   ],
+   "address": "4710 Chimney Drive, Suite C, Charleston, WV 25302-4804",
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not print these counties: Greenbrier, Pleasants. Check before publishing. Page prints 'Greenbriar' and 'Pleasant'; normalized to Greenbrier and Pleasants. Accessible line is (800) 642-3003.",
+   "scope": "regional",
+   "service_area": [
+    "Boone",
+    "Braxton",
+    "Calhoun",
+    "Clay",
+    "Doddridge",
+    "Greenbrier",
+    "Jackson",
+    "Kanawha",
+    "Nicholas",
+    "Pleasants",
+    "Putnam",
+    "Ritchie",
+    "Roane",
+    "Webster",
+    "Wirt",
+    "Wood"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/wv"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "independent_living",
+   "name": "Liveability - Northern WV Independence Network (Morgantown)",
+   "organization": "Liveability - Northern WV Independence Network",
+   "phone": "304-296-6091",
+   "other_phones": [
+    "800-834-6408"
+   ],
+   "address": "601-603 East Brockway Avenue, Suites A & B, Morgantown, WV 26501",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Barbour",
+    "Braxton",
+    "Doddridge",
+    "Gilmer",
+    "Harrison",
+    "Lewis",
+    "Marion",
+    "Monongalia",
+    "Preston",
+    "Randolph",
+    "Taylor",
+    "Tucker",
+    "Upshur"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/wv"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "independent_living",
+   "name": "Liveability - Northern WV Independence Network (Elkins)",
+   "organization": "Liveability - Northern WV Independence Network",
+   "phone": "304-636-0143",
+   "other_phones": [
+    "866-262-2875"
+   ],
+   "address": "109 Randolph Avenue, Elkins, WV 26241",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Barbour",
+    "Lewis",
+    "Randolph",
+    "Tucker",
+    "Upshur"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/wv"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "independent_living",
+   "name": "Mountain State Center for Independent Living",
+   "organization": "Mountain State Center for Independent Living",
+   "phone": "304-525-3324",
+   "other_phones": [
+    "866-687-8245"
+   ],
+   "address": "821 Fourth Avenue, Huntington, WV 25701",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Cabell",
+    "Raleigh",
+    "Wayne"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/wv"
+  },
+  {
+   "state": "WV",
+   "county": null,
+   "category": "independent_living",
+   "name": "Mountain State Centers for Independent Living - Beckley",
+   "organization": "Mountain State Centers for Independent Living",
+   "phone": "304-255-0122",
+   "other_phones": [
+    "866-687-8245"
+   ],
+   "address": "329 Prince Street, Beckley, WV 25801",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Page prints the same counties (Cabell, Raleigh, Wayne) as the Huntington office for this Beckley branch; verify service area.",
+   "scope": "regional",
+   "service_area": [
+    "Cabell",
+    "Raleigh",
+    "Wayne"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/wv"
+  }
+ ]
+}

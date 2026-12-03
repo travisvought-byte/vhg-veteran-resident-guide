@@ -1,0 +1,234 @@
+{
+ "state": "NY",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://northpolefireco.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2472,
+   "cut": false
+  },
+  {
+   "url": "https://www.saratogakofc246.com/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 709,
+   "cut": false
+  },
+  {
+   "url": "https://mooselodge904.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4346,
+   "cut": false
+  },
+  {
+   "url": "https://www.celtichall.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1787,
+   "cut": false
+  },
+  {
+   "url": "https://stastr.org/events/bingo-2",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.stannbyz.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1575,
+   "cut": false
+  },
+  {
+   "url": "https://rochester-eagles-2634.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2637,
+   "cut": false
+  },
+  {
+   "url": "https://wappingerny.myrec.com/info/activities/program_details.aspx?ProgramID=29858",
+   "ok": true,
+   "kind": "html",
+   "chars": 331,
+   "cut": false
+  },
+  {
+   "url": "https://www.greenburghny.com/202/Senior-Services-Unit",
+   "ok": true,
+   "kind": "html",
+   "chars": 6305,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=2324",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=0041",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=2466",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=1097",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1545",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=0161",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ny-watertown-northpole-fire-company-inc",
+  "ny-hyde-park-moose-lodge-904",
+  "ny-albany-celtic-hall"
+ ],
+ "held": [
+  {
+   "name": "Knights of Columbus Council #246",
+   "city": null,
+   "url": "https://www.saratogakofc246.com/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Town of Wappinger Senior Center",
+   "city": null,
+   "url": "https://wappingerny.myrec.com/info/activities/program_details.aspx?ProgramID=29858",
+   "why": "the page shows no sign the game is current"
+  }
+ ],
+ "records": [
+  {
+   "id": "ny-watertown-northpole-fire-company-inc",
+   "state": "NY",
+   "kind": "hall",
+   "name": "Northpole Fire Company, Inc.",
+   "organizations": [
+    "Northpole Fire Company, Inc."
+   ],
+   "address": "22334 U.S. Route 11, Watertown, NY 13601",
+   "city": "Watertown",
+   "zip": "13601",
+   "county": "",
+   "phone": "315-788-9020",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "19:00",
+     "label": "Wednesday bingo",
+     "organization": "Northpole Fire Company, Inc."
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5:00 PM.",
+    "One 15 minute intermission."
+   ],
+   "source_url": "https://northpolefireco.com/",
+   "source_label": "Northpole Fire Company, Inc.: Wednesday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://northpolefireco.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ny-hyde-park-moose-lodge-904",
+   "state": "NY",
+   "kind": "hall",
+   "name": "Moose Lodge 904",
+   "organizations": [
+    "Moose Lodge 904"
+   ],
+   "address": "1273 Route 9G, Hyde Park, NY 12538",
+   "city": "Hyde Park",
+   "zip": "12538",
+   "county": "",
+   "phone": "845-229-7287",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "19:00",
+     "label": "Wednesday bingo",
+     "organization": "Moose Lodge 904"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 5PM.",
+    "No reserving tables or seats."
+   ],
+   "source_url": "https://mooselodge904.org/",
+   "source_label": "Moose Lodge 904: Wednesday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://mooselodge904.org/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ny-albany-celtic-hall",
+   "state": "NY",
+   "kind": "hall",
+   "name": "Celtic Hall",
+   "organizations": [
+    "Celtic Hall"
+   ],
+   "address": "430 New Karner Rd, Albany, NY 12205",
+   "city": "Albany",
+   "zip": "12205",
+   "county": "",
+   "phone": "518-250-5890",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Friday night bingo",
+     "organization": "Celtic Hall"
+    },
+    {
+     "day": 0,
+     "start": "19:00",
+     "label": "Sunday night bingo",
+     "organization": "Celtic Hall"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Age limit.",
+    "Doors open at 4."
+   ],
+   "source_url": "https://www.celtichall.org/bingo",
+   "source_label": "Celtic Hall: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.celtichall.org/bingo",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Fridays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

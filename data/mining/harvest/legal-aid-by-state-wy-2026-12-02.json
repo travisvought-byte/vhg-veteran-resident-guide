@@ -1,0 +1,95 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lawyoming.org/",
+ "source_title": "Wyoming civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lawyoming.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1232,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lawyoming.org/blog/legal-aid-hotline-helps-wyoming-citizens-in-need-of-free-legal-advice",
+   "ok": true,
+   "kind": "html",
+   "chars": 3850,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.wyocourts.gov/legal-service/legal-aid-of-wyoming-inc-cheyenne-administrative-office/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2238,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "WY",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid of Wyoming, Inc.",
+   "organization": "Legal Aid of Wyoming, Inc.",
+   "phone": "877-432-9955",
+   "other_phones": [],
+   "address": null,
+   "hours": "Monday - Friday, 9:00 a.m. - 4:00 p.m.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Wyoming; offices in Cheyenne, Casper, Lander, Gillette. Federally funded non-profit law firm providing free civil legal help to low-income individuals in Wyoming; LSC grantee.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.lawyoming.org/"
+  },
+  {
+   "state": "WY",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid Hotline",
+   "organization": "Legal Aid of Wyoming",
+   "phone": "877-432-9955",
+   "other_phones": [],
+   "address": null,
+   "hours": "Monday – Friday, from 9 am to 4 pm (closed most major holidays and certain times for training)",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Wyoming. Free hotline for low-income people and senior citizens; seniors should always qualify under the Senior Grant; special funding in Laramie County for Veterans; no voicemail; cannot help with criminal law, personal injury, or worker's compensation.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.lawyoming.org/blog/legal-aid-hotline-helps-wyoming-citizens-in-need-of-free-legal-advice"
+  },
+  {
+   "state": "WY",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid of Wyoming, Inc. – Cheyenne, Administrative Office",
+   "organization": "Legal Aid of Wyoming, Inc.",
+   "phone": null,
+   "other_phones": [],
+   "address": "2617 E. Lincolnway, Ste. K, Cheyenne. WY 82001",
+   "hours": "9:00 am - 4:00 pm, Monday - Friday",
+   "confidence": "uncertain",
+   "note": "Serves the whole state, as the page says. No public phone found on the page. Page prints no phone for this office; a statewide non-profit law firm with a hotline and a tribal advocate for the Wind River Indian Reservation.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.wyocourts.gov/legal-service/legal-aid-of-wyoming-inc-cheyenne-administrative-office/"
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://ltcombudsman.ny.gov/find-ombudsman",
+ "source_title": "New York long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for New York's long-term care ombudsman programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://aging.ny.gov/ltcop/find-ombudsman-coordinator (redirected to another site (ltcombudsman.ny.gov)); https://www.health.ny.gov/facilities/nursing/docs/ombudsman_directory.pdf (HTTP 403); https://www.tompkinscountyny.gov/All-Departments/Aging/Services-of-Our-Office/Long-Term-Care-Ombudsman-Program (no readable text). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://ltcombudsman.ny.gov/find-ombudsman",
+   "ok": true,
+   "kind": "html",
+   "chars": 1757,
+   "cut": false,
+   "found_by": "search"
+  },
+  {
+   "url": "https://aging.ny.gov/ltcop/find-ombudsman-coordinator",
+   "ok": false,
+   "why": "redirected to another site (ltcombudsman.ny.gov)",
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.health.ny.gov/facilities/nursing/docs/ombudsman_directory.pdf",
+   "ok": false,
+   "why": "HTTP 403",
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.tompkinscountyny.gov/All-Departments/Aging/Services-of-Our-Office/Long-Term-Care-Ombudsman-Program",
+   "ok": false,
+   "why": "no readable text",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Long Term Care Ombudsman Program - Statewide",
+   "organization": "Long Term Care Ombudsman Program - Statewide",
+   "phone": "855-582-6769",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Number printed as the line to reach your ombudsman coordinator.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": "Suffolk",
+   "category": "ombudsman",
+   "name": "Region 1 Ombudsman",
+   "organization": "Region 1 Ombudsman",
+   "phone": "631-470-6755",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "county",
+   "service_area": [
+    "Suffolk"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 10 Ombudsman",
+   "organization": "Region 10 Ombudsman",
+   "phone": "315-671-5108",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Cayuga",
+    "Cortland",
+    "Onondaga",
+    "Oswego"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 11 Ombudsman",
+   "organization": "Region 11 Ombudsman",
+   "phone": "607-722-1251",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Broome",
+    "Chenango",
+    "Delaware",
+    "Tioga"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 12 Ombudsman",
+   "organization": "Region 12 Ombudsman",
+   "phone": "607-274-5498",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Chemung",
+    "Schuyler",
+    "Tompkins"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 13 Ombudsman",
+   "organization": "Region 13 Ombudsman",
+   "phone": "800-454-5030",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Various Counties. Page does not list the specific counties.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 14 Ombudsman",
+   "organization": "Region 14 Ombudsman",
+   "phone": "607-846-6518",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Allegany",
+    "Steuben"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 15 Ombudsman",
+   "organization": "Region 15 Ombudsman",
+   "phone": "844-527-5509",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Cattaraugus",
+    "Chautauqua",
+    "Erie",
+    "Niagara"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": "Nassau",
+   "category": "ombudsman",
+   "name": "Region 2 Ombudsman",
+   "organization": "Region 2 Ombudsman",
+   "phone": "516-466-9718",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "county",
+   "service_area": [
+    "Nassau"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 3 Ombudsman",
+   "organization": "Region 3 Ombudsman",
+   "phone": "888-855-9807",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Various Counties. Page does not list the specific counties.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  },
+  {
+   "state": "NY",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 4 Ombudsman",
+   "organization": "Region 4 Ombudsman",
+   "phone": "914-500-3406",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Putnam",
+    "Rockland",
+    "Westchester"
+   ],
+   "source_url": "https://ltcombudsman.ny.gov/find-ombudsman"
+  }
+ ]
+}

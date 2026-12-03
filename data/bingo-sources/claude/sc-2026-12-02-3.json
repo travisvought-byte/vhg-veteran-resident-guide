@@ -1,0 +1,61 @@
+{
+ "state": "SC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "http://www.sclegionpost178.org/index.php?id=17",
+   "ok": true,
+   "kind": "html",
+   "chars": 6508,
+   "cut": false
+  },
+  {
+   "url": "https://marionsc.gov/events/senior-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 915,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://www.sclegionpost178.org/contact-us",
+   "ok": true,
+   "for_page": "http://www.sclegionpost178.org/index.php?id=17"
+  },
+  {
+   "url": "https://www.sclegionpost178.org/post-location",
+   "ok": true,
+   "for_page": "http://www.sclegionpost178.org/index.php?id=17"
+  },
+  {
+   "url": "http://www.sclegionpost178.org/",
+   "ok": true,
+   "for_page": "http://www.sclegionpost178.org/index.php?id=17"
+  },
+  {
+   "url": "https://marionsc.gov/visting-marion-south-carolina/",
+   "ok": true,
+   "for_page": "https://marionsc.gov/events/senior-bingo/"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "American Legion Post 178",
+   "city": "Murrells Inlet",
+   "url": "http://www.sclegionpost178.org/index.php?id=17",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "CD Joyner Annex",
+   "city": null,
+   "url": "https://marionsc.gov/events/senior-bingo/",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

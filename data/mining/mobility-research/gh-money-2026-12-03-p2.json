@@ -1,0 +1,33 @@
+{
+ "place": "GH",
+ "section": "money",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://www.ashma.gov.gh/index.php/2026/09/16/ashma-sensitizes-and-disburses-disability-fund-to-59-beneficiaries/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7330,
+   "cut": false
+  },
+  {
+   "url": "https://gawest.gov.gh/department-details.php?d=OQ%3D%3D",
+   "ok": true,
+   "kind": "html",
+   "chars": 6042,
+   "cut": false
+  },
+  {
+   "url": "https://www.mogcsp.gov.gh/about/departments/department-of-social-developments/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3722,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

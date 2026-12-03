@@ -1,0 +1,519 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://lsc.gov/oklahoma",
+ "source_title": "Oklahoma civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://lsc.gov/oklahoma",
+   "ok": true,
+   "kind": "html",
+   "chars": 6244,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/about-lsc/our-grantees",
+   "ok": true,
+   "kind": "html",
+   "chars": 6744,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://legalaidok.org/apply/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2982,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://legalaidok.org/law-offices/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5909,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://legalaidok.org/programs/senior-legal-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3575,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://oklahoma.gov/okdhs/services/cap/legal-services.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1764,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://oilsonline.org/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 912,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Legal Aid Services of Oklahoma",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "888-534-5243",
+   "other_phones": [
+    "918-428-4357"
+   ],
+   "address": null,
+   "hours": "Calls answered Mon – Thurs, 9 a.m. to 4 p.m.",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Application line; says it serves people who live in Oklahoma with low income and civil legal issues.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://legalaidok.org/apply/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "OKSPLASH (Oklahoma Sixty-Plus Legal Aid Services Helpline)",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "855-488-6814",
+   "other_phones": [
+    "918-308-5295"
+   ],
+   "address": null,
+   "hours": "Mon – Thurs, 9am to 4pm",
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Free legal help for people age 60 and over in Oklahoma; run with the Oklahoma Department of Human Services. Tulsa line 918-308-5295.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://legalaidok.org/programs/senior-legal-help/"
+  },
+  {
+   "state": "OK",
+   "county": "Pontotoc",
+   "category": "legal_aid",
+   "name": "Ada Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-332-7141",
+   "other_phones": [],
+   "address": "410 South Mississippi Avenue, Ada, OK 74820-6639",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "county",
+   "service_area": [
+    "Pontotoc"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Altus Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-482-7431",
+   "other_phones": [],
+   "address": "3000 North Main Street, Suite 500, Altus, OK 73521",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Caddo",
+    "Comanche",
+    "Cotton",
+    "Grady",
+    "Greer",
+    "Harmon",
+    "Jackson",
+    "Jefferson",
+    "Kiowa",
+    "Stephens",
+    "Tillman"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Ardmore Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-226-4863",
+   "other_phones": [
+    "800-421-8007"
+   ],
+   "address": "14 E Street Southwest, Ardmore, OK 73401",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Atoka",
+    "Bryan",
+    "Carter",
+    "Coal",
+    "Garvin",
+    "Johnston",
+    "Love",
+    "Marshall",
+    "Murray",
+    "Pontotoc"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Clinton Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-774-2235",
+   "other_phones": [],
+   "address": "814 West Gary Boulevard, PO Box 1747, Clinton, OK 73601",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Beckham",
+    "Blaine",
+    "Custer",
+    "Dewey",
+    "Roger Mills",
+    "Washita"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Enid Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "405-624-1734",
+   "other_phones": [],
+   "address": "302 N. Independence Street, Suite 402, Enid, OK 73701",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Garfield",
+    "Grant",
+    "Kingfisher"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Guymon Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-338-3868",
+   "other_phones": [],
+   "address": "220 North Main Street, Guymon, OK 73942",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Beaver",
+    "Cimarron",
+    "Texas"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Hugo Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-326-9655",
+   "other_phones": [
+    "800-299-9655"
+   ],
+   "address": "402 East Duke Street, P.O. Box 890, Hugo, OK 74743",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Choctaw",
+    "McCurtain",
+    "Pushmataha"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Lawton Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-248-4675",
+   "other_phones": [
+    "800-850-5950"
+   ],
+   "address": "323 South West C Avenue, Lawton, OK 73501",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Caddo",
+    "Comanche",
+    "Cotton",
+    "Grady",
+    "Greer",
+    "Harmon",
+    "Jackson",
+    "Jefferson",
+    "Kiowa",
+    "Stephens",
+    "Tillman"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": "Pittsburg",
+   "category": "legal_aid",
+   "name": "McAlester Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "918-423-2030",
+   "other_phones": [
+    "888-423-2033"
+   ],
+   "address": "321 South 3rd Street, Suite 6, McAlester, OK 74501",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "county",
+   "service_area": [
+    "Pittsburg"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Norman Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "405-360-6631",
+   "other_phones": [],
+   "address": "2227 West Lindsey Street, Suite 1550, Norman, OK 73069",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour. Also covers the closed Shawnee office area.",
+   "scope": "regional",
+   "service_area": [
+    "Cleveland",
+    "Hughes",
+    "McClain",
+    "Pottawatomie",
+    "Seminole"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Oklahoma City Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "405-521-1302",
+   "other_phones": [
+    "800-421-1641"
+   ],
+   "address": "2915 North Classen Boulevard, Suite 200, Oklahoma City, OK 73106",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Oklahoma",
+    "Canadian"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Oklahoma City (Municipal) Court Defender",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "405-297-3190",
+   "other_phones": [],
+   "address": "722 North Broadway, Suite 400, Oklahoma City, OK 73102",
+   "hours": "Monday through Friday, 7:30 am to 4:00 pm",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): Oklahoma City, Municipal Offenses only, by court appointment. Criminal municipal offenses by court appointment; listed by LASO.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Poteau Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "918-647-8136",
+   "other_phones": [
+    "800-299-8136"
+   ],
+   "address": "224 Dewey Avenue, P.O. Box 906, Poteau, OK 74953",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "uncertain",
+   "note": "The page does not print these counties: Le Flore. Check before publishing. Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Haskell",
+    "Latimer",
+    "Le Flore"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Stillwater Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "405-624-1734",
+   "other_phones": [],
+   "address": "2220 West 7th Avenue, Stillwater, OK 74074",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Garfield",
+    "Grant",
+    "Kay",
+    "Kingfisher",
+    "Lincoln",
+    "Logan",
+    "Noble",
+    "Payne"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Tahlequah Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "918-708-1150",
+   "other_phones": [],
+   "address": "224 South Muskogee Avenue, Tahlequah, OK 74464",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "uncertain",
+   "note": "The page does not print these counties: McIntosh. Check before publishing. Some offices close during the noon hour. Also covers the closed Muskogee office area.",
+   "scope": "regional",
+   "service_area": [
+    "Adair",
+    "Cherokee",
+    "Craig",
+    "Delaware",
+    "McIntosh",
+    "Muskogee",
+    "Ottawa",
+    "Sequoyah",
+    "Wagoner"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Tulsa Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "918-584-3338",
+   "other_phones": [
+    "800-299-3338"
+   ],
+   "address": "907 South Detroit Avenue, Suite 725, Tulsa, OK 74120",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Closed 12-1pm on weekdays. Also covers the closed Bartlesville office area.",
+   "scope": "regional",
+   "service_area": [
+    "Creek",
+    "Mayes",
+    "Nowata",
+    "Okfuskee",
+    "Okmulgee",
+    "Osage",
+    "Pawnee",
+    "Rogers",
+    "Tulsa",
+    "Washington"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Woodward Office",
+   "organization": "Legal Aid Services of Oklahoma",
+   "phone": "580-256-4903",
+   "other_phones": [],
+   "address": "1115 East 18th Street, P.O. Box 1647 (73802), Woodward, OK 73801",
+   "hours": "Monday through Thursday, 8:30 a.m. to 5:00 p.m.",
+   "confidence": "clear",
+   "note": "Some offices close during the noon hour.",
+   "scope": "regional",
+   "service_area": [
+    "Alfalfa",
+    "Ellis",
+    "Harper",
+    "Major",
+    "Woods",
+    "Woodward"
+   ],
+   "source_url": "https://legalaidok.org/law-offices/"
+  },
+  {
+   "state": "OK",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Oklahoma Indian Legal Services",
+   "organization": "Oklahoma Indian Legal Services, Inc.",
+   "phone": "405-943-6457",
+   "other_phones": [
+    "800-658-1497"
+   ],
+   "address": "4200 Perimeter Center Drive, STE 222, Oklahoma City, Oklahoma 73112, United States",
+   "hours": "Mon-Thu 08:30 am – 04:30 pm; Fri 08:30 am – 12:00 pm; Sat and Sun closed",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. 800-658-1497 is in-state only. Page lists it as an LSC grantee on page 2; service area not printed on this page.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://oilsonline.org/contact-us"
+  }
+ ]
+}

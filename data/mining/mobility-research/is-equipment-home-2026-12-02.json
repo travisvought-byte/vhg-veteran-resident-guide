@@ -1,0 +1,47 @@
+{
+ "place": "IS",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://island.is/s/sjukratryggingar/einstaklingar-taeknileg-hjalpartaeki",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://island.is/taeknileg-hjalpartaeki",
+   "ok": true,
+   "kind": "html",
+   "chars": 9777,
+   "cut": false
+  },
+  {
+   "url": "https://island.is/en/o/icelandic-health-insurance/what-does-icelandic-health-insurance-do",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "IS",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Technical assistive devices - payment participation",
+   "org": "Icelandic Health Insurance",
+   "what": "Icelandic Health Insurance helps pay for technical assistive devices such as wheelchairs and hospital beds, and for necessary vehicle aids like brake and throttle adaptations and fixed ramps or lifts for wheelchair users. Approved devices are chosen from the contracted product catalogues.",
+   "how": "An occupational therapist, physiotherapist or other health professional with knowledge of assistive devices fills in the application for you and submits it to Sjúkratryggingar through the online portal (Gagnagátt), and you get a letter in your digital mailbox on Mínar síður if it is approved.",
+   "phone": "",
+   "url": "https://island.is/taeknileg-hjalpartaeki",
+   "sources": [
+    "https://island.is/taeknileg-hjalpartaeki"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on island.is by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

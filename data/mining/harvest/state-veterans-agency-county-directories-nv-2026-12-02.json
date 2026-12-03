@@ -1,0 +1,78 @@
+{
+ "source_id": "state-veterans-agency-county-directories",
+ "source_url": "https://lincolncountynv.org/residents/veterans/",
+ "source_title": "Nevada county veterans offices: veterans office pages",
+ "linked_from": "https://veterans.nv.gov/benefits-and-services/veterans-service-officers",
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested a county government page for counties that showed only the statewide line; search results were treated as leads: addresses on a government host were read, a host carrying the county's name was read but its rows marked uncertain, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the offices from that text. The script then checked every phone, address and hours value against the page text: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or whose county the page does not name, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://lincolncountynv.org/residents/veterans/",
+   "ok": true,
+   "kind": "html",
+   "chars": 9372,
+   "cut": false,
+   "county_lead": "Lincoln",
+   "found_by": "search, county-named host"
+  },
+  {
+   "url": "https://storeycounty.org/542/State-of-Nevada-Veteran-Services",
+   "ok": true,
+   "kind": "html",
+   "chars": 2466,
+   "cut": false,
+   "county_lead": "Storey",
+   "found_by": "search, county-named host"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NV",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Nevada Veterans Services (NOVS)",
+   "organization": "Nevada county veterans offices",
+   "phone": "866-630-8387",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from lincolncountynv.org, not a .gov address: check that it is the county's own site. Statewide line, not a local office. Printed on the Lincoln County page as a toll-free number to call for information about veterans services in Nevada.",
+   "scope": "statewide",
+   "source_url": "https://lincolncountynv.org/residents/veterans/"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Department of Veteran Services",
+   "organization": "Nevada county veterans offices",
+   "phone": "775-321-4880",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from storeycounty.org, not a .gov address: check that it is the county's own site. Statewide line, not a local office. Page lists services including Governor Flag program, Veterans Service Officers, Veteran Cemeteries, Veteran Homes, Women Veteran services, Rural Outreach, Veteran of the Month, and Operation Recognition. Contact link printed: www.veterans.nv.gov/ask-a-vso.",
+   "scope": "statewide",
+   "source_url": "https://storeycounty.org/542/State-of-Nevada-Veteran-Services"
+  },
+  {
+   "state": "NV",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Veteran Administration Hospital (VA Sierra Nevada Health Care System)",
+   "organization": "Nevada county veterans offices",
+   "phone": "775-786-7200",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from storeycounty.org, not a .gov address: check that it is the county's own site. County not known from the page. Serves (as printed): a large geographical area that includes 20 counties in northern Nevada and northeastern California. Page says it provides primary and secondary care; city Reno is given in the description, not as a street address. County not printed.",
+   "scope": "regional",
+   "source_url": "https://storeycounty.org/542/State-of-Nevada-Veteran-Services"
+  }
+ ]
+}

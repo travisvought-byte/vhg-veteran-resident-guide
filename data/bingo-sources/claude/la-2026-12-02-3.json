@@ -1,0 +1,131 @@
+{
+ "state": "LA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "http://www.kc2732.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1348,
+   "cut": false
+  },
+  {
+   "url": "https://kofc6389.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1041,
+   "cut": false
+  },
+  {
+   "url": "https://www.wbwilliamsonpost1.org/a-l-bingo-schedule",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "http://www.wbwilliamsonpost1.org/index.php?id=52",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://adjpost16.wixsite.com/americanlegionpost16/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1071,
+   "cut": false
+  },
+  {
+   "url": "https://bingobatonrouge.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1555,
+   "cut": false
+  },
+  {
+   "url": "https://gretnabingopalace.com/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://webstercoa.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2388,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=2321",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "la-minden-minden-meal-site"
+ ],
+ "held": [
+  {
+   "name": "American Legion Post 16",
+   "city": null,
+   "url": "https://adjpost16.wixsite.com/americanlegionpost16/bingo",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "BINGO ZONE",
+   "city": "Baton Rouge",
+   "url": "https://bingobatonrouge.com/",
+   "why": "the newest year the page prints is 2023"
+  }
+ ],
+ "records": [
+  {
+   "id": "la-minden-minden-meal-site",
+   "state": "LA",
+   "kind": "senior_center",
+   "name": "Minden Meal Site",
+   "organizations": [
+    "Webster Parish Council on Aging"
+   ],
+   "address": "1482 Sheppard Street, Minden, LA 71055",
+   "city": "Minden",
+   "zip": "71055",
+   "county": "",
+   "phone": "318-371-3056",
+   "sessions": [
+    {
+     "day": 1,
+     "start": null,
+     "label": "Monday morning bingo",
+     "organization": "Webster Parish Council on Aging"
+    },
+    {
+     "day": 3,
+     "start": null,
+     "label": "Wednesday morning bingo",
+     "organization": "Webster Parish Council on Aging"
+    },
+    {
+     "day": 5,
+     "start": null,
+     "label": "Friday morning bingo",
+     "organization": "Webster Parish Council on Aging"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Lunch room open 9:00 to 11:00 a.m. for bingo."
+   ],
+   "source_url": "https://webstercoa.com/",
+   "source_label": "Webster Parish Council on Aging: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://webstercoa.com/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays, Wednesdays, Fridays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.coloradolegalservices.org/get-help/",
+ "source_title": "Colorado civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.coloradolegalservices.org/get-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6826,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Denver",
+   "organization": "Colorado Legal Services",
+   "phone": "303-837-1313",
+   "other_phones": [],
+   "address": "1560 Broadway, Suite 1100, Denver, CO 80203",
+   "hours": "Business hours: 8:30 a.m.-5 p.m. Monday-Friday; New applicants: 8:30 a.m.-3 p.m. Monday, Tuesday, Thursday, and Friday; Phone line: 8:30 a.m.-4 p.m. Monday-Friday",
+   "confidence": "clear",
+   "note": "Also the number printed for the ID Project and Taxpayer Representation.",
+   "scope": "regional",
+   "service_area": [
+    "Adams",
+    "Arapahoe",
+    "Broomfield",
+    "Denver",
+    "Douglas",
+    "Elbert",
+    "Gilpin",
+    "Jefferson"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Alamosa",
+   "organization": "Colorado Legal Services",
+   "phone": "719-589-4993",
+   "other_phones": [],
+   "address": "715 Main St. (or PO Box 1258), Alamosa, CO 81101",
+   "hours": "9 a.m.-Noon and 1-4 p.m. Monday-Friday.",
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Alamosa",
+    "Conejos",
+    "Costilla",
+    "Mineral",
+    "Rio Grande",
+    "Saguache"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Boulder",
+   "organization": "Colorado Legal Services",
+   "phone": "303-449-7575",
+   "other_phones": [],
+   "address": "2935 Baseline Road, Ste 301, Boulder, CO 80303",
+   "hours": "9-11:30 a.m. and 1:30-3:30 p.m. Monday; By appointment only Tuesday-Friday",
+   "confidence": "clear",
+   "note": "Broomfield County – family law cases only.",
+   "scope": "regional",
+   "service_area": [
+    "Boulder",
+    "Broomfield"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Colorado Springs",
+   "organization": "Colorado Legal Services",
+   "phone": "719-471-0380",
+   "other_phones": [],
+   "address": "102 South Tejon St, Ste 430, Colorado Springs, CO 80903",
+   "hours": "Business hours: 8:30 a.m.-5 p.m. Monday-Friday (lobby closed noon to 1 p.m.); New applicants: 9 a.m.-noon and 1-3 p.m. Monday, Tuesday, Thursday, and Friday",
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "El Paso",
+    "Lincoln",
+    "Teller",
+    "Fremont"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Craig (Northwest Colorado Legal Services Project)",
+   "organization": "Colorado Legal Services",
+   "phone": "800-521-6968",
+   "other_phones": [],
+   "address": "1111 W. Victory Way, Suite 109, Craig CO 81625",
+   "hours": "By appointment only.",
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Clear Creek",
+    "Eagle",
+    "Grand",
+    "Gunnison",
+    "Jackson",
+    "Lake",
+    "Moffat",
+    "Pitkin",
+    "Rio Blanco",
+    "Routt",
+    "Summit"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Durango",
+   "organization": "Colorado Legal Services",
+   "phone": "970-247-0266",
+   "other_phones": [],
+   "address": "679 East 2nd Avenue, Ste B, Durango, CO 81301",
+   "hours": "8:30 a.m.- 4:30 p.m.",
+   "confidence": "clear",
+   "note": "Also serves the Ute Mountain Ute and Southern Ute Tribal Nations.",
+   "scope": "regional",
+   "service_area": [
+    "Archuleta",
+    "Dolores",
+    "Hinsdale",
+    "La Plata",
+    "Montezuma",
+    "Ouray",
+    "San Juan",
+    "San Miguel"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Fort Collins",
+   "organization": "Colorado Legal Services",
+   "phone": "970-493-2891",
+   "other_phones": [],
+   "address": "215 W. Oak Street, Suite 800, Ft. Collins, CO 80521",
+   "hours": "9-noon and 1-4 p.m. Monday-Friday",
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Larimer",
+    "Logan",
+    "Phillips",
+    "Sedgwick"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Grand Junction",
+   "organization": "Colorado Legal Services",
+   "phone": "970-243-7940",
+   "other_phones": [],
+   "address": "120 West Park Drive, Suite 205 Grand Junction, CO 81505",
+   "hours": "By appointment only. Please call or fill out a pre-application at applyonlinecls.org to apply.",
+   "confidence": "clear",
+   "note": "Address is printed as a mailing address.",
+   "scope": "regional",
+   "service_area": [
+    "Delta",
+    "Garfield",
+    "Mesa",
+    "Montrose"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Greeley",
+   "organization": "Colorado Legal Services",
+   "phone": "970-353-7554",
+   "other_phones": [],
+   "address": "912 8th Avenue, Greeley, CO 80631",
+   "hours": "8 a.m. to noon and 1 to 4 p.m. Monday, Tuesday, Thursday, and Friday. 8 a.m.-10:15 a.m. and 1 to 4 p.m. Wednesday.",
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Kit Carson",
+    "Morgan",
+    "Washington",
+    "Weld",
+    "Yuma"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - La Junta",
+   "organization": "Colorado Legal Services",
+   "phone": "719-384-5438",
+   "other_phones": [],
+   "address": "401 Santa Fe Ave., La Junta, CO 81050",
+   "hours": "8:30 a.m. – 4:30 p.m. Monday-Friday",
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Baca",
+    "Bent",
+    "Cheyenne",
+    "Crowley",
+    "Kiowa",
+    "Otero",
+    "Prowers"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Pueblo",
+   "organization": "Colorado Legal Services",
+   "phone": "719-545-6708",
+   "other_phones": [],
+   "address": "1000 West 6th Street, Suite I, Pueblo, CO 81003",
+   "hours": "8:30 a.m. to noon, 1-5 p.m.",
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Huerfano",
+    "Las Animas",
+    "Pueblo"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  },
+  {
+   "state": "CO",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Colorado Legal Services - Salida",
+   "organization": "Colorado Legal Services",
+   "phone": "719-539-4251",
+   "other_phones": [],
+   "address": "1604 H Street, Suite 201, Salida, CO 81201",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Park",
+    "Chaffee",
+    "Custer"
+   ],
+   "source_url": "https://www.coloradolegalservices.org/get-help/"
+  }
+ ]
+}

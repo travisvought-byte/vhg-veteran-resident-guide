@@ -1,0 +1,40 @@
+{
+ "place": "BH",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.mol.gov.bh/home/subservices_sections/98",
+   "ok": true,
+   "kind": "html",
+   "chars": 599,
+   "cut": false
+  },
+  {
+   "url": "https://www.mol.gov.bh/?lang=en",
+   "ok": true,
+   "kind": "html",
+   "chars": 5262,
+   "cut": false
+  },
+  {
+   "url": "https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServicesByEntity?entityID=3",
+   "ok": true,
+   "kind": "html",
+   "chars": 9061,
+   "cut": false
+  },
+  {
+   "url": "https://www.bahrain.bh/wps/portal/!ut/p/a1/04_Sj9CPykssy0xPLMnMz0vMAfGjzOI9_A3MDI0sjLzcjT1NDRxNTMz9fAMCjL3DzIAKIkEKPJ0dPbyBCgz8DV2ACnydAlwDQo0NAg2I029g5Ots6GkC1O_ra2DgaOEU5BPi5mxg4G5MpH4cwJGg_cGpefrh-lEQZXh8AVaAz5kQBbjdUZAbGhpR4ZkJAGDlipE!/dl5/d5/L2dBISEvZ0FBIS9nQSEh/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2596,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

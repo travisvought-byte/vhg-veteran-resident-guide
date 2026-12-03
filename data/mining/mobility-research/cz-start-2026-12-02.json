@@ -1,0 +1,68 @@
+{
+ "place": "CZ",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://nrzp.cz/en/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5439,
+   "cut": false
+  },
+  {
+   "url": "https://nrzp.cz/contacts/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1323,
+   "cut": false
+  },
+  {
+   "url": "https://vlada.gov.cz/cz/ppov/vvozp/uvod-vvozp-17734",
+   "ok": true,
+   "kind": "html",
+   "chars": 5957,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CZ",
+   "family": "world-start",
+   "section": "start",
+   "name": "Czech National Disability Council",
+   "org": "Czech National Disability Council (CNDC)",
+   "what": "A national umbrella organization that advocates for the rights, interests and needs of disabled people regardless of type or extent of impairment, and informs the public about disability issues. It also runs a Counselling Centre for Persons with Disabilities, including counselling for the Deaf.",
+   "how": "A person can phone the CNDC office, email nrzpcr@nrzp.cz, or contact it at Partyzánská 1/7, 170 00 Praha 7.",
+   "phone": "230 234 954",
+   "url": "https://nrzp.cz/contacts/",
+   "sources": [
+    "https://nrzp.cz/contacts/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nrzp.cz by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "CZ",
+   "family": "world-start",
+   "section": "start",
+   "name": "Government Council for Persons with Disabilities",
+   "org": "Government of the Czech Republic (secretariat provided by the Ministry of Labour and Social Affairs, Department of the Rights of Persons with Disabilities)",
+   "what": "A permanent coordinating, initiating and advisory body of the Czech government on supporting persons with disabilities, helping to create equal opportunities in all areas of life. It comments on laws and policy and points out problems affecting disabled people.",
+   "how": "The page gives a contact address, phone and email for the Ministry of Labour and Social Affairs department that runs the Council's work (opozp@mpsv.gov.cz).",
+   "phone": "950 193 214",
+   "url": "https://vlada.gov.cz/cz/ppov/vvozp/uvod-vvozp-17734",
+   "sources": [
+    "https://vlada.gov.cz/cz/ppov/vvozp/uvod-vvozp-17734"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on vlada.gov.cz by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

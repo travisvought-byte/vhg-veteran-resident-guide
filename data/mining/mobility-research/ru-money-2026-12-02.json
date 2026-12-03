@@ -1,0 +1,51 @@
+{
+ "place": "RU",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://sfr.gov.ru/grazhdanam/invalidam/pensions/strah_pens_inv/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7726,
+   "cut": false
+  },
+  {
+   "url": "https://sfr.gov.ru/grazhdanam/pensionnoe_obespechenie/strahovaya_pensiya_po_invalidnosti/naznachenie/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4368,
+   "cut": false
+  },
+  {
+   "url": "https://sfr.gov.ru/grazhdanam/workers/pensions/gos_pens~7183",
+   "ok": true,
+   "kind": "html",
+   "chars": 2247,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "RU",
+   "family": "world-money",
+   "section": "money",
+   "name": "Insurance disability pension",
+   "org": "Social Fund of Russia (SFR)",
+   "what": "A monthly insurance pension for people with group I, II or III disability, made up of an insurance pension plus a fixed payment. It is normally assigned automatically without an application, from the day disability is recognized.",
+   "how": "No application is needed in the usual case, but a person can apply for it, or decline it, online through the personal account on the Unified Portal of State and Municipal Services, at any SFR client service office, or through an MFC.",
+   "phone": "",
+   "url": "https://sfr.gov.ru/grazhdanam/invalidam/pensions/strah_pens_inv/",
+   "sources": [
+    "https://sfr.gov.ru/grazhdanam/invalidam/pensions/strah_pens_inv/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on sfr.gov.ru by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

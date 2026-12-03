@@ -1,0 +1,58 @@
+{
+ "place": "GY",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://labour.gov.gy/crma/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5748,
+   "cut": false
+  },
+  {
+   "url": "https://portal.gov.gy/services/national-job-bank-registration-job-seekers-and-employers",
+   "ok": true,
+   "kind": "html",
+   "chars": 2153,
+   "cut": false
+  },
+  {
+   "url": "https://labour.gov.gy/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 250,
+   "cut": false
+  },
+  {
+   "url": "https://portal.gov.gy/agencies/national-commission-on-disability",
+   "ok": true,
+   "kind": "html",
+   "chars": 2865,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GY",
+   "family": "world-work",
+   "section": "work",
+   "name": "National Job Bank Registration (Job Seekers and Employers)",
+   "org": "Ministry of Labour and Manpower Planning (Central Recruitment and Manpower Agency)",
+   "what": "A free online platform, run by the Central Recruitment and Manpower Agency, where job seekers post their qualifications and skills and are matched with employers across Guyana's ten regions. Anyone in Guyana looking for work can use it.",
+   "how": "Create an account and register online through the National Job Bank platform, from anywhere with internet access.",
+   "phone": "226-6115",
+   "url": "https://portal.gov.gy/services/national-job-bank-registration-job-seekers-and-employers",
+   "sources": [
+    "https://portal.gov.gy/services/national-job-bank-registration-job-seekers-and-employers"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on portal.gov.gy by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

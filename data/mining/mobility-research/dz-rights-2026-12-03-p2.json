@@ -1,0 +1,27 @@
+{
+ "place": "DZ",
+ "section": "rights",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://cndh.org.dz/fr/accueil/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://cndh.org.dz/Arabe/index.php/en/2021-04-25-16-44-28/2019-12-10-20-40-13/2021-04-25-17-03-23",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://cndh.org.dz/FR/index.php/en/cndh/activites-nationales-2/partenaires-nationaux",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

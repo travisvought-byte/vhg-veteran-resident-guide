@@ -1,0 +1,66 @@
+{
+ "state": "CT",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "http://kofc3928.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 781,
+   "cut": false
+  },
+  {
+   "url": "http://kofc5779.org/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://sjjenfield.org/events/bingo-1",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.stnicholasdanbury.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 1812,
+   "cut": false
+  },
+  {
+   "url": "https://kentct.myrec.com/info/activities/program_details.aspx?ProgramID=29841",
+   "ok": true,
+   "kind": "html",
+   "chars": 321,
+   "cut": false
+  },
+  {
+   "url": "https://northbranfordct.myrec.com/info/activities/program_details.aspx?ProgramID=30015",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.easthartfordct.gov/health-and-human-services/senior-services/pages/facility-activities",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Knights of Columbus Council 3928 of St. George Parish",
+   "city": "Guilford",
+   "url": "http://kofc3928.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Saint Nicholas Byzantine Catholic Church",
+   "city": "Danbury",
+   "url": "https://www.stnicholasdanbury.org/bingo",
+   "why": "the newest year the page prints is 2019"
+  }
+ ],
+ "records": []
+}

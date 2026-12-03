@@ -1,0 +1,47 @@
+{
+ "place": "MT",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://jobsplus.gov.mt/job-seekers-mt-MT-en-GB/guidance-services/inclusive-employment-services",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.crpd.org.mt/mt/directory/jobsplus/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1242,
+   "cut": false
+  },
+  {
+   "url": "https://jobsplus.gov.mt/schemes-jobseekers/bridge-gap-scheme",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MT",
+   "family": "world-work",
+   "section": "work",
+   "name": "Jobsplus Register of Persons with Disability and Inclusive Employment Services",
+   "org": "Jobsplus",
+   "what": "Disabled people who are looking for work or already working can apply to be entered in the register of persons with disability. After applying they are assessed by a Placement Medical Officer and an occupational therapist, who suggests the best route to employment (sheltered, supported or mainstream), and are then referred to the Lino Spiteri Foundation for further help with their job search.",
+   "how": "A person can apply to be registered with Jobsplus, using the contact details on the page (email jobsplu21s@gov.mt, website https://jobsplus.gov.mt/).",
+   "phone": "21255153",
+   "url": "https://www.crpd.org.mt/mt/directory/jobsplus/",
+   "sources": [
+    "https://www.crpd.org.mt/mt/directory/jobsplus/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on crpd.org.mt by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

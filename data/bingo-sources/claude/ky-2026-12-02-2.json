@@ -1,0 +1,83 @@
+{
+ "state": "KY",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.woodfordpost67.com/gaming/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4094,
+   "cut": false
+  },
+  {
+   "url": "https://legionpost23.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2656,
+   "cut": false
+  },
+  {
+   "url": "http://www.rizpahshriners.org/wp/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3327,
+   "cut": false
+  },
+  {
+   "url": "https://owensborocatholic.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2985,
+   "cut": false
+  },
+  {
+   "url": "https://www.covcath.org/athletics/boosters.cfm",
+   "ok": true,
+   "kind": "html",
+   "chars": 1557,
+   "cut": false
+  },
+  {
+   "url": "https://saintbarths.org/events/bingo-j-town-bingo-hall",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Woodford Post 67",
+   "city": null,
+   "url": "https://www.woodfordpost67.com/gaming/bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "American Legion Post 23",
+   "city": null,
+   "url": "https://legionpost23.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Big Blue Bingo Hall",
+   "city": null,
+   "url": "https://owensborocatholic.org/bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "The Gardens",
+   "city": null,
+   "url": "https://www.covcath.org/athletics/boosters.cfm",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Rizpah Shrine Temple",
+   "city": "Madisonville",
+   "url": "http://www.rizpahshriners.org/wp/bingo/",
+   "why": "source_url (https) and source_label are required; each source needs an https url, a scope and reviewed_on"
+  }
+ ],
+ "records": []
+}

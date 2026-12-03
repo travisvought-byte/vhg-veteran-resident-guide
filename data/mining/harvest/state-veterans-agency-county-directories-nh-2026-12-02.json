@@ -1,0 +1,54 @@
+{
+ "source_id": "state-veterans-agency-county-directories",
+ "source_url": "https://strafford.nh.gov/human-services/",
+ "source_title": "New Hampshire county veterans offices: veterans office pages",
+ "linked_from": "https://dmavs.nh.gov/veterans-services",
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested a county government page for counties that showed only the statewide line; search results were treated as leads: addresses on a government host were read, a host carrying the county's name was read but its rows marked uncertain, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the offices from that text. The script then checked every phone, address and hours value against the page text: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or whose county the page does not name, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://strafford.nh.gov/human-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 8378,
+   "cut": false,
+   "county_lead": "Strafford",
+   "found_by": "search"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "NH",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Veteran's Count",
+   "organization": "New Hampshire county veterans offices",
+   "phone": "603-315-4354",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Statewide line, not a local office. Listed in the page's FAQ 'I served in the Military and need help. Who can I contact?'; no address, hours, or service area printed. Appears to be a statewide resource but the page does not state its scope.",
+   "scope": "statewide",
+   "source_url": "https://strafford.nh.gov/human-services/"
+  },
+  {
+   "state": "NH",
+   "county": null,
+   "category": "veterans_office",
+   "name": "Supportive Services for Veteran Families",
+   "organization": "New Hampshire county veterans offices",
+   "phone": "603-882-3616",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Statewide line, not a local office. Listed in the page's FAQ 'I served in the Military and need help. Who can I contact?'; no address, hours, or service area printed, so scope is not confirmed by the page.",
+   "scope": "statewide",
+   "source_url": "https://strafford.nh.gov/human-services/"
+  }
+ ]
+}

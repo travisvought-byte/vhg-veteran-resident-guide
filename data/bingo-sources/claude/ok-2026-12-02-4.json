@@ -1,0 +1,133 @@
+{
+ "state": "OK",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://vfwpost1098.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6872,
+   "cut": false
+  },
+  {
+   "url": "https://ckokc.org/events/21up-bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.cityofstilwell.com/senior-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 5930,
+   "cut": false
+  },
+  {
+   "url": "https://www.jenks.com/270/Jenks-Senior-Citizens",
+   "ok": true,
+   "kind": "html",
+   "chars": 3453,
+   "cut": false
+  },
+  {
+   "url": "https://www.cityofowasso.com/143/Community-Center",
+   "ok": true,
+   "kind": "html",
+   "chars": 3998,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/LodgeFacilities.cfm?LodgeNumber=1822",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ok-stilwell-community-building",
+  "ok-jenks-jenks-senior-citizens"
+ ],
+ "held": [
+  {
+   "name": "Robert B Thomas VFW Post 1098",
+   "city": "KREBS",
+   "url": "https://vfwpost1098.org/",
+   "why": "the newest year the page prints is 2023"
+  }
+ ],
+ "records": [
+  {
+   "id": "ok-stilwell-community-building",
+   "state": "OK",
+   "kind": "senior_center",
+   "name": "Community Building",
+   "organizations": [
+    "City of Stilwell Senior Center"
+   ],
+   "address": "20 S. 1st St., Stilwell, OK 74960",
+   "city": "Stilwell",
+   "zip": "74960",
+   "county": "",
+   "phone": "918-696-7143",
+   "sessions": [
+    {
+     "day": 2,
+     "start": null,
+     "label": "Bingo, third Tuesday of each month",
+     "organization": "City of Stilwell Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public."
+   ],
+   "source_url": "https://www.cityofstilwell.com/senior-center",
+   "source_label": "City of Stilwell Senior Center: Bingo, third Tuesday of each month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.cityofstilwell.com/senior-center",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ok-jenks-jenks-senior-citizens",
+   "state": "OK",
+   "kind": "senior_center",
+   "name": "Jenks Senior Citizens",
+   "organizations": [
+    "Jenks Adult Activity Center, Inc"
+   ],
+   "address": "211 N Elm Street, Jenks, OK 74037",
+   "city": "Jenks",
+   "zip": "74037",
+   "county": "",
+   "phone": "918-417-7963",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "09:30",
+     "label": "Bingo, first Friday of the month",
+     "organization": "Jenks Adult Activity Center, Inc"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Membership is for ages 55 and older."
+   ],
+   "source_url": "https://www.jenks.com/270/Jenks-Senior-Citizens",
+   "source_label": "Jenks Adult Activity Center, Inc: Bingo, first Friday of the month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.jenks.com/270/Jenks-Senior-Citizens",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 09:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

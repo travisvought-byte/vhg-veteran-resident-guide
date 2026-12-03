@@ -1,0 +1,68 @@
+{
+ "place": "NP",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nfdn.org.np/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 912,
+   "cut": false
+  },
+  {
+   "url": "https://www.nfdn.org.np/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1480,
+   "cut": false
+  },
+  {
+   "url": "https://www.ndfund.org.np/assets/brochure.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 8279,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "NP",
+   "family": "world-start",
+   "section": "start",
+   "name": "National Federation of the Disabled-Nepal (NFDN)",
+   "org": "National Federation of the Disabled-Nepal",
+   "what": "NFDN is a national umbrella association of organizations of persons with disabilities in Nepal, with 350+ member organizations. It promotes and protects the rights of persons with disabilities and links to a disability information portal.",
+   "how": "Contact the federal office at Bhrikutimandap, Kathmandu, by phone at 01-5331159 or by email, or write to Post Box No. 9188.",
+   "phone": "",
+   "url": "https://www.nfdn.org.np/contact/",
+   "sources": [
+    "https://www.nfdn.org.np/contact/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nfdn.org.np by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "NP",
+   "family": "world-start",
+   "section": "start",
+   "name": "National Disabled Fund",
+   "org": "Social Welfare Council",
+   "what": "Provides physical rehabilitation services including physiotherapy, prosthetics and orthotics, and assistive devices such as wheelchairs and crutches. It also offers counseling, scholarships, vocational training and mobile camps for people in remote areas.",
+   "how": "Contact the office at Bhrikutimandap, Kathmandu, by phone at 01-4224968 or 01-4239586 or by email at info@ndfund.org.np.",
+   "phone": "",
+   "url": "https://www.ndfund.org.np/assets/brochure.pdf",
+   "sources": [
+    "https://www.ndfund.org.np/assets/brochure.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ndfund.org.np by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

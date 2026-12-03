@@ -1,0 +1,73 @@
+{
+ "place": "RS",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nsz.gov.rs/live/trazite-posao/dok-trazite-posao/programi/mere_podsticanja_zapo_ljavanja_osoba_sa_invaliditetom.cid285",
+   "ok": true,
+   "kind": "html",
+   "chars": 17747,
+   "cut": true
+  },
+  {
+   "url": "http://www.nsz.gov.rs/live/trazite-posao/dok-trazite-posao/programi/pru_anje_podr_ke_osobama_sa_invaliditetom.cid285",
+   "ok": true,
+   "kind": "html",
+   "chars": 17747,
+   "cut": true
+  },
+  {
+   "url": "https://www.nsz.gov.rs/nsz/procena-radne-sposobnosti-i-mogucnosti-zaposlenja-ili-odrzanja-zaposlenja/4179",
+   "ok": true,
+   "kind": "html",
+   "chars": 6419,
+   "cut": false
+  },
+  {
+   "url": "http://www1.nsz.gov.rs/live/nudite-posao/podrska-poslodavcima/programi/podr_ka_u_zapo_ljavanju_osoba_sa_invaliditetom.cid225?languageId=4",
+   "ok": false,
+   "why": "did not load (TimeoutError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "RS",
+   "family": "world-work",
+   "section": "work",
+   "name": "Support for employment of persons with disabilities",
+   "org": "National Employment Service",
+   "what": "The National Employment Service offers information and counselling, an employability assessment with an individual employment plan, vocational rehabilitation and training, and employment measures such as a self-employment subsidy of 420,000 dinars, work activation, professional practice and public works for unemployed persons with disabilities.",
+   "how": "The page does not say how to apply directly; it states that the service is delivered through the National Employment Service, which is the body to contact.",
+   "phone": "",
+   "url": "http://www.nsz.gov.rs/live/trazite-posao/dok-trazite-posao/programi/pru_anje_podr_ke_osobama_sa_invaliditetom.cid285",
+   "sources": [
+    "http://www.nsz.gov.rs/live/trazite-posao/dok-trazite-posao/programi/pru_anje_podr_ke_osobama_sa_invaliditetom.cid285"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nsz.gov.rs by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "RS",
+   "family": "world-work",
+   "section": "work",
+   "name": "Assessment of work ability and possibilities for employment or keeping employment",
+   "org": "National Employment Service",
+   "what": "A commission assesses, using medical, social and other criteria, a person with a disability's ability to enter the labour market and do specific jobs, independently or with support. The result is a decision on work ability graded on a scale from 0 to 3.",
+   "how": "The person submits a request with medical and other documents to the competent organizational unit of the National Employment Service for their place of residence.",
+   "phone": "",
+   "url": "https://www.nsz.gov.rs/nsz/procena-radne-sposobnosti-i-mogucnosti-zaposlenja-ili-odrzanja-zaposlenja/4179",
+   "sources": [
+    "https://www.nsz.gov.rs/nsz/procena-radne-sposobnosti-i-mogucnosti-zaposlenja-ili-odrzanja-zaposlenja/4179"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nsz.gov.rs by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

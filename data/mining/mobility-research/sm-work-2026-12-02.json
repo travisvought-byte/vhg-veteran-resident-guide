@@ -1,0 +1,58 @@
+{
+ "place": "SM",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.iss.sm/on-line/home/dipartimento-socio-sanitario/fragilita-tutela-infanzia-adolescenza-famiglia/uoc-disabilita-e-servizio-di-supporto-sociale.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 12704,
+   "cut": false
+  },
+  {
+   "url": "https://www.ufficiodellavoro.sm/on-line/home/politiche-attive-del-lavoro/iscrizione-alle-liste-di-avviamento-al-lavoro.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2040,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.sm/pub1/GovSM/Situazioni-di-vita/Lavorare.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 4569,
+   "cut": false
+  },
+  {
+   "url": "https://www.iss.sm/on-line/home/dedicato-a/articolo49006955.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 12834,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "SM",
+   "family": "world-work",
+   "section": "work",
+   "name": "Targeted job placement (Inserimenti in territorio) and Disability Desk",
+   "org": "Disability and Social Support Service Unit, Social Security Institute (ISS)",
+   "what": "Designs individual paths for targeted job placement of people with disabilities, with a social worker and educator providing job-start support, supervision and monitoring. The Spazio Disabilità desk also gives information and accompaniment for job placement.",
+   "how": "People with disabilities who are ISS-assisted residents with a diagnosis or certified disability can apply by completing an access application with ISS card, ID and medical certification, or contact the Spazio Disabilità desk by appointment.",
+   "phone": "0549 994112",
+   "url": "https://www.iss.sm/on-line/home/dipartimento-socio-sanitario/fragilita-tutela-infanzia-adolescenza-famiglia/uoc-disabilita-e-servizio-di-supporto-sociale.html",
+   "sources": [
+    "https://www.iss.sm/on-line/home/dipartimento-socio-sanitario/fragilita-tutela-infanzia-adolescenza-famiglia/uoc-disabilita-e-servizio-di-supporto-sociale.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on iss.sm by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

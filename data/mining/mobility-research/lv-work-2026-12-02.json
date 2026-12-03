@@ -1,0 +1,58 @@
+{
+ "place": "LV",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nva.gov.lv/en/employment-support-centre-persons-disabilities",
+   "ok": true,
+   "kind": "html",
+   "chars": 3535,
+   "cut": false
+  },
+  {
+   "url": "https://www.nva.gov.lv/lv/jaunums/nodarbinatibas-valsts-agentura-darbojas-specializets-atbalsta-centrs-personam-ar-invaliditati",
+   "ok": true,
+   "kind": "html",
+   "chars": 3681,
+   "cut": false
+  },
+  {
+   "url": "https://www.nva.gov.lv/en/support-people-disabilities",
+   "ok": true,
+   "kind": "html",
+   "chars": 3945,
+   "cut": false
+  },
+  {
+   "url": "https://www.nva.gov.lv/en/support-initiation-employment-relationships",
+   "ok": true,
+   "kind": "html",
+   "chars": 3639,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LV",
+   "family": "world-work",
+   "section": "work",
+   "name": "Support for people with disabilities",
+   "org": "State Employment Agency",
+   "what": "People with disabilities can use all State Employment Agency services for the unemployed and job seekers, such as training, career consultations, job search support, state co-financed work places and regional mobility support. Occupational therapy, sign language interpreter and support person services are also available.",
+   "how": "The page does not say how to reach or apply for this service, so it is not shown as one a person can contact.",
+   "phone": "",
+   "url": "https://www.nva.gov.lv/en/support-people-disabilities",
+   "sources": [
+    "https://www.nva.gov.lv/en/support-people-disabilities"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nva.gov.lv by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

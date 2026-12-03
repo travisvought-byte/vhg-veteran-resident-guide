@@ -1,0 +1,58 @@
+{
+ "place": "UG",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.ncpd.go.ug/index.php/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 423,
+   "cut": false
+  },
+  {
+   "url": "https://ncpd.go.ug/introduction",
+   "ok": true,
+   "kind": "html",
+   "chars": 4754,
+   "cut": false
+  },
+  {
+   "url": "https://ncd.ncpd.go.ug/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 3215,
+   "cut": false
+  },
+  {
+   "url": "https://ncd.ncpd.go.ug/about-us/our-functions",
+   "ok": true,
+   "kind": "html",
+   "chars": 3503,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "UG",
+   "family": "world-start",
+   "section": "start",
+   "name": "National Council for Persons With Disabilities (NCPD)",
+   "org": "National Council for Persons With Disabilities",
+   "what": "A national public body that monitors how well government, civil society and the private sector include persons with disabilities, and promotes their rights through coordination and advocacy. It also establishes programmes for support, counseling and other assistance to persons with disabilities and their parents, guardians and caregivers.",
+   "how": "The page gives a contact form to send a message, a phone number, an email address and an office address at Plot 119, Block 232 Kireka Namugongo Road, Kampala.",
+   "phone": "",
+   "url": "https://www.ncpd.go.ug/index.php/contact-us",
+   "sources": [
+    "https://www.ncpd.go.ug/index.php/contact-us"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpd.go.ug by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

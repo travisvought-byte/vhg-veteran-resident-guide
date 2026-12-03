@@ -1,0 +1,129 @@
+{
+ "state": "PA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.post80.org/bingo.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2283,
+   "cut": false
+  },
+  {
+   "url": "https://www.post751.org/canteen/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 501,
+   "cut": false
+  },
+  {
+   "url": "https://www.americanlegionpost834.org/home-association",
+   "ok": true,
+   "kind": "html",
+   "chars": 2271,
+   "cut": false
+  },
+  {
+   "url": "http://post104al.org/events.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3603,
+   "cut": false
+  },
+  {
+   "url": "https://www.italiancivicclub.org/events",
+   "ok": false,
+   "why": "redirected to another site (urbaneuphoriallc.com)"
+  },
+  {
+   "url": "https://bwsac.org/activities/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1599,
+   "cut": false
+  },
+  {
+   "url": "https://www.bethlehemtownship.org/btcc/senior.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2757,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "pa-warminster-ben-wilson-senior-activity-center"
+ ],
+ "held": [
+  {
+   "name": "American Legion Post 80",
+   "city": null,
+   "url": "https://www.post80.org/bingo.html",
+   "why": "the newest year the page prints is 2022"
+  },
+  {
+   "name": "American Legion Post 751",
+   "city": null,
+   "url": "https://www.post751.org/canteen/bingo",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "American Legion Post 834",
+   "city": "Falls Township",
+   "url": "https://www.americanlegionpost834.org/home-association",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Bethlehem Township Community Center",
+   "city": "Bethlehem",
+   "url": "https://www.bethlehemtownship.org/btcc/senior.html",
+   "why": "members only"
+  }
+ ],
+ "records": [
+  {
+   "id": "pa-warminster-ben-wilson-senior-activity-center",
+   "state": "PA",
+   "kind": "senior_center",
+   "name": "Ben Wilson Senior Activity Center",
+   "organizations": [
+    "Ben Wilson Senior Activity Center"
+   ],
+   "address": "580 Delmont Avenue, Warminster, PA 18974",
+   "city": "Warminster",
+   "zip": "18974",
+   "county": "",
+   "phone": "215-672-8380",
+   "sessions": [
+    {
+     "day": 3,
+     "start": null,
+     "label": "Wednesday morning bingo",
+     "organization": "Ben Wilson Senior Activity Center"
+    },
+    {
+     "day": 4,
+     "start": null,
+     "label": "Thursday morning bingo",
+     "organization": "Ben Wilson Senior Activity Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "$5 admission, 15 games."
+   ],
+   "source_url": "https://bwsac.org/activities/bingo/",
+   "source_label": "Ben Wilson Senior Activity Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://bwsac.org/activities/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Thursdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

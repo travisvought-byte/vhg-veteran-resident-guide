@@ -1,0 +1,270 @@
+{
+ "source_id": "ilru-cil-directory",
+ "source_url": "https://www.ilru.org/cil-directory/in",
+ "source_title": "Indiana Centers for Independent Living: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "published_directory",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.ilru.org/cil-directory/in",
+   "ok": true,
+   "kind": "html",
+   "chars": 3993,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "accessABILITY Center for Independent Living, Inc.",
+   "organization": "accessABILITY Center for Independent Living, Inc.",
+   "phone": "317-926-1660",
+   "other_phones": [
+    "866-794-7245"
+   ],
+   "address": "8395 Keystone Crossing, Suite 110, Indianapolis, IN 46240",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Bartholomew",
+    "Boone",
+    "Hendricks",
+    "Hamilton",
+    "Hancock",
+    "Johnson",
+    "Marion",
+    "Morgan",
+    "Owen",
+    "Shelby"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "ATTIC, Inc.",
+   "organization": "ATTIC, Inc.",
+   "phone": "812-886-0575",
+   "other_phones": [
+    "877-962-8842"
+   ],
+   "address": "2735 Washington Avenue, Vincennes, IN 47591",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Page prints 'Davies' among counties served; likely Daviess, not confirmed, so not listed.",
+   "scope": "regional",
+   "service_area": [
+    "Knox",
+    "Greene",
+    "Martin",
+    "Pike",
+    "Gibson",
+    "Sullivan"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": "Lake",
+   "category": "independent_living",
+   "name": "Everybody Counts",
+   "organization": "Everybody Counts",
+   "phone": "219-937-5055",
+   "other_phones": [
+    "219-756-3323"
+   ],
+   "address": "9111 Broadway, Suite A, Merrillville, IN 46410",
+   "hours": null,
+   "confidence": "clear",
+   "note": "(219) 756-3323 is printed as the accessible line.",
+   "scope": "county",
+   "service_area": [
+    "Lake"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": "Lake",
+   "category": "independent_living",
+   "name": "Everybody Counts North - Hammond",
+   "organization": "Everybody Counts",
+   "phone": "219-937-5055",
+   "other_phones": [],
+   "address": "438 Fayette Street, Hammond, IN 46321",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Branch office of Everybody Counts.",
+   "scope": "county",
+   "service_area": [
+    "Lake"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "Future Choices",
+   "organization": "Future Choices",
+   "phone": "765-741-8332",
+   "other_phones": [],
+   "address": "905 S. Walnut Street, Muncie, IN 47302",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Blackford",
+    "Delaware",
+    "Grant",
+    "Howard",
+    "Madison",
+    "Randolph",
+    "Tipton"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "League for the Blind & Disabled",
+   "organization": "League for the Blind & Disabled",
+   "phone": "260-441-0551",
+   "other_phones": [
+    "800-889-3443"
+   ],
+   "address": "5821 South Anthony Blvd., Fort Wayne, IN 46816",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Adams",
+    "Allen",
+    "DeKalb",
+    "Huntington",
+    "Jay",
+    "Kosciusko",
+    "LaGrange",
+    "Noble",
+    "Steuben",
+    "Wells",
+    "Whitley"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "Southeastern Indiana Independent Living Center (SIILC)",
+   "organization": "Southeastern Indiana Independent Living Center (SIILC)",
+   "phone": "812-427-3333",
+   "other_phones": [],
+   "address": "114 W. Main St., Vevay, IN 47043",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Dearborn",
+    "Jefferson",
+    "Jennings",
+    "Ohio",
+    "Ripley",
+    "Scott",
+    "Switzerland"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "Southern Indiana Center for Independent Living (SICIL)",
+   "organization": "Southern Indiana Center for Independent Living (SICIL)",
+   "phone": "812-277-9626",
+   "other_phones": [
+    "800-845-6914"
+   ],
+   "address": "1490 West Main Street, P.O. Box 308, Mitchell, IN 47446",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Bartholomew",
+    "Brown",
+    "Crawford",
+    "Jackson",
+    "Lawrence",
+    "Monroe",
+    "Orange",
+    "Washington"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "The ILC of Eastern Indiana",
+   "organization": "The ILC of Eastern Indiana",
+   "phone": "765-939-9226",
+   "other_phones": [
+    "877-939-9226",
+    "765-939-9202"
+   ],
+   "address": "1818 West Main Street, Richmond, IN 47374",
+   "hours": null,
+   "confidence": "clear",
+   "note": "(765) 939-9202 is printed as the accessible line.",
+   "scope": "regional",
+   "service_area": [
+    "Decatur",
+    "Fayette",
+    "Franklin",
+    "Henry",
+    "Rush",
+    "Union",
+    "Wayne"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  },
+  {
+   "state": "IN",
+   "county": null,
+   "category": "independent_living",
+   "name": "The WILL Center, Inc.",
+   "organization": "The WILL Center, Inc.",
+   "phone": "812-298-9455",
+   "other_phones": [],
+   "address": "1 Dreiser Square, Terre Haute, IN 47807",
+   "hours": null,
+   "confidence": "clear",
+   "note": null,
+   "scope": "regional",
+   "service_area": [
+    "Clay",
+    "Parke",
+    "Putnam",
+    "Vermillion",
+    "Vigo",
+    "Owen"
+   ],
+   "source_url": "https://www.ilru.org/cil-directory/in"
+  }
+ ]
+}

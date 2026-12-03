@@ -1,0 +1,75 @@
+{
+ "place": "JP",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nenkin.go.jp/international/english/japanese-system/benefit/disability_basic.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3763,
+   "cut": false
+  },
+  {
+   "url": "https://www.nenkin.go.jp/international/english/japanese-system/benefit/disability_employee.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 4713,
+   "cut": false
+  },
+  {
+   "url": "https://www.nenkin.go.jp/section/tel/yoyaku.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1705,
+   "cut": false
+  },
+  {
+   "url": "https://www.nenkin.go.jp/section/tel/toiawase_ippan.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2042,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "JP",
+   "family": "world-money",
+   "section": "money",
+   "name": "Disability Employees' Pension / Disability Allowance",
+   "org": "Japan Pension Service",
+   "what": "Pays a Disability Employees' Pension (Grades 1 to 3) in addition to the Disability Basic Pension for people whose first medical examination was while covered by Employees' Pension Insurance. It also pays a lump-sum Disability Allowance to people who recovered within five years but still have a disability lighter than Grade 3.",
+   "how": "File the 'Application for Pension: Disability Benefits under National Pension / Employees' Pension Insurance' at your nearest JPS branch office or pension consultation center.",
+   "phone": "",
+   "url": "https://www.nenkin.go.jp/international/english/japanese-system/benefit/disability_employee.html",
+   "sources": [
+    "https://www.nenkin.go.jp/international/english/japanese-system/benefit/disability_employee.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nenkin.go.jp by the Claude mobility job; the name checked against the page text."
+  },
+  {
+   "place": "JP",
+   "family": "world-money",
+   "section": "money",
+   "name": "Disability Basic Pension",
+   "org": "Japan Pension Service",
+   "what": "Pays an annual pension to people with a Grade 1 or Grade 2 disability who meet the coverage and contribution requirements, with additional amounts for eligible dependent children.",
+   "how": "File the 'Application for Pension: Disability Basic Pension under National Pension' at the municipal office of your place of residence, or at the nearest JPS branch office or pension consultation center if your first medical examination fell in the Category III insured period.",
+   "phone": "",
+   "url": "https://www.nenkin.go.jp/international/english/japanese-system/benefit/disability_basic.html",
+   "sources": [
+    "https://www.nenkin.go.jp/international/english/japanese-system/benefit/disability_basic.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nenkin.go.jp by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

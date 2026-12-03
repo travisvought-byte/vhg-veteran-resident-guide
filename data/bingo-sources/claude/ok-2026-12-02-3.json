@@ -1,0 +1,33 @@
+{
+ "state": "OK",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Earlier runs' pages of games held for want of a street address, each with the same website's contact, location or home page; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.cityofmoore.com/community-resources/brand-senior-center",
+   "ok": true,
+   "kind": "html",
+   "chars": 4084,
+   "cut": false
+  }
+ ],
+ "contact_pages": [
+  {
+   "url": "https://www.cityofmoore.com/",
+   "ok": true,
+   "for_page": "https://www.cityofmoore.com/community-resources/brand-senior-center"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Brand Senior Center",
+   "city": "Moore",
+   "url": "https://www.cityofmoore.com/community-resources/brand-senior-center",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": []
+}

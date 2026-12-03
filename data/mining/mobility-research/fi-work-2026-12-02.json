@@ -1,0 +1,51 @@
+{
+ "place": "FI",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://tyomarkkinatori.fi/lisatietoa-palveluista/todistus-osatyokykyiselle-tyonhakijalle",
+   "ok": true,
+   "kind": "html",
+   "chars": 2220,
+   "cut": false
+  },
+  {
+   "url": "https://tyomarkkinatori.fi/henkiloasiakkaat/tietoa-tyoelamasta/tilanteet/tarvitsen-apua-tyokyvyn-tueksi",
+   "ok": true,
+   "kind": "html",
+   "chars": 61648,
+   "cut": true
+  },
+  {
+   "url": "https://tyomarkkinatori.fi/lisatietoa-palveluista",
+   "ok": true,
+   "kind": "html",
+   "chars": 1488,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "FI",
+   "family": "world-work",
+   "section": "work",
+   "name": "Certificate for a jobseeker with partial work ability",
+   "org": "Employment authority (Työmarkkinatori)",
+   "what": "A jobseeker with a doctor-diagnosed injury or illness affecting employment can get a certificate that they are registered as having partial work ability. The certificate lowers a large employer's threshold to hire them and is valid for five years.",
+   "how": "Show the employment authority a valid medical statement or other medical document and ask for the certificate when you are about to be employed by a large employer; contact details of the employment authorities are collected on the Työmarkkinatori regional pages.",
+   "phone": "",
+   "url": "https://tyomarkkinatori.fi/lisatietoa-palveluista/todistus-osatyokykyiselle-tyonhakijalle",
+   "sources": [
+    "https://tyomarkkinatori.fi/lisatietoa-palveluista/todistus-osatyokykyiselle-tyonhakijalle"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on tyomarkkinatori.fi by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

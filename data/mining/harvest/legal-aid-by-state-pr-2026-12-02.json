@@ -1,0 +1,64 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.lsc.gov/puerto-rico",
+ "source_title": "Puerto Rico civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for Puerto Rico's civil legal aid programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text. Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://www.servicioslegales.org/ (HTTP 403); https://www.servicioslegales.org/contact-2/ (HTTP 403). Not taken: http://www.derecho.inter.edu/servicios/oficina-legal-comunidad/ (not an official, directory or program host). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.lsc.gov/puerto-rico",
+   "ok": true,
+   "kind": "html",
+   "chars": 6244,
+   "cut": false,
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.servicioslegales.org/",
+   "ok": false,
+   "why": "HTTP 403",
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.servicioslegales.org/contact-2/",
+   "ok": false,
+   "why": "HTTP 403",
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.probonopr.org/quienes-somos/contactos/",
+   "ok": true,
+   "kind": "html",
+   "chars": 788,
+   "cut": false,
+   "found_by": "search, program site"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "http://www.derecho.inter.edu/servicios/oficina-legal-comunidad/",
+   "why": "not an official, directory or program host"
+  }
+ ],
+ "rows": [
+  {
+   "state": "PR",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Pro-Bono, Inc.",
+   "organization": "Pro-Bono, Inc.",
+   "phone": "800-981-5801",
+   "other_phones": [],
+   "address": null,
+   "hours": "Lunes a Viernes De 8:00am a 12:00pm Y de 1:00pm a 4:30pm",
+   "confidence": "uncertain",
+   "note": "Read from the program's own site (probonopr.org). The page does not say which counties it serves. Page prints no explicit statement that Pro-Bono, Inc. is a Legal Services Corporation grantee; it offers legal services requests and a volunteer lawyer panel. Verify eligibility before listing.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.probonopr.org/quienes-somos/contactos/"
+  }
+ ]
+}

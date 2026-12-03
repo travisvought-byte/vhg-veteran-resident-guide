@@ -1,0 +1,33 @@
+{
+ "place": "BO",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.minsalud.gob.bo/8197-gobierno-entrega-en-pando-apoyo-para-personas-con-discapacidad",
+   "ok": true,
+   "kind": "html",
+   "chars": 2145,
+   "cut": false
+  },
+  {
+   "url": "https://www.minsalud.gob.bo/8096-gobierno-inicia-la-entrega-de-dispositivos-y-tecnologias-de-apoyo-para-las-personas-con-discapacidad-en-chuquisaca",
+   "ok": true,
+   "kind": "html",
+   "chars": 2303,
+   "cut": false
+  },
+  {
+   "url": "https://www.minsalud.gob.bo/7581-gobierno-facilita-tecnologias-de-apoyo-y-dispositivos-e-impulsa-carnetizacion-a-personas-con-discapacidad-de-chuquisaca",
+   "ok": true,
+   "kind": "html",
+   "chars": 1918,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

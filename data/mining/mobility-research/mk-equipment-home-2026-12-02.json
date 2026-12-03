@@ -1,0 +1,32 @@
+{
+ "place": "MK",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://fzo.org.mk/spisoci-i-shifrarnik-na-ortopedski-pomagala",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://fzo.org.mk/nachin-na-ostvaruvane-na-ortopedski-i-drugi-pomagala",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://fzo.org.mk/pravo-na-protezi-i-drugi-ortopedski-pomagala",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://fzo.org.mk/podracna-sluzba-skopje",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

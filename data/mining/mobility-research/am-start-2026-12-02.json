@@ -1,0 +1,73 @@
+{
+ "place": "AM",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://english.hartak.am/services/5d54fd96-b756-4961-b963-cfe457733d29/online/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4613,
+   "cut": false
+  },
+  {
+   "url": "https://welfare.gov.am/disability-support",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://welfare.gov.am/disability-issues-faq",
+   "ok": true,
+   "kind": "html",
+   "chars": 10634,
+   "cut": false
+  },
+  {
+   "url": "https://social.welfare.gov.am/functional-assessment-procedure",
+   "ok": true,
+   "kind": "html",
+   "chars": 1838,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "AM",
+   "family": "world-start",
+   "section": "start",
+   "name": "e-disability functional assessment service",
+   "org": "Unified Social Service, Ministry of Labor and Social Affairs of Armenia",
+   "what": "Carries out the functional assessment of a person through the online \"e-disability\" system to determine disability. The assessment decision is issued within 3 working days of the application.",
+   "how": "After getting a referral from a doctor, the person or their legal representative applies online at e-disability.am or in person by booking an appointment in advance, with a service hotline at 114.",
+   "phone": "114",
+   "url": "https://english.hartak.am/services/5d54fd96-b756-4961-b963-cfe457733d29/online/",
+   "sources": [
+    "https://english.hartak.am/services/5d54fd96-b756-4961-b963-cfe457733d29/online/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on english.hartak.am by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "AM",
+   "family": "world-start",
+   "section": "start",
+   "name": "Unified Social Service (functional assessment and assistive device certificates)",
+   "org": "Unified Social Service, Ministry of Labor and Social Affairs of Armenia",
+   "what": "Receives applications for functional assessment of a person and for state certificates to obtain assistive devices for people with disabilities.",
+   "how": "The application can be submitted online, by post, by email or in person to the Unified Social Service or any of its territorial centers.",
+   "phone": "",
+   "url": "https://welfare.gov.am/disability-issues-faq",
+   "sources": [
+    "https://welfare.gov.am/disability-issues-faq"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on welfare.gov.am by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

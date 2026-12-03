@@ -1,0 +1,58 @@
+{
+ "place": "TT",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.labour.gov.tt/employment/nes",
+   "ok": true,
+   "kind": "html",
+   "chars": 4550,
+   "cut": false
+  },
+  {
+   "url": "https://www.social.gov.tt/disability-affairs-unit/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4473,
+   "cut": false
+  },
+  {
+   "url": "https://www.social.gov.tt/support-for-persons-with-disabilities/",
+   "ok": true,
+   "kind": "html",
+   "chars": 179,
+   "cut": false
+  },
+  {
+   "url": "https://ttconnect.gov.tt/national-employment-service/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2966,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TT",
+   "family": "world-work",
+   "section": "work",
+   "name": "National Employment Service",
+   "org": "Ministry of Labour",
+   "what": "A free service that connects job seekers with employers, with candidates pre-screened and referred for interview, and offices throughout Trinidad and Tobago. It also offers career guidance and résumé and interview seminars.",
+   "how": "Call or visit the office closest to you, or email your registration documents (picture ID, birth certificate, recommendations, résumé and certificates) to the NES office for your area.",
+   "phone": "625-8478",
+   "url": "https://www.labour.gov.tt/employment/nes",
+   "sources": [
+    "https://www.labour.gov.tt/employment/nes"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on labour.gov.tt by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

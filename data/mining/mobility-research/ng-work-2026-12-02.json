@@ -1,0 +1,58 @@
+{
+ "place": "NG",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://ncpwd.gov.ng/Apps/Web/blogdetails/19",
+   "ok": true,
+   "kind": "html",
+   "chars": 5791,
+   "cut": false
+  },
+  {
+   "url": "https://ncpwd.gov.ng/pdfs/48document.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 55743,
+   "cut": true
+  },
+  {
+   "url": "https://ncpwd.gov.ng/Apps/Web/contact",
+   "ok": true,
+   "kind": "html",
+   "chars": 2986,
+   "cut": false
+  },
+  {
+   "url": "https://ncpwd.gov.ng/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6272,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "NG",
+   "family": "world-work",
+   "section": "work",
+   "name": "National Access to Work Scheme for Persons with Disabilities",
+   "org": "National Commission for Persons with Disabilities (NCPWD)",
+   "what": "The scheme provides work-assistive devices and technologies to persons with disabilities who are employed in private sector organizations. It works through shared responsibility between the Federal Government and private sector employers.",
+   "how": "The NCPWD contact page lists the Commission's phone numbers and email (info@ncpwd.gov.ng) for reaching it, but the pages do not give a specific application route for the scheme.",
+   "phone": "",
+   "url": "https://ncpwd.gov.ng/Apps/Web/blogdetails/19",
+   "sources": [
+    "https://ncpwd.gov.ng/Apps/Web/blogdetails/19"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpwd.gov.ng by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

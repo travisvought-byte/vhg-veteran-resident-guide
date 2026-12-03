@@ -1,0 +1,69 @@
+{
+ "state": "ID",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://eagles576.com/eagles-bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 339,
+   "cut": false
+  },
+  {
+   "url": "https://www.ifsccc.org/activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 1963,
+   "cut": false
+  },
+  {
+   "url": "https://www.nampaparksandrecreation.org/179/Senior-Center",
+   "ok": true,
+   "kind": "html",
+   "chars": 4162,
+   "cut": false
+  },
+  {
+   "url": "https://www.idahokofc.org/event/idaho-falls-bingo/",
+   "ok": false,
+   "why": "redirected to another site (lacaribbeancorner.com)"
+  },
+  {
+   "url": "https://eagles486.com/member-information/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1822,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [],
+ "held": [
+  {
+   "name": "Idaho Falls Eagles #576",
+   "city": null,
+   "url": "https://eagles576.com/eagles-bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Idaho Falls Senior Citizens Community Center",
+   "city": null,
+   "url": "https://www.ifsccc.org/activities",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "Nampa Senior Center",
+   "city": "Nampa",
+   "url": "https://www.nampaparksandrecreation.org/179/Senior-Center",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Coeur d'Alene Eagles Aerie #486",
+   "city": "Coeur d'Alene",
+   "url": "https://eagles486.com/member-information/",
+   "why": "the page does not print the group or place name given"
+  }
+ ]
+}

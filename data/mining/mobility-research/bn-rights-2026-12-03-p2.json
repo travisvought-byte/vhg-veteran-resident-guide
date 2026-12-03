@@ -1,0 +1,51 @@
+{
+ "place": "BN",
+ "section": "rights",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.japem.gov.bn/persatuan-persatuan-institusi-orang-kelainan-upaya-oku/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5279,
+   "cut": false
+  },
+  {
+   "url": "https://www.japem.gov.bn/permohonan-untuk-pendaftaran-kebangsaan-orang-kelainan-upaya/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1200,
+   "cut": false
+  },
+  {
+   "url": "https://www.japem.gov.bn/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1667,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BN",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "Council for the Welfare of Persons with Disabilities (MKOKU)",
+   "org": "Council for the Welfare of Persons with Disabilities (MKOKU)",
+   "what": "The page describes MKOKU as the umbrella body and only official non-government voice representing associations of persons with disabilities. It raises public awareness of disabled people's rights, needs and wishes and organises integrated programmes such as training, mentoring, research and publications.",
+   "how": "The page gives the MKOKU office at Building C2, Simpang 32-5, Kampung Anggerek Desa, telephone 7172991, and email malaiadila@gmail.com.",
+   "phone": "7172991",
+   "url": "https://www.japem.gov.bn/persatuan-persatuan-institusi-orang-kelainan-upaya-oku/",
+   "sources": [
+    "https://www.japem.gov.bn/persatuan-persatuan-institusi-orang-kelainan-upaya-oku/"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on japem.gov.bn by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

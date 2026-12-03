@@ -1,0 +1,26 @@
+{
+ "place": "CD",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://fona-pvh.cd/2025/01/02/rdc-organisation-et-fonctionnement-de-letablissement-public-fona-pvh-une-de-grandes-realisations-de-me-irene-esambo-diata-en-2024-dans-le-secteur-du-handicap/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4489,
+   "cut": false
+  },
+  {
+   "url": "https://fona-pvh.cd/2026/02/15/projet-first-le-fona-pvh-prone-lintegration-economique-regionale-des-personnes-handicapees-de-la-rdc/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3057,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

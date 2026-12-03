@@ -1,0 +1,52 @@
+{
+ "place": "TG",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://actionsociale.gouv.tg/fonctionnement-du-ministere/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://cndh-togo.org/organisation/comment-saisir-la-cndh/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://togofetaph.org/membres/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5145,
+   "cut": false
+  },
+  {
+   "url": "https://cndh-togo.org/contactez-nous/",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TG",
+   "family": "world-start",
+   "section": "start",
+   "name": "Togolese Federation of Associations of Persons with Disabilities (FETAPH)",
+   "org": "Togolese Federation of Associations of Persons with Disabilities",
+   "what": "The page lists FETAPH as the national federation of disability associations in Togo, with a directory of its member associations across the country. It gives contact details for FETAPH and for each member association.",
+   "how": "The page gives FETAPH's telephone number +228 22507458 and its email fetaph2002@yahoo.fr, with its location in Lomé.",
+   "phone": "22507458",
+   "url": "https://togofetaph.org/membres/",
+   "sources": [
+    "https://togofetaph.org/membres/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on togofetaph.org by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

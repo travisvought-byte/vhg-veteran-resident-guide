@@ -1,0 +1,51 @@
+{
+ "place": "MG",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.cnaps.mg/",
+   "ok": true,
+   "kind": "html",
+   "chars": 15161,
+   "cut": true
+  },
+  {
+   "url": "https://www.cnaps.mg/en/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 218,
+   "cut": false
+  },
+  {
+   "url": "https://torolalana.gov.mg/fr/services/caisse-nationale-de-prevoyance-sociale-cnaps/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3610,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MG",
+   "family": "world-money",
+   "section": "money",
+   "name": "Early retirement pension for invalidity (National Social Security Fund)",
+   "org": "National Social Security Fund (CNaPS)",
+   "what": "The CNaPS pays pensions to private-sector workers, including early retirement for invalidity as part of its retirement scheme. It also pays work-accident compensation (daily allowances and, where there are lasting after-effects, annuities) to victims of workplace accidents.",
+   "how": "The page says workers can contact or visit their local CNaPS agency, and gives a national head-office phone line (20 22 205 20) and a network of 24 agencies across the island, plus the E-CNaPS online portal.",
+   "phone": "20 22 205 20",
+   "url": "https://www.cnaps.mg/",
+   "sources": [
+    "https://www.cnaps.mg/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on cnaps.mg by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

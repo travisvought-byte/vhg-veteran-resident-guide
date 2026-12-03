@@ -1,0 +1,51 @@
+{
+ "place": "CH",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.bsv.admin.ch/en/occupational-measures",
+   "ok": true,
+   "kind": "html",
+   "chars": 2106,
+   "cut": false
+  },
+  {
+   "url": "https://www.bsv.admin.ch/en/rehabilitation-measures",
+   "ok": true,
+   "kind": "html",
+   "chars": 2616,
+   "cut": false
+  },
+  {
+   "url": "https://www.bildungsnetzzug.ch/assets/beiblatt-unterstutzung-jugendliche-iv.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 2818,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CH",
+   "family": "world-work",
+   "section": "work",
+   "name": "Invalidity Insurance (IV/AI) occupational measures",
+   "org": "Invalidity Insurance (IV/AI), Federal Social Insurance Office",
+   "what": "The IV/AI offers vocational guidance counselling, first-time vocational training, professional continuing education, retraining, work placements, work experience, temporary recruitment services and capital grants so that health-impaired people can remain in or return to work. Insured people receive a daily allowance during rehabilitation measures, and travel expenses are reimbursed in certain cases.",
+   "how": "The page points to the Information Center OASI/DI list of DI office addresses for contacting an IV office, but gives no specific contact details or application steps itself.",
+   "phone": "",
+   "url": "https://www.bsv.admin.ch/en/occupational-measures",
+   "sources": [
+    "https://www.bsv.admin.ch/en/occupational-measures"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on bsv.admin.ch by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

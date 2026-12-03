@@ -1,0 +1,32 @@
+{
+ "place": "TN",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.social.gov.tn/en/%D9%83%D9%8A%D9%81-%D9%8A%D9%85%D9%83%D9%86%D9%86%D9%8A-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%81%D8%A7%D8%B9-%D8%A8%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9-%D9%88%D8%A7%D9%84%D8%A2%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B9%D9%88%D9%8A%D8%B6%D9%8A%D8%A9-%D9%83%D8%B1%D8%A7%D8%B3%D9%8A-%D9%85%D8%AA%D9%86%D9%82%D9%84%D8%A9%D8%8C-%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B7%D8%A8%D9%8A%D8%A9%D8%8C-%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%D8%9F",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.social.gov.tn/index.php/en/attributing-integration-equipment",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.social.gov.tn/index.php/en/accreditation-programme-accessible-compensatory-machines-persons-disabilities-who-are-not-members",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.social.gov.tn/en/attribution-disabled-persons-card",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

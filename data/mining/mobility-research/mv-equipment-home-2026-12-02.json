@@ -1,0 +1,42 @@
+{
+ "place": "MV",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nspa.gov.mv/v2/index.php/disability/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2815,
+   "cut": false
+  },
+  {
+   "url": "https://ndr.nspa.gov.mv/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "MV",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Disability Program (Disability Allowance and Services)",
+   "org": "National Social Protection Agency",
+   "what": "The program lists services for persons with disability including assistive devices such as wheelchairs, walkers and hearing aids, financial assistance for therapeutic services and physiological assessments, and a persons with disability identification card.",
+   "how": "Eligible citizens submit the disability application form with the required documents (medical documents, ID card copies and a bank account statement), and can call 3005353 or 1402 for more information.",
+   "phone": "3005353",
+   "url": "https://www.nspa.gov.mv/v2/index.php/disability/",
+   "sources": [
+    "https://www.nspa.gov.mv/v2/index.php/disability/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nspa.gov.mv by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

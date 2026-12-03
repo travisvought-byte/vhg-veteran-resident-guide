@@ -1,0 +1,115 @@
+{
+ "state": "MN",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.rochestermneaglesclub.com/gambling/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1411,
+   "cut": false
+  },
+  {
+   "url": "https://www.eagles269.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3596,
+   "cut": false
+  },
+  {
+   "url": "http://www.brainerdeagles.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1341,
+   "cut": false
+  },
+  {
+   "url": "https://eagles1791.com/calendar-1",
+   "ok": true,
+   "kind": "html",
+   "chars": 985,
+   "cut": false
+  },
+  {
+   "url": "https://mgfra.org/bingo-nights/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1436,
+   "cut": false
+  },
+  {
+   "url": "https://visitstcloud.com/event/bingo-moose-lodge/2025-11-05/",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "mn-maple-grove-the-lookout-bar-grill"
+ ],
+ "held": [
+  {
+   "name": "Rochester Eagles Club",
+   "city": "Rochester",
+   "url": "https://www.rochestermneaglesclub.com/gambling/",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Mankato Eagles Club 269",
+   "city": "Mankato",
+   "url": "https://www.eagles269.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Owatonna Eagles 1791",
+   "city": "Owatonna",
+   "url": "https://eagles1791.com/calendar-1",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Eagles Club 287",
+   "city": "Brainerd",
+   "url": "http://www.brainerdeagles.com/",
+   "why": "source_url (https) and source_label are required; each source needs an https url, a scope and reviewed_on"
+  }
+ ],
+ "records": [
+  {
+   "id": "mn-maple-grove-the-lookout-bar-grill",
+   "state": "MN",
+   "kind": "hall",
+   "name": "The Lookout Bar & Grill",
+   "organizations": [
+    "Maple Grove Fire Relief Association"
+   ],
+   "address": "8672 Pineview Ln N, Maple Grove, MN 55369",
+   "city": "Maple Grove",
+   "zip": "55369",
+   "county": "",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "18:00",
+     "label": "Monday Bingo Night",
+     "organization": "Maple Grove Fire Relief Association"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Guaranteed $199 jackpot; progressive coverall $1,000+."
+   ],
+   "source_url": "https://mgfra.org/bingo-nights/",
+   "source_label": "Maple Grove Fire Relief Association: Monday Bingo Night",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://mgfra.org/bingo-nights/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 18:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

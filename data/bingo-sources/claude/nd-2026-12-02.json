@@ -1,0 +1,77 @@
+{
+ "state": "ND",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.fargoparks.com/adult-55-programs/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2251,
+   "cut": false
+  },
+  {
+   "url": "https://www.gfseniorcenter.org/bingoandothergames",
+   "ok": true,
+   "kind": "html",
+   "chars": 2663,
+   "cut": false
+  },
+  {
+   "url": "https://rugbynorthdakota.com/events/bingo-at-senior-citizen-center/",
+   "ok": true,
+   "kind": "html",
+   "chars": 263,
+   "cut": false
+  },
+  {
+   "url": "https://www.willistonseniors.org/home",
+   "ok": true,
+   "kind": "html",
+   "chars": 2397,
+   "cut": false
+  },
+  {
+   "url": "https://www.bingorama.org/bingo-sessions",
+   "ok": true,
+   "kind": "html",
+   "chars": 2319,
+   "cut": false
+  },
+  {
+   "url": "https://www.bingorama.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2852,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "nd-fargo-broadway-station-senior-center",
+  "nd-fargo-trollwood-village-senior-center",
+  "nd-fargo-ed-clapp-park-senior-center",
+  "nd-minot-bingorama"
+ ],
+ "held": [
+  {
+   "name": "Grand Forks Senior Center",
+   "city": "Grand Forks",
+   "url": "https://www.gfseniorcenter.org/bingoandothergames",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Rugby Senior Citizen Center",
+   "city": "Rugby",
+   "url": "https://rugbynorthdakota.com/events/bingo-at-senior-citizen-center/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Williston Senior Center",
+   "city": "Williston",
+   "url": "https://www.willistonseniors.org/home",
+   "why": "the page does not print a full street address"
+  }
+ ]
+}

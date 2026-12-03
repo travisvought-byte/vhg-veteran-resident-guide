@@ -1,0 +1,117 @@
+{
+ "state": "SC",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://marionsc.gov/events/senior-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 915,
+   "cut": false
+  },
+  {
+   "url": "https://columbiasc.gov/event/bingo-night/2026-12-02/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3623,
+   "cut": false
+  },
+  {
+   "url": "https://recreation.northcharleston.org/programs/senior_activities.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 4147,
+   "cut": false
+  },
+  {
+   "url": "https://www.aikencountysc.gov/430/Listine-Gunter-Courtney-Center",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.cityofspartanburg.org/469/Senior-Programs",
+   "ok": true,
+   "kind": "html",
+   "chars": 1470,
+   "cut": false
+  },
+  {
+   "url": "https://charleston-sc.gov/DocumentCenter/View/442",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 50033,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=1771",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "sc-columbia-busby-community-center"
+ ],
+ "held": [
+  {
+   "name": "CD Joyner Annex",
+   "city": null,
+   "url": "https://marionsc.gov/events/senior-bingo/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Wye Lane Community Center",
+   "city": "North Charleston",
+   "url": "https://recreation.northcharleston.org/programs/senior_activities.php",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Gethsemani Community Center",
+   "city": "North Charleston",
+   "url": "https://recreation.northcharleston.org/programs/senior_activities.php",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "James Island Recreation Center",
+   "city": "Charleston",
+   "url": "https://charleston-sc.gov/DocumentCenter/View/442",
+   "why": "the newest year the page prints is 2009"
+  }
+ ],
+ "records": [
+  {
+   "id": "sc-columbia-busby-community-center",
+   "state": "SC",
+   "kind": "senior_center",
+   "name": "Busby Community Center",
+   "organizations": [
+    "City of Columbia Parks & Recreation"
+   ],
+   "address": "1735 Busby St, Columbia, SC 29203",
+   "city": "Columbia",
+   "zip": "29203",
+   "county": "",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "10:00",
+     "label": "Bingo Night, 1st Wednesday of every month",
+     "organization": "City of Columbia Parks & Recreation"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://columbiasc.gov/event/bingo-night/2026-12-02/",
+   "source_label": "City of Columbia Parks & Recreation: Bingo Night, 1st Wednesday of every month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://columbiasc.gov/event/bingo-night/2026-12-02/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 10:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

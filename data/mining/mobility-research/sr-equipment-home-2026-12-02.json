@@ -1,0 +1,40 @@
+{
+ "place": "SR",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://gov.sr/ministeries/ministerie-van-sociale-zaken-en-huisvesting/over-het-ministerie/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4720,
+   "cut": false
+  },
+  {
+   "url": "https://gov.sr/voedselpakketten-en-sociale-bijstand-eenvoudiger-beschikbaar/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3819,
+   "cut": false
+  },
+  {
+   "url": "https://gov.sr/vierde-verhoging-financiele-steun-sociaal-zwakkeren/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3939,
+   "cut": false
+  },
+  {
+   "url": "https://gov.sr/openbare-werken-geeft-kansen-aan-mensen-met-een-beperking/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2410,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

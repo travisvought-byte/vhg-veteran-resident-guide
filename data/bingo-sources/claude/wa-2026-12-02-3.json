@@ -1,0 +1,229 @@
+{
+ "state": "WA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.portorchardeagles2338.com/old-calendar/swap-meet-new-event",
+   "ok": true,
+   "kind": "html",
+   "chars": 2267,
+   "cut": false
+  },
+  {
+   "url": "https://www.mansongrange.com/events-1",
+   "ok": true,
+   "kind": "html",
+   "chars": 3259,
+   "cut": false
+  },
+  {
+   "url": "https://www.skagitcounty.net/HumanServices/Documents/SeniorCenters/Burlington/newsletter.pdf?v=12",
+   "ok": false,
+   "why": "redirected to another site (classic.skagitcountywa.gov)"
+  },
+  {
+   "url": "https://ptseniors.com/calendar/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2953,
+   "cut": false
+  },
+  {
+   "url": "https://timberriverconnections.org/our-senior-centers/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4680,
+   "cut": false
+  },
+  {
+   "url": "https://www.colville.wa.us/calendarView.aspx?cid=89410&id=0&catid=0",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "listed": [
+  "wa-port-orchard-port-orchard-eagles",
+  "wa-port-townsend-port-townsend-community-center",
+  "wa-chehalis-twin-cities-center",
+  "wa-morton-morton-senior-center"
+ ],
+ "held": [
+  {
+   "name": "Olequa Center",
+   "city": "Winlock",
+   "url": "https://timberriverconnections.org/our-senior-centers/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Toledo Center",
+   "city": "Toledo",
+   "url": "https://timberriverconnections.org/our-senior-centers/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Packwood Senior Center",
+   "city": "Packwood",
+   "url": "https://timberriverconnections.org/our-senior-centers/",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "wa-port-orchard-port-orchard-eagles",
+   "state": "WA",
+   "kind": "hall",
+   "name": "Port Orchard Eagles",
+   "organizations": [
+    "Port Orchard Fraternal Order of Eagles (F.O.E. 2338)"
+   ],
+   "address": "4001 Jackson Ave SE, Port Orchard, WA 98366",
+   "city": "Port Orchard",
+   "zip": "98366",
+   "county": "",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "19:00",
+     "label": "Monday bingo",
+     "organization": "Port Orchard Fraternal Order of Eagles (F.O.E. 2338)"
+    },
+    {
+     "day": 3,
+     "start": "19:00",
+     "label": "Wednesday bingo",
+     "organization": "Port Orchard Fraternal Order of Eagles (F.O.E. 2338)"
+    },
+    {
+     "day": 0,
+     "start": "19:00",
+     "label": "Sunday bingo",
+     "organization": "Port Orchard Fraternal Order of Eagles (F.O.E. 2338)"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4PM.",
+    "Kids 8 and older welcome with supervision."
+   ],
+   "source_url": "https://www.portorchardeagles2338.com/old-calendar/swap-meet-new-event",
+   "source_label": "Port Orchard Fraternal Order of Eagles (F.O.E. 2338): bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.portorchardeagles2338.com/old-calendar/swap-meet-new-event",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Sundays, Mondays, Wednesdays (start 19:00); address; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "wa-port-townsend-port-townsend-community-center",
+   "state": "WA",
+   "kind": "senior_center",
+   "name": "Port Townsend Community Center",
+   "organizations": [
+    "Port Townsend Senior Association"
+   ],
+   "address": "620 Tyler St, Port Townsend, WA 98368",
+   "city": "Port Townsend",
+   "zip": "98368",
+   "county": "",
+   "phone": "360-385-9007",
+   "sessions": [
+    {
+     "day": 4,
+     "start": null,
+     "label": "Thursday bingo",
+     "organization": "Port Townsend Senior Association"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://ptseniors.com/calendar/",
+   "source_label": "Port Townsend Senior Association: Thursday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://ptseniors.com/calendar/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "wa-chehalis-twin-cities-center",
+   "state": "WA",
+   "kind": "senior_center",
+   "name": "Twin Cities Center",
+   "organizations": [
+    "Twin Cities Center"
+   ],
+   "address": "2545 N. National Avenue, Chehalis, WA 98532",
+   "city": "Chehalis",
+   "zip": "98532",
+   "county": "",
+   "phone": "360-748-0061",
+   "sessions": [
+    {
+     "day": 1,
+     "start": "10:00",
+     "label": "Monday bingo",
+     "organization": "Twin Cities Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://timberriverconnections.org/our-senior-centers/",
+   "source_label": "Twin Cities Center: Monday bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://timberriverconnections.org/our-senior-centers/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Mondays (start 10:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "wa-morton-morton-senior-center",
+   "state": "WA",
+   "kind": "senior_center",
+   "name": "Morton Senior Center",
+   "organizations": [
+    "Morton Senior Center"
+   ],
+   "address": "103 Westlake Ave., Morton, WA 98356",
+   "city": "Morton",
+   "zip": "98356",
+   "county": "",
+   "phone": "360-496-3230",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "12:30",
+     "label": "Wednesday dollar bingo",
+     "organization": "Morton Senior Center"
+    },
+    {
+     "day": 6,
+     "start": "18:30",
+     "label": "Bingo, fourth Saturday of the month",
+     "organization": "Morton Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://timberriverconnections.org/our-senior-centers/",
+   "source_label": "Morton Senior Center: bingo schedule",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://timberriverconnections.org/our-senior-centers/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays, Saturdays (start 12:30, 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

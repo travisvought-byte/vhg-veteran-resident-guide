@@ -1,0 +1,152 @@
+{
+ "source_id": "legal-aid-by-state",
+ "source_url": "https://www.mlsc.org/legal-help/",
+ "source_title": "Maryland civil legal aid programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (long pages cut at the character cap). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.mlsc.org/legal-help/",
+   "ok": true,
+   "kind": "html",
+   "chars": 36028,
+   "cut": true,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.mdlab.org/get-help-services/",
+   "ok": true,
+   "kind": "html",
+   "chars": 18225,
+   "cut": true,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.clspgc.org/what-we-do/",
+   "ok": true,
+   "kind": "html",
+   "chars": 994,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.lsc.gov/maryland",
+   "ok": true,
+   "kind": "html",
+   "chars": 6244,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "MD",
+   "county": "Allegany",
+   "category": "legal_aid",
+   "name": "Allegany Law Foundation, Inc.",
+   "organization": "Allegany Law Foundation, Inc.",
+   "phone": "301-722-3390",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Some services, like wills, powers of attorney, and advanced directives, are available only to seniors or veterans.",
+   "scope": "county",
+   "service_area": [
+    "Allegany"
+   ],
+   "source_url": "https://www.mlsc.org/legal-help/"
+  },
+  {
+   "state": "MD",
+   "county": "Montgomery",
+   "category": "legal_aid",
+   "name": "Bar Foundation of Montgomery County Pro Bono Program",
+   "organization": "Bar Foundation of Montgomery County",
+   "phone": "301-424-7651",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Must be a Montgomery County resident or have a civil case filed in Montgomery County and meet MD income eligibility guidelines. Services via legal advice clinics or the client intake line for referral to volunteer attorneys.",
+   "scope": "county",
+   "service_area": [
+    "Montgomery"
+   ],
+   "source_url": "https://www.mlsc.org/legal-help/"
+  },
+  {
+   "state": "MD",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Civil Justice, Inc. Lawyer Referral Service",
+   "organization": "Civil Justice, Inc.",
+   "phone": "443-853-1011",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Free referrals to a statewide network of reduced-fee private attorneys. In-house foreclosure services available statewide; Economic Justice Program focused on Baltimore City families.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.mlsc.org/legal-help/"
+  },
+  {
+   "state": "MD",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Community Legal Services of Prince George's County",
+   "organization": "Community Legal Services of Prince George's County",
+   "phone": "240-391-6370",
+   "other_phones": [],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "The page does not print these counties: Prince George's. Check before publishing. Listing text on the page is cut off; provides eviction prevention in Anne Arundel County.",
+   "scope": "regional",
+   "service_area": [
+    "Anne Arundel",
+    "Prince George's"
+   ],
+   "source_url": "https://www.mlsc.org/legal-help/"
+  },
+  {
+   "state": "MD",
+   "county": null,
+   "category": "legal_aid",
+   "name": "Maryland Legal Aid",
+   "organization": "Maryland Legal Aid",
+   "phone": "888-465-2468",
+   "other_phones": [],
+   "address": null,
+   "hours": "Monday-Friday, 9:00 a.m.- 2:30 p.m.",
+   "confidence": "uncertain",
+   "note": "The page does not say which counties it serves. Serves (as printed): 12 office locations. Free civil legal services for households below 125% of the federal poverty guidelines. Does not handle active criminal cases, immigration, medical malpractice, small claims, car accidents. Phone hours are for the intake line.",
+   "scope": "regional",
+   "service_area": [],
+   "source_url": "https://www.mdlab.org/get-help-services/"
+  },
+  {
+   "state": "MD",
+   "county": "Prince George's",
+   "category": "legal_aid",
+   "name": "Community Legal Services of Prince George's County (CLS)",
+   "organization": "Community Legal Services of Prince George's County",
+   "phone": "240-391-6532",
+   "other_phones": [],
+   "address": null,
+   "hours": "Monday to Friday from 8 am to 6 pm",
+   "confidence": "uncertain",
+   "note": "The page does not print these counties: Prince George's. Check before publishing. Intake hours and phone; free legal representation to low-income litigants in Prince George's County.",
+   "scope": "county",
+   "service_area": [
+    "Prince George's"
+   ],
+   "source_url": "https://www.clspgc.org/what-we-do/"
+  }
+ ]
+}

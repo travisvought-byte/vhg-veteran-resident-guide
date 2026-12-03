@@ -1,5 +1,84 @@
 [
   {
+    "id": "il-south-chicago-heights-senior-center",
+    "state": "IL",
+    "kind": "senior_center",
+    "name": "Senior Center",
+    "organizations": [
+      "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+    ],
+    "address": "3140 Enterprise Park, South Chicago Heights, IL 60411",
+    "city": "South Chicago Heights",
+    "zip": "60411",
+    "county": "Cook",
+    "phone": "708-755-1880",
+    "sessions": [
+      {
+        "day": 1,
+        "start": "10:30",
+        "label": "Morning bingo",
+        "organization": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+      },
+      {
+        "day": 5,
+        "start": "10:30",
+        "label": "Morning bingo",
+        "organization": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "Open to seniors 60 and older."
+    ],
+    "source_url": "https://www.southchicagoheights.com/292/Senior-Caf",
+    "source_label": "Senior Café, Community Nutrition Network of Chicago Heights and Senior Services Association: bingo schedule",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.southchicagoheights.com/292/Senior-Caf",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Mondays, Fridays (start 10:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "il-glendale-heights-glendale-heights-vfw-post-2377",
+    "state": "IL",
+    "kind": "hall",
+    "name": "Glendale Heights VFW Post 2377",
+    "organizations": [
+      "Glendale Heights VFW Post 2377"
+    ],
+    "address": "142 E Army Trail Rd, Glendale Heights, IL 60139",
+    "city": "Glendale Heights",
+    "zip": "60139",
+    "county": "Du Page",
+    "phone": "630-894-1358",
+    "sessions": [
+      {
+        "day": 5,
+        "start": "19:00",
+        "label": "Lightning Bingo, Friday",
+        "organization": "Glendale Heights VFW Post 2377"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "No one under 18.",
+      "Tickets on sale at 6:30 PM."
+    ],
+    "source_url": "https://vfw2377.org/di/vfw/v2/default.asp?pid=144380",
+    "source_label": "Glendale Heights VFW Post 2377: Lightning Bingo, Friday",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://vfw2377.org/di/vfw/v2/default.asp?pid=144380",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Fridays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
     "id": "il-american-legion-post-76-carol-stream",
     "state": "IL",
     "kind": "hall",
@@ -35,6 +114,77 @@
     ],
     "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
     "reviewed_on": "2026-11-23"
+  },
+  {
+    "id": "il-elgin-american-legion-post-57",
+    "state": "IL",
+    "kind": "hall",
+    "name": "American Legion Post 57",
+    "organizations": [
+      "American Legion Post 57"
+    ],
+    "address": "820 N. Liberty Street, Elgin, IL 60120",
+    "city": "Elgin",
+    "zip": "60120",
+    "county": "Kane",
+    "phone": "847-741-2358",
+    "sessions": [
+      {
+        "day": 0,
+        "start": null,
+        "label": "Sunday bingo",
+        "organization": "American Legion Post 57"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Card sales 12:30 - 1:30 PM.",
+      "Food and drinks available in the Canteen."
+    ],
+    "source_url": "https://alelginpost57.com/sunday-bingo/",
+    "source_label": "American Legion Post 57: Sunday bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://alelginpost57.com/sunday-bingo/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Sundays; address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
+  },
+  {
+    "id": "il-ottawa-ottawa-american-legion-post-33",
+    "state": "IL",
+    "kind": "hall",
+    "name": "Ottawa American Legion Post 33",
+    "organizations": [
+      "Ottawa American Legion Post 33"
+    ],
+    "address": "901 LaSalle Street, Ottawa, IL 61350",
+    "city": "Ottawa",
+    "zip": "61350",
+    "county": "La Salle",
+    "phone": "815-433-1191",
+    "sessions": [
+      {
+        "day": 6,
+        "start": null,
+        "label": "Saturday night bingo",
+        "organization": "Ottawa American Legion Post 33"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "source_url": "https://www.ottawaalpost33.com/",
+    "source_label": "Ottawa American Legion Post 33: Saturday night bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.ottawaalpost33.com/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Saturdays; address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
   },
   {
     "id": "il-vfw-post-4551-antioch",
@@ -77,6 +227,43 @@
     ],
     "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
     "reviewed_on": "2026-11-23"
+  },
+  {
+    "id": "il-lake-villa-lake-villa-memorial-post-patriots-pub",
+    "state": "IL",
+    "kind": "hall",
+    "name": "Lake Villa Memorial Post (Patriots Pub)",
+    "organizations": [
+      "VFW Post 4308"
+    ],
+    "address": "130 E Grand Ave, Lake Villa, IL 60046",
+    "city": "Lake Villa",
+    "zip": "60046",
+    "county": "Lake",
+    "phone": "847-356-9848",
+    "sessions": [
+      {
+        "day": 4,
+        "start": "18:00",
+        "label": "Pub bingo, Thursday",
+        "organization": "VFW Post 4308"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "10 games with prizes each game."
+    ],
+    "source_url": "https://vfw4308.org/di/vfw/v2/default.asp?nid=1&d=y&subid=29038&x=x",
+    "source_label": "VFW Post 4308: Pub bingo, Thursday",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://vfw4308.org/di/vfw/v2/default.asp?nid=1&d=y&subid=29038&x=x",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Thursdays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
   },
   {
     "id": "il-knights-of-columbus-hall-lake-zurich",
@@ -159,5 +346,41 @@
     ],
     "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
     "reviewed_on": "2026-11-23"
+  },
+  {
+    "id": "il-new-lenox-vfw-post-9545",
+    "state": "IL",
+    "kind": "hall",
+    "name": "VFW Post 9545",
+    "organizations": [
+      "New Lenox VFW Post 9545"
+    ],
+    "address": "323 Old Hickory Rd, New Lenox, IL 60451",
+    "city": "New Lenox",
+    "zip": "60451",
+    "county": "Will",
+    "sessions": [
+      {
+        "day": 2,
+        "start": "18:00",
+        "label": "Tuesday night bingo",
+        "organization": "New Lenox VFW Post 9545"
+      }
+    ],
+    "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+    "notes": [
+      "The page says the game is open to the public.",
+      "Doors open at 4 p.m."
+    ],
+    "source_url": "https://vfwpost9545.org/",
+    "source_label": "New Lenox VFW Post 9545: Tuesday night bingo",
+    "reviewed_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://vfwpost9545.org/",
+        "reviewed_on": "2026-12-02",
+        "scope": "Group's own page: bingo on Tuesdays (start 18:00); address; read by the Claude bingo job, every value checked against the page text"
+      }
+    ]
   }
 ]

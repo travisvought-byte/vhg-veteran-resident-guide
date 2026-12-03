@@ -1,0 +1,49 @@
+{
+ "place": "BN",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.japem.gov.bn/permohonan-alat-bantu-khas/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1579,
+   "cut": false
+  },
+  {
+   "url": "http://www.japem.gov.bn/Perkhidmatan/Alat%20Bantu%20Khas.aspx",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.japem.gov.bn/wp-content/uploads/2026/08/2-Borang-A-Pendaftaran-Kebangsaan-OKU-dan-Elaun-OKU-V4-Dikemaskini-09.01.2025.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 11333,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BN",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Special Assistive Device Application",
+   "org": "Community Development Department (JAPEM)",
+   "what": "Government assistance for low-income disabled people to obtain assistive devices such as wheelchairs, white canes, artificial limbs, hearing aids, walking frames and home modifications (ramps and railings). Applicants must be Brunei citizens with a medical supporting report and a Yellow or Purple identity card.",
+   "how": "Submit an application letter to the Director of Community Development through a village head (Penghulu or Ketua Kampung), the District Office, the JAPEM headquarters in Brunei-Muara or any JAPEM district branch, the Occupational Therapy Division of the Ministry of Health, or apply yourself.",
+   "phone": "",
+   "url": "https://www.japem.gov.bn/permohonan-alat-bantu-khas/",
+   "sources": [
+    "https://www.japem.gov.bn/permohonan-alat-bantu-khas/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on japem.gov.bn by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

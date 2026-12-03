@@ -1,0 +1,42 @@
+{
+ "place": "GA",
+ "section": "start",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.famille.gouv.ga/276-menu-gauche/684-localisation-et-contacts-du-ministere/",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://www.famille.gouv.ga/273-presse/274-actualites/1953-gabon-lancement-du-secours-permanent-2025-aux-personnes-handicapees/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5006,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GA",
+   "family": "world-start",
+   "section": "start",
+   "name": "Ministry of Social Affairs and Inclusion",
+   "org": "Ministry of Social Affairs and Inclusion",
+   "what": "The ministry runs the annual permanent relief payment of 75,000 FCFA to people with disabilities and is building a Single Social Registry (RSU) to record needs and target aid. The payment operation continues until 16 January 2026.",
+   "how": "The page says beneficiaries can present themselves with supporting documents at the capital or at the local Social Affairs and Inclusion directorates in the provinces, and lists the contact as the Ministry in Libreville.",
+   "phone": "",
+   "url": "https://www.famille.gouv.ga/273-presse/274-actualites/1953-gabon-lancement-du-secours-permanent-2025-aux-personnes-handicapees/",
+   "sources": [
+    "https://www.famille.gouv.ga/273-presse/274-actualites/1953-gabon-lancement-du-secours-permanent-2025-aux-personnes-handicapees/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on famille.gouv.ga by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

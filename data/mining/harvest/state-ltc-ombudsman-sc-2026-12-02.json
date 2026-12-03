@@ -1,0 +1,321 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content",
+ "source_title": "South Carolina long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search suggested pages for South Carolina's long-term care ombudsman programs; search results were treated as leads: pages on a government host or a directory named in the job's settings were read, a program's own site was read but its rows marked uncertain unless the page was that program's own and named it, and other hosts were not taken. The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. Skipped, not read: https://www.uppersavannah.com/divisions/aging/ (no readable text). A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 5095,
+   "cut": false,
+   "found_by": "search"
+  },
+  {
+   "url": "https://www.scacog.org/ombudsman",
+   "ok": true,
+   "kind": "html",
+   "chars": 5938,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.uppersavannah.com/divisions/aging/",
+   "ok": false,
+   "why": "no readable text",
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.catawba-aging.com/ombudsman-ltc",
+   "ok": true,
+   "kind": "html",
+   "chars": 5493,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.centralmidlands.org/agency_on_aging/programs_services/long_term_care_ombudsman.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 2446,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://www.lowcountrycog.org/aging_and_disability_resources/ombudsman.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 2572,
+   "cut": false,
+   "found_by": "search, program site"
+  },
+  {
+   "url": "https://wrcog.org/aging_services/long_term_care_ombudsman.php",
+   "ok": true,
+   "kind": "html",
+   "chars": 2558,
+   "cut": false,
+   "found_by": "search, program site"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "State Long Term Care Ombudsman Program (Lt. Governor's Office on Aging)",
+   "organization": "Lt. Governor's Office on Aging",
+   "phone": "803-734-9900",
+   "other_phones": [
+    "800-868-9095"
+   ],
+   "address": "1301 Gervais St., Suite 350",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. Brochure dated LGOA 4/2011; may be out of date. The page says the program is administered through ten regional offices.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Appalachian Council of Governments Long Term Care Ombudsman Program (Region 1: Appalachia)",
+   "organization": "Appalachian Council of Governments",
+   "phone": "864-242-9733",
+   "other_phones": [],
+   "address": "30 Century Circle, Greenville, SC 29607",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (scacog.org). Page 2 says to call 864-242-9733 and ask for the Intake Coordinator to file a complaint. The toll-free number 1-800-434-4036 is printed only on page 1 (outside Greenville County). The street address shown is the council's address.",
+   "scope": "regional",
+   "service_area": [
+    "Anderson",
+    "Cherokee",
+    "Greenville",
+    "Oconee",
+    "Pickens",
+    "Spartanburg"
+   ],
+   "source_url": "https://www.scacog.org/ombudsman"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 2: Upper Savannah Regional Ombudsman Office",
+   "organization": "Region 2: Upper Savannah Regional Ombudsman Office",
+   "phone": "864-941-8070",
+   "other_phones": [
+    "800-922-7729"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Located in Greenwood, SC. The toll-free number applies outside Greenwood County.",
+   "scope": "regional",
+   "service_area": [
+    "Abbeville",
+    "Edgefield",
+    "Greenwood",
+    "Laurens",
+    "McCormick",
+    "Saluda"
+   ],
+   "source_url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Catawba Area Agency on Aging Long Term Care Ombudsman Program (Region 3: Catawba)",
+   "organization": "Catawba Area Agency on Aging",
+   "phone": "803-329-9670",
+   "other_phones": [
+    "800-662-8330"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from the program's own site (catawba-aging.com). The page does not print these counties: Chester, Lancaster, York, Union. Check before publishing. The counties served are printed on page 1 only. Page 3 says the Catawba Region. Page 1 puts this office in York, SC.",
+   "scope": "regional",
+   "service_area": [
+    "Chester",
+    "Lancaster",
+    "York",
+    "Union"
+   ],
+   "source_url": "https://www.catawba-aging.com/ombudsman-ltc"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Central Midlands Long Term Care Ombudsman Program (Region 4: Central Midlands)",
+   "organization": "Central Midlands Area Agency on Aging",
+   "phone": "803-376-5389",
+   "other_phones": [
+    "800-391-1185"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from centralmidlands.org, not a government or directory site, and not shown to be the program's own: check before publishing. The page does not print these counties: Fairfield, Lexington, Newberry, Richland. Check before publishing. The counties served are printed on page 1 only. Page 1 puts this office in Columbia, SC.",
+   "scope": "regional",
+   "service_area": [
+    "Fairfield",
+    "Lexington",
+    "Newberry",
+    "Richland"
+   ],
+   "source_url": "https://www.centralmidlands.org/agency_on_aging/programs_services/long_term_care_ombudsman.php"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 5: Lower Savannah Regional Ombudsman Office",
+   "organization": "Region 5: Lower Savannah Regional Ombudsman Office",
+   "phone": "803-508-7033",
+   "other_phones": [
+    "866-845-1550"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Located in Aiken, SC. The toll-free number applies outside Aiken County.",
+   "scope": "regional",
+   "service_area": [
+    "Aiken",
+    "Allendale",
+    "Bamberg",
+    "Barnwell",
+    "Calhoun",
+    "Orangeburg"
+   ],
+   "source_url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 6: Santee-Lynches Regional Ombudsman Office",
+   "organization": "Region 6: Santee-Lynches Regional Ombudsman Office",
+   "phone": "803-775-7381",
+   "other_phones": [
+    "800-948-1042"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Located in Sumter, SC. The toll-free number applies outside Sumter County.",
+   "scope": "regional",
+   "service_area": [
+    "Clarendon",
+    "Kershaw",
+    "Lee",
+    "Sumter"
+   ],
+   "source_url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 7: Pee Dee Regional Ombudsman Office",
+   "organization": "Region 7: Pee Dee Regional Ombudsman Office",
+   "phone": "843-383-8632",
+   "other_phones": [
+    "866-505-3331"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Located in Hartsville, SC. The toll-free number applies outside Darlington County.",
+   "scope": "regional",
+   "service_area": [
+    "Chesterfield",
+    "Darlington",
+    "Dillon",
+    "Florence",
+    "Marion",
+    "Marlboro"
+   ],
+   "source_url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Waccamaw Regional Council of Governments (WRCOG) Long Term Care Ombudsman Program (Region 8: Waccamaw)",
+   "organization": "Waccamaw Regional Council of Governments",
+   "phone": "843-436-6145",
+   "other_phones": [
+    "843-436-6601"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "uncertain",
+   "note": "Read from wrcog.org, not a government or directory site, and not shown to be the program's own: check before publishing. The listed phone 843-546-8502 was left out: it is not printed on the page. The page does not print these counties: Georgetown, Horry, Williamsburg. Check before publishing. The main line 843-546-8502 is printed on page 1 only; page 6 prints staff lines 843-436-6145 and 843-436-6601 with no main office line. The counties are printed on page 1 only. Page 1 prints two different toll-free numbers (1-800-569-1957 and 1-888-302-7550) for this region outside Georgetown County, so the toll-free line should be verified before use.",
+   "scope": "regional",
+   "service_area": [
+    "Georgetown",
+    "Horry",
+    "Williamsburg"
+   ],
+   "source_url": "https://wrcog.org/aging_services/long_term_care_ombudsman.php"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Region 9: Trident Regional Ombudsman Office",
+   "organization": "Region 9: Trident Regional Ombudsman Office",
+   "phone": "843-554-2280",
+   "other_phones": [
+    "800-864-6446"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Located in Charleston, SC. The toll-free number applies outside Charleston County.",
+   "scope": "regional",
+   "service_area": [
+    "Berkeley",
+    "Charleston",
+    "Dorchester"
+   ],
+   "source_url": "https://dc.statelibrary.sc.gov/server/api/core/bitstreams/e0fc8dfc-d6c8-4b8c-b714-7078d6c77eff/content"
+  },
+  {
+   "state": "SC",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Lowcountry Council of Governments Long-Term Care Ombudsman Program (Region 10: Lowcountry)",
+   "organization": "Lowcountry Council of Governments",
+   "phone": "843-473-3955",
+   "other_phones": [
+    "800-868-9095"
+   ],
+   "address": null,
+   "hours": null,
+   "confidence": "clear",
+   "note": "Read from the program's own site (lowcountrycog.org). Page 5 prints 843-473-3955 for filing complaints and also lists 800-868-9095 as the SC Emergency Ombudsman line. Page 1 lists 843-726-5536 and 1-877-846-8148 (outside Jasper County) for this region, located in Yemassee, SC; this phone differs from page 5.",
+   "scope": "regional",
+   "service_area": [
+    "Beaufort",
+    "Colleton",
+    "Hampton",
+    "Jasper"
+   ],
+   "source_url": "https://www.lowcountrycog.org/aging_and_disability_resources/ombudsman.php"
+  }
+ ]
+}

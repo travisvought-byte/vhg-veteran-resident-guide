@@ -77,6 +77,66 @@ the committed snapshot when you want that.
 4. Run the offline steps above and the repository checks, and commit the harvest, the edition and the regenerated
    reports together.
 
+## The Claude harvest job
+
+`.github/workflows/claude-harvest.yml` does step 2 above, on the Claude Console keys listed in
+`data/mining/claude-accounts.json` (each a repository secret: `ANTHROPIC_API_KEY`, the Veteran Home Guardians
+organization's key, then `ANTHROPIC_API_KEY_200`). It calls the Messages API directly, which the organizations' prepaid
+credits cover; the `@claude` and mining-review jobs run Claude Code, which those credits do not.
+
+- `data/mining/claude-accounts.json` lists each key with its `budget_usd`, kept under its credit, and `stop_on`, the
+  credit's last day. Keys are used in that order; a state bills to the first key with room for `state_reserve_usd`,
+  and when the API says a key's credit is used up the state is tried once on the next key. Find Bingo's Claude job
+  (docs/BINGO-PIPELINE.md) shares the keys and the spend ledger. A key made at the organization level rather than inside
+  a workspace needs that account's `workspace_id` (the Console's Settings, Workspaces page lists it; it is not a
+  secret): the jobs send it as the `anthropic-workspace-id` header, which the API requires for such a key.
+- `data/mining/claude-harvest.json` holds the model (Sonnet), each state's settings and the per-call cap
+  (`max_cost_usd`: the job counts the tokens first and makes no listing call when the most it could cost is over it).
+- For a state marked `discover`, Claude's web search names, for each county that still shows only the statewide line,
+  the county government page that gives its veterans service officer, a dozen counties per call, looking first for
+  one official list that covers many. Those are leads, never sources: addresses on a government host (`.gov`, `.us`,
+  `.mil`, or a state agency host named under `official_hosts`) are read; a host that carries the county's name (many
+  small counties use `.org`) is read but its rows are `uncertain` until a person confirms the site is the county's; the
+  rest are listed as not taken. A state's search stops at `discover.max_cost_usd`. A state can also list fixed `pages`; one marked `skip` (Arizona, whose site refuses
+  GitHub's servers) is not read.
+- `scripts/mining/harvest_with_claude.py` reads every page on the runner. A page that fails to load, refuses the
+  request, redirects to another site or shows a bot check is skipped and listed, never worked around. Claude lists the
+  offices from the page text in a few calls; the script then checks each phone, address and hours value against the
+  page text, drops fax and cell lines and emails, and marks a row `uncertain` when it has no phone or the page does not
+  name its county. The harvest records every page read, skipped or not taken and says Claude did the search and the
+  listing.
+- `topic_queue` entries (`MI:legal_aid`) harvest one kind of program for one state, as set under `topics`
+  (independent living centers, long-term care ombudsman programs, civil legal aid). A state that already publishes
+  records of that kind (or, with the topic's `thin_below`, at least that many) is passed over at no cost. Each topic reads its fixed `pages` (the ILRU directory for centers
+  for independent living, plus any `state_pages` for that state) and, when it is marked `discover` (unless the state
+  is in `pages_only`) or none of them loads, searches for official pages. A
+  topic marked `own_sites` also reads a program's own website (never a directory, social or review site); a row from
+  one is `uncertain` unless the page is the program's own and prints its name. A row lists only the state's counties
+  that the page prints, and is `uncertain` when the page names none and does not say the program is statewide.
+- Every run, with its searches, calls and cost, goes into `data/mining/claude-harvest-spend.json`. The job runs each
+  state in `queue` and entry in `topic_queue` that the ledger does not yet show at its `pass` (raise `pass` to search again),
+  and stops before a state when no key has room for `state_reserve_usd`, or after `max_minutes`.
+  If the checks after a run fail, the job still commits the ledger and keeps the harvests as a run artifact, so
+  nothing paid for is lost.
+- Run it from Actions ("Run workflow", with a state code), which pushes a `mining/harvest-<state>-<date>` branch and
+  opens a draft PR, or change `queue` in the config on a `claude/` branch, which commits the harvests and the ledger to
+  that branch. `--dry-run` reads and sizes the fixed pages with no Claude call. A person checks every row before it
+  moves into a state edition.
+
+## The Claude mobility job
+
+`.github/workflows/claude-mobility.yml` does the same for Mobility Talk's country pages (travisvought-byte/mobility),
+on the same keys and spend ledger (job `mobility`). Each entry in `data/mining/claude-mobility-world.json`'s `queue` is
+a country code and a section (`start`, `money`, `equipment-home`, `work`, `rights`); one the site already lists is
+passed over at no cost. Claude's web search names the agency's or national body's own page (never social media, news,
+an encyclopedia or a directory); `scripts/mining/mobility_world_with_claude.py` reads it once, skips a page that fails,
+refuses or shows a bot check, and keeps a row only when the page prints the service's or organization's name as
+Claude copied it, and a phone only when the page prints it. The rows, in the mobility repository's research format,
+land in `data/mining/mobility-research/`; a person stages them there with `scripts/mining/stage.py`, looks them over
+and promotes them. Raising `pass` reruns the queue as a second pass: the search is given the pages earlier passes read
+(which failed or showed no service) and asked for different ones, those pages are never read again, and the research
+file name ends in `-p<pass>`.
+
 ## Cadence
 
 Monthly: the open-data fetch and coverage report (the workflow). Quarterly: veterans offices, aging agencies and

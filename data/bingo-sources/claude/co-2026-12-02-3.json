@@ -1,0 +1,202 @@
+{
+ "state": "CO",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://grandjunctionseniorcenter.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1738,
+   "cut": false
+  },
+  {
+   "url": "https://gjbingo.com/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://longmontbingo.com/contact/location-map/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.kofc3434.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2053,
+   "cut": false
+  },
+  {
+   "url": "https://kofc1214.org/activities/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1852,
+   "cut": false
+  },
+  {
+   "url": "https://fortcollinslions.org/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3289,
+   "cut": false
+  },
+  {
+   "url": "https://www.auroraeagles3224.com/home",
+   "ok": true,
+   "kind": "html",
+   "chars": 2357,
+   "cut": false
+  },
+  {
+   "url": "https://totcaurora.com/",
+   "ok": true,
+   "kind": "html",
+   "chars": 12800,
+   "cut": true
+  },
+  {
+   "url": "https://slammersbingo.com/organizer/slammers-bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 369,
+   "cut": false
+  },
+  {
+   "url": "https://www.popsbingohall.com/schedule",
+   "ok": true,
+   "kind": "html",
+   "chars": 696,
+   "cut": false
+  },
+  {
+   "url": "http://www.vfwpost6461.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3596,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "http://www.elks.org/Lodges/LodgeFacilities.cfm?LodgeNumber=1053",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=808",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "co-fort-collins-knight-s-hall",
+  "co-loveland-bingo-planet"
+ ],
+ "held": [
+  {
+   "name": "GJ Senior Recreation Center",
+   "city": "Grand Junction",
+   "url": "https://grandjunctionseniorcenter.com/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Knights Hall",
+   "city": "Loveland",
+   "url": "https://www.kofc3434.org/",
+   "why": "the page does not print a full street address"
+  },
+  {
+   "name": "Aurora Eagles 3224",
+   "city": "Denver",
+   "url": "https://www.auroraeagles3224.com/home",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Pops Bingo Hall",
+   "city": "Aurora",
+   "url": "https://www.popsbingohall.com/schedule",
+   "why": "the page does not print the group or place name given"
+  },
+  {
+   "name": "VFW Post 6461",
+   "city": "Fountain",
+   "url": "http://www.vfwpost6461.org/",
+   "why": "the page shows the game paused or ended"
+  }
+ ],
+ "records": [
+  {
+   "id": "co-fort-collins-knight-s-hall",
+   "state": "CO",
+   "kind": "hall",
+   "name": "Knight's Hall",
+   "organizations": [
+    "Knights of Columbus Council 1214"
+   ],
+   "address": "121 N. Meldrum St., Fort Collins, CO 80522",
+   "city": "Fort Collins",
+   "zip": "80522",
+   "county": "",
+   "phone": "970-484-1881",
+   "sessions": [
+    {
+     "day": 4,
+     "start": "18:30",
+     "label": "Thursday evening bingo",
+     "organization": "Knights of Columbus Council 1214"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 5:30pm.",
+    "Family-friendly and smoke free."
+   ],
+   "source_url": "https://kofc1214.org/activities/bingo/",
+   "source_label": "Knights of Columbus Council 1214: Thursday evening bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://kofc1214.org/activities/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Thursdays (start 18:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "co-loveland-bingo-planet",
+   "state": "CO",
+   "kind": "hall",
+   "name": "Bingo Planet",
+   "organizations": [
+    "Fort Collins Lions Club"
+   ],
+   "address": "281 E. 29th St, Suite I, Loveland, CO 80538",
+   "city": "Loveland",
+   "zip": "80538",
+   "county": "",
+   "phone": "970-663-4545",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "19:00",
+     "label": "Friday night charity bingo",
+     "organization": "Fort Collins Lions Club"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Doors open at 4:00 PM."
+   ],
+   "source_url": "https://fortcollinslions.org/bingo/",
+   "source_label": "Fort Collins Lions Club: Friday night charity bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://fortcollinslions.org/bingo/",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 19:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

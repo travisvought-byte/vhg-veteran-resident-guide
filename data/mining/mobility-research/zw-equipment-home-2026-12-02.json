@@ -1,0 +1,44 @@
+{
+ "place": "ZW",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mpslsw.gov.zw/?page_id=4460",
+   "ok": true,
+   "kind": "html",
+   "chars": 8980,
+   "cut": false
+  },
+  {
+   "url": "https://mpslsw.gov.zw/?page_id=3493",
+   "ok": true,
+   "kind": "html",
+   "chars": 2073,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ZW",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Purchase of Assistive Technologies (Disability Fund)",
+   "org": "Department of Disability Affairs, Ministry of Public Service, Labour and Social Welfare",
+   "what": "The Disability Fund pays for the purchase of assistive technologies such as wheelchairs, crutches, lotions for persons with albinism and spectacles, for people who cannot afford them due to their socio-economic circumstances.",
+   "how": "Submit quotations (preferably from three service providers) to your nearest District Social Services office, as the page says services are accessed by applying through Department of Social Welfare district offices across the country.",
+   "phone": "",
+   "url": "https://mpslsw.gov.zw/?page_id=4460",
+   "sources": [
+    "https://mpslsw.gov.zw/?page_id=4460"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mpslsw.gov.zw by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

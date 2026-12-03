@@ -1,0 +1,54 @@
+{
+ "place": "PE",
+ "section": "work",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://discapacidad.trabajo.gob.pe/personas-con-discapacidad-y-empleo/ofertas-de-empleo/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://discapacidad.trabajo.gob.pe/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.gob.pe/institucion/mtpe/noticias/678100-conoce-como-acceder-a-un-puesto-de-trabajo-inclusivo-a-traves-del-portal-empleos-peru-del-mtpe",
+   "ok": true,
+   "kind": "html",
+   "chars": 2710,
+   "cut": false
+  },
+  {
+   "url": "https://www.gob.pe/institucion/fortaleceperu/noticias/567765-mtpe-centros-de-empleo-promueven-la-accesibilidad-para-personas-con-discapacidad",
+   "ok": true,
+   "kind": "html",
+   "chars": 1994,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "PE",
+   "family": "world-work",
+   "section": "work",
+   "name": "Empleos Peru job portal (inclusive job offers for people with disabilities)",
+   "org": "Ministry of Labor and Employment Promotion (MTPE)",
+   "what": "An online job portal where people with disabilities can see job offers exclusive to them nationwide, as well as general vacancies, and apply to those that interest them. After you complete the disability registration in your profile, an employment consultant contacts you to assess your capacities and skills.",
+   "how": "Create an account at www.empleosperu.gob.pe with your DNI or foreigner's card, complete your profile including the disability registration, or call the free helpline.",
+   "phone": "0800 71 707",
+   "url": "https://www.gob.pe/institucion/mtpe/noticias/678100-conoce-como-acceder-a-un-puesto-de-trabajo-inclusivo-a-traves-del-portal-empleos-peru-del-mtpe",
+   "sources": [
+    "https://www.gob.pe/institucion/mtpe/noticias/678100-conoce-como-acceder-a-un-puesto-de-trabajo-inclusivo-a-traves-del-portal-empleos-peru-del-mtpe"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gob.pe by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

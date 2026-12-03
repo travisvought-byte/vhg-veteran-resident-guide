@@ -1,0 +1,195 @@
+{
+ "source_id": "state-ltc-ombudsman",
+ "source_url": "https://www.hhs.nd.gov/sites/www/files/documents/New%20LTCOP%20Brochure%202023%20v4%20(1).pdf",
+ "source_title": "North Dakota long-term care ombudsman programs: official and program pages",
+ "linked_from": null,
+ "retrieved_on": "2026-12-02",
+ "review_method": "full_official_page_text",
+ "read_by": "scripts/mining/harvest_with_claude.py with claude-sonnet-5-5",
+ "how_read": "The job fetched each page itself on 2026-12-02 and took its text (PDF text extracted). Claude (claude-sonnet-5-5) listed the programs from that text. The script then checked every phone, address and hours value against the page text and kept a county only when it is one of the state's and the page prints it: a value it could not find is left out, fax and cell lines are dropped, and a row with no phone, or with counties served that the page does not give, is uncertain. Claude was told to leave out personal names, emails, cell and fax numbers, and the script drops any email. A person checks every row before anything is published.",
+ "pages": [
+  {
+   "url": "https://www.hhs.nd.gov/sites/www/files/documents/New%20LTCOP%20Brochure%202023%20v4%20(1).pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 1904,
+   "cut": false,
+   "found_by": "config"
+  },
+  {
+   "url": "https://www.library.nd.gov/statedocs/HumanServices/LongTermCareOmbudsman/2011.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 5092,
+   "cut": false,
+   "found_by": "config"
+  }
+ ],
+ "leads_not_taken": [],
+ "rows": [
+  {
+   "state": "ND",
+   "county": null,
+   "category": "ombudsman",
+   "name": "State Long-Term Care Ombudsman",
+   "organization": "Adult and Aging Services, Health & Human Services",
+   "phone": "701-328-4617",
+   "other_phones": [],
+   "address": "1237 W. Divide Ave., Ste 6, Bismarck, ND 58501",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves the whole state, as the page says. 711 (TTY). Brochure serves all individuals in basic care facilities, nursing homes, assisted living facilities, or swing bed hospitals.",
+   "scope": "statewide",
+   "service_area": [],
+   "source_url": "https://www.hhs.nd.gov/sites/www/files/documents/New%20LTCOP%20Brochure%202023%20v4%20(1).pdf"
+  },
+  {
+   "state": "ND",
+   "county": null,
+   "category": "ombudsman",
+   "name": "State Long Term Care Ombudsman",
+   "organization": "Aging Services Division, N.D. Department of Human Services",
+   "phone": "701-328-4617",
+   "other_phones": [
+    "800-451-8693"
+   ],
+   "address": "1237 W. Divide Ave, Suite 6, Bismarck, ND 58501-1208",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Serves Bismarck. 2011 document; contact details may be outdated.",
+   "scope": "regional",
+   "service_area": [
+    "Burleigh",
+    "Emmons",
+    "Grant",
+    "Kidder",
+    "McLean",
+    "Mercer",
+    "Morton",
+    "Oliver",
+    "Sheridan",
+    "Sioux"
+   ],
+   "source_url": "https://www.library.nd.gov/statedocs/HumanServices/LongTermCareOmbudsman/2011.pdf"
+  },
+  {
+   "state": "ND",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Regional Ombudsman, Southeast Human Service Center",
+   "organization": "Southeast Human Service Center",
+   "phone": "701-298-4413",
+   "other_phones": [
+    "888-342-4900"
+   ],
+   "address": "2624 9th Ave. SW, Fargo, ND 58103-2350",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Serves Fargo and Jamestown. 2011 document; contact details may be outdated.",
+   "scope": "regional",
+   "service_area": [
+    "Barnes",
+    "Cass",
+    "Dickey",
+    "Foster",
+    "Griggs",
+    "LaMoure",
+    "Logan",
+    "McIntosh",
+    "Ransom",
+    "Richland",
+    "Sargent",
+    "Steele",
+    "Stutsman",
+    "Traill",
+    "Wells"
+   ],
+   "source_url": "https://www.library.nd.gov/statedocs/HumanServices/LongTermCareOmbudsman/2011.pdf"
+  },
+  {
+   "state": "ND",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Regional Ombudsman, Lake Region Human Service Center",
+   "organization": "Lake Region Human Service Center",
+   "phone": "701-665-2269",
+   "other_phones": [
+    "888-607-8610"
+   ],
+   "address": "200 Hwy 2 SW, Devils Lake, ND 58301",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Serves residents of Devils Lake and Grand Forks. 2011 document; contact details may be outdated.",
+   "scope": "regional",
+   "service_area": [
+    "Benson",
+    "Cavalier",
+    "Eddy",
+    "Grand Forks",
+    "Nelson",
+    "Pembina",
+    "Ramsey",
+    "Rolette",
+    "Towner",
+    "Walsh"
+   ],
+   "source_url": "https://www.library.nd.gov/statedocs/HumanServices/LongTermCareOmbudsman/2011.pdf"
+  },
+  {
+   "state": "ND",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Regional Ombudsman, North Central Human Service Center",
+   "organization": "North Central Human Service Center",
+   "phone": "701-857-8582",
+   "other_phones": [
+    "888-470-6968"
+   ],
+   "address": "1015 S Broadway, Suite 18, Minot, ND 58701",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Serves Minot and Williston and these north central and northwest region counties. 2011 document; contact details may be outdated.",
+   "scope": "regional",
+   "service_area": [
+    "Bottineau",
+    "Burke",
+    "Divide",
+    "McHenry",
+    "McKenzie",
+    "Mountrail",
+    "Pierce",
+    "Renville",
+    "Ward",
+    "Williams"
+   ],
+   "source_url": "https://www.library.nd.gov/statedocs/HumanServices/LongTermCareOmbudsman/2011.pdf"
+  },
+  {
+   "state": "ND",
+   "county": null,
+   "category": "ombudsman",
+   "name": "Regional Ombudsman, Badlands Human Service Center",
+   "organization": "Badlands Human Service Center",
+   "phone": "701-227-7557",
+   "other_phones": [
+    "888-227-7525"
+   ],
+   "address": "300 13th Ave West, Ste 1, Dickinson, ND 58601",
+   "hours": null,
+   "confidence": "clear",
+   "note": "Serves (as printed): Serves Dickinson. 2011 document; contact details may be outdated.",
+   "scope": "regional",
+   "service_area": [
+    "Adams",
+    "Billings",
+    "Bowman",
+    "Dunn",
+    "Golden Valley",
+    "Hettinger",
+    "Slope",
+    "Stark"
+   ],
+   "source_url": "https://www.library.nd.gov/statedocs/HumanServices/LongTermCareOmbudsman/2011.pdf"
+  }
+ ]
+}

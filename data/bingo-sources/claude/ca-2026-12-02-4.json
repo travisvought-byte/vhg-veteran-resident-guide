@@ -1,0 +1,282 @@
+{
+ "state": "CA",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.ssfallsoulsschool.org/apps/news/article/1581490?categoryId=5102",
+   "ok": true,
+   "kind": "html",
+   "chars": 638,
+   "cut": false
+  },
+  {
+   "url": "https://www.stbernardcatholicschool.com/bingo.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3016,
+   "cut": false
+  },
+  {
+   "url": "https://dssala.org/bingo",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://vistaelks.org/bingo",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://santacruzelks.org/newsite/?page_id=739",
+   "ok": false,
+   "why": "did not load (TimeoutError)"
+  },
+  {
+   "url": "https://mvelks.com/welkome/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2067,
+   "cut": false
+  },
+  {
+   "url": "https://www.glendaleca.gov/government/departments/community-services-parks/recreation-programs/senior-recreation",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 2756,
+   "cut": false
+  },
+  {
+   "url": "https://www.indio.org/departments/community-services/senior-center/activities",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.burlingame.org/431/Drop-In-Activities",
+   "ok": true,
+   "kind": "html",
+   "chars": 2093,
+   "cut": false
+  },
+  {
+   "url": "https://modestogov.com/calendar.aspx?cid=14%2C46%2C47",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://bakersfieldseniorcenter.org/activities/",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.crpd.org/bingo-c7189d80-2b10-4eba-8158-037ee467811c",
+   "ok": true,
+   "kind": "html",
+   "chars": 796,
+   "cut": false
+  },
+  {
+   "url": "https://kofc3851.org/bingo.html",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://kc4981.wordpress.com/about/bingo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2569,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=1342",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1240",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?lodgenumber=613",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/SharedElksOrg/lodges/files/1419_BingoPoster2026_redwhiteblue.pdf",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=643",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1740",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgeFacilities.cfm?lodgenumber=2243",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/home.cfm?lodgenumber=1980",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "http://www.elks.org/LODGES/home.cfm?lodgenumber=2025",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/Lodges/home.cfm?lodgenumber=2591",
+   "why": "a host that refuses automated readers"
+  },
+  {
+   "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=1561",
+   "why": "a host that refuses automated readers"
+  }
+ ],
+ "listed": [
+  "ca-south-san-francisco-all-souls-parish-hall",
+  "ca-bellflower-st-bernard-catholic-school",
+  "ca-burlingame-burlingame-community-center"
+ ],
+ "held": [
+  {
+   "name": "Mission Viejo Saddleback Valley Elks Lodge",
+   "city": "Mission Viejo",
+   "url": "https://mvelks.com/welkome/",
+   "why": "the newest year the page prints is 2024"
+  },
+  {
+   "name": "Marina Senior Center (Community Center)",
+   "city": "Marina",
+   "url": "https://www.cityofmarina.org/1364/Bingo",
+   "why": "members only"
+  },
+  {
+   "name": "Goebel Senior Center",
+   "city": null,
+   "url": "https://www.crpd.org/bingo-c7189d80-2b10-4eba-8158-037ee467811c",
+   "why": "the page shows no sign the game is current"
+  },
+  {
+   "name": "St. Joseph of Cupertino Hall",
+   "city": "Cupertino",
+   "url": "https://kc4981.wordpress.com/about/bingo/",
+   "why": "the newest year the page prints is 2000"
+  }
+ ],
+ "records": [
+  {
+   "id": "ca-south-san-francisco-all-souls-parish-hall",
+   "state": "CA",
+   "kind": "hall",
+   "name": "All Souls Parish Hall",
+   "organizations": [
+    "All Souls Parish"
+   ],
+   "address": "479 Miller Ave., South San Francisco, CA 94080",
+   "city": "South San Francisco",
+   "zip": "94080",
+   "county": "",
+   "phone": "650-583-3562",
+   "sessions": [
+    {
+     "day": 5,
+     "start": null,
+     "label": "Friday night bingo",
+     "organization": "All Souls Parish"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "source_url": "https://www.ssfallsoulsschool.org/apps/news/article/1581490?categoryId=5102",
+   "source_label": "All Souls Parish: Friday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.ssfallsoulsschool.org/apps/news/article/1581490?categoryId=5102",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays; address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-bellflower-st-bernard-catholic-school",
+   "state": "CA",
+   "kind": "hall",
+   "name": "St. Bernard Catholic School",
+   "organizations": [
+    "St. Bernard Catholic School"
+   ],
+   "address": "9647 Beach St., Bellflower, CA 90706",
+   "city": "Bellflower",
+   "zip": "90706",
+   "county": "",
+   "phone": "562-867-9410",
+   "sessions": [
+    {
+     "day": 5,
+     "start": "18:00",
+     "label": "Friday night bingo",
+     "organization": "St. Bernard Catholic School"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "The page says the game is open to the public.",
+    "Doors open at 4:00 PM."
+   ],
+   "source_url": "https://www.stbernardcatholicschool.com/bingo.html",
+   "source_label": "St. Bernard Catholic School: Friday night bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.stbernardcatholicschool.com/bingo.html",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Fridays (start 18:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  },
+  {
+   "id": "ca-burlingame-burlingame-community-center",
+   "state": "CA",
+   "kind": "senior_center",
+   "name": "Burlingame Community Center",
+   "organizations": [
+    "Burlingame Parks & Recreation"
+   ],
+   "address": "850 Burlingame Avenue, Burlingame, CA 94010",
+   "city": "Burlingame",
+   "zip": "94010",
+   "county": "",
+   "phone": "650-558-7300",
+   "sessions": [
+    {
+     "day": 3,
+     "start": "12:00",
+     "label": "Senior drop-in bingo",
+     "organization": "Burlingame Parks & Recreation"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "No registration needed for drop-in activities."
+   ],
+   "source_url": "https://www.burlingame.org/431/Drop-In-Activities",
+   "source_label": "Burlingame Parks & Recreation: Senior drop-in bingo",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://www.burlingame.org/431/Drop-In-Activities",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Wednesdays (start 12:00); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

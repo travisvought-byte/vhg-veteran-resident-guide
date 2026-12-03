@@ -1,0 +1,58 @@
+{
+ "place": "TL",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mssi.gov.tl/about/",
+   "ok": true,
+   "kind": "html",
+   "chars": 715,
+   "cut": false
+  },
+  {
+   "url": "https://mssi.gov.tl/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7707,
+   "cut": false
+  },
+  {
+   "url": "https://centro-nacional-de-reabilitacao.webnode.pt/utentes/perguntas-frequentes/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3771,
+   "cut": false
+  },
+  {
+   "url": "https://centro-nacional-de-reabilitacao.webnode.pt/servi%C3%A7os/modo-de-atendimento/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1943,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TL",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "National Rehabilitation Centre (CNR)",
+   "org": "National Rehabilitation Centre, part of the Ministry of Social Solidarity and Inclusion",
+   "what": "A public rehabilitation centre for people with disabilities, including those with mobility impacts from accidents or illness. Its team includes occupational therapists, speech therapists, physiotherapists, orthoprosthetics technicians and wheelchair technicians.",
+   "how": "Contact the centre by phone on weekdays (Monday to Friday, 8:00-12:00 and 14:00-17:30), by email, or at its address on Estrada Becora, Dili.",
+   "phone": "77304038",
+   "url": "https://centro-nacional-de-reabilitacao.webnode.pt/utentes/perguntas-frequentes/",
+   "sources": [
+    "https://centro-nacional-de-reabilitacao.webnode.pt/utentes/perguntas-frequentes/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on centro-nacional-de-reabilitacao.webnode.pt by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

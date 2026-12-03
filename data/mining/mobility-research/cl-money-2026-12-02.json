@@ -1,0 +1,49 @@
+{
+ "place": "CL",
+ "section": "money",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.chileatiende.gob.cl/fichas/5178-pension-basica-solidaria-de-invalidez-pbsi",
+   "ok": true,
+   "kind": "html",
+   "chars": 6612,
+   "cut": false
+  },
+  {
+   "url": "https://nuevo.ips.gob.cl/servlet/internet/content/1421810823021/pension-basica-solidaria-invalidez",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.chileatiende.gob.cl/instituciones/ips",
+   "ok": true,
+   "kind": "html",
+   "chars": 4923,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CL",
+   "family": "world-money",
+   "section": "money",
+   "name": "Basic Solidarity Disability Pension (PBSI)",
+   "org": "Social Security Institute (IPS)",
+   "what": "A monthly payment of $250.275 for people aged 18 to 64 who cannot work because of physical or mental conditions and have no right to a pension in any pension system, among other requirements. It is paid until the last day of the month in which the person turns 65.",
+   "how": "Apply through a ChileAtiende video-attention session, on the ChileAtiende website with your ClaveÚnica, or at a ChileAtiende branch office, or call the ChileAtiende call center at 101.",
+   "phone": "101",
+   "url": "https://www.chileatiende.gob.cl/fichas/5178-pension-basica-solidaria-de-invalidez-pbsi",
+   "sources": [
+    "https://www.chileatiende.gob.cl/fichas/5178-pension-basica-solidaria-de-invalidez-pbsi"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on chileatiende.gob.cl by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

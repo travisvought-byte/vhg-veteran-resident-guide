@@ -1,0 +1,121 @@
+{
+ "state": "KS",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/bingo_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the games from the page text, and the script kept only values printed on the page. A person reviews the branch before it is published.",
+ "pages": [
+  {
+   "url": "https://www.eagles3124.org/bingo",
+   "ok": true,
+   "kind": "html",
+   "chars": 546,
+   "cut": false
+  },
+  {
+   "url": "https://ottawaalpost33.com/index.php?id=52",
+   "ok": true,
+   "kind": "html",
+   "chars": 538,
+   "cut": false
+  },
+  {
+   "url": "https://desotoks.us/Calendar.aspx?EID=679",
+   "ok": true,
+   "kind": "html",
+   "chars": 244,
+   "cut": false
+  },
+  {
+   "url": "https://prattcounty.org/266/Senior-Center",
+   "ok": true,
+   "kind": "html",
+   "chars": 1100,
+   "cut": false
+  },
+  {
+   "url": "https://parkcityks.gov/DocumentCenter/View/4232/Senior-Center-Calendar-October-2026-_",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 9066,
+   "cut": false
+  },
+  {
+   "url": "https://www.wycokck.org/Departments/Parks-and-Recreation",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://vfw6873.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6136,
+   "cut": false
+  },
+  {
+   "url": "https://ks-greatbend.civicplus.com/Calendar.aspx?EID=3153",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://sites.google.com/site/paolaamericanlegion/",
+   "why": "a listing, directory or social site, not the group's own page"
+  }
+ ],
+ "listed": [
+  "ks-pratt-pratt-community-center"
+ ],
+ "held": [
+  {
+   "name": "Wheatland Aerie #3124",
+   "city": "Garden City",
+   "url": "https://www.eagles3124.org/bingo",
+   "why": "a lodge's page that does not say the public may play"
+  },
+  {
+   "name": "Park City Senior Center",
+   "city": "Park City",
+   "url": "https://parkcityks.gov/DocumentCenter/View/4232/Senior-Center-Calendar-October-2026-_",
+   "why": "the page does not print a full street address"
+  }
+ ],
+ "records": [
+  {
+   "id": "ks-pratt-pratt-community-center",
+   "state": "KS",
+   "kind": "senior_center",
+   "name": "Pratt Community Center",
+   "organizations": [
+    "Pratt County Senior Center"
+   ],
+   "address": "619 N. Main St., Pratt, KS 67124",
+   "city": "Pratt",
+   "zip": "67124",
+   "county": "",
+   "phone": "620-672-6224",
+   "sessions": [
+    {
+     "day": 2,
+     "start": "12:30",
+     "label": "Bingo, first and third Tuesday of each month",
+     "organization": "Pratt County Senior Center"
+    }
+   ],
+   "schedule_note": "Bingo days come from the group's own pages. Days and times can change, so call before you go.",
+   "notes": [
+    "Schedule may change for holidays and weather."
+   ],
+   "source_url": "https://prattcounty.org/266/Senior-Center",
+   "source_label": "Pratt County Senior Center: Bingo, first and third Tuesday of each month",
+   "reviewed_on": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://prattcounty.org/266/Senior-Center",
+     "reviewed_on": "2026-12-02",
+     "scope": "Group's own page: bingo on Tuesdays (start 12:30); address; phone; read by the Claude bingo job, every value checked against the page text"
+    }
+   ]
+  }
+ ]
+}

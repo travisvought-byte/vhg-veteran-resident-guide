@@ -1,0 +1,51 @@
+{
+ "place": "NG",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://ncpwd.gov.ng/Apps/Web/contact",
+   "ok": true,
+   "kind": "html",
+   "chars": 2986,
+   "cut": false
+  },
+  {
+   "url": "https://ncpwd.gov.ng/Apps/Web/social",
+   "ok": true,
+   "kind": "html",
+   "chars": 3267,
+   "cut": false
+  },
+  {
+   "url": "https://ncpwd.gov.ng/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6272,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "NG",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "National Commission for Persons with Disabilities - Social Inclusion Department (assistive aids)",
+   "org": "National Commission for Persons with Disabilities (NCPWD)",
+   "what": "The department coordinates the acquisition and distribution of assistive aids for persons with disabilities across the country. It also promotes the local production, accessibility and affordability of assistive technology.",
+   "how": "The contact page lists the Commission's Abuja office at Plot 79 Ralph Shodeinde St, phone numbers and the email info@ncpwd.gov.ng.",
+   "phone": "",
+   "url": "https://ncpwd.gov.ng/Apps/Web/social",
+   "sources": [
+    "https://ncpwd.gov.ng/Apps/Web/social"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpwd.gov.ng by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

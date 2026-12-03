@@ -1,0 +1,44 @@
+{
+ "place": "UG",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mglsd.go.ug/community-rehabilitation-programme-for-the-disabled/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4639,
+   "cut": false
+  },
+  {
+   "url": "https://dmis.mglsd.go.ug/dowload-doc/eyJpdiI6InpObGxaNVBrSG5nWms3Y0NxSmkyeGc9PSIsInZhbHVlIjoianVZa0k5SHFISnM4S0Y4VlBCRGt2UT09IiwibWFjIjoiNzJlNTAyNjA1YWRiNmFlNzYyZDZiYWVhYTZmNjQzNzFlOWZiMWY2Zjk2ZWI0YTFjNDVlNjk2ZWI5ZDFhNWJkZSIsInRhZyI6IiJ9",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 11970,
+   "cut": false
+  },
+  {
+   "url": "https://mglsd.go.ug/wp-content/uploads/2026/07/Client-charter-2025-2026-s.pdf",
+   "ok": false,
+   "why": "text could not be read (PdfReadError)"
+  },
+  {
+   "url": "https://ncd.ncpd.go.ug/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5415,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Persons With Disability Registration Form (Disability Management Information System)",
+   "url": "https://dmis.mglsd.go.ug/dowload-doc/eyJpdiI6InpObGxaNVBrSG5nWms3Y0NxSmkyeGc9PSIsInZhbHVlIjoianVZa0k5SHFISnM4S0Y4VlBCRGt2UT09IiwibWFjIjoiNzJlNTAyNjA1YWRiNmFlNzYyZDZiYWVhYTZmNjQzNzFlOWZiMWY2Zjk2ZWI0YTFjNDVlNjk2ZWI5ZDFhNWJkZSIsInRhZyI6IiJ9",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": []
+}
