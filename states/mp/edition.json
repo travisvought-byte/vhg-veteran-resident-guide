@@ -122,6 +122,7 @@
           "r02-hospice",
           "r02-palliative",
           "mp-adrc",
+          "mp-cil-center-for-living-in-cnmi",
           "mp-vahealth-systems"
         ],
         "rights": [
@@ -130,6 +131,7 @@
         "local": [
           "mp-claims",
           "mp-adrc",
+          "mp-cil-center-for-living-in-cnmi",
           "mp-vahealth-systems",
           "mp-va-benefits-office"
         ],
@@ -146,10 +148,12 @@
       "name": "seniorTopics",
       "value": {
         "daily": [
-          "mp-adrc"
+          "mp-adrc",
+          "mp-cil-center-for-living-in-cnmi"
         ],
         "accessibility": [
-          "mp-adrc"
+          "mp-adrc",
+          "mp-cil-center-for-living-in-cnmi"
         ],
         "vision": [
           "mp-adrc"
@@ -173,7 +177,7 @@
     {
       "op": "line",
       "prefix": "routes.accessibility=",
-      "new": "routes.accessibility=['va-hisa','va-sah','va-sha','va-tra','mp-adrc','va-location-finder',...DATA.filter(x=>x.regional_role==='aging_agency').map(x=>x.program_id)];"
+      "new": "routes.accessibility=['va-hisa','va-sah','va-sha','va-tra','mp-adrc','mp-cil-center-for-living-in-cnmi','va-location-finder',...DATA.filter(x=>x.regional_role==='aging_agency').map(x=>x.program_id)];"
     },
     {
       "op": "line",

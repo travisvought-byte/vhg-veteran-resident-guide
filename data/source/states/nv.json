@@ -587,6 +587,42 @@
      "scope": "Northeastern Nevada (Elko and Ely VA clinics) under the VA Salt Lake City Health Care System; search excerpt."
     }
    ]
+  },
+  {
+   "id": "nv-legal-nevada-legal-services-las-vegas",
+   "name": "Nevada Legal Services, Las Vegas office",
+   "organization": "Nevada Legal Services",
+   "url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf",
+   "role": "legal_aid",
+   "area": [
+    "Clark",
+    "Lincoln",
+    "Nye",
+    "Esmeralda"
+   ],
+   "needs": [
+    "resident_rights",
+    "general_navigation",
+    "housing"
+   ],
+   "description": "Free civil legal help for people with limited income. Not criminal defense.",
+   "next_step": "Call 702-386-0404 with your county and the legal problem (for example eviction, a benefits denial, debt or a care facility dispute). Ask whether you qualify for help. Toll-free: 866-432-0404. Office: 530 S. 6th Street, Las Vegas, Nevada 89101.",
+   "constraints": [
+    "Income, age, case type and capacity limits apply. Legal aid is not guaranteed representation."
+   ],
+   "phone": "702-386-0404",
+   "phone_label": "Nevada Legal Services, Las Vegas office, as printed on the program's page",
+   "phone_source": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf",
+   "review": "full",
+   "method": "full_official_page_text",
+   "reviewed": "2026-12-02",
+   "sources": [
+    {
+     "url": "https://nevadalegalservices.org/wp-content/uploads/2023/01/NLS-Main-Brochure.pdf",
+     "title": "Nevada civil legal aid programs: official and program pages",
+     "scope": "Office phone and the counties it serves as printed; read in full on 2026-12-02 by the Claude harvest job and checked by hand."
+    }
+   ]
   }
  ],
  "adapter": {
@@ -625,5 +661,16 @@
  ],
  "coverage_scope": "Referral edition. All 17 counties have a Nevada Department of Veterans Services route (seven counties have an office; the other ten use the department’s statewide lines), a Nevada Care Connection Resource Center, the statewide long-term care ombudsman and a Center for Independent Living.",
  "coverage_note": "Veterans offices come from the Nevada Department of Veterans Services’ veterans service officer page; ten counties have no office and show its statewide lines. Nevada has no Area Agencies on Aging; each county shows its Nevada Care Connection Resource Center from an October 2024 county-board presentation. Centers for Independent Living come from the ILRU national directory.",
- "share_description": "State veterans service officers, Nevada Care Connection Resource Centers and long-term care ombudsman help across Nevada"
+ "share_description": "State veterans service officers, Nevada Care Connection Resource Centers and long-term care ombudsman help across Nevada",
+ "extra_routes": {
+  "rights": [
+   "nv-legal-nevada-legal-services-las-vegas"
+  ],
+  "local": [
+   "nv-legal-nevada-legal-services-las-vegas"
+  ],
+  "housing": [
+   "nv-legal-nevada-legal-services-las-vegas"
+  ]
+ }
 }

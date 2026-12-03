@@ -41,17 +41,18 @@
    "name": "Massachusetts",
    "edition": "county",
    "counties": 14,
-   "counties_with_local_office": 0,
-   "counties_with_regional_office": 0,
-   "local_office_share": 0.0,
-   "local_or_regional_reach": 0.0,
+   "counties_with_local_office": 3,
+   "counties_with_regional_office": 1,
+   "local_office_share": 0.214,
+   "local_or_regional_reach": 0.268,
    "offices": {
-    "local": 0,
-    "regional": 0,
-    "statewide_fallback": 14
+    "local": 3,
+    "regional": 1,
+    "statewide_fallback": 10
    },
    "office_evidence": {
-    "B": 14
+    "B": 10,
+    "C": 4
    },
    "records": 25,
    "record_evidence": {
@@ -64,59 +65,25 @@
    "housing_providers": 6,
    "legal_aid": 1,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.821,
+   "strong_evidence_share": 0.718,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.299,
+   "thinness_score": 0.434,
    "thinness_rank": 2
-  },
-  {
-   "code": "WY",
-   "name": "Wyoming",
-   "edition": "county",
-   "counties": 23,
-   "counties_with_local_office": 0,
-   "counties_with_regional_office": 0,
-   "local_office_share": 0.0,
-   "local_or_regional_reach": 0.0,
-   "offices": {
-    "local": 0,
-    "regional": 0,
-    "statewide_fallback": 23
-   },
-   "office_evidence": {
-    "B": 23
-   },
-   "records": 35,
-   "record_evidence": {
-    "B": 31,
-    "C": 4
-   },
-   "aging_agencies": 23,
-   "ombudsman_contacts": 3,
-   "independent_living": 2,
-   "housing_providers": 1,
-   "legal_aid": 1,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.931,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.364,
-   "thinness_rank": 3
   },
   {
    "code": "MT",
    "name": "Montana",
    "edition": "county",
    "counties": 56,
-   "counties_with_local_office": 9,
+   "counties_with_local_office": 10,
    "counties_with_regional_office": 0,
-   "local_office_share": 0.161,
-   "local_or_regional_reach": 0.161,
+   "local_office_share": 0.179,
+   "local_or_regional_reach": 0.179,
    "offices": {
-    "local": 9,
+    "local": 10,
     "regional": 0,
-    "statewide_fallback": 47
+    "statewide_fallback": 46
    },
    "office_evidence": {
     "B": 56
@@ -135,8 +102,8 @@
    "strong_evidence_share": 0.963,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.431,
-   "thinness_rank": 4
+   "thinness_score": 0.442,
+   "thinness_rank": 3
   },
   {
    "code": "AK",
@@ -170,6 +137,41 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.456,
+   "thinness_rank": 4
+  },
+  {
+   "code": "NV",
+   "name": "Nevada",
+   "edition": "county",
+   "counties": 17,
+   "counties_with_local_office": 8,
+   "counties_with_regional_office": 0,
+   "local_office_share": 0.471,
+   "local_or_regional_reach": 0.471,
+   "offices": {
+    "local": 8,
+    "regional": 0,
+    "statewide_fallback": 9
+   },
+   "office_evidence": {
+    "B": 16,
+    "C": 1
+   },
+   "records": 16,
+   "record_evidence": {
+    "B": 12,
+    "C": 4
+   },
+   "aging_agencies": 3,
+   "ombudsman_contacts": 1,
+   "independent_living": 2,
+   "housing_providers": 3,
+   "legal_aid": 2,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.848,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.554,
    "thinness_rank": 5
   },
   {
@@ -177,14 +179,14 @@
    "name": "Idaho",
    "edition": "county",
    "counties": 44,
-   "counties_with_local_office": 7,
+   "counties_with_local_office": 18,
    "counties_with_regional_office": 0,
-   "local_office_share": 0.159,
-   "local_or_regional_reach": 0.159,
+   "local_office_share": 0.409,
+   "local_or_regional_reach": 0.409,
    "offices": {
-    "local": 7,
+    "local": 18,
     "regional": 0,
-    "statewide_fallback": 37
+    "statewide_fallback": 26
    },
    "office_evidence": {
     "B": 44
@@ -203,42 +205,8 @@
    "strong_evidence_share": 0.987,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.458,
+   "thinness_score": 0.608,
    "thinness_rank": 6
-  },
-  {
-   "code": "NV",
-   "name": "Nevada",
-   "edition": "county",
-   "counties": 17,
-   "counties_with_local_office": 7,
-   "counties_with_regional_office": 0,
-   "local_office_share": 0.412,
-   "local_or_regional_reach": 0.412,
-   "offices": {
-    "local": 7,
-    "regional": 0,
-    "statewide_fallback": 10
-   },
-   "office_evidence": {
-    "B": 17
-   },
-   "records": 15,
-   "record_evidence": {
-    "B": 11,
-    "C": 4
-   },
-   "aging_agencies": 3,
-   "ombudsman_contacts": 1,
-   "independent_living": 2,
-   "housing_providers": 3,
-   "legal_aid": 1,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.875,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.522,
-   "thinness_rank": 7
   },
   {
    "code": "NH",
@@ -272,7 +240,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.652,
-   "thinness_rank": 8
+   "thinness_rank": 7
   },
   {
    "code": "VA",
@@ -280,34 +248,34 @@
    "edition": "county",
    "counties": 133,
    "counties_with_local_office": 0,
-   "counties_with_regional_office": 131,
+   "counties_with_regional_office": 132,
    "local_office_share": 0.0,
-   "local_or_regional_reach": 0.739,
+   "local_or_regional_reach": 0.744,
    "offices": {
     "local": 0,
-    "regional": 131,
-    "statewide_fallback": 2
+    "regional": 132,
+    "statewide_fallback": 1
    },
    "office_evidence": {
     "B": 2,
     "C": 131
    },
-   "records": 89,
+   "records": 90,
    "record_evidence": {
-    "B": 86,
+    "B": 87,
     "C": 3
    },
    "aging_agencies": 25,
    "ombudsman_contacts": 22,
    "independent_living": 17,
    "housing_providers": 9,
-   "legal_aid": 2,
+   "legal_aid": 3,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.396,
+   "strong_evidence_share": 0.399,
    "oldest_review": "2026-10-20",
    "va_sites_benchmark": null,
-   "thinness_score": 0.692,
-   "thinness_rank": 9
+   "thinness_score": 0.696,
+   "thinness_rank": 8
   },
   {
    "code": "MN",
@@ -327,91 +295,22 @@
     "B": 2,
     "C": 85
    },
-   "records": 22,
+   "records": 26,
    "record_evidence": {
-    "B": 9,
+    "B": 13,
     "C": 13
    },
    "aging_agencies": 6,
    "ombudsman_contacts": 1,
    "independent_living": 8,
    "housing_providers": 1,
-   "legal_aid": 1,
+   "legal_aid": 5,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.101,
+   "strong_evidence_share": 0.133,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.708,
-   "thinness_rank": 10
-  },
-  {
-   "code": "IL",
-   "name": "Illinois",
-   "edition": "county",
-   "counties": 102,
-   "counties_with_local_office": 62,
-   "counties_with_regional_office": 0,
-   "local_office_share": 0.608,
-   "local_or_regional_reach": 0.608,
-   "offices": {
-    "local": 62,
-    "regional": 0,
-    "statewide_fallback": 40
-   },
-   "office_evidence": {
-    "B": 94,
-    "C": 8
-   },
-   "records": 67,
-   "record_evidence": {
-    "B": 60,
-    "C": 7
-   },
-   "aging_agencies": 13,
-   "ombudsman_contacts": 17,
-   "independent_living": 21,
-   "housing_providers": 9,
-   "legal_aid": 2,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.911,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.743,
-   "thinness_rank": 11
-  },
-  {
-   "code": "WV",
-   "name": "West Virginia",
-   "edition": "county",
-   "counties": 55,
-   "counties_with_local_office": 0,
-   "counties_with_regional_office": 53,
-   "local_office_share": 0.0,
-   "local_or_regional_reach": 0.723,
-   "offices": {
-    "local": 0,
-    "regional": 53,
-    "statewide_fallback": 2
-   },
-   "office_evidence": {
-    "B": 55
-   },
-   "records": 28,
-   "record_evidence": {
-    "B": 20,
-    "C": 8
-   },
-   "aging_agencies": 4,
-   "ombudsman_contacts": 7,
-   "independent_living": 0,
-   "housing_providers": 4,
-   "legal_aid": 0,
-   "va_health_systems": 0,
-   "strong_evidence_share": 0.904,
-   "oldest_review": "2026-10-19",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.765,
-   "thinness_rank": 12
+   "thinness_score": 0.731,
+   "thinness_rank": 9
   },
   {
    "code": "RI",
@@ -445,7 +344,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.766,
-   "thinness_rank": 13
+   "thinness_rank": 10
   },
   {
    "code": "WI",
@@ -479,42 +378,76 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.77,
-   "thinness_rank": 14
+   "thinness_rank": 11
   },
   {
-   "code": "OK",
-   "name": "Oklahoma",
+   "code": "IL",
+   "name": "Illinois",
    "edition": "county",
-   "counties": 77,
-   "counties_with_local_office": 0,
-   "counties_with_regional_office": 77,
-   "local_office_share": 0.0,
-   "local_or_regional_reach": 0.75,
+   "counties": 102,
+   "counties_with_local_office": 69,
+   "counties_with_regional_office": 0,
+   "local_office_share": 0.676,
+   "local_or_regional_reach": 0.676,
    "offices": {
-    "local": 0,
-    "regional": 77,
-    "statewide_fallback": 0
+    "local": 69,
+    "regional": 0,
+    "statewide_fallback": 33
    },
    "office_evidence": {
-    "B": 76,
-    "C": 1
+    "B": 88,
+    "C": 14
    },
-   "records": 25,
+   "records": 67,
    "record_evidence": {
-    "B": 19,
-    "C": 6
+    "B": 60,
+    "C": 7
    },
-   "aging_agencies": 11,
-   "ombudsman_contacts": 1,
-   "independent_living": 5,
-   "housing_providers": 2,
-   "legal_aid": 1,
+   "aging_agencies": 13,
+   "ombudsman_contacts": 17,
+   "independent_living": 21,
+   "housing_providers": 9,
+   "legal_aid": 2,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.931,
+   "strong_evidence_share": 0.876,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.777,
-   "thinness_rank": 15
+   "thinness_score": 0.775,
+   "thinness_rank": 12
+  },
+  {
+   "code": "WV",
+   "name": "West Virginia",
+   "edition": "county",
+   "counties": 55,
+   "counties_with_local_office": 0,
+   "counties_with_regional_office": 53,
+   "local_office_share": 0.0,
+   "local_or_regional_reach": 0.723,
+   "offices": {
+    "local": 0,
+    "regional": 53,
+    "statewide_fallback": 2
+   },
+   "office_evidence": {
+    "B": 55
+   },
+   "records": 32,
+   "record_evidence": {
+    "B": 24,
+    "C": 8
+   },
+   "aging_agencies": 4,
+   "ombudsman_contacts": 7,
+   "independent_living": 3,
+   "housing_providers": 4,
+   "legal_aid": 1,
+   "va_health_systems": 0,
+   "strong_evidence_share": 0.908,
+   "oldest_review": "2026-10-19",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.781,
+   "thinness_rank": 13
   },
   {
    "code": "DC",
@@ -548,41 +481,144 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.799,
+   "thinness_rank": 14
+  },
+  {
+   "code": "AS",
+   "name": "American Samoa",
+   "edition": "county",
+   "counties": 1,
+   "counties_with_local_office": 1,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 1,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 1
+   },
+   "records": 9,
+   "record_evidence": {
+    "B": 6,
+    "C": 3
+   },
+   "aging_agencies": 1,
+   "ombudsman_contacts": 1,
+   "independent_living": 0,
+   "housing_providers": 0,
+   "legal_aid": 0,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.7,
+   "oldest_review": "2026-12-01",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.809,
+   "thinness_rank": 15
+  },
+  {
+   "code": "MP",
+   "name": "Northern Mariana Islands",
+   "edition": "county",
+   "counties": 1,
+   "counties_with_local_office": 1,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 1,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 1
+   },
+   "records": 9,
+   "record_evidence": {
+    "B": 6,
+    "C": 3
+   },
+   "aging_agencies": 1,
+   "ombudsman_contacts": 1,
+   "independent_living": 1,
+   "housing_providers": 0,
+   "legal_aid": 0,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.7,
+   "oldest_review": "2026-12-01",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.809,
    "thinness_rank": 16
   },
   {
-   "code": "ME",
-   "name": "Maine",
+   "code": "OK",
+   "name": "Oklahoma",
    "edition": "county",
-   "counties": 16,
-   "counties_with_local_office": 14,
-   "counties_with_regional_office": 0,
-   "local_office_share": 0.875,
-   "local_or_regional_reach": 0.875,
+   "counties": 77,
+   "counties_with_local_office": 0,
+   "counties_with_regional_office": 77,
+   "local_office_share": 0.0,
+   "local_or_regional_reach": 0.75,
    "offices": {
-    "local": 14,
-    "regional": 0,
-    "statewide_fallback": 2
+    "local": 0,
+    "regional": 77,
+    "statewide_fallback": 0
    },
    "office_evidence": {
-    "B": 16
+    "B": 76,
+    "C": 1
    },
-   "records": 15,
+   "records": 38,
    "record_evidence": {
-    "B": 12,
-    "C": 3
+    "B": 32,
+    "C": 6
    },
-   "aging_agencies": 5,
+   "aging_agencies": 11,
    "ombudsman_contacts": 1,
-   "independent_living": 1,
+   "independent_living": 5,
    "housing_providers": 2,
-   "legal_aid": 1,
+   "legal_aid": 14,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.903,
+   "strong_evidence_share": 0.939,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.807,
+   "thinness_score": 0.827,
    "thinness_rank": 17
+  },
+  {
+   "code": "PR",
+   "name": "Puerto Rico",
+   "edition": "county",
+   "counties": 1,
+   "counties_with_local_office": 1,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 1,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 1
+   },
+   "records": 11,
+   "record_evidence": {
+    "B": 8,
+    "C": 3
+   },
+   "aging_agencies": 1,
+   "ombudsman_contacts": 1,
+   "independent_living": 0,
+   "housing_providers": 1,
+   "legal_aid": 0,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.75,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.829,
+   "thinness_rank": 18
   },
   {
    "code": "NM",
@@ -602,88 +638,55 @@
     "B": 32,
     "C": 1
    },
-   "records": 18,
+   "records": 19,
    "record_evidence": {
-    "B": 4,
-    "C": 14
+    "B": 6,
+    "C": 13
    },
    "aging_agencies": 2,
    "ombudsman_contacts": 1,
    "independent_living": 5,
    "housing_providers": 4,
-   "legal_aid": 1,
+   "legal_aid": 2,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.706,
+   "strong_evidence_share": 0.731,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.826,
-   "thinness_rank": 18
-  },
-  {
-   "code": "MI",
-   "name": "Michigan",
-   "edition": "county",
-   "counties": 83,
-   "counties_with_local_office": 80,
-   "counties_with_regional_office": 2,
-   "local_office_share": 0.964,
-   "local_or_regional_reach": 0.982,
-   "offices": {
-    "local": 80,
-    "regional": 2,
-    "statewide_fallback": 1
-   },
-   "office_evidence": {
-    "B": 6,
-    "D": 77
-   },
-   "records": 39,
-   "record_evidence": {
-    "B": 39
-   },
-   "aging_agencies": 16,
-   "ombudsman_contacts": 0,
-   "independent_living": 0,
-   "housing_providers": 9,
-   "legal_aid": 0,
-   "va_health_systems": 0,
-   "strong_evidence_share": 0.369,
-   "oldest_review": "2026-10-08",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.828,
+   "thinness_score": 0.836,
    "thinness_rank": 19
   },
   {
-   "code": "UT",
-   "name": "Utah",
+   "code": "ME",
+   "name": "Maine",
    "edition": "county",
-   "counties": 29,
-   "counties_with_local_office": 0,
-   "counties_with_regional_office": 29,
-   "local_office_share": 0.0,
-   "local_or_regional_reach": 0.75,
+   "counties": 16,
+   "counties_with_local_office": 14,
+   "counties_with_regional_office": 0,
+   "local_office_share": 0.875,
+   "local_or_regional_reach": 0.875,
    "offices": {
-    "local": 0,
-    "regional": 29,
-    "statewide_fallback": 0
+    "local": 14,
+    "regional": 0,
+    "statewide_fallback": 2
    },
    "office_evidence": {
-    "B": 29
+    "B": 16
    },
-   "records": 35,
+   "records": 22,
    "record_evidence": {
-    "B": 35
+    "B": 19,
+    "C": 3
    },
-   "aging_agencies": 12,
-   "ombudsman_contacts": 11,
-   "independent_living": 0,
+   "aging_agencies": 5,
+   "ombudsman_contacts": 1,
+   "independent_living": 1,
    "housing_providers": 2,
-   "legal_aid": 0,
-   "va_health_systems": 0,
-   "strong_evidence_share": 1.0,
-   "oldest_review": "2026-10-14",
+   "legal_aid": 8,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.921,
+   "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.831,
+   "thinness_score": 0.838,
    "thinness_rank": 20
   },
   {
@@ -721,6 +724,40 @@
    "thinness_rank": 21
   },
   {
+   "code": "MI",
+   "name": "Michigan",
+   "edition": "county",
+   "counties": 83,
+   "counties_with_local_office": 80,
+   "counties_with_regional_office": 2,
+   "local_office_share": 0.964,
+   "local_or_regional_reach": 0.982,
+   "offices": {
+    "local": 80,
+    "regional": 2,
+    "statewide_fallback": 1
+   },
+   "office_evidence": {
+    "B": 6,
+    "D": 77
+   },
+   "records": 52,
+   "record_evidence": {
+    "B": 52
+   },
+   "aging_agencies": 16,
+   "ombudsman_contacts": 0,
+   "independent_living": 13,
+   "housing_providers": 9,
+   "legal_aid": 0,
+   "va_health_systems": 0,
+   "strong_evidence_share": 0.43,
+   "oldest_review": "2026-10-08",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.847,
+   "thinness_rank": 22
+  },
+  {
    "code": "KY",
    "name": "Kentucky",
    "edition": "county",
@@ -737,38 +774,106 @@
    "office_evidence": {
     "B": 120
    },
-   "records": 57,
+   "records": 64,
    "record_evidence": {
-    "B": 57
+    "B": 64
    },
    "aging_agencies": 15,
    "ombudsman_contacts": 15,
-   "independent_living": 0,
+   "independent_living": 6,
    "housing_providers": 4,
-   "legal_aid": 0,
+   "legal_aid": 1,
    "va_health_systems": 0,
    "strong_evidence_share": 1.0,
    "oldest_review": "2026-10-08",
    "va_sites_benchmark": null,
    "thinness_score": 0.85,
-   "thinness_rank": 22
+   "thinness_rank": 23
+  },
+  {
+   "code": "UT",
+   "name": "Utah",
+   "edition": "county",
+   "counties": 29,
+   "counties_with_local_office": 0,
+   "counties_with_regional_office": 29,
+   "local_office_share": 0.0,
+   "local_or_regional_reach": 0.75,
+   "offices": {
+    "local": 0,
+    "regional": 29,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 29
+   },
+   "records": 44,
+   "record_evidence": {
+    "B": 44
+   },
+   "aging_agencies": 12,
+   "ombudsman_contacts": 11,
+   "independent_living": 8,
+   "housing_providers": 2,
+   "legal_aid": 1,
+   "va_health_systems": 0,
+   "strong_evidence_share": 1.0,
+   "oldest_review": "2026-10-14",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.85,
+   "thinness_rank": 24
+  },
+  {
+   "code": "VI",
+   "name": "U.S. Virgin Islands",
+   "edition": "county",
+   "counties": 1,
+   "counties_with_local_office": 1,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 1,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 1
+   },
+   "records": 12,
+   "record_evidence": {
+    "B": 10,
+    "C": 2
+   },
+   "aging_agencies": 1,
+   "ombudsman_contacts": 1,
+   "independent_living": 2,
+   "housing_providers": 1,
+   "legal_aid": 0,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.846,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.857,
+   "thinness_rank": 25
   },
   {
    "code": "WA",
    "name": "Washington",
    "edition": "county",
    "counties": 39,
-   "counties_with_local_office": 36,
+   "counties_with_local_office": 38,
    "counties_with_regional_office": 0,
-   "local_office_share": 0.923,
-   "local_or_regional_reach": 0.923,
+   "local_office_share": 0.974,
+   "local_or_regional_reach": 0.974,
    "offices": {
-    "local": 36,
+    "local": 38,
     "regional": 0,
-    "statewide_fallback": 3
+    "statewide_fallback": 1
    },
    "office_evidence": {
-    "B": 39
+    "B": 37,
+    "C": 2
    },
    "records": 30,
    "record_evidence": {
@@ -781,45 +886,11 @@
    "housing_providers": 8,
    "legal_aid": 3,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.739,
+   "strong_evidence_share": 0.71,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.851,
-   "thinness_rank": 23
-  },
-  {
-   "code": "DE",
-   "name": "Delaware",
-   "edition": "county",
-   "counties": 3,
-   "counties_with_local_office": 3,
-   "counties_with_regional_office": 0,
-   "local_office_share": 1.0,
-   "local_or_regional_reach": 1.0,
-   "offices": {
-    "local": 3,
-    "regional": 0,
-    "statewide_fallback": 0
-   },
-   "office_evidence": {
-    "B": 3
-   },
-   "records": 12,
-   "record_evidence": {
-    "B": 11,
-    "C": 1
-   },
-   "aging_agencies": 1,
-   "ombudsman_contacts": 1,
-   "independent_living": 2,
-   "housing_providers": 2,
-   "legal_aid": 1,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.933,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.878,
-   "thinness_rank": 24
+   "thinness_score": 0.875,
+   "thinness_rank": 26
   },
   {
    "code": "VT",
@@ -853,7 +924,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.88,
-   "thinness_rank": 25
+   "thinness_rank": 27
   },
   {
    "code": "ND",
@@ -887,7 +958,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.887,
-   "thinness_rank": 26
+   "thinness_rank": 28
   },
   {
    "code": "CT",
@@ -921,7 +992,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.889,
-   "thinness_rank": 27
+   "thinness_rank": 29
   },
   {
    "code": "PA",
@@ -940,9 +1011,9 @@
    "office_evidence": {
     "D": 67
    },
-   "records": 109,
+   "records": 110,
    "record_evidence": {
-    "B": 98,
+    "B": 99,
     "C": 11
    },
    "aging_agencies": 54,
@@ -951,11 +1022,78 @@
    "housing_providers": 9,
    "legal_aid": 7,
    "va_health_systems": 2,
-   "strong_evidence_share": 0.557,
+   "strong_evidence_share": 0.559,
    "oldest_review": "2026-10-08",
    "va_sites_benchmark": null,
-   "thinness_score": 0.889,
-   "thinness_rank": 28
+   "thinness_score": 0.89,
+   "thinness_rank": 30
+  },
+  {
+   "code": "GU",
+   "name": "Guam",
+   "edition": "county",
+   "counties": 1,
+   "counties_with_local_office": 1,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 1,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 1
+   },
+   "records": 12,
+   "record_evidence": {
+    "B": 12
+   },
+   "aging_agencies": 1,
+   "ombudsman_contacts": 1,
+   "independent_living": 0,
+   "housing_providers": 1,
+   "legal_aid": 1,
+   "va_health_systems": 1,
+   "strong_evidence_share": 1.0,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.895,
+   "thinness_rank": 31
+  },
+  {
+   "code": "DE",
+   "name": "Delaware",
+   "edition": "county",
+   "counties": 3,
+   "counties_with_local_office": 3,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 3,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 3
+   },
+   "records": 16,
+   "record_evidence": {
+    "B": 15,
+    "C": 1
+   },
+   "aging_agencies": 1,
+   "ombudsman_contacts": 1,
+   "independent_living": 2,
+   "housing_providers": 2,
+   "legal_aid": 5,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.947,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.897,
+   "thinness_rank": 32
   },
   {
    "code": "NY",
@@ -989,42 +1127,7 @@
    "oldest_review": "2026-10-08",
    "va_sites_benchmark": null,
    "thinness_score": 0.898,
-   "thinness_rank": 29
-  },
-  {
-   "code": "OR",
-   "name": "Oregon",
-   "edition": "county",
-   "counties": 36,
-   "counties_with_local_office": 36,
-   "counties_with_regional_office": 0,
-   "local_office_share": 1.0,
-   "local_or_regional_reach": 1.0,
-   "offices": {
-    "local": 36,
-    "regional": 0,
-    "statewide_fallback": 0
-   },
-   "office_evidence": {
-    "B": 31,
-    "C": 5
-   },
-   "records": 38,
-   "record_evidence": {
-    "B": 16,
-    "C": 22
-   },
-   "aging_agencies": 16,
-   "ombudsman_contacts": 1,
-   "independent_living": 8,
-   "housing_providers": 7,
-   "legal_aid": 1,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.635,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.901,
-   "thinness_rank": 30
+   "thinness_rank": 33
   },
   {
    "code": "OH",
@@ -1060,7 +1163,41 @@
    "oldest_review": "2026-09-30",
    "va_sites_benchmark": null,
    "thinness_score": 0.903,
-   "thinness_rank": 31
+   "thinness_rank": 34
+  },
+  {
+   "code": "WY",
+   "name": "Wyoming",
+   "edition": "county",
+   "counties": 23,
+   "counties_with_local_office": 21,
+   "counties_with_regional_office": 0,
+   "local_office_share": 0.913,
+   "local_or_regional_reach": 0.913,
+   "offices": {
+    "local": 21,
+    "regional": 0,
+    "statewide_fallback": 2
+   },
+   "office_evidence": {
+    "B": 23
+   },
+   "records": 35,
+   "record_evidence": {
+    "B": 31,
+    "C": 4
+   },
+   "aging_agencies": 23,
+   "ombudsman_contacts": 3,
+   "independent_living": 2,
+   "housing_providers": 1,
+   "legal_aid": 1,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.931,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.912,
+   "thinness_rank": 35
   },
   {
    "code": "MD",
@@ -1079,9 +1216,9 @@
    "office_evidence": {
     "B": 24
    },
-   "records": 59,
+   "records": 62,
    "record_evidence": {
-    "B": 30,
+    "B": 33,
     "C": 22,
     "D": 7
    },
@@ -1089,13 +1226,48 @@
    "ombudsman_contacts": 19,
    "independent_living": 7,
    "housing_providers": 8,
-   "legal_aid": 1,
+   "legal_aid": 4,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.651,
+   "strong_evidence_share": 0.663,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.913,
-   "thinness_rank": 32
+   "thinness_score": 0.916,
+   "thinness_rank": 36
+  },
+  {
+   "code": "OR",
+   "name": "Oregon",
+   "edition": "county",
+   "counties": 36,
+   "counties_with_local_office": 36,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 36,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 31,
+    "C": 5
+   },
+   "records": 48,
+   "record_evidence": {
+    "B": 26,
+    "C": 22
+   },
+   "aging_agencies": 16,
+   "ombudsman_contacts": 1,
+   "independent_living": 8,
+   "housing_providers": 7,
+   "legal_aid": 11,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.679,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.92,
+   "thinness_rank": 37
   },
   {
    "code": "SC",
@@ -1114,22 +1286,22 @@
    "office_evidence": {
     "B": 46
    },
-   "records": 23,
+   "records": 24,
    "record_evidence": {
-    "B": 19,
+    "B": 20,
     "C": 4
    },
    "aging_agencies": 10,
-   "ombudsman_contacts": 0,
+   "ombudsman_contacts": 1,
    "independent_living": 4,
    "housing_providers": 3,
    "legal_aid": 1,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.942,
+   "strong_evidence_share": 0.943,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.922,
-   "thinness_rank": 33
+   "thinness_score": 0.926,
+   "thinness_rank": 38
   },
   {
    "code": "NE",
@@ -1163,7 +1335,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.928,
-   "thinness_rank": 34
+   "thinness_rank": 39
   },
   {
    "code": "SD",
@@ -1197,41 +1369,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.931,
-   "thinness_rank": 35
-  },
-  {
-   "code": "AR",
-   "name": "Arkansas",
-   "edition": "county",
-   "counties": 75,
-   "counties_with_local_office": 71,
-   "counties_with_regional_office": 0,
-   "local_office_share": 0.947,
-   "local_or_regional_reach": 0.947,
-   "offices": {
-    "local": 71,
-    "regional": 0,
-    "statewide_fallback": 4
-   },
-   "office_evidence": {
-    "B": 75
-   },
-   "records": 32,
-   "record_evidence": {
-    "B": 30,
-    "C": 2
-   },
-   "aging_agencies": 8,
-   "ombudsman_contacts": 11,
-   "independent_living": 4,
-   "housing_providers": 3,
-   "legal_aid": 1,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.981,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.933,
-   "thinness_rank": 36
+   "thinness_rank": 40
   },
   {
    "code": "IA",
@@ -1265,24 +1403,60 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.934,
-   "thinness_rank": 37
+   "thinness_rank": 41
+  },
+  {
+   "code": "AR",
+   "name": "Arkansas",
+   "edition": "county",
+   "counties": 75,
+   "counties_with_local_office": 72,
+   "counties_with_regional_office": 0,
+   "local_office_share": 0.96,
+   "local_or_regional_reach": 0.96,
+   "offices": {
+    "local": 72,
+    "regional": 0,
+    "statewide_fallback": 3
+   },
+   "office_evidence": {
+    "B": 74,
+    "C": 1
+   },
+   "records": 33,
+   "record_evidence": {
+    "B": 31,
+    "C": 2
+   },
+   "aging_agencies": 8,
+   "ombudsman_contacts": 11,
+   "independent_living": 4,
+   "housing_providers": 3,
+   "legal_aid": 2,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.972,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.943,
+   "thinness_rank": 42
   },
   {
    "code": "TX",
    "name": "Texas",
    "edition": "county",
    "counties": 254,
-   "counties_with_local_office": 191,
+   "counties_with_local_office": 193,
    "counties_with_regional_office": 52,
-   "local_office_share": 0.752,
-   "local_or_regional_reach": 0.906,
+   "local_office_share": 0.76,
+   "local_or_regional_reach": 0.913,
    "offices": {
-    "local": 191,
+    "local": 193,
     "regional": 52,
-    "statewide_fallback": 11
+    "statewide_fallback": 9
    },
    "office_evidence": {
-    "B": 254
+    "B": 252,
+    "C": 2
    },
    "records": 108,
    "record_evidence": {
@@ -1295,45 +1469,11 @@
    "housing_providers": 10,
    "legal_aid": 4,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.994,
+   "strong_evidence_share": 0.989,
    "oldest_review": "2026-10-19",
    "va_sites_benchmark": null,
-   "thinness_score": 0.942,
-   "thinness_rank": 38
-  },
-  {
-   "code": "MS",
-   "name": "Mississippi",
-   "edition": "county",
-   "counties": 82,
-   "counties_with_local_office": 82,
-   "counties_with_regional_office": 0,
-   "local_office_share": 1.0,
-   "local_or_regional_reach": 1.0,
-   "offices": {
-    "local": 82,
-    "regional": 0,
-    "statewide_fallback": 0
-   },
-   "office_evidence": {
-    "B": 82
-   },
-   "records": 26,
-   "record_evidence": {
-    "B": 24,
-    "C": 2
-   },
-   "aging_agencies": 10,
-   "ombudsman_contacts": 1,
-   "independent_living": 6,
-   "housing_providers": 3,
-   "legal_aid": 1,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.981,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.943,
-   "thinness_rank": 39
+   "thinness_score": 0.945,
+   "thinness_rank": 43
   },
   {
    "code": "CA",
@@ -1367,7 +1507,7 @@
    "oldest_review": "2026-10-19",
    "va_sites_benchmark": null,
    "thinness_score": 0.946,
-   "thinness_rank": 40
+   "thinness_rank": 44
   },
   {
    "code": "TN",
@@ -1401,7 +1541,41 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.948,
-   "thinness_rank": 41
+   "thinness_rank": 45
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "edition": "county",
+   "counties": 82,
+   "counties_with_local_office": 82,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 82,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 82
+   },
+   "records": 28,
+   "record_evidence": {
+    "B": 26,
+    "C": 2
+   },
+   "aging_agencies": 10,
+   "ombudsman_contacts": 1,
+   "independent_living": 6,
+   "housing_providers": 3,
+   "legal_aid": 3,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.982,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.95,
+   "thinness_rank": 46
   },
   {
    "code": "CO",
@@ -1420,22 +1594,22 @@
    "office_evidence": {
     "B": 64
    },
-   "records": 49,
+   "records": 60,
    "record_evidence": {
-    "B": 27,
+    "B": 38,
     "C": 22
    },
    "aging_agencies": 16,
    "ombudsman_contacts": 16,
    "independent_living": 9,
    "housing_providers": 2,
-   "legal_aid": 1,
+   "legal_aid": 12,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.805,
+   "strong_evidence_share": 0.823,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.951,
-   "thinness_rank": 42
+   "thinness_score": 0.956,
+   "thinness_rank": 47
   },
   {
    "code": "GA",
@@ -1469,41 +1643,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.963,
-   "thinness_rank": 43
-  },
-  {
-   "code": "KS",
-   "name": "Kansas",
-   "edition": "county",
-   "counties": 105,
-   "counties_with_local_office": 105,
-   "counties_with_regional_office": 0,
-   "local_office_share": 1.0,
-   "local_or_regional_reach": 1.0,
-   "offices": {
-    "local": 105,
-    "regional": 0,
-    "statewide_fallback": 0
-   },
-   "office_evidence": {
-    "B": 105
-   },
-   "records": 36,
-   "record_evidence": {
-    "B": 31,
-    "C": 5
-   },
-   "aging_agencies": 11,
-   "ombudsman_contacts": 8,
-   "independent_living": 8,
-   "housing_providers": 3,
-   "legal_aid": 1,
-   "va_health_systems": 1,
-   "strong_evidence_share": 0.965,
-   "oldest_review": "2026-11-02",
-   "va_sites_benchmark": null,
-   "thinness_score": 0.976,
-   "thinness_rank": 44
+   "thinness_rank": 48
   },
   {
    "code": "NC",
@@ -1537,7 +1677,7 @@
    "oldest_review": "2026-10-20",
    "va_sites_benchmark": null,
    "thinness_score": 0.976,
-   "thinness_rank": 45
+   "thinness_rank": 49
   },
   {
    "code": "AL",
@@ -1572,7 +1712,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.98,
-   "thinness_rank": 46
+   "thinness_rank": 50
   },
   {
    "code": "NJ",
@@ -1606,7 +1746,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.982,
-   "thinness_rank": 47
+   "thinness_rank": 51
   },
   {
    "code": "FL",
@@ -1640,7 +1780,7 @@
    "oldest_review": "2026-10-19",
    "va_sites_benchmark": null,
    "thinness_score": 0.987,
-   "thinness_rank": 48
+   "thinness_rank": 52
   },
   {
    "code": "LA",
@@ -1675,7 +1815,7 @@
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
    "thinness_score": 0.987,
-   "thinness_rank": 49
+   "thinness_rank": 53
   },
   {
    "code": "MO",
@@ -1694,22 +1834,56 @@
    "office_evidence": {
     "B": 115
    },
-   "records": 51,
+   "records": 60,
    "record_evidence": {
-    "B": 43,
+    "B": 52,
     "C": 8
    },
    "aging_agencies": 10,
    "ombudsman_contacts": 8,
    "independent_living": 21,
    "housing_providers": 6,
-   "legal_aid": 1,
+   "legal_aid": 10,
    "va_health_systems": 1,
-   "strong_evidence_share": 0.952,
+   "strong_evidence_share": 0.954,
    "oldest_review": "2026-11-02",
    "va_sites_benchmark": null,
-   "thinness_score": 0.988,
-   "thinness_rank": 50
+   "thinness_score": 0.989,
+   "thinness_rank": 54
+  },
+  {
+   "code": "KS",
+   "name": "Kansas",
+   "edition": "county",
+   "counties": 105,
+   "counties_with_local_office": 105,
+   "counties_with_regional_office": 0,
+   "local_office_share": 1.0,
+   "local_or_regional_reach": 1.0,
+   "offices": {
+    "local": 105,
+    "regional": 0,
+    "statewide_fallback": 0
+   },
+   "office_evidence": {
+    "B": 105
+   },
+   "records": 47,
+   "record_evidence": {
+    "B": 42,
+    "C": 5
+   },
+   "aging_agencies": 11,
+   "ombudsman_contacts": 8,
+   "independent_living": 8,
+   "housing_providers": 3,
+   "legal_aid": 12,
+   "va_health_systems": 1,
+   "strong_evidence_share": 0.967,
+   "oldest_review": "2026-11-02",
+   "va_sites_benchmark": null,
+   "thinness_score": 0.992,
+   "thinness_rank": 55
   },
   {
    "code": "IN",
@@ -1728,21 +1902,21 @@
    "office_evidence": {
     "B": 92
    },
-   "records": 55,
+   "records": 65,
    "record_evidence": {
-    "B": 55
+    "B": 65
    },
    "aging_agencies": 15,
    "ombudsman_contacts": 18,
-   "independent_living": 0,
+   "independent_living": 9,
    "housing_providers": 9,
-   "legal_aid": 0,
+   "legal_aid": 1,
    "va_health_systems": 0,
    "strong_evidence_share": 1.0,
    "oldest_review": "2026-10-19",
    "va_sites_benchmark": null,
    "thinness_score": 1.0,
-   "thinness_rank": 51
+   "thinness_rank": 56
   }
  ],
  "world": {
