@@ -366,6 +366,11 @@ need(mwc.to_row(dict(mitem, how_given=False), [mpage], 'CA', mfam, '2026-12-02')
 need(not mwc.own_page('https://gvs.georgia.gov/'), "a US state's site is never a country's source")
 need(not mwc.own_page('https://en.wikipedia.org/wiki/X') and mwc.own_page('https://www.canada.ca/en.html'),
      'an encyclopedia is never read as a source')
+mtried = mwc.tried_before('ad', 'start', '2099-01-01')
+need(bool(mtried) and all(u.startswith('http') for u in mtried), "a second pass knows the pages the first pass read")
+need('Name different pages' in mwc.search_prompt({'name': 'Andorra'}, mfam, mtried)[1]
+     and 'Name different pages' not in mwc.search_prompt({'name': 'Andorra'}, mfam)[1],
+     'only a second pass asks the search for different pages')
 
 if problems:
     print('\n'.join(problems))

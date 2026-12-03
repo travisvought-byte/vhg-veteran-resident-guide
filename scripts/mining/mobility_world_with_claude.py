@@ -104,7 +104,7 @@ def mobility(cfg):
     return world, families
 
 
-def search_prompt(country, family):
+def search_prompt(country, family, tried=()):
     system = ('You find official web pages for Mobility Talk, a free public guide for disabled people and their '
               'families. Name only a page on the website of the government agency or national body that runs the '
               'service: a ministry or agency, the national disability council or one-stop service, the national human '
@@ -118,7 +118,25 @@ Search one query at a time, in English and in the country's own language. Give a
 End your reply with one JSON object and nothing after it:
 {{"pages": [{{"url": "<page address>", "org": "<who runs it>"}}]}}
 Give each address exactly as the search returned it."""
+    if tried:
+        user += ('\n\nAn earlier search already tried these pages, and they either failed to load or showed no such '
+                 'service. Name different pages, on the same body\'s website or another official one:\n'
+                 + '\n'.join(f'- {u}' for u in tried))
     return system, user
+
+
+def tried_before(code, section, today):
+    """Every page an earlier pass of this job read for this country and section."""
+    urls = []
+    for path in sorted(OUT_DIR.glob(f'{code.lower()}-{section}-*.json')):
+        if today in path.name:
+            continue
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        urls += [p['url'] for p in data.get('pages', []) if p.get('url') and p['url'] not in urls]
+    return urls
 
 
 def read_prompt(country, family, pages):
@@ -191,12 +209,16 @@ def run_item(item, cfg, world, families, today, run, dry_run=False):
     client = accounts.client()
     d = cfg['discover']
     tools = [{'type': d['tool'], 'name': 'web_search', 'max_uses': d['max_searches']}]
-    system, user = search_prompt(country, family)
+    tried = tried_before(code, section, today) if cfg.get('pass', 1) > 1 else []
+    system, user = search_prompt(country, family, tried)
     text, use = hwc.search(cfg, client, tools, system, user, run, d['max_cost_usd'])
     wanted, not_taken = [], []
     for lead in hwc.reply_list(text, 'pages'):
         url = str(lead.get('url') or '').strip() if isinstance(lead, dict) else ''
         if not url or url in [w['url'] for w in wanted]:
+            continue
+        if url in tried:
+            not_taken.append({'url': url, 'why': 'read by an earlier pass'})
             continue
         if not own_page(url):
             not_taken.append({'url': url, 'why': 'not an organization\'s own page'})
@@ -230,7 +252,8 @@ def run_item(item, cfg, world, families, today, run, dry_run=False):
     lines.append(f"Model {cfg['model']}: {run['calls']} call(s), {run['searches']} search(es), "
                  f"${run['cost_usd']:.3f} for this section.")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / f'{code.lower()}-{section}-{today}.json'
+    suffix = f"-p{cfg['pass']}" if cfg.get('pass', 1) > 1 else ''
+    path = OUT_DIR / f'{code.lower()}-{section}-{today}{suffix}.json'
     c.write_json(path, {
         'place': code, 'section': section, 'retrieved_on': today,
         'read_by': f"scripts/mining/mobility_world_with_claude.py with {cfg['model']}",

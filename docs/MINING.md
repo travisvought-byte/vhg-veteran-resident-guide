@@ -133,7 +133,9 @@ an encyclopedia or a directory); `scripts/mining/mobility_world_with_claude.py` 
 refuses or shows a bot check, and keeps a row only when the page prints the service's or organization's name as
 Claude copied it, and a phone only when the page prints it. The rows, in the mobility repository's research format,
 land in `data/mining/mobility-research/`; a person stages them there with `scripts/mining/stage.py`, looks them over
-and promotes them.
+and promotes them. Raising `pass` reruns the queue as a second pass: the search is given the pages earlier passes read
+(which failed or showed no service) and asked for different ones, those pages are never read again, and the research
+file name ends in `-p<pass>`.
 
 ## Cadence
 
