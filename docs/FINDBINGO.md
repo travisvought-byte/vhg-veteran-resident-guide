@@ -911,3 +911,26 @@ Each pick links to a store search with **no affiliate ID** until Travis joins a 
 (they change, and Amazon's terms limit showing its ratings), never ties a purchase to a donation (Amazon's operating
 agreement bars that), and names no brand as a partner until it has agreed. Halls are reminded that paper and cages for
 a licensed game come from a licensed distributor in most states.
+
+## Hall books for Ohio (first version, December 3, 2026)
+
+findbingo.org/halls/books/ keeps an Ohio bingo hall's records for paper bingo: traditional games and paper instant
+tickets. Travis asked for it on December 3, 2026 ("Build it"), simple like the rest of the sites: the page asks "What do
+you want to do?", a search box takes people to the answer or the task, and the usual tasks are one tap away.
+
+- **Files:** `templates/findbingo/books-core.js` (the math and Ohio's rules, no page code), `books.js` (the screens),
+  `books.css`; `books_page` and `nested` in `scripts/findbingo_site.py`. Tests: `tests/findbingo-books.cjs`.
+- **What it does:** the Attorney General's Bingo Daily Session Summary (money in, instant bingo gross profit, prizes,
+  deposit check), the Instant Ticket Tracker (columns A to P with the form's math, distributor fees, sales tax, print and
+  CSV), bills from the 2915.01 expense list, bank deposits and a check register, gifts of net profit with the 2915.101
+  share for veteran, fraternal and sporting groups, flags (cash payments, rent caps, $600 and W-2G prizes, deposit
+  mismatches, over or short deals, more than 9 sessions a week, the November 1 inventory), and the year's totals.
+- **Privacy:** everything stays in the browser's own storage on the hall's device (`fb-books`, `fb-books-meta`). Nothing
+  is sent anywhere; people back up to a JSON file and open it on another device. Winners' names and Social Security
+  numbers are never typed in: the page asks only that they are on the paper record.
+- **Not covered:** electronic instant bingo (a licensed, lab-tested system in Ohio), filing anything with the state,
+  other states.
+- **Held back until Travis says:** `noindex`, not in the sitemap, not linked from the halls page or anywhere else, no
+  AdSense (`NO_ADSENSE`), no prices, nothing sent to the Attorney General. Which company sells it is his call.
+- Rules as read December 3, 2026: Ohio Revised Code 2915.01, 2915.09, 2915.10, 2915.101; OAC 109:1-4; the AG's Instant
+  Ticket Tracker (Rev. 7/26) and Bingo Daily Session Summary.

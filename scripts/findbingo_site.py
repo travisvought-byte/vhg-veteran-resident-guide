@@ -412,6 +412,8 @@ Lists updated {_date_label(generated_on)}.
                                                ld=(_crumbs(('Free solitaire', 'solitaire/')),), boxed=False)
     pages['word-search/index.html'] = _info_page('word-search', *wordsearch_page(root, game_facts), games_style, analytics, generated_on,
                                                  ld=(_crumbs(('Free daily word search', 'word-search/')),), boxed=False)
+    pages['halls/books/index.html'] = nested(_info_page('halls/books', *books_page(root), style.replace('</style>', (root / BOOKS_CSS).read_text() + '</style>'),
+                                                        analytics, generated_on, trail=(('For bingo halls', '../halls/'),), boxed=False))
     # Ad pictures are served beside the pages, in ads/.
     pages.update({'ads/' + a['image'].rsplit('/', 1)[1]: (root / a['image']).read_bytes() for a in ads if a.get('image')})
     site = {
@@ -2959,6 +2961,51 @@ def wordsearch_page(root, facts):
     return title, description, 'Free daily word search', lead, body
 
 
+
+# Hall books (owner direction, December 3, 2026: "Build it" for Ohio, inside findbingo.org; "what do you want to do, or
+# search and take you to the proper answer, or the workflow"). Ohio paper bingo: the Attorney General's daily session
+# sheet and Instant Ticket Tracker, bills, deposits, the share for charity, flags against Ohio's rules, and the year end.
+# Everything stays in the browser on the hall's own device. A first version for the owner to review: kept out of search
+# (noindex), the sitemap and the site's links until he says, with no ads and no prices.
+BOOKS_SCRIPTS = ('templates/findbingo/books-core.js', 'templates/findbingo/books.js')
+BOOKS_CSS = 'templates/findbingo/books.css'
+OHIO_LAW = (('2915.01', 'https://codes.ohio.gov/ohio-revised-code/section-2915.01'), ('2915.09', 'https://codes.ohio.gov/ohio-revised-code/section-2915.09'),
+            ('2915.10', 'https://codes.ohio.gov/ohio-revised-code/section-2915.10'), ('2915.101', 'https://codes.ohio.gov/ohio-revised-code/section-2915.101'))
+
+
+def books_page(root):
+    """findbingo.org/halls/books/: an Ohio bingo hall's books, kept on its own device."""
+    scripts = '\n'.join((root / f).read_text() for f in BOOKS_SCRIPTS)
+    assert '</script' not in scripts.lower()
+    law = ', '.join(_ext(url, 'Ohio Revised Code ' + n) for n, url in OHIO_LAW)
+    app = ('<div id="bk" class="bk">'
+           '<p class="bk-intro">For Ohio paper bingo: traditional games and paper instant tickets. Everything you type stays in this browser on this device. '
+           'Nothing is sent to Find Bingo or anyone else, so back up your books to a file from time to time.</p>'
+           '<p id="bk-msg" class="bk-msg" role="status"></p><div id="bk-view"></div>'
+           '<noscript><p class="empty">These books need JavaScript turned on in your browser.</p></noscript></div>')
+    about = (
+        '<section class="info bk-about" aria-labelledby="bk-about-h"><h2 id="bk-about-h">About these books</h2>'
+        '<p>They follow the Ohio Attorney General’s Bingo Daily Session Summary and Instant Ticket Tracker, line for line, and do the math for you. '
+        'They also watch for what Ohio’s bingo law asks of a hall: bills paid by check or transfer from the bingo account, rent caps, records for prizes '
+        'of $600 or more, the share of net profit for charitable purposes, and the November 1 inventory.</p>'
+        '<p>They don’t cover electronic instant bingo, which in Ohio runs on a licensed, tested system. They don’t file anything or send anything '
+        'to the state. They help you keep good records; the law and the Attorney General’s rules decide.</p>'
+        f'<p class="small">Rules as read December 3, 2026: {law}, and Ohio Administrative Code chapter 109:1-4.</p>'
+        '<p>Questions or something wrong? <a href="' + escape(_mailto('Find Bingo hall books', 'What happened:\nWhat you expected:\n')) + '">Tell us</a>.</p></section>')
+    title = 'Bingo Hall Books for Ohio | FindBingo.org'
+    description = ('Keep an Ohio bingo hall’s records the way the Attorney General’s forms ask: sessions, instant ticket deals, bills, deposits '
+                   'and the year end.')
+    lead = 'What do you want to do? Search, or tap a task. The math and Ohio’s rules are built in.'
+    assert len(title) <= 70 and len(description) <= 165 and not COUNT_WORDS.search(title + description + lead)
+    return title, description, 'Bingo hall books', lead, app + about + '<script>' + scripts + '</script>'
+
+
+def nested(page, robots='noindex,follow'):
+    """A page two folders down (findbingo.org/halls/books/): its links climb one more folder, and it stays out of search."""
+    assert page.count('<link rel="canonical"') == 1
+    return page.replace('href="../', 'href="../../').replace('<link rel="canonical"', f'<meta name="robots" content="{robots}">\n<link rel="canonical"', 1)
+
+
 def _ws_themes(root):
     """The word search's themes, in order, read from wordsearch-core.js so the page and the game always agree."""
     core = (root / WORDSEARCH_SCRIPTS[0]).read_text()
@@ -2983,7 +3030,8 @@ ADSENSE_BASE = 'bingo-site/findbingo/'
 # Pages that never load the ad code: page not found, the print-only poster, the privacy, terms and about pages, and the
 # forwarding page left at the bingo class's old address.
 # learn/ is only a forwarding page now: the bingo class moved to how-to-play-bingo/ (November 27, 2026).
-NO_ADSENSE = ('404.html', 'ohio/poster.html', 'privacy/index.html', 'terms/index.html', 'about/index.html', 'learn/index.html')
+# halls/books/ is a working tool for the people who keep a hall's records, still under review (December 3, 2026).
+NO_ADSENSE = ('404.html', 'ohio/poster.html', 'privacy/index.html', 'terms/index.html', 'about/index.html', 'learn/index.html', 'halls/books/index.html')
 
 
 def adsense(result):
