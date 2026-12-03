@@ -1,0 +1,51 @@
+{
+ "place": "TL",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://segurancasocial.gov.tl/beneficios/parentalidadetet",
+   "ok": true,
+   "kind": "html",
+   "chars": 19549,
+   "cut": true
+  },
+  {
+   "url": "https://timor-leste.gov.tl/?p=34771&lang=tp",
+   "ok": true,
+   "kind": "html",
+   "chars": 4102,
+   "cut": false
+  },
+  {
+   "url": "https://www.pdhj.tl/pdhj-destaka-kompromisu-ba-direitu-defisiensia-no-dezenvolvimentu-inkluzivu-iha-konferensia-nasional/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7750,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TL",
+   "family": "world-start",
+   "section": "start",
+   "name": "Office of the Provedor for Human Rights and Justice (PDHJ)",
+   "org": "Office of the Provedor for Human Rights and Justice (PDHJ), Timor-Leste's national human rights institution",
+   "what": "PDHJ receives and processes complaints about violations of the rights of people with disabilities, and carries out monitoring and recommendations so that people with disabilities can access government subsidies and enjoy their rights.",
+   "how": "The page gives an office address at Ave Caicoli, Dili, and an email address, info@pdhj.tl, for contacting PDHJ.",
+   "phone": "",
+   "url": "https://www.pdhj.tl/pdhj-destaka-kompromisu-ba-direitu-defisiensia-no-dezenvolvimentu-inkluzivu-iha-konferensia-nasional/",
+   "sources": [
+    "https://www.pdhj.tl/pdhj-destaka-kompromisu-ba-direitu-defisiensia-no-dezenvolvimentu-inkluzivu-iha-konferensia-nasional/"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on pdhj.tl by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "place": "IR",
+ "section": "money",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.behzisti.ir/service/services-1/services-2",
+   "ok": true,
+   "kind": "html",
+   "chars": 1225,
+   "cut": false
+  },
+  {
+   "url": "https://www.behzisti.ir/news/126881/%D8%AC%D9%84%D8%B3%D9%87-%D8%AA%D9%88%D8%AC%DB%8C%D9%87%DB%8C-%D8%AB%D8%A8%D8%AA-%DA%A9%D9%85%DA%A9-%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%85%D8%B9%DB%8C%D8%B4%D8%AA%DB%8C-%D9%85%D8%A7%D8%AF%D9%87-%DB%B2%DB%B7-%D9%85%D8%B9%D9%84%D9%88%D9%84%DB%8C%D9%86-%D8%B4%D8%AF%DB%8C%D8%AF-%D9%88-%D8%AE%DB%8C%D9%84%DB%8C",
+   "ok": true,
+   "kind": "html",
+   "chars": 5112,
+   "cut": false
+  },
+  {
+   "url": "https://www.behzisti.ir/news/481/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%AD%D9%85%D8%A7%DB%8C%D8%AA-%D8%A7%D8%B2-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%AF%D8%A7%D8%B1%D8%A7%DB%8C-%D9%85%D8%B9%D9%84%D9%88%D9%84%DB%8C%D8%AA",
+   "ok": true,
+   "kind": "html",
+   "chars": 24670,
+   "cut": true
+  },
+  {
+   "url": "https://behzisti.ir/news/43220/%D8%AD%D9%82-%D9%BE%D8%B1%D8%B3%D8%AA%D8%A7%D8%B1%DB%8C-%D8%B4%D8%A7%D9%85%D9%84-%D8%AD%D8%A7%D9%84-%DA%86%D9%87-%DA%A9%D8%B3%D8%A7%D9%86%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF",
+   "ok": true,
+   "kind": "html",
+   "chars": 5386,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

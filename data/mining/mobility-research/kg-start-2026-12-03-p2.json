@@ -1,0 +1,51 @@
+{
+ "place": "KG",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mlsp.gov.kg/ru/2026/07/02/czifrovizacziya-msek-na-sajte-msek-kg-dostupny-statistika-instrukczii-i-servis-obratnoj-svyazi/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4778,
+   "cut": false
+  },
+  {
+   "url": "https://mlsp.gov.kg/ru/chasto-zadavaemye-voprosy/",
+   "ok": true,
+   "kind": "html",
+   "chars": 94154,
+   "cut": true
+  },
+  {
+   "url": "https://mlsp.gov.kg/ru/2026/10/14/v-kyrgyzstane-izmenili-poryadok-ustanovleniya-invalidnosti-dlya-detej-chto-novogo/",
+   "ok": true,
+   "kind": "html",
+   "chars": 5075,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "KG",
+   "family": "world-start",
+   "section": "start",
+   "name": "Republican Center for Medico-Social Expertise (msek.kg website)",
+   "org": "Republican Center for Medico-Social Expertise",
+   "what": "The website msek.kg gives statistics on people with disabilities, the locations of all inter-district medico-social expert commissions, and step-by-step instructions for the procedure of establishing disability, including the documents needed. It also offers feedback via QR codes of regional MSEK heads to rate service and send suggestions.",
+   "how": "A person can use the official website msek.kg to find the nearest commission, read the instructions, and leave feedback through the QR codes.",
+   "phone": "",
+   "url": "https://mlsp.gov.kg/ru/2026/07/02/czifrovizacziya-msek-na-sajte-msek-kg-dostupny-statistika-instrukczii-i-servis-obratnoj-svyazi/",
+   "sources": [
+    "https://mlsp.gov.kg/ru/2026/07/02/czifrovizacziya-msek-na-sajte-msek-kg-dostupny-statistika-instrukczii-i-servis-obratnoj-svyazi/"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mlsp.gov.kg by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "place": "BD",
+ "section": "rights",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://nhrc.org.bd/site/page/9d486496-1c8a-45d9-b7e6-c7b5b9d13590/procedure-for-lodging-complaints",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://nhrc.org.bd/site/page/240bf30d-1b94-4878-8e36-1e904a66d5e3/%E0%A6%85%E0%A6%AD%E0%A6%BF%E0%A6%AF%E0%A7%8B%E0%A6%97-%E0%A6%95%E0%A6%B0%E0%A7%81%E0%A6%A8",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://nhrc.org.bd/site/page/1c65dfa1-f9c2-48e9-a66b-eab8de75d9b1/-",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

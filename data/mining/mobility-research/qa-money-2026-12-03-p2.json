@@ -1,0 +1,49 @@
+{
+ "place": "QA",
+ "section": "money",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.msdf.gov.qa/en/services",
+   "ok": true,
+   "kind": "html",
+   "chars": 1258,
+   "cut": false
+  },
+  {
+   "url": "https://msdf.gov.qa/en/node",
+   "ok": true,
+   "kind": "html",
+   "chars": 5294,
+   "cut": false
+  },
+  {
+   "url": "https://hukoomi.gov.qa/en/services/apply-for-social-security-pension",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "QA",
+   "family": "world-money",
+   "section": "money",
+   "name": "Submit a social security service application",
+   "org": "Ministry of Social Development and Family",
+   "what": "Lets several categories of people, including disabled persons, apply for a social security pension, along with assistance in lieu of servant. Cabinet Resolution No. (46) of 2014 sets the pension value under Law No. (38) of 1995 on social security.",
+   "how": "The page lists a 'Get the service' link for this service, but it does not give a phone number, email, office or other contact details.",
+   "phone": "",
+   "url": "https://www.msdf.gov.qa/en/services",
+   "sources": [
+    "https://www.msdf.gov.qa/en/services"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on msdf.gov.qa by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "place": "FJ",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://ncpdfiji.org/affiliates/",
+   "ok": true,
+   "kind": "html",
+   "chars": 17968,
+   "cut": true
+  },
+  {
+   "url": "https://ncpdfiji.org/wp-content/uploads/2021/09/DISABILITY-SECTOR-DIRECTORY-FINAL.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 47785,
+   "cut": true
+  },
+  {
+   "url": "https://www.fiji.gov.fj/Media-Centre/News/9,400-RECIPIENTS-BENEFIT-FROM-DISABILITY-ALLOWANCE",
+   "ok": false,
+   "why": "HTTP 404"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "FJ",
+   "family": "world-start",
+   "section": "start",
+   "name": "National Council for Persons with Disabilities (NCPD) Head Office",
+   "org": "National Council for Persons with Disabilities",
+   "what": "Acts as the coordinating body for all organizations dealing with the care and rehabilitation of persons with disabilities. It raises awareness of disability rights and works to uphold, promote and enforce the rights of persons with disabilities.",
+   "how": "Contact the head office at the NCPD Complex, 3 Brown St, Toorak, Suva, by phone on 331 9045 or by email at secretariat@ncpdfiji.org.",
+   "phone": "331 9045",
+   "url": "https://ncpdfiji.org/wp-content/uploads/2021/09/DISABILITY-SECTOR-DIRECTORY-FINAL.pdf",
+   "sources": [
+    "https://ncpdfiji.org/wp-content/uploads/2021/09/DISABILITY-SECTOR-DIRECTORY-FINAL.pdf"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpdfiji.org by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "FJ",
+   "family": "world-start",
+   "section": "start",
+   "name": "Fiji Disabled Peoples Federation (FDPF)",
+   "org": "Fiji Disabled Peoples Federation",
+   "what": "A national cross-disability organization led and managed by persons with disabilities, with 16 branches all over Fiji. It provides advocacy and awareness, a business empowerment program, creating employment opportunities, and support services.",
+   "how": "Contact the main office by phone on 331 1203 or by email at fdpfoffice@fdpf.org, or visit the NCPD Complex, 3 Brown St, Toorak, Suva; branches are contacted through the main office.",
+   "phone": "331 1203",
+   "url": "https://ncpdfiji.org/affiliates/",
+   "sources": [
+    "https://ncpdfiji.org/affiliates/"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncpdfiji.org by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

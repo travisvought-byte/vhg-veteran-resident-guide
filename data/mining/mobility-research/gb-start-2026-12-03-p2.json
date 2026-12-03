@@ -1,0 +1,51 @@
+{
+ "place": "GB",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.gov.uk/contact-jobcentre-plus",
+   "ok": true,
+   "kind": "html",
+   "chars": 1133,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.uk/access-to-work",
+   "ok": true,
+   "kind": "html",
+   "chars": 2454,
+   "cut": false
+  },
+  {
+   "url": "https://www.gov.uk/government/organisations/office-for-disability-issues",
+   "ok": true,
+   "kind": "html",
+   "chars": 1288,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GB",
+   "family": "world-start",
+   "section": "start",
+   "name": "Jobcentre Plus",
+   "org": "Jobcentre Plus (UK government)",
+   "what": "The page covers contacting Jobcentre Plus about new benefit claims, existing benefit claims, and changing or cancelling an appointment. It also points to services to find a job and to get a National Insurance number.",
+   "how": "A person can find their nearest office through the local office search and write to it using the address from that search or from any letters they have been sent.",
+   "phone": "",
+   "url": "https://www.gov.uk/contact-jobcentre-plus",
+   "sources": [
+    "https://www.gov.uk/contact-jobcentre-plus"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gov.uk by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

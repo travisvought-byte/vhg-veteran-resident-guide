@@ -1,0 +1,56 @@
+{
+ "place": "SR",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://socialaffairs.gov.sr/directoraten/directoraat-volkshuisvesting/onderdirectoraat-algemeen-maatschappelijke-zorg/dienst-algemeen-maatschappelijke-zorg/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://gov.sr/ministeries/ministerie-van-sociale-zaken-en-huisvesting/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1886,
+   "cut": false
+  },
+  {
+   "url": "https://gov.sr/voedselpakketten-en-sociale-bijstand-eenvoudiger-beschikbaar/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3819,
+   "cut": false
+  },
+  {
+   "url": "https://gov.sr/sozavo-wil-af-van-cashcultuur-en-achterstanden-wegwerken/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4691,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "SR",
+   "family": "world-start",
+   "section": "start",
+   "name": "Social Care Helpdesk",
+   "org": "Management Team for Effective Implementation of the Social Programme, Office of the President (supporting the Ministry of Social Affairs and Housing)",
+   "what": "The helpdesk gives citizens direct help and information about purchasing power support, financial assistance for people with a disability and financial assistance for socially weak households. People can turn to it for help applying for financial support.",
+   "how": "A person can reach the helpdesk on WhatsApp at +597-7293615.",
+   "phone": "",
+   "url": "https://gov.sr/voedselpakketten-en-sociale-bijstand-eenvoudiger-beschikbaar/",
+   "sources": [
+    "https://gov.sr/voedselpakketten-en-sociale-bijstand-eenvoudiger-beschikbaar/"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gov.sr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

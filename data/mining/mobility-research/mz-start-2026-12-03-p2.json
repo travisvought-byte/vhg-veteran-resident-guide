@@ -1,0 +1,39 @@
+{
+ "place": "MZ",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.inas.gov.mz",
+   "ok": true,
+   "kind": "html",
+   "chars": 294,
+   "cut": false
+  },
+  {
+   "url": "https://www.famod.org/sobre",
+   "ok": true,
+   "kind": "html",
+   "chars": 937,
+   "cut": false
+  },
+  {
+   "url": "https://www.famod.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3621,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Forum of Mozambican Associations of Persons with Disabilities (FAMOD)",
+   "url": "https://www.famod.org/",
+   "why": "the page does not print the name or organization Claude gave"
+  }
+ ],
+ "rows": []
+}

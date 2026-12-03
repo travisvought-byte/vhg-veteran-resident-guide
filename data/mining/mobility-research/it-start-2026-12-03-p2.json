@@ -1,0 +1,56 @@
+{
+ "place": "IT",
+ "section": "start",
+ "retrieved_on": "2026-12-03",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.disabilita.governo.it/it/dipartimento-per-le-politiche-in-favore-delle-persone-con-disabilita/funzioni-e-competenze/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4095,
+   "cut": false
+  },
+  {
+   "url": "https://www.disabilita.governo.it/it/dipartimento-per-le-politiche-in-favore-delle-persone-con-disabilita/organizzazione/",
+   "ok": true,
+   "kind": "html",
+   "chars": 22199,
+   "cut": true
+  },
+  {
+   "url": "https://www.governo.it/it/dipartimenti/ufficio-le-politiche-favore-delle-persone-con-disabilit",
+   "ok": true,
+   "kind": "html",
+   "chars": 1170,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [
+  {
+   "url": "https://disabilita.governo.it/en/the-department/",
+   "why": "read by an earlier pass"
+  }
+ ],
+ "held": [],
+ "rows": [
+  {
+   "place": "IT",
+   "family": "world-start",
+   "section": "start",
+   "name": "Department for Policies in Favour of Persons with Disabilities",
+   "org": "Presidency of the Council of Ministers (Italian Government)",
+   "what": "The national government department that coordinates and promotes policies for the rights, inclusion and autonomy of disabled people. It also handles requests for information or reports about the condition of disability.",
+   "how": "A person can contact the Department by phone, email or certified email, or at its office in Via della Panetteria 18/A, Rome.",
+   "phone": "06/6779.5340",
+   "url": "https://www.disabilita.governo.it/it/dipartimento-per-le-politiche-in-favore-delle-persone-con-disabilita/funzioni-e-competenze/",
+   "sources": [
+    "https://www.disabilita.governo.it/it/dipartimento-per-le-politiche-in-favore-delle-persone-con-disabilita/funzioni-e-competenze/"
+   ],
+   "reviewed_on": "2026-12-03",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on disabilita.governo.it by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}
