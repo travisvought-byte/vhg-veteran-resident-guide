@@ -1,0 +1,75 @@
+/* Hall books (findbingo.org/halls/books/, December 3, 2026). Big print and big tap targets like the rest of Find Bingo;
+   every state is said in words as well as shown, and the colors come from the site's light and dark variables. */
+.bk{max-width:980px}
+.bk-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 20px 20px;margin:0 0 16px}
+.bk h2{font:700 clamp(24px,4vw,30px)/1.25 Georgia,"Times New Roman",serif;color:var(--head);margin:8px 0 10px}
+.bk h2:focus{outline:none}.bk h2:focus-visible{outline:3px solid #b8862b;outline-offset:3px}
+.bk h3{font-size:22px;color:var(--head);margin:20px 0 8px}
+.bk-lead{font-size:19px;margin:0 0 12px;max-width:760px}
+.bk-org{margin:6px 0 0;font-size:17px;font-weight:700}
+.bk-msg:not(:empty){background:var(--card);border:2px solid var(--accent);border-left-width:8px;border-radius:12px;padding:10px 16px;margin:0 0 14px;font-size:19px;font-weight:700}
+.bk-btn{display:inline-flex;align-items:center;min-height:52px;padding:6px 16px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-size:18px;font-weight:800;text-align:left;line-height:1.25;cursor:pointer}
+.bk-btn:hover,.bk-btn:focus-visible{background:var(--green);border-color:var(--green);color:#fff}
+.bk-btn.main{background:var(--green);border-color:var(--green);color:#fff}
+.bk-btn.main:hover,.bk-btn.main:focus-visible{background:var(--navy);border-color:var(--navy)}
+.bk-del{border-color:#a32d22;color:#a32d22}.bk-del:hover,.bk-del:focus-visible{background:#a32d22;border-color:#a32d22;color:#fff}
+.bk-link{background:none;border:0;padding:4px;color:var(--link);text-decoration:underline;font-size:16px;cursor:pointer}
+.bk-bar{margin:0 0 10px}
+.bk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0}
+.bk-tasks{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.bk-tasks .bk-btn{width:100%;min-height:64px;font-size:19px}
+.bk-search label{font-size:20px}
+.bk-search .bk-row{margin:0}
+.bk-search input{flex:1 1 280px;min-height:58px;font-size:21px;padding:8px 14px;border:2px solid #6f8279;background:var(--card);color:var(--ink)}
+.bk-results:not(:empty){margin:12px 0}
+.bk-found{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bk-answer{border:2px solid var(--line);border-left:8px solid var(--accent);border-radius:12px;padding:6px 16px 12px}
+.bk-answer p{margin:6px 0;max-width:760px}.bk-q{font-weight:800;color:var(--head);font-size:19px}
+.bk-attn,.bk-remind{margin:14px 0;font-size:18px}.bk-remind{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.bk-ok{font-weight:700}.bk-ok::before{content:"✓ "}
+.bk-f{margin:0 0 14px}
+.bk-f label{font-size:18px;margin-bottom:4px}
+.bk-f input,.bk-f select{width:100%;max-width:460px;min-height:52px;padding:6px 12px;border:2px solid #6f8279;background:var(--card);color:var(--ink);font-size:19px;box-sizing:border-box}
+.bk-f input[type=file]{border-style:dashed}
+.bk-f input[aria-invalid=true]{border-color:#a32d22;border-width:3px}
+.bk-in{position:relative;display:block;max-width:460px}
+.bk-in input{padding-left:28px}
+.bk-dollar{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--ink);pointer-events:none}
+.bk-hint{font-size:16px;margin:0 0 6px;max-width:700px}
+.bk-check{font-size:18px;margin:4px 0}
+.bk fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 16px 8px;margin:0 0 16px}
+.bk legend{font-weight:800;font-size:20px;color:var(--head);padding:0 6px}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 18px}
+.bk-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 14px}
+.bk-rows{list-style:none;padding:0;margin:0}.bk-rows>li{border-bottom:1px dashed var(--line);padding:6px 0 4px;margin:0 0 6px}
+.bk-errors{border:3px solid #a32d22;border-radius:12px;padding:4px 16px 8px;margin:0 0 16px}
+.bk-errors h3{margin:8px 0 4px}
+.bk-sum{border:2px solid var(--accent);border-radius:12px;padding:4px 16px 10px;margin:0 0 16px}
+.bk-verdict{font-size:19px;font-weight:800;margin:8px 0 0}
+.bk-big{font-size:21px}
+.bk table.bk-table{width:100%;border-collapse:collapse;border-spacing:0;table-layout:auto;font-size:16px;margin:8px 0}
+.bk-table caption{text-align:left;font-weight:800;font-size:18px;color:var(--head);padding:4px 0}
+.bk-table th,.bk-table td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+.bk-table thead th{background:var(--paper);font-size:15px;line-height:1.25}
+.bk-table .t,.bk-table th[scope=row]{text-align:left}
+.bk-table .bk-total th,.bk-table .bk-total td{font-weight:800}
+.bk-mini{max-width:560px}
+.bk-wide{overflow-x:auto;margin:0 0 10px}
+.bk-wide:focus-visible{outline:3px solid #b8862b}
+.bk-wide .bk-table{min-width:1100px}
+.bk-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px;margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.bk-head dt{font-size:14px;font-weight:700;color:var(--head)}.bk-head dd{margin:0;font-size:17px}
+.bk-flags,.bk-recs,.bk-inv{list-style:none;padding:0;margin:0}
+.bk-flag{border:2px solid var(--line);border-left-width:10px;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:18px}
+.bk-flag .bk-btn{margin-top:6px;min-height:46px}
+.bk-lv-rule{border-left-color:#a32d22}.bk-lv-due{border-left-color:#b8862b}.bk-lv-check{border-left-color:var(--accent)}
+.bk-tag{font-weight:800}
+.bk-recs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:18px}
+.bk-acts{display:flex;gap:8px}
+.bk-bad{color:#a32d22;font-weight:700}
+.bk-about h2{font-size:24px}
+@media (prefers-color-scheme:dark){.bk-del{border-color:#ff9a8f;color:#ff9a8f}.bk-del:hover,.bk-del:focus-visible{background:#ff9a8f;color:#1a1a1a}
+.bk-lv-rule{border-left-color:#ff9a8f}.bk-errors,.bk-f input[aria-invalid=true]{border-color:#ff9a8f}.bk-bad{color:#ff9a8f}.bk-btn.main:hover,.bk-btn.main:focus-visible{background:#1d4a38}}
+@media print{header,footer,.skip,.small-links,.bk-noprint,.bk-bar,.bk-about,.bk-intro{display:none!important}
+.bk-panel{border:0;padding:0}.bk-wide{overflow:visible}.bk-wide .bk-table{min-width:0;font-size:10px}.bk-table th,.bk-table td{padding:2px 4px}
+body{background:#fff;color:#000}}
