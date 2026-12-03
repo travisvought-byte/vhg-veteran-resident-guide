@@ -1,0 +1,57 @@
+{
+ "place": "VU",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://ombudsman.gov.vu/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1905,
+   "cut": false
+  },
+  {
+   "url": "https://ombudsman.gov.vu/index.php/ombudsman/who-appoints-the-ombudsman?view=category&id=86",
+   "ok": true,
+   "kind": "html",
+   "chars": 8501,
+   "cut": false
+  },
+  {
+   "url": "https://www.vdpa.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3208,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Vanuatu Disability Promotion & Advocacy Association (VDPA)",
+   "url": "https://www.vdpa.org/",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": [
+  {
+   "place": "VU",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "Office of the Ombudsman of Vanuatu",
+   "org": "Office of the Ombudsman of Vanuatu",
+   "what": "Provides a free public service that examines complaints from people who feel unfairly treated by public bodies, complaints about the conduct of leaders, and issues of language rights.",
+   "how": "Anyone can call the office on 27200, or lodge a complaint using the downloadable complaint form, by telephone, email, in person or anonymously.",
+   "phone": "27200",
+   "url": "https://ombudsman.gov.vu/",
+   "sources": [
+    "https://ombudsman.gov.vu/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ombudsman.gov.vu by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "place": "GY",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://ombudsmangy.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1744,
+   "cut": false
+  },
+  {
+   "url": "https://www.ncdguyana.org/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6291,
+   "cut": false
+  },
+  {
+   "url": "https://portal.gov.gy/agencies/national-commission-on-disability",
+   "ok": true,
+   "kind": "html",
+   "chars": 2779,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "GY",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "National Commission on Disability",
+   "org": "National Commission on Disability",
+   "what": "Promotes and protects the rights of persons with disabilities, with a Discrimination Report Desk, legal advice from a Legal Advisor, registration, ID cards and referrals to service providers and support agencies.",
+   "how": "Call 226-4566 or 225-0980, message on WhatsApp at 650-2953, email info@ncdguyana.org, or visit the office at Lot 49 Croal Street, Georgetown.",
+   "phone": "226-4566",
+   "url": "https://www.ncdguyana.org/",
+   "sources": [
+    "https://www.ncdguyana.org/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ncdguyana.org by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

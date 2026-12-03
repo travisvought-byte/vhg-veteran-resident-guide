@@ -1,0 +1,58 @@
+{
+ "place": "SB",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.ombudsman.gov.sb/lodge-a-complaint.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1991,
+   "cut": false
+  },
+  {
+   "url": "https://ombudsman.gov.sb/?Itemid=365",
+   "ok": true,
+   "kind": "html",
+   "chars": 3089,
+   "cut": false
+  },
+  {
+   "url": "https://www.ombudsman.gov.sb/privacy-policy.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 4027,
+   "cut": false
+  },
+  {
+   "url": "https://www.ombudsman.gov.sb/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2098,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "SB",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "Ombudsman complaint service",
+   "org": "Office of the Ombudsman of Solomon Islands",
+   "what": "The Ombudsman investigates complaints about maladministration by public bodies such as ministries, the Police Force, provincial governments and state-owned enterprises, including unfair decisions, undue delay, denial of information and health and education services. Anyone can complain, and complaints can be made verbally or in writing.",
+   "how": "Download the official complaint form and send a scanned copy through the online form on the website, or complain verbally or in writing, including by telephone on (677) 21855 or (677) 21856.",
+   "phone": "",
+   "url": "https://www.ombudsman.gov.sb/lodge-a-complaint.html",
+   "sources": [
+    "https://www.ombudsman.gov.sb/lodge-a-complaint.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ombudsman.gov.sb by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

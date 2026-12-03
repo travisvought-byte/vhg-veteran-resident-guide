@@ -1,0 +1,51 @@
+{
+ "place": "TJ",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://ombudsman.tj/ru/2022-01-19-17-28-05/2022-03-06-20-03-37.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1819,
+   "cut": false
+  },
+  {
+   "url": "http://www.ombudsman.tj/dar-borai-ma-omot/vakolatdor-oid-ba-u-u-i-inson.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2109,
+   "cut": false
+  },
+  {
+   "url": "http://www.ombudsman.tj/dar-borai-ma-omot/namoyandagi-o.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2329,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "TJ",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "Human Rights Ombudsman of the Republic of Tajikistan",
+   "org": "Office of the Human Rights Ombudsman of the Republic of Tajikistan",
+   "what": "The national human rights ombudsman institution, which the site says people can appeal to (Muroҷiat ba Vakolatdor). The site also has a section on persons with limited abilities.",
+   "how": "The page lists the Ombudsman's office phone (+992 37) 221-79-89 and an email address.",
+   "phone": "(37) 221-79-89",
+   "url": "http://www.ombudsman.tj/dar-borai-ma-omot/vakolatdor-oid-ba-u-u-i-inson.html",
+   "sources": [
+    "http://www.ombudsman.tj/dar-borai-ma-omot/vakolatdor-oid-ba-u-u-i-inson.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ombudsman.tj by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

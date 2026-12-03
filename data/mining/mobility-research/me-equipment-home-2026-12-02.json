@@ -1,0 +1,51 @@
+{
+ "place": "ME",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://fzocg.me/",
+   "ok": true,
+   "kind": "html",
+   "chars": 10618,
+   "cut": false
+  },
+  {
+   "url": "https://fzocg.me/osiguranici-i-osigurana-lica-fonda/",
+   "ok": true,
+   "kind": "html",
+   "chars": 23692,
+   "cut": true
+  },
+  {
+   "url": "https://fzocg.me/pravna-regulativa/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2635,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ME",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Right to medical-technical aids (assistive devices) paid by the Health Insurance Fund",
+   "org": "Health Insurance Fund of Montenegro",
+   "what": "Insured persons can receive medical-technical aids from the Fund's list at the Fund's expense, by collecting the aid from a supplier that has a contract with the Fund. The aid is collected on the basis of a confirmation of approved procurement issued by the Fund's regional unit or branch.",
+   "how": "The insured person submits to the Fund's regional unit or branch where they are registered a specialist doctor's or medical council's proposal for the aid and a medical report on the need for it, to obtain the confirmation of approval.",
+   "phone": "",
+   "url": "https://fzocg.me/",
+   "sources": [
+    "https://fzocg.me/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on fzocg.me by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

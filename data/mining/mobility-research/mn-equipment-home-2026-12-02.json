@@ -1,0 +1,29 @@
+{
+ "place": "MN",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "http://www.gadpwd.gov.mn/uploads/files/%D0%B1%D1%80%D0%BE%D1%88%D1%83%D1%80%20%D1%8D%D1%85%20%D0%9D%D0%A5-converted-converted.pdf",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "http://www.gadpwd.gov.mn/",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://www.mlsp.gov.mn/uploads/files/bc4a1c5724eec9fdea2676f9324ed621ab239435.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 300818,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

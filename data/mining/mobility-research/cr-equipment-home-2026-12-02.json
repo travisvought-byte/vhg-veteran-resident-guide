@@ -1,0 +1,51 @@
+{
+ "place": "CR",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://conapdis.go.cr/tramites-y-servicios/",
+   "ok": true,
+   "kind": "html",
+   "chars": 280,
+   "cut": false
+  },
+  {
+   "url": "https://conapdis.go.cr/tramites-y-servicios/asesorias/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3414,
+   "cut": false
+  },
+  {
+   "url": "https://conapdis.go.cr/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2211,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "CR",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Advisory and training services on support products and services",
+   "org": "National Council of Persons with Disabilities (CONAPDIS)",
+   "what": "CONAPDIS offers advisory and training services for people with disabilities and their families, including a support products and services area based on a model of supports that help people carry out their activities and live independently. The page also lists physical environment and human mobility advisory areas.",
+   "how": "The page gives the email autonomia@conapdis.go.cr as the contact for support products and services, physical environment and human mobility advice.",
+   "phone": "",
+   "url": "https://conapdis.go.cr/tramites-y-servicios/asesorias/",
+   "sources": [
+    "https://conapdis.go.cr/tramites-y-servicios/asesorias/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on conapdis.go.cr by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

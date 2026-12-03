@@ -1,0 +1,52 @@
+{
+ "place": "UY",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.gub.uy/tramites/apoyos-tecnicos-cenatt-centro-nacional-apoyos-tecnicos-tecnologicos-apoyos-tecnicos-sillas-ruedas-camas-articuladas-colchon-antiescaras-etc",
+   "ok": true,
+   "kind": "html",
+   "chars": 3314,
+   "cut": false
+  },
+  {
+   "url": "https://pronadis.mides.gub.uy/innovaportal/v/75715/9/innova.front/paso-a-paso",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://archivo.mides.gub.uy/92772/mas-autonomia",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://municipioa.montevideo.gub.uy/pronadis",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "UY",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Technical supports - CENATT (National Centre for Technical and Technological Supports)",
+   "org": "Ministry of Social Development - National Care Secretariat",
+   "what": "Lets disabled people in vulnerable situations, who have no benefits from other institutions, request the allocation and loan of technical and technological supports such as wheelchairs, walking sticks, articulated beds and anti-bedsore mattresses. There is no cost.",
+   "how": "Submit the required documents in person at the nearest MIDES Territorial Office or at CENATT (Camino Castro 280, Montevideo), or send them as PDF to cenatt@mides.gub.uy.",
+   "phone": "",
+   "url": "https://www.gub.uy/tramites/apoyos-tecnicos-cenatt-centro-nacional-apoyos-tecnicos-tecnologicos-apoyos-tecnicos-sillas-ruedas-camas-articuladas-colchon-antiescaras-etc",
+   "sources": [
+    "https://www.gub.uy/tramites/apoyos-tecnicos-cenatt-centro-nacional-apoyos-tecnicos-tecnologicos-apoyos-tecnicos-sillas-ruedas-camas-articuladas-colchon-antiescaras-etc"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gub.uy by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "place": "KG",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://mlsp.gov.kg/ru/2026/07/22/v-2026-godu-257-kresel-kolyasok-peredany-grazhdanam-s-invalidnostyu/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4399,
+   "cut": false
+  },
+  {
+   "url": "https://mlsp.gov.kg/ru/rupoi/",
+   "ok": true,
+   "kind": "html",
+   "chars": 6377,
+   "cut": false
+  },
+  {
+   "url": "https://mlsp.gov.kg/ru/chasto-zadavaemye-voprosy/",
+   "ok": true,
+   "kind": "html",
+   "chars": 94154,
+   "cut": true
+  },
+  {
+   "url": "https://mlsp.gov.kg/ru/svedeniya-o-vydannyh-invalidnyh-kreslo-kolyaskah-dlya-lovz/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3318,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Republican Institution of Prosthetic and Orthopedic Products (RUPOI)",
+   "url": "https://mlsp.gov.kg/ru/rupoi/",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": [
+  {
+   "place": "KG",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Free wheelchair provision for persons with disabilities",
+   "org": "Ministry of Labour, Social Security and Migration of the Kyrgyz Republic (through its territorial offices)",
+   "what": "Citizens of Kyrgyzstan with disabilities from age 3 are given standard or multifunctional wheelchairs free of charge for use at home and outside, with the right lasting 5 years. The basis is a conclusion of the medical-social expert commission (MSEK).",
+   "how": "The person submits an application and a copy of the MSEK conclusion to the territorial office.",
+   "phone": "",
+   "url": "https://mlsp.gov.kg/ru/2026/07/22/v-2026-godu-257-kresel-kolyasok-peredany-grazhdanam-s-invalidnostyu/",
+   "sources": [
+    "https://mlsp.gov.kg/ru/2026/07/22/v-2026-godu-257-kresel-kolyasok-peredany-grazhdanam-s-invalidnostyu/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on mlsp.gov.kg by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

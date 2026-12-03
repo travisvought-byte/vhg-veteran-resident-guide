@@ -1,0 +1,54 @@
+{
+ "place": "SC",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.seychelleshumanrights.com/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.ombudsman.sc/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 315,
+   "cut": false
+  },
+  {
+   "url": "https://www.ombudsman.sc/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2302,
+   "cut": false
+  },
+  {
+   "url": "https://www.seychelleshumanrights.com/index.php/about-us/who-we-are",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "SC",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "Office of the Ombudsman",
+   "org": "Office of the Ombudsman for Seychelles",
+   "what": "An independent, impartial institution that handles complaints about maladministration by public authorities as a less formal alternative to the courts. Its services are free to anyone who feels unjustly treated by an administrative action of a public authority.",
+   "how": "A person can phone the Information Officer, visit the office at Suite 306, Aarti Chambers, Mont Fleuri, Victoria, Mahe, or send a message through the contact form or make a complaint on the website.",
+   "phone": "",
+   "url": "https://www.ombudsman.sc/",
+   "sources": [
+    "https://www.ombudsman.sc/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ombudsman.sc by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

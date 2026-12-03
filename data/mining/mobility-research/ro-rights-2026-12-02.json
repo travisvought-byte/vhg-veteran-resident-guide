@@ -1,0 +1,57 @@
+{
+ "place": "RO",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://avp.ro/index.php/en/contact-2/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1572,
+   "cut": false
+  },
+  {
+   "url": "https://www.cncd.ro/depune-o-petitie/",
+   "ok": true,
+   "kind": "html",
+   "chars": 16793,
+   "cut": true
+  },
+  {
+   "url": "https://www.fcndr.ro/contact-us/",
+   "ok": true,
+   "kind": "html",
+   "chars": 2840,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "National Council for Combating Discrimination - file a petition",
+   "url": "https://www.cncd.ro/depune-o-petitie/",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": [
+  {
+   "place": "RO",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "People's Advocate Institution (Ombudsman)",
+   "org": "People's Advocate Institution",
+   "what": "Receives complaints, which are registered and forwarded to the competent department for settlement and a reply within the legal deadline.",
+   "how": "Send a complaint by email to petitii@avp.ro, by post to George Vraca Street no. 8, Sector 1, Bucharest, or call the dispatch office at +40 21 312 71 34.",
+   "phone": "",
+   "url": "https://avp.ro/index.php/en/contact-2/",
+   "sources": [
+    "https://avp.ro/index.php/en/contact-2/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on avp.ro by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

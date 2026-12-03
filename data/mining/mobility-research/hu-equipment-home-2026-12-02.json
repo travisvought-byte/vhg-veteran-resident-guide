@@ -1,0 +1,64 @@
+{
+ "place": "HU",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.neak.gov.hu/felso_menu/lakossagnak/ellatas_magyarorszagon/gyogyszer_segedeszkoz_gyogyfuro_tamogatas/gyogyaszati_segedeszkozok",
+   "ok": true,
+   "kind": "html",
+   "chars": 42926,
+   "cut": true
+  },
+  {
+   "url": "https://www.neak.gov.hu/felso_menu/lakossagnak/ellatas_magyarorszagon/gyogyszer_segedeszkoz_gyogyfuro_tamogatas/egyedi_tamogatas",
+   "ok": true,
+   "kind": "html",
+   "chars": 25087,
+   "cut": true
+  },
+  {
+   "url": "https://kormanyhivatalok.hu/sites/default/files/dokumentumtar/vas/T%C3%A1j%C3%A9koztat%C3%B3k/tajekoztato-a-sulyos-mozgaskorlatozott-szemelyek-kozlekedesi-kedvezmenyeirol.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 25369,
+   "cut": true
+  },
+  {
+   "url": "https://neak.gov.hu/felso_menu/lakossagnak/ellatas_magyarorszagon/gyogyszer_segedeszkoz_gyogyfuro_tamogatas",
+   "ok": true,
+   "kind": "html",
+   "chars": 2577,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Social insurance (TB) price subsidy for medical aids",
+   "url": "https://neak.gov.hu/felso_menu/lakossagnak/ellatas_magyarorszagon/gyogyszer_segedeszkoz_gyogyfuro_tamogatas",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": [
+  {
+   "place": "HU",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Individual (equity) support for medical aids",
+   "org": "National Health Insurance Fund Manager (NEAK)",
+   "what": "NEAK can grant individual support toward the price or rental fee of a medical aid that cannot be prescribed with regular social insurance support, or toward repairing an aid already supported on equity grounds. The patient pays a lower fee by the amount of the support; no cash is paid to the patient.",
+   "how": "Apply online through the NEAK online submission portal or by post to the NEAK Individual Equity Department, 1139 Budapest, Váci út 73/A. (postal address 1565 Budapest), with all required attachments.",
+   "phone": "06-1-298-2462",
+   "url": "https://www.neak.gov.hu/felso_menu/lakossagnak/ellatas_magyarorszagon/gyogyszer_segedeszkoz_gyogyfuro_tamogatas/egyedi_tamogatas",
+   "sources": [
+    "https://www.neak.gov.hu/felso_menu/lakossagnak/ellatas_magyarorszagon/gyogyszer_segedeszkoz_gyogyfuro_tamogatas/egyedi_tamogatas"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on neak.gov.hu by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

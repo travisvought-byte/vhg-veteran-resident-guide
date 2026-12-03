@@ -1,0 +1,37 @@
+{
+ "place": "SI",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://zavarovanec.zzzs.si/medicinski-pripomocki/pogosta-vprasanja-in-odgovori-glede-medicinskih-pripomockov/",
+   "ok": true,
+   "kind": "html",
+   "chars": 40799,
+   "cut": true
+  },
+  {
+   "url": "https://e-uprava.gov.si/podrocja/sociala-zdravje-smrt/osebe-z-invalidnostmi.html?lang=si",
+   "ok": true,
+   "kind": "html",
+   "chars": 5302,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Medical aids (including wheelchairs) under compulsory health insurance",
+   "url": "https://zavarovanec.zzzs.si/medicinski-pripomocki/pogosta-vprasanja-in-odgovori-glede-medicinskih-pripomockov/",
+   "why": "the page gives no way to reach or apply for it"
+  },
+  {
+   "name": "Technical aids, vehicle adaptations and assistance dogs",
+   "url": "https://e-uprava.gov.si/podrocja/sociala-zdravje-smrt/osebe-z-invalidnostmi.html?lang=si",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": []
+}

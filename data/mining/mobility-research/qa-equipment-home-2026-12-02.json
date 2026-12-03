@@ -1,0 +1,30 @@
+{
+ "place": "QA",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://at.mada.org.qa/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4602,
+   "cut": false
+  },
+  {
+   "url": "https://portal.www.gov.qa/wps/portal/disabilityqa/Services/Technology/!ut/p/a1/nZPNctsgFIVfRV14yQACYbRUE4_ya3sm7dTSpgMIZFoLFFl24z59UZxp0kWlTLRC0r3wcc65sIQbWDpxtLXorXdiN7yX7Ps1WuQoy9HtarWiKCOXd7fXCUUP6yQUFKEA_efJ0Gg_xvAbLGGpXN_2W1g0ohLRLy0j5V2vXT9Dw5cZ2uvuaJXez1Cv1db5na9PQ1-rbAULxgnCMSbAxCQBNNEpEJJXgMRcIsHnlCX0hXMEZIzzaqo_FIzqhCb612hK55spIcMBcXd_cV8HWUS_BdYZDzeL6qCevcz9UXeuCaLCTXaorI_-_ooufNPu9FNkfBdJf9qfTRk5boFeCkZ8L8KF56875J_pZdhh-YXla4rRFYYPrw6mLFVCIQl0Oq8ArYwEwrAYqJgrySnRguMJBc4W2R-Pj2UWAjXk5ylcdTpRutFdrZ06TRDjf4hDtEyCUwMSyhCgShLAY8KG1VxxyVllzATxORQfIN76w966eoo3fsv7rhm5ecewf4D3zcy2zdeGk5O1oCzAT7NcglIm7fH33fOy-PQHKK_beA!!/dl5/d5/L2dBISEvZ0FBIS9nQSEh/",
+   "ok": false,
+   "why": "HTTP 403"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Mada Assistive Technology Portal",
+   "url": "https://at.mada.org.qa/",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": []
+}

@@ -1,0 +1,31 @@
+{
+ "place": "CA",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.ontario.ca/page/assistive-devices-program",
+   "ok": true,
+   "kind": "html",
+   "chars": 5739,
+   "cut": false
+  },
+  {
+   "url": "https://www.ramq.gouv.qc.ca/sites/default/files/documents/brochure-fauteuil-roulant.pdf",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.quebec.ca/en/family-and-support-for-individuals/loss-of-independence/loss-of-independence",
+   "ok": true,
+   "kind": "html",
+   "chars": 18868,
+   "cut": true
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

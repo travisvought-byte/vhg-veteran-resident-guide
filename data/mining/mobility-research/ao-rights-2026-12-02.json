@@ -1,0 +1,42 @@
+{
+ "place": "AO",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.provedordejustica.ao/contactos.php",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://provedordejustica.ao/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3837,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "AO",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "Ombudsman of Angola (Provedoria de Justiça)",
+   "org": "Ombudsman of the Republic of Angola",
+   "what": "An independent public body of the state with provincial services across the national territory. It receives complaints and offers a specialized service for vulnerable social segments, and online virtual hearings with the Ombudsman are open to all citizens.",
+   "how": "A person can call the support line 138 or the information number 935 177 023, or use the website to submit a complaint or schedule a virtual hearing.",
+   "phone": "138",
+   "url": "https://provedordejustica.ao/",
+   "sources": [
+    "https://provedordejustica.ao/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on provedordejustica.ao by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

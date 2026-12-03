@@ -1,0 +1,49 @@
+{
+ "place": "HK",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.td.gov.hk/en/public_services/services_for_the_people_with_disabilities/index.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 1783,
+   "cut": false
+  },
+  {
+   "url": "https://www.swd.gov.hk/tc/pubsvc/rehab/cat_supportcom/homebase/iss/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3858,
+   "cut": false
+  },
+  {
+   "url": "https://www.swd.gov.hk/tc/pubsvc/rehab/rehab_info/pwdpinfo/transportf/",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "HK",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Integrated Support Service for Persons with Severe Physical Disabilities",
+   "org": "Social Welfare Department (service run by operating organisations: Methodist Centre Yang Memorial Social Service for Hong Kong Island and Kowloon; Po Leung Kuk for the New Territories)",
+   "what": "Offers cash allowances towards renting respiratory support equipment and buying medical consumables (up to $2,500 a month each, means-tested), plus home-based support including nursing, rehabilitation training, personal care, escort and transport services, carer support, and a home safety assessment with suggestions for home improvement.",
+   "how": "Apply directly, or through a social worker, to the operating organisation covering your district (applications are free); the page lists Yang Memorial for Hong Kong Island and Kowloon and Po Leung Kuk for the New Territories, with phone numbers and emails.",
+   "phone": "",
+   "url": "https://www.swd.gov.hk/tc/pubsvc/rehab/cat_supportcom/homebase/iss/",
+   "sources": [
+    "https://www.swd.gov.hk/tc/pubsvc/rehab/cat_supportcom/homebase/iss/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on swd.gov.hk by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

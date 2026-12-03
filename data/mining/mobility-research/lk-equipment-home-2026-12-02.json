@@ -1,0 +1,54 @@
+{
+ "place": "LK",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.nspd.gov.lk/index.php/services/25-services-english/21-assistive-devices-for-people-with-disabilities",
+   "ok": true,
+   "kind": "html",
+   "chars": 1493,
+   "cut": false
+  },
+  {
+   "url": "https://www.nspd.gov.lk/index.php/contact-us",
+   "ok": true,
+   "kind": "html",
+   "chars": 342,
+   "cut": false
+  },
+  {
+   "url": "https://stateminsamurdhi.gov.lk/web/index.php?option=com_content&view=article&id=6&Itemid=117&lang=en",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://stateminsamurdhi.gov.lk/web/index.php?option=com_content&view=article&id=9&Itemid=120&lang=si",
+   "ok": false,
+   "why": "did not load (URLError)"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LK",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Assistive devices for people with disabilities",
+   "org": "National Secretariat for Persons with Disabilities",
+   "what": "Gives cash assistance of up to Rs. 20,000 for assistive devices such as glasses, wheelchairs, hearing aids, tricycles and crutches, and for special devices such as air mattresses and water mattresses. The assistance is given to people with low income on medical recommendation.",
+   "how": "Apply by completing the application form with approval from the Village Officer, Social Service Officer and Divisional Secretary, with a medical report proving the disability, plus an estimate if special equipment is needed.",
+   "phone": "",
+   "url": "https://www.nspd.gov.lk/index.php/services/25-services-english/21-assistive-devices-for-people-with-disabilities",
+   "sources": [
+    "https://www.nspd.gov.lk/index.php/services/25-services-english/21-assistive-devices-for-people-with-disabilities"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on nspd.gov.lk by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "place": "OM",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://gov.om/w/get-assesstive-device",
+   "ok": true,
+   "kind": "html",
+   "chars": 2280,
+   "cut": false
+  },
+  {
+   "url": "https://omanportal.gov.om/wps/wcm/connect/ar/site/home/gov/gov1/gov5governmentorganizations/mosd/disable",
+   "ok": false,
+   "why": "did not load (URLError)"
+  },
+  {
+   "url": "https://taheel.mosd.gov.om/locations",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "OM",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Get Assistive Devices",
+   "org": "Ministry of Social Development",
+   "what": "Enables persons with disabilities, and people whose health conditions require assistive devices, to obtain prosthetic devices and assistive aids. Requires a personal ID, a medical report and a disability card, and the page lists a technical assessment and a specialist medical report as conditions.",
+   "how": "The page has a \"Start the service\" button that takes the person to the service-providing ministry's website to apply.",
+   "phone": "",
+   "url": "https://gov.om/w/get-assesstive-device",
+   "sources": [
+    "https://gov.om/w/get-assesstive-device"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on gov.om by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "place": "HN",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://sedesol.gob.hn/direccion-general-de-desarrollo-para-las-personas-con-discapacidad/",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://sedesol.gob.hn/secretaria-de-desarrollo-social-y-fundacion-teleton-unen-esfuerzos-en-favor-de-las-personas-con-discapacidad-2/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3148,
+   "cut": false
+  },
+  {
+   "url": "https://sedesol.gob.hn/la-secretaria-de-desarrollo-social-y-fundesur-firman-convenio-para-fortalecer-atencion-de-personas-con-discapacidad/",
+   "ok": true,
+   "kind": "html",
+   "chars": 4007,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [
+  {
+   "name": "Teletón Honduras prosthetics, orthotics and assistive devices",
+   "url": "https://sedesol.gob.hn/secretaria-de-desarrollo-social-y-fundacion-teleton-unen-esfuerzos-en-favor-de-las-personas-con-discapacidad-2/",
+   "why": "the page gives no way to reach or apply for it"
+  }
+ ],
+ "rows": []
+}

@@ -1,0 +1,75 @@
+{
+ "place": "LI",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.ahv.li/leistungen/iv/hilfsmittel",
+   "ok": true,
+   "kind": "html",
+   "chars": 1936,
+   "cut": false
+  },
+  {
+   "url": "https://www.lbv.li/fahrdienst.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 2293,
+   "cut": false
+  },
+  {
+   "url": "https://www.lbv.li/infos.html",
+   "ok": true,
+   "kind": "html",
+   "chars": 3745,
+   "cut": false
+  },
+  {
+   "url": "https://www.ahv.li/ueber-uns/kontakt",
+   "ok": true,
+   "kind": "html",
+   "chars": 2576,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "LI",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "LBV Transport Service",
+   "org": "Liechtenstein Association for People with Disabilities (LBV)",
+   "what": "A transport service for people with temporary or permanent limited mobility, or who cannot use public transport for medical reasons. All vehicles are converted to carry people in wheelchairs, and wheelchair users have priority.",
+   "how": "Book a ride at least 48 hours ahead by email at fahrdienst@lbv.li or by phone, Monday to Friday during the printed office hours.",
+   "phone": "390 05 15",
+   "url": "https://www.lbv.li/fahrdienst.html",
+   "sources": [
+    "https://www.lbv.li/fahrdienst.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on lbv.li by the Claude mobility job; the name and phone checked against the page text."
+  },
+  {
+   "place": "LI",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Aids and Eurokey (wheelchair, walker and scooter rental)",
+   "org": "Liechtenstein Association for People with Disabilities (LBV)",
+   "what": "The LBV helps people find the right specialist agency for aids and rents out wheelchairs, walkers and scooters. It also issues the Eurokey, a key for toilets, lifts and other facilities intended for disabled people, for a CHF 50.00 deposit.",
+   "how": "Contact the LBV at its Schaan office by phone or at lbv@lbv.li, Monday to Friday during the printed office hours.",
+   "phone": "390 05 15",
+   "url": "https://www.lbv.li/infos.html",
+   "sources": [
+    "https://www.lbv.li/infos.html"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on lbv.li by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

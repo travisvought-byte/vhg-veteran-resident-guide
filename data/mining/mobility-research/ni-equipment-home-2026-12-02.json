@@ -1,0 +1,51 @@
+{
+ "place": "NI",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.minsa.gob.ni/sites/default/files/publicaciones/Norma%20Discapacidad%20para%20imprimir%20Enero%202023.pdf",
+   "ok": true,
+   "kind": "pdf",
+   "chars": 48005,
+   "cut": true
+  },
+  {
+   "url": "https://www.minsa.gob.ni/contactenos",
+   "ok": true,
+   "kind": "html",
+   "chars": 328,
+   "cut": false
+  },
+  {
+   "url": "https://www.minsa.gob.ni/index.php/centro-de-medios/noticias/nicaragua-celebra-con-importantes-avances-dia-internacional-de-las",
+   "ok": true,
+   "kind": "html",
+   "chars": 1818,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "NI",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "All With a Voice Program",
+   "org": "Ministry of Health (MINSA)",
+   "what": "A national program that provides ongoing, comprehensive care to people with disability, with identification, care and follow-up through house-to-house visits and health facilities. The Ministry reports that it has handed out thousands of assistive aids such as wheelchairs, canes and hearing aids.",
+   "how": "The page gives no direct way to apply, but the Ministry of Health's main switchboard is listed on its contact page and the program works through health facilities and house-to-house visits.",
+   "phone": "",
+   "url": "https://www.minsa.gob.ni/sites/default/files/publicaciones/Norma%20Discapacidad%20para%20imprimir%20Enero%202023.pdf",
+   "sources": [
+    "https://www.minsa.gob.ni/sites/default/files/publicaciones/Norma%20Discapacidad%20para%20imprimir%20Enero%202023.pdf"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on minsa.gob.ni by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}

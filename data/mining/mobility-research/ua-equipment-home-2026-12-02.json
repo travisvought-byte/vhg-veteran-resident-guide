@@ -1,0 +1,52 @@
+{
+ "place": "UA",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.msp.gov.ua/en/about/klyuchovi-napryamy/protezuvannya",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.msp.gov.ua/en/platforma-protezuvannya",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.msp.gov.ua/en/press-center/news/free-prosthetics-in-2025:-over-56000-ukrainians-received-208000-rehabilitation-aids-under-state-program",
+   "ok": false,
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.kmu.gov.ua/news/fond-socialnogo-zahistu-invalidiv-zaprovadiv-robotu-garyachoyi-liniyi",
+   "ok": true,
+   "kind": "html",
+   "chars": 2153,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "UA",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Hotline of the Fund for the Social Protection of Persons with Disabilities",
+   "org": "Fund for the Social Protection of Persons with Disabilities",
+   "what": "Provides information and advice by phone on being supplied with technical and other rehabilitation aids, and on cash compensation for the cost of technical and other rehabilitation aids people bought themselves.",
+   "how": "Call the hotline on +38 (096) 502-502-6, Monday to Friday from 10:00 to 18:00, and give your full name, the substance of your question, and a postal or email address and contact phone number for the reply.",
+   "phone": "0965025026",
+   "url": "https://www.kmu.gov.ua/news/fond-socialnogo-zahistu-invalidiv-zaprovadiv-robotu-garyachoyi-liniyi",
+   "sources": [
+    "https://www.kmu.gov.ua/news/fond-socialnogo-zahistu-invalidiv-zaprovadiv-robotu-garyachoyi-liniyi"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on kmu.gov.ua by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

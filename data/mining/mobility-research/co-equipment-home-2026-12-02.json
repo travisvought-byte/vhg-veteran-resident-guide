@@ -1,0 +1,34 @@
+{
+ "place": "CO",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.minsalud.gov.co/Lists/FAQ/DispForm.aspx?ID=1097&ContentTypeId=0x01003F0A1BD895162D4599DC199234219AC7",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.minsalud.gov.co/atencion/Paginas/Atencion_PS.aspx",
+   "ok": false,
+   "why": "HTTP 404"
+  },
+  {
+   "url": "https://bogota.gov.co/mi-ciudad/ayudas-tecnicas-para-personas-con-discapacidad-en-bogota",
+   "ok": true,
+   "kind": "html",
+   "chars": 3259,
+   "cut": false
+  },
+  {
+   "url": "https://www.integracionsocial.gov.co/index.php/especial-discapacidad",
+   "ok": false,
+   "why": "no readable text"
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": []
+}

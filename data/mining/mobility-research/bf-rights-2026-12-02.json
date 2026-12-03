@@ -1,0 +1,44 @@
+{
+ "place": "BF",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://cndhburkina.bf/contact/",
+   "ok": true,
+   "kind": "html",
+   "chars": 215,
+   "cut": false
+  },
+  {
+   "url": "https://cndhburkina.bf/",
+   "ok": true,
+   "kind": "html",
+   "chars": 7095,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "BF",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "National Human Rights Commission (CNDH)",
+   "org": "National Human Rights Commission of Burkina Faso",
+   "what": "The national human rights commission of Burkina Faso, which the page presents as a body people can turn to (seize) and file complaints with, and it has a listening centre. The pages do not describe services specific to disabled people.",
+   "how": "Contact the headquarters at 01 BP 6460 Ouagadougou 01, Quartier de la Rotonde, Porte 154, or call the listed numbers; the homepage also offers a direct complaint-filing link.",
+   "phone": "25 33 07 61",
+   "url": "https://cndhburkina.bf/contact/",
+   "sources": [
+    "https://cndhburkina.bf/contact/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on cndhburkina.bf by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

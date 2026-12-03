@@ -1,0 +1,56 @@
+{
+ "place": "WS",
+ "section": "rights",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://www.ombudsman.gov.ws/frequently-asked-questions/",
+   "ok": true,
+   "kind": "html",
+   "chars": 10872,
+   "cut": false
+  },
+  {
+   "url": "https://www.ombudsman.gov.ws/",
+   "ok": true,
+   "kind": "html",
+   "chars": 3047,
+   "cut": false
+  },
+  {
+   "url": "https://www.ombudsman.gov.ws/lodge-a-complaint/",
+   "ok": false,
+   "why": "no readable text"
+  },
+  {
+   "url": "https://www.ombudsman.gov.ws/good-governance/",
+   "ok": true,
+   "kind": "html",
+   "chars": 1634,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "WS",
+   "family": "world-rights",
+   "section": "rights",
+   "name": "Office of the Ombudsman (National Human Rights Institution)",
+   "org": "Office of the Ombudsman, Samoa's National Human Rights Institution",
+   "what": "Provides advice to the public on good governance and investigates maladministration by government agencies and abuse of power by enforcement agencies. It also promotes and protects human rights in Samoa, and its services are free of charge.",
+   "how": "Call 25394, email complaints@ombudsman.gov.ws, write to PO Box 3036, Apia, or visit Level 2, SNPF Plaza, Savalalo; complaints can also be lodged through the online complaint form.",
+   "phone": "25394",
+   "url": "https://www.ombudsman.gov.ws/",
+   "sources": [
+    "https://www.ombudsman.gov.ws/"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on ombudsman.gov.ws by the Claude mobility job; the name and phone checked against the page text."
+  }
+ ]
+}

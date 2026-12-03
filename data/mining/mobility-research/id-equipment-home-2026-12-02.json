@@ -1,0 +1,44 @@
+{
+ "place": "ID",
+ "section": "equipment-home",
+ "retrieved_on": "2026-12-02",
+ "read_by": "scripts/mining/mobility_world_with_claude.py with claude-sonnet-5-5",
+ "how_read": "Claude's web search named official pages; the script read each page itself and skipped any that failed, refused or showed a bot check. Claude listed the service from the page text, and the script kept a row only when the page prints its name, and the phone only when the page prints it. Stage and promote in the mobility repository after a person looks it over.",
+ "pages": [
+  {
+   "url": "https://kemensos.go.id/berita-terkini/direktorat-jenderal-rehabilitasi-sosial/menembus-batas-program-kementerian-sosial-untuk-penyandang-disabilitas",
+   "ok": true,
+   "kind": "html",
+   "chars": 7684,
+   "cut": false
+  },
+  {
+   "url": "https://kemensos.go.id/kemensos-pastikan-kebutuhan-kursi-roda-bagi-penyandang-disabilitas-terpenuhi",
+   "ok": true,
+   "kind": "html",
+   "chars": 2604,
+   "cut": false
+  }
+ ],
+ "leads_not_taken": [],
+ "held": [],
+ "rows": [
+  {
+   "place": "ID",
+   "family": "world-equipment-home",
+   "section": "equipment-home",
+   "name": "Social Rehabilitation Assistance (ATENSI)",
+   "org": "Ministry of Social Affairs, Directorate of Social Rehabilitation for Persons with Disabilities",
+   "what": "ATENSI provides assistive devices suited to a person's needs, including standard, electric and cerebral palsy wheelchairs, walking sticks, crutches, prosthetic legs and hearing aids, along with physical therapy, vocational training and accessibility support. It is delivered through integrated centers (sentra) across Indonesia.",
+   "how": "People can visit in person or contact the nearest Ministry of Social Affairs technical implementation unit (sentra), or the one covering their area, to get ATENSI.",
+   "phone": "",
+   "url": "https://kemensos.go.id/berita-terkini/direktorat-jenderal-rehabilitasi-sosial/menembus-batas-program-kementerian-sosial-untuk-penyandang-disabilitas",
+   "sources": [
+    "https://kemensos.go.id/berita-terkini/direktorat-jenderal-rehabilitasi-sosial/menembus-batas-program-kementerian-sosial-untuk-penyandang-disabilitas"
+   ],
+   "reviewed_on": "2026-12-02",
+   "record_status": "official_source_reviewed",
+   "evidence_note": "Read in full on kemensos.go.id by the Claude mobility job; the name checked against the page text."
+  }
+ ]
+}
