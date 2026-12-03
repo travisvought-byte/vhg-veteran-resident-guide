@@ -123,6 +123,8 @@
           "r02-hospice",
           "r02-palliative",
           "vi-adrc",
+          "vi-cil-independent-living-center",
+          "vi-cil-virgin-islands-association-independent-living",
           "vi-vahealth-systems",
           "vi-vet-centers"
         ],
@@ -132,6 +134,8 @@
         "local": [
           "vi-claims",
           "vi-adrc",
+          "vi-cil-independent-living-center",
+          "vi-cil-virgin-islands-association-independent-living",
           "vi-vahealth-systems",
           "vi-va-benefits-office",
           "vi-vet-centers"
@@ -150,10 +154,14 @@
       "name": "seniorTopics",
       "value": {
         "daily": [
-          "vi-adrc"
+          "vi-adrc",
+          "vi-cil-independent-living-center",
+          "vi-cil-virgin-islands-association-independent-living"
         ],
         "accessibility": [
-          "vi-adrc"
+          "vi-adrc",
+          "vi-cil-independent-living-center",
+          "vi-cil-virgin-islands-association-independent-living"
         ],
         "vision": [
           "vi-adrc"
@@ -177,7 +185,7 @@
     {
       "op": "line",
       "prefix": "routes.accessibility=",
-      "new": "routes.accessibility=['va-hisa','va-sah','va-sha','va-tra','vi-adrc','va-location-finder',...DATA.filter(x=>x.regional_role==='aging_agency').map(x=>x.program_id)];"
+      "new": "routes.accessibility=['va-hisa','va-sah','va-sha','va-tra','vi-adrc','vi-cil-independent-living-center','vi-cil-virgin-islands-association-independent-living','va-location-finder',...DATA.filter(x=>x.regional_role==='aging_agency').map(x=>x.program_id)];"
     },
     {
       "op": "line",
