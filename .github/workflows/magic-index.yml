@@ -12,8 +12,6 @@ on:
       states:
         description: 'State codes to refresh, separated by spaces'
         default: 'OH'
-  pull_request:
-    paths: ['scripts/magic/**', '.github/workflows/magic-index.yml']
 permissions:
   contents: write
 concurrency:

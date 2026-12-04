@@ -180,7 +180,7 @@ def footer(root_up, checked_on):
             '<a href="https://mobilitytalk.org/states/">Mobility Talk</a> (getting there with a disability) · '
             '<a href="https://guide.vethomeguard.org/">Veteran Resource Guide</a></p>'
             f'<p class="noprint"><a href="{root_up}about/">About and contact</a> · <a href="{root_up}privacy/">Privacy</a> · '
-            f'<a href="{root_up}terms/">Terms of use</a></p>'
+            f'<a href="{root_up}terms/">Terms of use</a> · <a href="{root_up}advertise/">Advertise on Find Bingo</a></p>'
             f'<p class="noprint">Stores and prices checked {date_label(checked_on)}.</p></footer>')
 
 
