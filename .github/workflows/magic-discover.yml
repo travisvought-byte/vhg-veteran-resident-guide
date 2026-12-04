@@ -1,7 +1,6 @@
 name: Magic sources probe (temporary)
 on:
-  push:
-    branches: [claude/project-thread-r7xce6]
+  pull_request:
     paths: [scripts/magic/discover.py, .github/workflows/magic-discover.yml]
 permissions:
   contents: read
