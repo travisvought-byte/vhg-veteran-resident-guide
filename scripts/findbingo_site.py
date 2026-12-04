@@ -14,6 +14,7 @@ from html import escape
 from urllib.parse import quote
 import place_map
 import bingo_local_causes
+import findbingo_magic
 from visuals import locator
 from bingo_edition import ohio_records
 
@@ -416,6 +417,11 @@ Lists updated {_date_label(generated_on)}.
                                                  ld=(_crumbs(('Free daily word search', 'word-search/')),), boxed=False)
     pages['halls/books/index.html'] = nested(_info_page('halls/books', *books_page(root), style.replace('</style>', (root / BOOKS_CSS).read_text() + '</style>'),
                                                         analytics, generated_on, trail=(('For bingo halls', '../halls/'),), boxed=False))
+    # Magic: The Gathering stores, prices and a beginner's guide (owner direction, December 3, 2026), at findbingo.org/magic/.
+    # Built by findbingo_magic.py from data/magic/, which the monthly magic-index workflow refreshes.
+    magic = findbingo_magic.make_pages(root, style, analytics, LOGO, zips)
+    assert not set(magic) & set(pages), 'a Magic page would replace another page'
+    pages.update(magic)
     # Ad pictures are served beside the pages, in ads/.
     pages.update({'ads/' + a['image'].rsplit('/', 1)[1]: (root / a['image']).read_bytes() for a in ads if a.get('image')})
     site = {
@@ -1653,7 +1659,7 @@ def _footer(generated_on, up='../'):
             f'<p class="noprint">{LIVE_LINE.format(up=up)}</p>'
             f'<p class="noprint">Questions or corrections: <a href="mailto:{EMAIL}?subject=FindBingo.org">{EMAIL}</a> · Made by <a href="https://travisvought.com/">Travis Vought</a></p>'
             f'<p class="noprint">{GUIDE_LINKS.format(up=up)}</p>'
-            f'<p class="noprint"><a href="{up}about/">About and contact</a> · <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms of use</a> · <a href="{up}advertise/">Advertise on Find Bingo</a> · <a href="{up}halls/">For bingo halls</a> · <a href="{up}shop/">Bingo gear and gifts</a> · <a href="{up}change-bingo-laws/">Change bingo laws</a></p>'
+            f'<p class="noprint"><a href="{up}about/">About and contact</a> · <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms of use</a> · <a href="{up}advertise/">Advertise on Find Bingo</a> · <a href="{up}halls/">For bingo halls</a> · <a href="{up}shop/">Bingo gear and gifts</a> · <a href="{up}change-bingo-laws/">Change bingo laws</a> · <a href="{up}magic/">Magic: The Gathering stores</a></p>'
             f'<p class="noprint">Lists updated {_date_label(generated_on)}.</p></footer>')
 
 

@@ -1,0 +1,56 @@
+name: Refresh the Magic store and price index
+# findbingo.org/magic/ (scripts/findbingo_magic.py): game stores that run or sell Magic: The Gathering, and what stores with a
+# public online shop charge for sealed product next to TCGplayer's market price. Once a month this reads Wizards' store locator,
+# OpenStreetMap, each store's own website and tcgcsv.com's copy of TCGplayer prices (scripts/magic/mine.py: robots.txt respected,
+# one request at a time per site, public pages only), rebuilds the site, checks it, and commits the result to main.
+# What was read and skipped is in data/magic/<st>-run.json. Contacts no store and sends nothing but page requests.
+on:
+  schedule:
+    - cron: '17 9 6 * *'
+  workflow_dispatch:
+    inputs:
+      states:
+        description: 'State codes to refresh, separated by spaces'
+        default: 'OH'
+permissions:
+  contents: write
+concurrency:
+  group: magic-index-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - name: Read the stores and prices
+        run: |
+          for st in ${{ github.event.inputs.states || 'OH' }}; do
+            python3 scripts/magic/mine.py "$st"
+          done
+      - name: Rebuild and check the site
+        run: |
+          python3 scripts/build_public.py
+          python3 scripts/build_public.py --check
+          python3 scripts/validate_public.py
+          python3 tests/magic.py
+          python3 tests/adsense_scope.py
+      - name: Commit the refreshed lists
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The Magic lists already match."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the Magic store and price index"
+          branch="${{ github.head_ref || github.ref_name }}"
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:$branch"; then exit 0; fi
+            sleep $((attempt * 10))
+            git pull --rebase origin "$branch"
+          done
+          exit 1

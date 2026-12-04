@@ -934,3 +934,41 @@ you want to do?", a search box takes people to the answer or the task, and the u
   AdSense (`NO_ADSENSE`), no prices, nothing sent to the Attorney General. Which company sells it is his call.
 - Rules as read December 3, 2026: Ohio Revised Code 2915.01, 2915.09, 2915.10, 2915.101; OAC 109:1-4; the AG's Instant
   Ticket Tracker (Rev. 7/26) and Bingo Daily Session Summary.
+
+## Magic: The Gathering stores and prices (December 4, 2026)
+
+findbingo.org/magic/ helps people start playing Magic: The Gathering without the marketing: a plain beginner's guide
+(`magic/start/`), a store finder by state (`magic/ohio/`) with a map, ZIP search and filters (runs Magic events, has
+an online shop, ships), and a price page (`magic/ohio/prices/`) comparing what local stores with public online shops
+charge for sealed product against TCGplayer's market price. Travis asked for it on December 3, 2026 ("the perfect guide
+that somebody would want if they wanted to start playing Magic the Gathering and didn't want to deal with the corporate
+bullshit"); he said findbingo.org or a new site were both fine, and it went into findbingo.org because he prefers no new
+sites.
+
+- **Files:** `scripts/findbingo_magic.py` (pages, called from `findbingo_site.py`), `scripts/magic/mine.py` (the
+  monthly read), `scripts/magic/wpn.py` (Wizards' store locator), `scripts/magic/match.py` (naming rules that decide
+  which store listing is which TCGplayer product), `tests/magic.py`, `.github/workflows/magic-index.yml`. Data:
+  `data/magic/<st>-stores.json`, `<st>-prices.json`, and `<st>-run.json` (what was read and skipped). Pages are built only
+  for states with data (`LIVE` and `BOUNDS` in `findbingo_magic.py`).
+- **Sources:** Wizards Play Network stores from the Wizards Store & Event Locator's public search pages (listed in its
+  sitemap; robots.txt closes only `/api/` and `/auth/`, which are never read). Other game, hobby and comic shops come from
+  OpenStreetMap as leads only and are listed only when their own website mentions Magic. Each store's own home page
+  says which shop platform it runs. Shopify and BinderPOS stores publish their catalogs as JSON: only their Magic
+  collections are read (their `/search` pages are closed by robots.txt and never read), and `meta.json` says which
+  countries they ship to. The baseline is TCGplayer's market price from tcgcsv.com's daily copy. Pins come from
+  OpenStreetMap, else the Census Bureau's address finder, else the middle of the ZIP code (`pin` says which).
+- **Rules:** robots.txt respected on every host, one request at a time per site with a per-site budget; a site that
+  refuses or asks for a bot check is skipped and noted, never worked around. No store is contacted. Big chains
+  (GameStop, Target) are left out: this is a guide to local game stores. A listing is compared with TCGplayer only when
+  its title names one kind of sealed product and one set (or one Commander deck) and exactly one TCGplayer product has
+  that key; anything less certain is left out rather than guessed. No card pictures. The Fan Content Policy notice is
+  on every page. No store counts in page text.
+- **Refresh:** the 6th of each month at 09:17 UTC, or by hand (Actions, "Refresh the Magic store and price index",
+  states `OH`). It commits to main only after the build, `--check`, `validate_public.py`, `tests/magic.py` and the AdSense
+  scope test pass. If a run finds under 60% of last month's stores (the locator down, a block), it keeps last month's
+  lists and stops.
+- **Gaps:** single cards (stores' search pages are closed, and catalogs mix thousands of singles); shops on platforms
+  without a public catalog (Square, Wix, TCGplayer Pro, Crystal Commerce) are listed but not priced; stores with no
+  website, or only social media, are listed from Wizards or not at all; WPN Premium status is not on the locator pages.
+- **Next states:** add the state to `LIVE`, `BOUNDS`, `wpn.TOWNS`, `wpn.STATE_ZIP` and `mine.STATE_NAMES`, then run the
+  workflow with that state code.
