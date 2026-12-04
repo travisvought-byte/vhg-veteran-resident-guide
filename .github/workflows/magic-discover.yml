@@ -1,0 +1,14 @@
+name: Magic sources probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-r7xce6]
+    paths: [scripts/magic/discover.py, .github/workflows/magic-discover.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 scripts/magic/discover.py
