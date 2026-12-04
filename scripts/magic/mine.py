@@ -145,16 +145,17 @@ def get_json(url, **kw):
 # ---- 1. Leads -------------------------------------------------------------------------------------------
 
 def osm_leads(state):
-    q = (f'[out:json][timeout:120];area["ISO3166-2"="US-{state}"][admin_level=4]->.a;('
-         'nwr["shop"~"^(games|hobby|collector|comics|anime|toys|trade|video_games|books)$"](area.a);'
-         'nwr["shop"]["name"~"game|card|comic|hobb|collect|geek|dragon|wizard",i](area.a););out center tags;')
+    q = (f'[out:json][timeout:150];area["ISO3166-2"="US-{state}"][admin_level=4]->.a;('
+         'nwr["shop"~"^(games|hobby|collector|comics|anime|toys|trade|video_games)$"](area.a););out center tags;')
     # Overpass's robots.txt is for its web pages; its query address is the public API OpenStreetMap documents for this.
     data = None
     for endpoint in OVERPASS:
         status, data = get_json(endpoint, data=urllib.parse.urlencode({'data': q}).encode(), robots=False, timeout=200)
-        if data:
+        if data and 'elements' in data:
             break
+        note('openstreetmap: no answer from', endpoint, status, str((data or {}).get('remark', ''))[:120])
         LOG['skipped'].append({'source': endpoint, 'why': str(status)})
+        data = None
     if not data:
         return []
     leads = []
@@ -327,6 +328,8 @@ def store_offers(s):
                     continue
                 avail = [v for v in variants if v.get('available')]
                 pick = min(avail or variants, key=lambda v: float(v['price']))
+                if float(pick['price']) <= 0:
+                    continue
                 offers.append({'store': s['id'], 'title': p['title'][:140], 'price': round(float(pick['price']), 2),
                                'in_stock': bool(avail), 'url': f"{base}/products/{p['handle']}"})
             if len(prods) < 250:
@@ -406,8 +409,11 @@ def main(state):
     for lst in offer_lists:
         for o in lst:
             m = match.match(o['title'], names, market_index)
-            if m:
+            # A price far from the market is more likely a wrong match (a pack read as a box) than a bargain: not compared.
+            if m and 0.4 <= o['price'] / m['market'] <= 2.5:
                 o['item'] = m['id']
+            elif m:
+                LOG['skipped'].append({'offer': o['url'], 'why': f"price {o['price']} against market {m['market']} for {m['name']}"})
             offers.append(o)
     used = {o['item'] for o in offers if o.get('item')}
     items = [dict(p, kind=match.kind_of(p['name'])) for p in market_all if p['id'] in used]
@@ -438,7 +444,9 @@ def main(state):
                wpn=len(wpn_rows), osm=len(osm_rows), priced_stores=len(priced), offers=len(offers), matched=sum(1 for o in offers if o.get('item')),
                platforms={p: sum(1 for r in rows if r.get('platform') == p) for p in sorted({str(r.get('platform')) for r in rows})})
     (OUT / f'{state.lower()}-run.json').write_text(json.dumps(LOG, indent=1, ensure_ascii=False) + '\n')
-    note('listed', len(rows), 'priced stores', len(priced), 'offers', len(offers), 'matched', LOG['matched'])
+    note('listed', len(rows), 'priced stores', len(priced), 'offers', len(offers), 'matched', LOG['matched'], 'platforms', LOG['platforms'])
+    for x in LOG['skipped'][:40]:
+        print('skipped', json.dumps(x, ensure_ascii=False)[:240])
 
 
 if __name__ == '__main__':
