@@ -146,7 +146,7 @@ def get_json(url, **kw):
 
 def osm_leads(state):
     q = (f'[out:json][timeout:150];area["ISO3166-2"="US-{state}"][admin_level=4]->.a;('
-         'nwr["shop"~"^(games|hobby|collector|comics|anime|toys|trade|video_games)$"](area.a););out center tags;')
+         'nwr["shop"~"^(games|hobby|collector|comics|anime|toys|video_games)$"](area.a););out center tags;')
     # Overpass's robots.txt is for its web pages; its query address is the public API OpenStreetMap documents for this.
     data = None
     for endpoint in OVERPASS:
@@ -219,8 +219,7 @@ def place(s, zips, bounds):
     """Coordinates for a store that has none: the Census Bureau's address finder, else the middle of its ZIP code."""
     if s.get('lat') is not None:
         s.setdefault('pin', 'openstreetmap')
-        return s
-    if s.get('address') and (s.get('city') or s.get('zip')):
+    elif s.get('address') and (s.get('city') or s.get('zip')):
         line = ', '.join(x for x in (s['address'], s.get('city'), f"{s.get('state', '')} {s.get('zip', '')}".strip()) if x)
         st, data = get_json('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?'
                             + urllib.parse.urlencode({'address': line, 'benchmark': 'Public_AR_Current', 'format': 'json'}), timeout=40)
@@ -232,6 +231,16 @@ def place(s, zips, bounds):
                 s['city'] = (hits[0].get('addressComponents') or {}).get('city', '').title()
     if s.get('lat') is None and s.get('zip') in zips:
         s['lat'], s['lon'], s['pin'] = round(zips[s['zip']][0], 4), round(zips[s['zip']][1], 4), 'zip'
+    if s.get('lat') is not None and s.get('pin') != 'zip' and not s.get('city'):
+        # The town the pin sits in, from the Census Bureau's map of places, when the listing names none.
+        st, data = get_json('https://geocoding.geo.census.gov/geocoder/geographies/coordinates?' + urllib.parse.urlencode(
+            {'x': s['lon'], 'y': s['lat'], 'benchmark': 'Public_AR_Current', 'vintage': 'Current_Current',
+             'layers': 'Incorporated Places,County Subdivisions', 'format': 'json'}), timeout=40)
+        geo = ((data or {}).get('result') or {}).get('geographies') or {}
+        for layer in ('Incorporated Places', 'County Subdivisions'):
+            if geo.get(layer):
+                s['city'] = geo[layer][0].get('BASENAME', '')
+                break
     lat0, lat1, lon0, lon1 = bounds
     if s.get('lat') is not None and not (lat0 <= s['lat'] <= lat1 and lon0 <= s['lon'] <= lon1):
         for k in ('lat', 'lon', 'pin'):
@@ -242,11 +251,12 @@ def place(s, zips, bounds):
 # ---- 2. Each store's own website ----------------------------------------------------------------------------
 
 def base_url(website):
-    w = website.strip()
-    if not re.match(r'https?://', w):
-        w = 'https://' + w
-    p = urllib.parse.urlsplit(w)
-    return f'https://{p.netloc}'.lower()
+    """'https://www.store.com/' from what a listing gives ('www.store.com', 'https:// https://store.com/shop'), or ''."""
+    w = re.sub(r'\s+', '', website or '')
+    while re.match(r'https?:/*', w, re.I):
+        w = re.sub(r'^https?:/*', '', w, flags=re.I)
+    host = w.split('/')[0].split('?')[0].lower()
+    return f'https://{host}' if re.fullmatch(r'[a-z0-9-]+(\.[a-z0-9-]+)+', host) else ''
 
 
 def platform_of(html):
@@ -261,16 +271,17 @@ def check_site(s):
     s.setdefault('platform', None)
     s.setdefault('magic_on_site', False)
     s.setdefault('ships', None)
-    w = s.get('website') or ''
-    if not w or SOCIAL.search(host(w)):
-        s['site_status'] = 'social-only' if w else 'no-website'
+    base = base_url(s.get('website') or '')
+    if not base or SOCIAL.search(host(base)):
+        s['site_status'] = 'social-only' if base else 'no-website'
+        if not base:
+            s.pop('website', None)
         return s
-    base = base_url(w)
     s['website'] = base + '/'
     status, html = get(base + '/')
     if status != 200:
         s['site_status'] = f'home-{status}'
-        LOG['skipped'].append({'store': s['name'], 'url': base + '/', 'why': str(status)})
+        LOG['skipped'].append({'store': s['name'], 'url': base + '/', 'why': str(status) if status is not None else html})
         return s
     s['site_status'] = 'read'
     s['site_read_on'] = TODAY

@@ -18,6 +18,7 @@ Rules for the pages:
 - Every page carries Wizards' Fan Content Policy notice.
 """
 import json
+import math
 import re
 import statistics
 from datetime import date
@@ -457,14 +458,16 @@ var q=new URLSearchParams(location.search).get('zip');if(q&&/^\d{5}$/.test(q)){i
 })();</script>"""
 
 
-def zip_table(stores, all_zips):
-    """ZIP code centers within reach of the listed stores, for the ZIP search and "Use my location"."""
+def zip_table(stores, all_zips, reach_km=40):
+    """ZIP code centers within reach_km of a listed store, to about a kilometer, for the ZIP search and "Use my location"."""
     pts = [(s['lat'], s['lon']) for s in stores if s.get('lat') is not None]
-    if not pts:
-        return {}
-    lat0, lat1 = min(p[0] for p in pts) - 0.6, max(p[0] for p in pts) + 0.6
-    lon0, lon1 = min(p[1] for p in pts) - 0.8, max(p[1] for p in pts) + 0.8
-    return {z: c for z, c in sorted(all_zips.items()) if lat0 <= c[0] <= lat1 and lon0 <= c[1] <= lon1}
+    out = {}
+    for z, c in sorted(all_zips.items()):
+        for la, lo in pts:
+            if abs(c[0] - la) < 0.37 and abs(c[1] - lo) < 0.5 and 111.2 * math.hypot(c[0] - la, (c[1] - lo) * math.cos(math.radians(la))) <= reach_km:
+                out[z] = [round(c[0], 2), round(c[1], 2)]
+                break
+    return out
 
 
 def store_page(state, ctx, all_zips):

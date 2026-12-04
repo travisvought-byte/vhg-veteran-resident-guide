@@ -30,6 +30,10 @@ ADDRESS = re.compile(r'data-testid="storeCardAddress".*?<span class="[^"]*flex-1
 DISTANCE = re.compile(r'data-testid="storeCardDistance">([\d.,]+)', re.S)
 WEBSITE = re.compile(r'data-testid="storeCardWebsite".*?href="([^"]+)"', re.S)
 PHONE = re.compile(r'data-testid="storeCardPhone".*?href="tel:([^"]+)"', re.S)
+TOWN_AFTER_STREET = re.compile(
+    r'^(.*\b(?:St|Street|Rd|Road|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Pike|Way|Ln|Lane|Ct|Court|Pkwy|Parkway|Hwy|Highway|Cir|Circle|'
+    r'Pl|Place|Ter|Terrace|Trl|Trail|Sq|Square|Plaza|Pkway|Tpke|Turnpike)\.?'
+    r'(?:\s+(?:Suite|Ste|Unit|Apt|Bldg|Building|Space|Lot|#)\.?\s*#?[\w&-]+)?)\s+([A-Z][A-Za-z.\'-]*(?:\s+[A-Z][A-Za-z.\'-]*){0,2})$')
 SHOWING = re.compile(r'Showing\s+[\d,]+\D+?([\d,]+)\s+of\s+([\d,]+)')
 
 
@@ -55,6 +59,10 @@ def split_address(full, state):
     if ',' in head:
         street, city = head.rsplit(',', 1)
         return street.strip(' ,'), city.strip(), m.group(2)
+    # '5204 Detroit Road Sheffield': the town follows the last street word (and a suite number, if any).
+    t = TOWN_AFTER_STREET.match(head)
+    if t:
+        return t.group(1).strip(), t.group(2).strip(), m.group(2)
     return head, '', m.group(2)
 
 
