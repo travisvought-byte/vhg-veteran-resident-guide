@@ -29,7 +29,7 @@ def get(url, data=None, headers=None, check=True):
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h)
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=200) as r:
             return r.status, r.read().decode('utf-8', 'replace')
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode('utf-8', 'replace')[:300]
@@ -46,31 +46,49 @@ def section(t):
     print('\n' + '=' * 8, t, '=' * 8, flush=True)
 
 
-section('Wizards locator')
-print(robots_text('https://locator.wizards.com')[:1500])
-s, html = get('https://locator.wizards.com/', check=False)
-print('status', s, 'len', len(html or ''))
-srcs = re.findall(r'<script[^>]+src="([^"]+)"', html or '')
-print('scripts', srcs[:20])
-hosts = set()
-for src in srcs[:12]:
-    url = urllib.parse.urljoin('https://locator.wizards.com/', src)
-    s2, js = get(url, check=False)
-    if not js:
-        continue
-    for m in re.findall(r'https://[a-z0-9.-]+\.(?:wizards|tabletop)[a-z0-9.-]*\.[a-z]+[^"\'`\s)]*', js):
-        hosts.add(m[:160])
-    for m in re.finditer(r'(query|mutation)\s+(\w+)\s*\(', js):
-        hosts.add('OP ' + m.group(2))
-    for m in re.finditer(r'.{0,120}(searchStores|StoresNear|storeSearch|getStores|searchOrganizations|nearby).{0,200}', js):
-        hosts.add('SNIP ' + m.group(0)[:320])
-for h in sorted(hosts)[:120]:
-    print(' ', h)
-for api in ('https://api.tabletop.wizards.com', 'https://api2.tabletop.wizards.com'):
-    print(api, 'robots:', robots_text(api)[:400])
+section('Wizards locator sitemap and a store page')
+s, sm = get('https://locator.wizards.com/sitemap.xml')
+print('sitemap', s, len(sm or ''))
+locs = re.findall(r'<loc>([^<]+)</loc>', sm or '')
+print('locs', len(locs))
+for l in locs[:15]:
+    print(' ', l)
+from collections import Counter
+print(Counter(re.sub(r'/[^/]+$', '/*', urllib.parse.urlsplit(l).path) for l in locs).most_common(15))
+subs = [l for l in locs if l.endswith('.xml')]
+for sub in subs[:3]:
+    s, t2 = get(sub)
+    inner = re.findall(r'<loc>([^<]+)</loc>', t2 or '')
+    print('sub', sub, s, len(inner), inner[:8])
+    locs += inner
+stores = [l for l in locs if re.search(r'/store', l)]
+print('store urls', len(stores), stores[:5])
+oh = [l for l in stores if re.search(r'(?i)(/oh/|-oh-|ohio|columbus|cleveland|cincinnati)', l)]
+print('ohio-looking', len(oh), oh[:10])
+for u in (oh[:2] or stores[:2]):
+    s, h = get(u)
+    print('\nSTORE PAGE', u, s, len(h or ''))
+    for m in re.finditer(r'<script[^>]*>', h or ''):
+        print('  tag', m.group(0)[:160])
+    nd = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h or '', re.S)
+    if nd:
+        print('  NEXT_DATA', nd.group(1)[:3000])
+    for m in re.finditer(r'.{0,200}(latitude|postalAddress|"address"|streetAddress).{0,400}', h or ''):
+        print('  SNIP', m.group(0)[:600])
+        break
+    ld = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', h or '', re.S)
+    for x in ld[:3]:
+        print('  LD', x[:1500])
+    text = re.sub(r'<[^>]+>', ' ', h or '')
+    print('  TEXT', re.sub(r'\s+', ' ', text)[:1500])
+s, home = get('https://locator.wizards.com/')
+for m in list(re.finditer(r'<script[^>]*>', home or ''))[:12]:
+    print('home tag', m.group(0)[:200])
+for m in re.finditer(r'https://[a-z0-9.-]*wizards\.com[^"\'\s<)]*', home or ''):
+    print('home url', m.group(0)[:160])
 
 section('OpenStreetMap (Overpass): Ohio game stores')
-q = ('[out:json][timeout:60];area["ISO3166-2"="US-OH"][admin_level=4]->.oh;'
+q = ('[out:json][timeout:180];area["ISO3166-2"="US-OH"][admin_level=4]->.oh;'
      '(nwr["shop"~"^(games|hobby|collector|comics|anime|toys)$"](area.oh););out center tags;')
 s, t = get('https://overpass-api.de/api/interpreter', data=urllib.parse.urlencode({'data': q}).encode(), check=False)
 sites = []
@@ -131,35 +149,3 @@ for name, shop, w in [x for x in sites if x[1] in ('games', 'hobby', 'collector'
             print('  products.json', s)
     time.sleep(1)
 
-section('TCGplayer prices via tcgcsv.com')
-print(robots_text('https://tcgcsv.com')[:400])
-s, t = get('https://tcgcsv.com/tcgplayer/1/groups')
-try:
-    groups = json.loads(t)['results']
-    groups.sort(key=lambda g: g.get('publishedOn') or '', reverse=True)
-    print('groups', len(groups))
-    for g in groups[:12]:
-        print(' ', g['groupId'], g['name'], g.get('abbreviation'), g.get('publishedOn'))
-    gid = next(g['groupId'] for g in groups if (g.get('publishedOn') or '') < time.strftime('%Y-%m-%d'))
-    s, pt = get(f'https://tcgcsv.com/tcgplayer/1/{gid}/products')
-    prods = json.loads(pt)['results']
-    sealed = [p for p in prods if not any(d.get('name') == 'Rarity' for d in p.get('extendedData', []))]
-    print('group', gid, 'products', len(prods), 'sealed-looking', len(sealed))
-    for p in sealed[:25]:
-        print('   ', p['productId'], p['name'])
-    s, pr = get(f'https://tcgcsv.com/tcgplayer/1/{gid}/prices')
-    pr = json.loads(pr)['results']
-    ids = {p['productId'] for p in sealed}
-    for x in [x for x in pr if x['productId'] in ids][:10]:
-        print('   price', x)
-except Exception as ex:
-    print('tcgcsv failed', s, repr(ex), (t or '')[:300])
-
-section('Scryfall')
-print(robots_text('https://api.scryfall.com')[:300])
-s, t = get('https://api.scryfall.com/cards/named?exact=Sol%20Ring', headers={'Accept': 'application/json'})
-try:
-    c = json.loads(t)
-    print(c['name'], c['set_name'], c['prices'])
-except Exception:
-    print('scryfall', s, (t or '')[:200])
