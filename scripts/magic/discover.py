@@ -46,55 +46,39 @@ def section(t):
     print('\n' + '=' * 8, t, '=' * 8, flush=True)
 
 
-section('Wizards locator sitemap and a store page')
-s, sm = get('https://locator.wizards.com/sitemap.xml')
-print('sitemap', s, len(sm or ''))
-locs = re.findall(r'<loc>([^<]+)</loc>', sm or '')
-print('locs', len(locs))
-for l in locs[:15]:
-    print(' ', l)
-from collections import Counter
-print(Counter(re.sub(r'/[^/]+$', '/*', urllib.parse.urlsplit(l).path) for l in locs).most_common(15))
-subs = [l for l in locs if l.endswith('.xml')]
-for sub in subs[:3]:
-    s, t2 = get(sub)
-    inner = re.findall(r'<loc>([^<]+)</loc>', t2 or '')
-    print('sub', sub, s, len(inner), inner[:8])
-    locs += inner
-stores = [l for l in locs if re.search(r'/store', l)]
-print('store urls', len(stores), stores[:5])
-oh = [l for l in stores if re.search(r'(?i)(/oh/|-oh-|ohio|columbus|cleveland|cincinnati)', l)]
-print('ohio-looking', len(oh), oh[:10])
-for u in (oh[:2] or stores[:2]):
-    s, h = get(u)
-    print('\nSTORE PAGE', u, s, len(h or ''))
-    for m in re.finditer(r'<script[^>]*>', h or ''):
-        print('  tag', m.group(0)[:160])
-    nd = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h or '', re.S)
-    if nd:
-        print('  NEXT_DATA', nd.group(1)[:3000])
-    for m in re.finditer(r'.{0,200}(latitude|postalAddress|"address"|streetAddress).{0,400}', h or ''):
-        print('  SNIP', m.group(0)[:600])
-        break
-    ld = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', h or '', re.S)
-    for x in ld[:3]:
-        print('  LD', x[:1500])
-    text = re.sub(r'<[^>]+>', ' ', h or '')
-    print('  TEXT', re.sub(r'\s+', ' ', text)[:1500])
-s, home = get('https://locator.wizards.com/')
-for m in list(re.finditer(r'<script[^>]*>', home or ''))[:12]:
-    print('home tag', m.group(0)[:200])
-for m in re.finditer(r'https://[a-z0-9.-]*wizards\.com[^"\'\s<)]*', home or ''):
-    print('home url', m.group(0)[:160])
+section('Wizards locator: an Ohio search page from the sitemap')
+s, sm = get('https://locator.wizards.com/sitemap/en.xml')
+urls = [u.replace('&amp;', '&') for u in re.findall(r'<loc>([^<]+)</loc>', sm or '')]
+oh = [u for u in urls if '%2C%20OH&' in u]
+print('sitemap urls', len(urls), 'ohio', len(oh), [urllib.parse.unquote(u.split('query=')[1].split('&')[0]) for u in oh])
+page = (oh or ['https://locator.wizards.com/search?searchType=stores&query=Columbus%2C%20OH&page=1'])[0]
+s, html = get(page)
+html = html or ''
+print('page', page, s, len(html))
+for mk in ('__remixContext', '__NEXT_DATA__', '__NUXT__', '__sveltekit', '__APOLLO_STATE__', '__staticRouterHydrationData', 'window.__', 'streetAddress', 'postalCode', 'latitude', 'telephone', '"Store"', 'LocalBusiness', 'graphql'):
+    print(' marker', mk, html.count(mk))
+for m in re.finditer(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S):
+    print(' ld+json', m.group(1)[:1500])
+for mk in ('streetAddress', 'postalCode', 'window.__'):
+    i = html.find(mk)
+    if i >= 0:
+        print(' around', mk, repr(html[max(0, i - 600):i + 900]))
+print(' visible text sample', re.sub(r'\s+', ' ', re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', html, flags=re.S))[:1500])
 
 section('OpenStreetMap (Overpass): Ohio game stores')
-q = ('[out:json][timeout:180];area["ISO3166-2"="US-OH"][admin_level=4]->.oh;'
+q = ('[out:json][timeout:120];area["ISO3166-2"="US-OH"][admin_level=4]->.oh;'
      '(nwr["shop"~"^(games|hobby|collector|comics|anime|toys)$"](area.oh););out center tags;')
-s, t = get('https://overpass-api.de/api/interpreter', data=urllib.parse.urlencode({'data': q}).encode(), check=False)
 sites = []
-try:
-    els = json.loads(t)['elements']
-    print('elements', len(els))
+for ep in ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
+           'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'):
+    t0 = time.time()
+    s, t = get(ep, data=urllib.parse.urlencode({'data': q}).encode(), check=False)
+    try:
+        els = json.loads(t)['elements']
+    except Exception as ex:
+        print('overpass failed', ep, s, round(time.time() - t0), repr(ex), (t or '')[:200])
+        continue
+    print('overpass ok', ep, round(time.time() - t0), 'elements', len(els))
     from collections import Counter
     print(Counter(e['tags'].get('shop') for e in els))
     for e in els:
@@ -104,8 +88,7 @@ try:
     print('with website', len(sites))
     for x in sites[:40]:
         print(' ', x)
-except Exception as ex:
-    print('overpass failed', s, repr(ex), (t or '')[:300])
+    break
 
 section('Store sites: platform, robots, meta.json, collections.json')
 for name, shop, w in [x for x in sites if x[1] in ('games', 'hobby', 'collector')][:10]:
