@@ -436,6 +436,8 @@ Lists updated {_date_label(generated_on)}.
         'zips.json': json.dumps(zips, separators=(',', ':')) + '\n',
         # The logo in every page's header (LOGO).
         'assets/vhg-logo.png': (root / 'assets/vhg-logo.png').read_bytes(),
+        # Travis under a bingo flashboard, on the About page (owner direction, December 4, 2026). 720px, metadata stripped.
+        'assets/travis-bingo-board.jpg': (root / 'assets/travis-bingo-board.jpg').read_bytes(),
         **pages,
         # The map files (Leaflet), served from the site itself; place-map.js loads them only when a list has pins.
         **place_map.vendor_files(root, 'assets/map/'),
@@ -2503,6 +2505,9 @@ ABOUT_PAGE = (
     '<h2>Who runs it</h2>'
     '<p>FindBingo.org is run by <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, an Ohio nonprofit that places veteran visitors in nursing homes. '
     'It is made by <a href="https://travisvought.com/">Travis Vought</a>, a Marine Corps veteran who ran and advertised bingo at his local American Legion for three years.</p>'
+    '<figure class="portrait" style="margin:16px 0 8px;max-width:300px"><img src="../assets/travis-bingo-board.jpg" alt="Travis Vought smiling under a lit bingo flashboard" '
+    'width="720" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)">'
+    '<figcaption style="margin-top:6px;font-size:16px">Travis Vought, who makes Find Bingo.</figcaption></figure>'
     '<h2>Why it exists</h2>'
     '<p>Bingo brings people out of the house and into a room full of neighbors, and many of the people who play are older. '
     'Game times are often hard to find online, so this site gathers them in one place and keeps every listing free. '
