@@ -89,6 +89,30 @@ def left_this_period(key):
         return None
 
 
+def plan_report(key):
+    """One note with the plan's figures: tier, characters used and allowed, rolled-over characters and the reset date.
+    Leaves out invoices and anything about payment."""
+    import datetime
+    out = {}
+    for path in ('/user/subscription', '/user'):
+        try:
+            data = call(path, key)
+        except (urllib.error.HTTPError, urllib.error.URLError) as err:
+            out[path] = f"unreadable ({getattr(err, 'code', err)})"
+            continue
+        if path == '/user':
+            data = dict(data.get('subscription_extras') or {}, **{'is_new_user': data.get('is_new_user')})
+        for k, v in data.items():
+            if 'invoice' in k or k in ('currency', 'billing_period_amount') or isinstance(v, (dict, list)):
+                continue
+            if any(w in k for w in ('character', 'credit', 'roll', 'tier', 'status', 'period', 'reset', 'extend')):
+                out[k] = v
+    reset = out.get('next_character_count_reset_unix')
+    if isinstance(reset, (int, float)):
+        out['next_reset'] = datetime.datetime.fromtimestamp(reset, datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+    print('::notice title=ElevenLabs plan::' + json.dumps(out, sort_keys=True))
+
+
 def pick_voice(key, job, manifest, cache):
     """The voice already used for this job, else the first of the job's voices on the account, else its fallback."""
     if manifest.get('voice_id'):
@@ -114,6 +138,8 @@ def main():
         return
     wanted = [j.strip() for j in (os.environ.get('VOICES_JOBS') or '').split(',') if j.strip()] or list(JOBS)
     reserve = int(os.environ.get('VOICES_RESERVE') or 2000)
+    if not plan_only:
+        plan_report(key)
     left = None if plan_only else left_this_period(key)
     if left is not None:
         print(f'The plan has {left:,} characters left this period; keeping {reserve:,} in reserve.')
