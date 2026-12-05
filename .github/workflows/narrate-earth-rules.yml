@@ -1,0 +1,67 @@
+# Voices earthrules.org's "Read aloud" with the ElevenLabs key kept here, so the key never leaves this repository.
+# It runs Earth Rules' own _build/narrate.py on a fresh copy of that public repo and keeps the clips on this repo's
+# voices/earth-rules branch (one commit, replaced each run; never published on this site). Earth Rules' Copy voice clips
+# workflow brings them into its assets/audio. A section is voiced once, until its text changes, and a run stops before
+# the plan's credits run out (NARRATE_RESERVE kept back).
+name: Narrate Earth Rules
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: Most characters to voice this run (blank for no limit beyond the reserve)
+        required: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/narrate-earth-rules.yml']
+  schedule:
+    - cron: '37 12 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-voices
+  cancel-in-progress: false
+
+jobs:
+  narrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Get Earth Rules and the clips made so far
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 https://github.com/travisvought-byte/earth-rules site
+          remote="https://x-access-token:${TOKEN}@github.com/${REPO}"
+          if git ls-remote --exit-code "$remote" refs/heads/voices/earth-rules >/dev/null; then
+            git clone -q --depth 1 --branch voices/earth-rules --single-branch "$remote" out
+          else
+            git init -q out && git -C out remote add origin "$remote"
+          fi
+      - name: Voice new or changed sections
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_MODEL: eleven_turbo_v2_5
+          NARRATE_AUDIO_DIR: ${{ github.workspace }}/out/assets/audio
+          NARRATE_RESERVE: '5000'
+          NARRATE_MAX: ${{ inputs.max }}
+          NARRATE_MINUTES: '150'
+        run: |
+          set -o pipefail
+          python3 site/_build/narrate.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the clips on voices/earth-rules
+        if: ${{ !cancelled() }}
+        run: |
+          cd out
+          if [ ! -s assets/audio/manifest.json ]; then echo "No clips yet."; exit 0; fi
+          printf '%s\n' '# Earth Rules voice clips' '' \
+            'Made by .github/workflows/narrate-earth-rules.yml on main. Copied into travisvought-byte/earth-rules.' > README.md
+          git add -A
+          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet; then echo "No new clips."; exit 0; fi
+          git checkout -q --orphan fresh
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Earth Rules voice clips"
+          git push -q -f origin fresh:refs/heads/voices/earth-rules

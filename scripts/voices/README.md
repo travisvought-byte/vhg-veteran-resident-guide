@@ -17,3 +17,13 @@ Jobs:
 
 Pages fall back to the browser's voice for any line without a clip, so a run cut short by the plan only leaves those
 lines on the old voice.
+
+## Earth Rules
+
+`.github/workflows/narrate-earth-rules.yml` (Narrate Earth Rules) voices earthrules.org's Read aloud with the same key,
+so the key stays in this repository. It runs Earth Rules' own `_build/narrate.py` on a fresh copy of that site, on
+Turbo v2.5 (half a credit a character) with the Brian voice, and keeps the clips on this repository's
+`voices/earth-rules` branch as one commit that each run replaces. Nothing on that branch is published on this site.
+Earth Rules' Copy voice clips workflow checks the branch every hour and brings new clips into its `assets/audio`.
+It shares the `site-voices` queue with Site voices, runs daily and when the workflow file changes, voices only new or
+changed sections, and stops 5,000 credits short of the plan's limit.
