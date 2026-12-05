@@ -26,8 +26,8 @@ GUIDES = [
     ('ymt', 'Yoga Mom Talk', 'https://www.yogamomtalk.com/', 'moms, parents and families'),
     ('nina', "Nina's Map", 'https://ninas-map.com/', 'Native and Indigenous people'),
     ('afro', 'Afromaps', 'https://afromaps.org/', 'Black communities: organizing, land, funding and help'),
-    # Abuse of Office covers Ohio only, so a national site says so.
-    ('aoo', 'Abuse of Office', 'https://abuseofoffice.org/', 'rights with police, jails and courts in Ohio'),
+    # Abuse of Office's rights pages cover Ohio; its family court guide covers every state and D.C. (December 5, 2026).
+    ('aoo', 'Abuse of Office', 'https://abuseofoffice.org/', 'rights with police, jails and courts in Ohio, and family court in every state'),
     ('reefer', 'The Reefer', 'https://the-reefer.com/', 'cannabis laws and help in every state'),
     ('earth', 'Earth Rules', 'https://earthrules.org/', 'everyday adult know-how'),
     ('bingo', 'Find Bingo', 'https://www.findbingo.org/', 'bingo games and senior centers near you'),
@@ -39,7 +39,7 @@ SPANISH = {
     'ymt': 'mamás, papás y familias',
     'nina': 'personas nativas e indígenas',
     'afro': 'comunidades negras: organización, tierra, financiamiento y ayuda',
-    'aoo': 'derechos ante la policía, las cárceles y los tribunales de Ohio',
+    'aoo': 'derechos ante la policía, las cárceles y los tribunales de Ohio, y los tribunales de familia en todos los estados',
     'reefer': 'leyes del cannabis y ayuda en cada estado',
     'earth': 'consejos prácticos para la vida adulta',
     'bingo': 'bingo y centros para personas mayores cerca de usted',
