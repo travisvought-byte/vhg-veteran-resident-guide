@@ -36,6 +36,7 @@ jobs:
         run: python3 scripts/voices/make.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the clips
         run: |
+          if [ ! -d assets/voice ]; then echo "No clips yet."; exit 0; fi
           git add -A assets/voice
           if git diff --cached --quiet; then
             echo "No new clips."

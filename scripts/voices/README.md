@@ -7,8 +7,7 @@ Natural ElevenLabs voices for the talking features on Travis's sites, in place o
   when its text, voice or model changes, and a run stops before the plan runs out of characters (2,000 kept in reserve).
 - `.github/workflows/voices.yml` (Site voices) runs it with the repository secret `ELEVENLABS_API_KEY` when the voiced
   text changes, weekly, or by hand, and commits the clips to main.
-- `.github/workflows/voices-check.yml` (Check the ElevenLabs key) reports the plan's characters used and left and the
-  account's voices. It spends nothing. Change `check-trigger.txt` on main to run it.
+- Each run leaves a note with the characters it used and how many the plan has left this period.
 
 Jobs:
 
