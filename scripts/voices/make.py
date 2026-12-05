@@ -110,7 +110,7 @@ def main():
     plan_only = '--plan' in sys.argv
     key = os.environ.get('ELEVENLABS_API_KEY', '').strip()
     if not key and not plan_only:
-        print('No ELEVENLABS_API_KEY secret is set, so nothing was voiced.')
+        print('::notice title=ElevenLabs::No ELEVENLABS_API_KEY secret is set, so nothing was voiced.')
         return
     wanted = [j.strip() for j in (os.environ.get('VOICES_JOBS') or '').split(',') if j.strip()] or list(JOBS)
     reserve = int(os.environ.get('VOICES_RESERVE') or 2000)
