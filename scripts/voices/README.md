@@ -27,3 +27,14 @@ Turbo v2.5 (half a credit a character) with the Brian voice, and keeps the clips
 Earth Rules' Copy voice clips workflow checks the branch every hour and brings new clips into its `assets/audio`.
 It shares the `site-voices` queue with Site voices, runs daily and when the workflow file changes, voices only new or
 changed sections, and stops 5,000 credits short of the plan's limit.
+
+## SCE training
+
+`.github/workflows/narrate-sce.yml` (Narrate SCE training) voices the SCE site's dancer training
+(`travisvought-byte/stripclubettiquette`) with the same key, kept here. It runs that site's own `_build/narrate.py`
+on a fresh copy, on Turbo v2.5 with one warm premade voice, and keeps the recordings on this repository's `voices/sce`
+branch as one commit that each run replaces. Nothing on that branch is published or linked on this site. The SCE
+site's Copy training narration workflow checks the branch every hour and copies the MP3s and manifest in.
+Earth Rules comes first: each run counts what Earth Rules still has to voice and keeps that many credits back (half a
+credit a character) on top of a 5,000-credit reserve. It runs daily at 13:07 UTC, after Narrate Earth Rules, and
+shares the `site-voices` queue.

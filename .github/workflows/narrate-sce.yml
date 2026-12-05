@@ -1,0 +1,96 @@
+# Voices the SCE site's dancer training (travisvought-byte/stripclubettiquette) with the ElevenLabs key kept here, so
+# the key never leaves this repository. It runs that site's own _build/narrate.py on a fresh copy and keeps the
+# recordings on this repo's voices/sce branch (one commit, replaced each run; never published on this site or linked
+# from it). That site's Copy training narration workflow copies the MP3s and manifest in. Earth Rules comes first: each
+# run keeps back what Earth Rules still needs (half a credit a character on Turbo) on top of a 5,000-credit reserve.
+name: Narrate SCE training
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: Most characters to voice this run (blank for no limit beyond the reserve)
+        required: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/narrate-sce.yml']
+  schedule:
+    - cron: '7 13 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-voices
+  cancel-in-progress: false
+
+jobs:
+  narrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Get the site, Earth Rules and the recordings made so far
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 https://github.com/travisvought-byte/stripclubettiquette site
+          git clone -q --depth 1 https://github.com/travisvought-byte/earth-rules er
+          remote="https://x-access-token:${TOKEN}@github.com/${REPO}"
+          if git ls-remote --exit-code "$remote" refs/heads/voices/earth-rules >/dev/null; then
+            git clone -q --depth 1 --branch voices/earth-rules --single-branch "$remote" er-out
+          fi
+          if git ls-remote --exit-code "$remote" refs/heads/voices/sce >/dev/null; then
+            git clone -q --depth 1 --branch voices/sce --single-branch "$remote" out
+          else
+            git init -q out && git -C out remote add origin "$remote"
+          fi
+      - name: Keep back what Earth Rules still needs
+        id: er
+        env:
+          ELEVENLABS_MODEL: eleven_turbo_v2_5
+          NARRATE_AUDIO_DIR: ${{ github.workspace }}/er-out/assets/audio
+        run: |
+          chars=$(python3 er/_build/narrate.py --plan | sed -n 's/.*; \([0-9,]*\) characters still to voice\..*/\1/p' | tr -d ,)
+          if [ -z "$chars" ]; then
+            echo "::warning title=Earth Rules::Couldn't count what Earth Rules still needs, so nothing is voiced this run."
+            exit 0
+          fi
+          reserve=$((5000 + (chars + 1) / 2))
+          echo "Earth Rules still needs ${chars} characters, so this run keeps back ${reserve} credits." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "reserve=${reserve}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.er.outputs.reserve != ''
+        with:
+          python-version: '3.12'
+      - name: Build the site to read from
+        if: steps.er.outputs.reserve != ''
+        run: |
+          pip install -q -r site/_build/requirements.txt
+          python3 site/_build/build.py > /dev/null
+      - name: Voice new or changed modules
+        if: steps.er.outputs.reserve != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_MODEL: eleven_turbo_v2_5
+          NARRATE_AUDIO_DIR: ${{ github.workspace }}/out/audio
+          NARRATE_RESERVE: ${{ steps.er.outputs.reserve }}
+          NARRATE_MAX: ${{ inputs.max }}
+          NARRATE_MINUTES: '150'
+        run: |
+          set -o pipefail
+          python3 site/_build/narrate.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the recordings on voices/sce
+        if: ${{ !cancelled() }}
+        run: |
+          cd out
+          if [ ! -s audio/manifest.json ]; then echo "No recordings yet."; exit 0; fi
+          printf '%s\n' '# SCE training recordings' '' \
+            'Made by .github/workflows/narrate-sce.yml on main. Copied into travisvought-byte/stripclubettiquette.' \
+            'Not published on this site.' > README.md
+          git add -A
+          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet; then echo "No new recordings."; exit 0; fi
+          git checkout -q --orphan fresh
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "SCE training recordings"
+          git push -q -f origin fresh:refs/heads/voices/sce
