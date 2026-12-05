@@ -4,7 +4,8 @@ Owner direction, November 28, 2026: the guides link to each other by how visitor
 the matching state page on the sister site, not only its home page. The footer line (scripts/related_guides.py)
 names every guide on every page; this module adds the in-body lines where a page's own subject calls for one:
 
-- every state guide page: that state's page on Mobility Talk, Nina's Map and Yoga Mom Talk (state_line)
+- every state guide page: that state's page on Mobility Talk, Nina's Map and Yoga Mom Talk, and (December 5, 2026)
+  its page in Abuse of Office's family court guide, which covers the 50 states and D.C. (state_line)
 - every veteran program page (scripts/build_opportunities.py, program_block):
   - a program about disability (disabled-veteran plates, adapted homes, adaptive sports, service dogs and so on):
     the state's Mobility Talk page, plus the Mobility Talk topic page when the program fits one
@@ -23,6 +24,7 @@ NINA = 'https://ninas-map.com/'
 YMT = 'https://www.yogamomtalk.com/'
 REEFER = 'https://the-reefer.com/'
 AOO_RIGHTS = 'https://abuseofoffice.org/rights.html'
+AOO_FAMILY = 'https://abuseofoffice.org/family-court-guide/'
 
 
 def e(text):
@@ -63,6 +65,11 @@ def ymt_state(code):
     return f'{YMT}states/{code.lower()}.html'
 
 
+def aoo_family_state(name):
+    """The state's page in Abuse of Office's family court guide (50 states and D.C.; no territory pages)."""
+    return f'{AOO_FAMILY}{state_slug(name)}.html'
+
+
 def reefer_state(name):
     return f'{REEFER}{state_slug(name)}.html'
 
@@ -78,7 +85,8 @@ def state_line(code, name):
     return (f'<p id="sister-guides-link"><strong>More free help in {n}</strong> from our sister guides: '
             f'<a href="{mobility_state(name)}">disability and mobility help in {n}</a> (Mobility Talk) · '
             f'<a href="{nina_state(name)}">Native American, Alaska Native and Indigenous help in {n}</a> (Nina\'s Map) · '
-            f'<a href="{ymt_state(code)}">help for moms and families in {n}</a> (Yoga Mom Talk).</p>')
+            f'<a href="{ymt_state(code)}">help for moms and families in {n}</a> (Yoga Mom Talk) · '
+            f'<a href="{aoo_family_state(name)}">family court in {n}, from custody to appeals</a> (Abuse of Office).</p>')
 
 
 # ------------------------------------------------------------------ which veteran programs get which line
