@@ -1,11 +1,11 @@
 name: Check the ElevenLabs key
 # Reads the ElevenLabs plan (characters used and left) and the voices on the account, and reports them as notices.
-# Makes no audio and spends no characters. Runs when this file changes on a claude/ branch, or by hand.
+# Makes no audio and spends no characters. Runs when this file or scripts/voices/check-trigger.txt changes on main, or by hand.
 on:
   workflow_dispatch:
   push:
-    branches: ['claude/**']
-    paths: ['.github/workflows/voices-check.yml', 'scripts/voices/**']
+    branches: [main]
+    paths: ['.github/workflows/voices-check.yml', 'scripts/voices/check-trigger.txt']
 permissions:
   contents: read
 jobs:
