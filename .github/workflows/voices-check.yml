@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/workflows/voices-check.yml']
+    paths: ['.github/workflows/voices-check.yml', 'scripts/voices/**']
 permissions:
   contents: read
 jobs:
