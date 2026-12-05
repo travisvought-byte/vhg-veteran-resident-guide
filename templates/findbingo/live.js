@@ -263,7 +263,7 @@ function called(g, k, fresh) {
   $('live-called').textContent = out.length ? 'Called: ' + out.map(label).join(', ') : 'No balls called yet.';
   if (n && fresh) {
     if (prefs.announce) $('live-call').textContent = say(n) + (prefs.names && NAMES[n] ? '. ' + NAMES[n] : '');
-    if (prefs.voice) speak(say(n) + (prefs.names && NAMES[n] ? '. ' + NAMES[n] : ''));
+    if (prefs.voice) speak(say(n) + (prefs.names && NAMES[n] ? '. ' + NAMES[n] : ''), 'n' + n + (prefs.names && NAMES[n] ? '-name' : ''));
   }
 }
 
@@ -363,7 +363,7 @@ function bingoButton(g, yours, k) {
   else if (ready.length > readyBefore) {
     // Say it in words too, for anyone who can't see the button light up.
     note((ready.length > 1 ? 'Bingo on ' + ready.length + ' cards' : 'Bingo on card ' + ready[0].s) + '! Press BINGO now.');
-    if (prefs.voice) speak('You have bingo!');
+    if (prefs.voice) speak('You have bingo!', 'you-have-bingo');
   }
   readyBefore = ready.length;
   // A bingo nobody called in time: say so once.
@@ -379,7 +379,7 @@ function callBingo() {
     const m = {t: 'claim', g, s: cd.s, sig: cd.sig};
     if (!send(m)) http('/api/claim', {g, s: cd.s, sig: cd.sig}).then(hear).catch(() => { claimed[g + ':' + cd.s] = ''; note('Your bingo didn’t reach the hall. Press BINGO again.'); });
   }
-  if (ready.length) { note('BINGO called! Checking your card…'); if (prefs.voice) speak('Bingo!'); }
+  if (ready.length) { note('BINGO called! Checking your card…'); if (prefs.voice) speak('Bingo!', 'bingo'); }
 }
 $('live-bingo').addEventListener('click', callBingo);
 function claimHeard(m) {
@@ -446,9 +446,32 @@ function between(t, g, r) {
 }
 
 /* ---------- voice and staying awake ---------- */
-function speak(text) {
+// The caller's lines are recorded with a natural ElevenLabs voice (scripts/voices/make.py), served from the guide.
+// A line plays its recording when manifest.json lists it; anything else, or a recording that won't play, uses the
+// browser's own voice.
+const VOICE_BASE = 'https://guide.vethomeguard.org/assets/voice/bingo/';
+let voiceClips = null, voiceAudio = null, voiceLoading = null;
+function loadVoice() {
+  if (voiceLoading) return voiceLoading;
+  if (!window.fetch || typeof Audio !== 'function') { voiceClips = {}; return (voiceLoading = Promise.resolve()); }
+  return (voiceLoading = fetch(VOICE_BASE + 'manifest.json').then(r => r.ok ? r.json() : {})
+    .then(m => { voiceClips = (m && m.clips) || {}; }).catch(() => { voiceClips = {}; }));
+}
+function browserSpeak(text) {
   if (!('speechSynthesis' in window)) return;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { /* no voice */ }
+}
+function speak(text, clip) {
+  const c = clip && voiceClips && voiceClips[clip];
+  if (!c) { browserSpeak(text); return; }
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* nothing to stop */ }
+  if (voiceAudio) voiceAudio.pause();
+  const a = new Audio(VOICE_BASE + clip + '.mp3?v=' + c.hash);
+  voiceAudio = a;
+  let fell = false;
+  const fallback = () => { if (!fell && voiceAudio === a) { fell = true; browserSpeak(text); } };
+  a.addEventListener('error', fallback);
+  try { const p = a.play(); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
 }
 async function keepAwake(on) {
   try {
@@ -479,7 +502,7 @@ $('set-cards').addEventListener('change', e => {
 for (const [id, k] of [['set-auto', 'auto'], ['set-forme', 'forme'], ['set-voice', 'voice'], ['set-names', 'names'], ['set-announce', 'announce'], ['set-contrast', 'contrast']]) {
   $(id).addEventListener('change', e => {
     prefs[k] = e.target.checked; applyPrefs(); sheetKey = '';
-    if (k === 'voice' && prefs.voice) speak('The caller’s voice is on.');
+    if (k === 'voice' && prefs.voice) loadVoice().then(() => speak('The caller’s voice is on.', 'voice-on'));
     tick();
   });
 }
@@ -504,6 +527,7 @@ $('live-find').addEventListener('submit', () => count('find-game', 'Find a real 
   $('live-featured').textContent = 'Coming up: ' + list(out) + ', in your time.';
 })();
 applyPrefs();
+if (prefs.voice) loadVoice();
 connect();
 setInterval(tick, 250);
 setTimeout(() => { if (!everConnected) resting(true); }, 9000);
