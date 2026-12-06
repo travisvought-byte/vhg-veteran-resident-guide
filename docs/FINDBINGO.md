@@ -869,6 +869,12 @@ Second pass the same day added 39 places in 9 states, and Rhode Island and Washi
 - Not reached: Alaska and Wyoming (shared search budget ran out); the DC Lottery charitable events calendar showed no
   upcoming events.
 
+A third pass added 14 more: Kansas (Bingo Casino's three Wichita halls; Sac & Fox, Golden Eagle and Prairie Band
+casinos), Oklahoma (Creek Nation Casino Muskogee, Indigo Sky, Little Axe Community Center in Norman), Kentucky (St.
+Henry in Elsmere, Bingo City Breckenridge in Louisville, Boone County Senior Center), North Dakota (Mayville) and
+Wyoming (Alpine). Held out: a casino bar's bingo promotion in McAlester and Kodiak's once-a-month game after a
+birthday lunch.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
