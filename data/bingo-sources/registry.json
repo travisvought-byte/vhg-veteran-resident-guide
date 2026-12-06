@@ -110,9 +110,17 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "license_list",
+          "label": "Arkansas bingo and raffle revenue statistics (PDF)",
+          "url": "https://www.dfa.arkansas.gov/wp-content/uploads/bingoRaffleRevenueFYE2027_October.pdf",
+          "status": "not_usable",
+          "checked_on": "2026-12-06",
+          "note": "Monthly tax and license-fee totals only; no organizations named. The DFA bingo page links no list of permit holders."
         }
       ],
-      "next": "Research organizer schedules (step 2) and start a starter list."
+      "next": "Started 2026-12-06 from organizers' own pages. Add organizer schedules in counties with none yet. Leads: Prairie Grove American Legion Post 146 (its own site), Mountain Home Elks 1714, Fort Smith Elks 341, senior centers in Sherwood, Jacksonville and Maumelle."
     },
     {
       "code": "CA",
@@ -352,7 +360,7 @@
           "status": "held_out",
           "checked_on": "2026-11-23",
           "script": "scripts/import_kansas_bingo.py",
-          "note": "The posted PDF dates from July 2022 and licenses run July to June. scripts/import_kansas_bingo.py is ready; load it once the list is confirmed current."
+          "note": "The posted PDF dates from July 2022 and licenses run July to June. scripts/import_kansas_bingo.py is ready; load it once the list is confirmed current. Checked again 2026-12-06: the PDF still shows no date."
         }
       ],
       "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet."
@@ -393,6 +401,22 @@
           "status": "lead_only",
           "checked_on": "2026-11-17",
           "note": "License lookup by name, not a list of games."
+        },
+        {
+          "kind": "license_list",
+          "label": "Louisiana Office of Charitable Gaming: commercial lessors by parish",
+          "url": "https://www.ocg.louisiana.gov/business-entities/commercial_lessor/",
+          "status": "lead_only",
+          "checked_on": "2026-12-06",
+          "note": "Licensed commercial bingo halls with addresses, no game days: a lead list for halls' own schedule pages."
+        },
+        {
+          "kind": "lookup",
+          "label": "Louisiana Office of Charitable Gaming: game sites search",
+          "url": "https://www.ocg.louisiana.gov/quick-links/game-sites/",
+          "status": "to_check",
+          "checked_on": "2026-12-06",
+          "note": "Results table has location, charity, date, time, street and city, but fills only after a date or parish search; a plain read showed no rows. Could become a state-schedule list."
         }
       ],
       "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet."
@@ -419,7 +443,7 @@
           "note": "Organizations are authorized for bingo, raffles and games of chance together, so the list cannot say who holds bingo; many post office boxes."
         }
       ],
-      "next": "Research organizer schedules (step 2) and start a starter list."
+      "next": "Started 2026-12-06 from organizers' own pages. Leads: the American Legion Department of Maine's 2026 events list shows weekly bingo at about a dozen posts but no street addresses; get each post's own address page. Elks lodge pages that don't say the game is open to the public stay out."
     },
     {
       "code": "MD",
@@ -611,9 +635,17 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "times_list",
+          "label": "NH Lottery commercial bingo hall locations",
+          "url": "https://compliance.lottery.nh.gov/resources-guidance/commercial-bingo-hall-locations",
+          "status": "blocked",
+          "checked_on": "2026-12-06",
+          "note": "The site refused this browser (Access Denied). Not worked around."
         }
       ],
-      "next": "Add organizer schedules. Lead: the NH Lottery's bingo hall locator (pick a town from its list) may give halls and days for a state-schedule list; check it before more page-by-page work."
+      "next": "Add organizer schedules in counties with none yet. The NH Lottery's bingo hall locator refused this browser on 2026-12-06, so it stays unused."
     },
     {
       "code": "NJ",

@@ -3,17 +3,17 @@
   "code": "AL",
   "name": "Alabama",
   "coverage": "starter",
-  "places": 1,
-  "places_with_days": 1,
-  "games": 2,
-  "counties_listed": 1,
+  "places": 7,
+  "places_with_days": 7,
+  "games": 8,
+  "counties_listed": 6,
   "counties_total": 67,
-  "county_share": 0.015,
-  "sources_used": 1,
+  "county_share": 0.09,
+  "sources_used": 6,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 11
+  "thin_rank": 28
  },
  {
   "code": "AK",
@@ -31,7 +31,7 @@
    "Alaska permit and license search (Revenue Online): lead_only"
   ],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 18
+  "thin_rank": 12
  },
  {
   "code": "AZ",
@@ -52,18 +52,20 @@
  {
   "code": "AR",
   "name": "Arkansas",
-  "coverage": "none",
-  "places": 0,
-  "places_with_days": 0,
-  "games": 0,
-  "counties_listed": 0,
+  "coverage": "starter",
+  "places": 2,
+  "places_with_days": 2,
+  "games": 2,
+  "counties_listed": 2,
   "counties_total": 75,
-  "county_share": 0.0,
-  "sources_used": 0,
-  "next_review_due": "",
-  "statewide": [],
-  "next": "Research organizer schedules (step 2) and start a starter list.",
-  "thin_rank": 1
+  "county_share": 0.027,
+  "sources_used": 2,
+  "next_review_due": "2027-03-06",
+  "statewide": [
+   "Arkansas bingo and raffle revenue statistics (PDF): not_usable"
+  ],
+  "next": "Started 2026-12-06 from organizers' own pages. Add organizer schedules in counties with none yet. Leads: Prairie Grove American Legion Post 146 (its own site), Mountain Home Elks 1714, Fort Smith Elks 341, senior centers in Sherwood, Jacksonville and Maumelle.",
+  "thin_rank": 10
  },
  {
   "code": "CA",
@@ -95,7 +97,7 @@
   "next_review_due": "2027-02-21",
   "statewide": [],
   "next": "Add organizer schedules. Leads: the commercial bingo halls in the Denver area (Turn II, Bingo Oasis and others), each from its own site. Skip listings found only on recreation-registration sites.",
-  "thin_rank": 31
+  "thin_rank": 30
  },
  {
   "code": "CT",
@@ -111,19 +113,19 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 23
+  "thin_rank": 20
  },
  {
   "code": "DE",
   "name": "Delaware",
   "coverage": "starter",
-  "places": 1,
-  "places_with_days": 1,
-  "games": 1,
+  "places": 2,
+  "places_with_days": 2,
+  "games": 2,
   "counties_listed": 1,
   "counties_total": 3,
   "county_share": 0.333,
-  "sources_used": 1,
+  "sources_used": 2,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
@@ -145,7 +147,7 @@
    "DC Lottery charitable events calendar: lead_only"
   ],
   "next": "Research organizer schedules (step 2) and start a starter list.",
-  "thin_rank": 2
+  "thin_rank": 1
  },
  {
   "code": "FL",
@@ -193,7 +195,7 @@
   "next_review_due": "",
   "statewide": [],
   "next": "Research organizer schedules (step 2) and start a starter list.",
-  "thin_rank": 3
+  "thin_rank": 2
  },
  {
   "code": "ID",
@@ -211,7 +213,7 @@
    "Idaho Lottery list of licensed organizations: not_usable"
   ],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 21
+  "thin_rank": 17
  },
  {
   "code": "IL",
@@ -245,7 +247,7 @@
    "Indiana Gaming Commission: Qualified Organizations with Current Licenses: loaded"
   ],
   "next": "Refresh from the state list; add organizer schedules for game days.",
-  "thin_rank": 10
+  "thin_rank": 8
  },
  {
   "code": "IA",
@@ -261,7 +263,7 @@
   "next_review_due": "2027-02-21",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet (Elks, Eagles and Legion posts outside the metro areas).",
-  "thin_rank": 29
+  "thin_rank": 27
  },
  {
   "code": "KS",
@@ -279,7 +281,7 @@
    "Kansas list of licensed bingo organizations (PDF): held_out"
   ],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 24
+  "thin_rank": 21
  },
  {
   "code": "KY",
@@ -295,7 +297,7 @@
   "next_review_due": "2027-02-15",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet.",
-  "thin_rank": 27
+  "thin_rank": 24
  },
  {
   "code": "LA",
@@ -310,28 +312,30 @@
   "sources_used": 1,
   "next_review_due": "2027-03-02",
   "statewide": [
-   "Louisiana charitable gaming license search: lead_only"
+   "Louisiana charitable gaming license search: lead_only",
+   "Louisiana Office of Charitable Gaming: commercial lessors by parish: lead_only",
+   "Louisiana Office of Charitable Gaming: game sites search: to_check"
   ],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 13
+  "thin_rank": 9
  },
  {
   "code": "ME",
   "name": "Maine",
-  "coverage": "none",
-  "places": 0,
-  "places_with_days": 0,
-  "games": 0,
-  "counties_listed": 0,
+  "coverage": "starter",
+  "places": 2,
+  "places_with_days": 2,
+  "games": 2,
+  "counties_listed": 2,
   "counties_total": 16,
-  "county_share": 0.0,
-  "sources_used": 0,
-  "next_review_due": "",
+  "county_share": 0.125,
+  "sources_used": 2,
+  "next_review_due": "2027-03-06",
   "statewide": [
    "Maine list of charitable gaming organizations (PDF): not_usable"
   ],
-  "next": "Research organizer schedules (step 2) and start a starter list.",
-  "thin_rank": 4
+  "next": "Started 2026-12-06 from organizers' own pages. Leads: the American Legion Department of Maine's 2026 events list shows weekly bingo at about a dozen posts but no street addresses; get each post's own address page. Elks lodge pages that don't say the game is open to the public stay out.",
+  "thin_rank": 13
  },
  {
   "code": "MD",
@@ -353,17 +357,17 @@
   "code": "MA",
   "name": "Massachusetts",
   "coverage": "starter",
-  "places": 2,
-  "places_with_days": 2,
-  "games": 2,
-  "counties_listed": 2,
+  "places": 9,
+  "places_with_days": 9,
+  "games": 11,
+  "counties_listed": 7,
   "counties_total": 14,
-  "county_share": 0.143,
-  "sources_used": 2,
+  "county_share": 0.5,
+  "sources_used": 9,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 19
+  "thin_rank": 32
  },
  {
   "code": "MI",
@@ -415,7 +419,7 @@
    "Mississippi map of charitable gaming licensees: loaded"
   ],
   "next": "Refresh from the state list; add organizer schedules for game days.",
-  "thin_rank": 7
+  "thin_rank": 5
  },
  {
   "code": "MO",
@@ -451,23 +455,23 @@
    "Montana list of places offering live keno or bingo (PDF): loaded"
   ],
   "next": "Refresh from the state list; add organizer schedules for game days.",
-  "thin_rank": 9
+  "thin_rank": 7
  },
  {
   "code": "NE",
   "name": "Nebraska",
   "coverage": "starter",
-  "places": 3,
-  "places_with_days": 3,
-  "games": 5,
-  "counties_listed": 3,
+  "places": 7,
+  "places_with_days": 7,
+  "games": 9,
+  "counties_listed": 4,
   "counties_total": 93,
-  "county_share": 0.032,
-  "sources_used": 3,
+  "county_share": 0.043,
+  "sources_used": 4,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 20
+  "thin_rank": 26
  },
  {
   "code": "NV",
@@ -483,7 +487,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 22
+  "thin_rank": 19
  },
  {
   "code": "NH",
@@ -497,8 +501,10 @@
   "county_share": 0.4,
   "sources_used": 10,
   "next_review_due": "2027-02-21",
-  "statewide": [],
-  "next": "Add organizer schedules. Lead: the NH Lottery's bingo hall locator (pick a town from its list) may give halls and days for a state-schedule list; check it before more page-by-page work.",
+  "statewide": [
+   "NH Lottery commercial bingo hall locations: blocked"
+  ],
+  "next": "Add organizer schedules in counties with none yet. The NH Lottery's bingo hall locator refused this browser on 2026-12-06, so it stays unused.",
   "thin_rank": 35
  },
  {
@@ -533,7 +539,7 @@
    "New Mexico map of bingo, raffle and pull-tab locations: loaded"
   ],
   "next": "Refresh from the state list; add organizer schedules for game days.",
-  "thin_rank": 8
+  "thin_rank": 6
  },
  {
   "code": "NY",
@@ -549,7 +555,7 @@
   "next_review_due": "2027-02-14",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet.",
-  "thin_rank": 30
+  "thin_rank": 29
  },
  {
   "code": "NC",
@@ -583,7 +589,7 @@
    "North Dakota lists of licensed gaming organizations and sites: not_usable"
   ],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 28
+  "thin_rank": 25
  },
  {
   "code": "OH",
@@ -617,7 +623,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 25
+  "thin_rank": 22
  },
  {
   "code": "OR",
@@ -633,7 +639,7 @@
   "next_review_due": "2027-02-21",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet (Elks and Eagles lodges east of the Cascades).",
-  "thin_rank": 32
+  "thin_rank": 31
  },
  {
   "code": "PA",
@@ -665,19 +671,19 @@
   "next_review_due": "",
   "statewide": [],
   "next": "Research organizer schedules (step 2) and start a starter list.",
-  "thin_rank": 5
+  "thin_rank": 3
  },
  {
   "code": "SC",
   "name": "South Carolina",
   "coverage": "starter",
-  "places": 2,
-  "places_with_days": 2,
-  "games": 3,
+  "places": 3,
+  "places_with_days": 3,
+  "games": 4,
   "counties_listed": 2,
   "counties_total": 46,
   "county_share": 0.043,
-  "sources_used": 2,
+  "sources_used": 3,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
@@ -687,17 +693,17 @@
   "code": "SD",
   "name": "South Dakota",
   "coverage": "starter",
-  "places": 1,
-  "places_with_days": 1,
-  "games": 2,
-  "counties_listed": 1,
+  "places": 2,
+  "places_with_days": 2,
+  "games": 4,
+  "counties_listed": 2,
   "counties_total": 66,
-  "county_share": 0.015,
-  "sources_used": 1,
+  "county_share": 0.03,
+  "sources_used": 2,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 12
+  "thin_rank": 11
  },
  {
   "code": "TN",
@@ -715,7 +721,7 @@
    "Tennessee search for gaming events: lead_only"
   ],
   "next": "Research organizer schedules (step 2) and start a starter list.",
-  "thin_rank": 6
+  "thin_rank": 4
  },
  {
   "code": "TX",
@@ -749,19 +755,19 @@
   "next_review_due": "2027-02-14",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet.",
-  "thin_rank": 26
+  "thin_rank": 23
  },
  {
   "code": "VT",
   "name": "Vermont",
   "coverage": "starter",
-  "places": 1,
-  "places_with_days": 1,
-  "games": 1,
-  "counties_listed": 1,
+  "places": 2,
+  "places_with_days": 2,
+  "games": 3,
+  "counties_listed": 2,
   "counties_total": 14,
-  "county_share": 0.071,
-  "sources_used": 1,
+  "county_share": 0.143,
+  "sources_used": 2,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
@@ -841,16 +847,16 @@
   "code": "WY",
   "name": "Wyoming",
   "coverage": "starter",
-  "places": 2,
-  "places_with_days": 2,
-  "games": 5,
-  "counties_listed": 1,
+  "places": 3,
+  "places_with_days": 3,
+  "games": 8,
+  "counties_listed": 2,
   "counties_total": 23,
-  "county_share": 0.043,
-  "sources_used": 2,
+  "county_share": 0.087,
+  "sources_used": 3,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 17
+  "thin_rank": 18
  }
 ]
