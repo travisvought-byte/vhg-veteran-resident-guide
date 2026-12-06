@@ -875,6 +875,13 @@ Henry in Elsmere, Bingo City Breckenridge in Louisville, Boone County Senior Cen
 Wyoming (Alpine). Held out: a casino bar's bingo promotion in McAlester and Kodiak's once-a-month game after a
 birthday lunch.
 
+A fourth pass added 12: New York (Turning Stone's bingo hall in Verona; senior centers in Saugerties, Batavia, Mahopac,
+Youngstown and Deerfield; Elks lodges in Ballston Lake, East Greenbush and Yorktown Heights, each saying the public may
+play) and Iowa (National Cattle Congress in Waterloo, WinnaVegas in Sloan, Meskwaki in Tama). Held out: North Platte,
+Nebraska (no year on the page, and the December 2026 newsletter lists no bingo), Rosebud Casino (it is in South
+Dakota, not Nebraska), members-only senior club games, and pages with no day, time or street address. New York, Iowa
+and Nebraska publish no statewide list of licensed games with places and times.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
