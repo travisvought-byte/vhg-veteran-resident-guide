@@ -168,11 +168,25 @@
    },
    {
     "county": "Fulton",
-    "address": null,
-    "phone": "501-683-2382",
-    "organization": "Arkansas Department of Veterans Affairs (no county officer phone listed)",
-    "office_type": "statewide",
-    "note": "The department’s November 9, 2026 directory prints no phone we could tie to this county. Call the department at 501-683-2382 and ask for the county veterans service officer who serves it."
+    "record": {
+     "county_type": "county",
+     "phone": "870-895-3900",
+     "organization": "Fulton County Veteran Service Office",
+     "office_type": "county",
+     "address": "P.O. Box 677, Salem, AR 72576 (mailing address)",
+     "hours": "Call for current office hours",
+     "source_url": "https://fultoncountyar.gov/veterans-services",
+     "source_title": "Fulton County, Arkansas: Veterans Services",
+     "reviewed_on": "2026-12-01",
+     "contact_status": "official_website",
+     "note": "County veterans service officers can help with VA claims, pension and survivor benefits at no charge. The officer also makes home and nursing home visits for veterans who cannot come in.",
+     "evidence": {
+      "review_method": "official_page_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://www.veterans.arkansas.gov/s/Directory-11-09-2026.pdf",
+      "selection": "The department’s directory ties no phone to this county, so the phone and mailing address come from the county’s own Veterans Services page; officer name and email omitted."
+     }
+    }
    },
    {
     "county": "Garland",

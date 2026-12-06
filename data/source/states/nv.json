@@ -21,17 +21,31 @@
   "list": [
    {
     "county": "Carson City",
-    "source_url": "https://veterans.nv.gov/benefits-and-services/veterans-service-officers",
-    "source_title": "Nevada Department of Veterans Services: Veterans Service Officers",
-    "county_type": "independent_city",
-    "organization": "Nevada Department of Veterans Services (no office in this county)",
-    "phone": "775-321-4880",
-    "other_phones": [
-     "702-224-6025"
-    ],
-    "address": "No NDVS office in this county. Offices: Reno, Fallon, Elko, Winnemucca, Pahrump, North Las Vegas and Mesquite.",
-    "note": "The department lists no office in this county. Call a veterans service officer at 775-321-4880, the number it lists for its Reno, Fallon, Elko and Winnemucca offices, or 702-224-6025 (Las Vegas), or use Ask a VSO on its website.",
-    "office_type": "statewide"
+    "record": {
+     "county_type": "independent_city",
+     "phone": "775-321-4880",
+     "organization": "NDVS Veterans Advocacy and Support Team, Reno (serves Carson City)",
+     "office_type": "state_field_office",
+     "address": "5460 Reno Corporate Dr., Suite 131, Reno, NV 89511 (in the VA Reno Regional Office)",
+     "other_offices": [
+      {
+       "address": "Carson City Veterans Resource Center, 106 E. Adams St. #203, Carson City",
+       "phone": "775-283-4838",
+       "schedule": "Listed on Carson City’s Veteran Services page; hours not listed, call first"
+      }
+     ],
+     "source_url": "https://veterans.nv.gov/our-veteran-service-officers-open",
+     "source_title": "Nevada Department of Veterans Services: Our Veteran Service Officers (July 16, 2024)",
+     "reviewed_on": "2026-12-01",
+     "contact_status": "official_website",
+     "note": "The department routes Carson City to its Reno, Sparks, Carson City and Fallon line, 775-321-4880; the office address is its Reno office. Carson City’s own Veteran Services page lists the Veterans Resource Center below. Nevada Department of Veterans Services veterans service officers are accredited by VA and help with claims, pension, survivor benefits and appeals at no charge. The department says intake appointments are taking about 30 to 90 days to schedule.",
+     "evidence": {
+      "review_method": "official_page_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://veterans.nv.gov/our-veteran-service-officers-open",
+      "selection": "Carson City’s line from the department’s July 2024 VSO post; the Reno office address from its veterans service officer page (https://veterans.nv.gov/benefits-and-services/veterans-service-officers); the resource center from https://www.carsoncity.gov/services/veteran-services. Fax numbers omitted."
+     }
+    }
    },
    {
     "county": "Churchill",
