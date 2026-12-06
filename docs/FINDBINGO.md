@@ -882,6 +882,11 @@ Nebraska (no year on the page, and the December 2026 newsletter lists no bingo),
 Dakota, not Nebraska), members-only senior club games, and pages with no day, time or street address. New York, Iowa
 and Nebraska publish no statewide list of licensed games with places and times.
 
+A fifth pass added 6: Louisiana (Zachary and Jewel J. Newman senior centers in East Baton Rouge Parish), Utah (Lehi,
+Murray and Ogden senior centers) and Delaware (CHEER Community Center in Georgetown). Four more East Baton Rouge
+centers were held out because their calendar PDFs gave different weekdays on two readings. South Dakota, Vermont,
+Wyoming, Alaska and Idaho gave nothing new this pass; the shared search budget ran out partway through.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
