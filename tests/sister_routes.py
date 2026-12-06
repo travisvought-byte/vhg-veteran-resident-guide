@@ -1,6 +1,7 @@
 """In-body links to the sister guide that fits who the reader is (scripts/sister_routes.py).
 
-Checks the built pages: every state guide links its own state on Mobility Talk, Nina's Map and Yoga Mom Talk;
+Checks the built pages: every state guide links its own state on Mobility Talk, Nina's Map, Yoga Mom Talk and Earth
+Rules' support group finder (whose veterans section is in the crisis and urgent lines);
 the tribal veterans service officer pages link Nina's Map; disability programs link Mobility Talk; the MST and
 survivors pages link Yoga Mom Talk; and the rules that pick a line stay narrow (Pueblo County is not a tribe).
 """
@@ -18,6 +19,7 @@ states = json.loads((ROOT / 'states/registry.json').read_text())
 assert sr.state_slug('District of Columbia') == 'district-of-columbia' and sr.state_slug('New York') == 'new-york'
 assert sr.mobility_state('U.S. Virgin Islands') == 'https://mobilitytalk.org/states/u-s-virgin-islands.html'
 assert sr.aoo_family_state('District of Columbia') == 'https://abuseofoffice.org/family-court-guide/district-of-columbia.html'
+assert sr.support_groups_state('West Virginia') == 'https://earthrules.org/help-groups/west-virginia.html'
 
 # Every state guide page: one line, with the same state on all three sister guides.
 for s in states:
@@ -29,13 +31,17 @@ for s in states:
         wants = [sr.mobility_state(s['name'])] + ([sr.MOBILITY_SPANISH[s['code']]] if s['code'] in sr.MOBILITY_SPANISH else [])
         line = html.split('id="sister-guides-link"')[1].split('</p>')[0]
         assert 'ninas-map.com' not in line and 'yogamomtalk.com' not in line and 'abuseofoffice.org' not in line, s['page']
+        assert 'earthrules.org' not in line, (s['page'], 'the support group finder has no territory pages')
     else:
         wants = [sr.mobility_state(s['name']), sr.nina_state(s['name']), sr.ymt_state(s['code']),
-                 sr.aoo_family_state(s['name'])]
+                 sr.aoo_family_state(s['name']), sr.support_groups_state(s['name'])]
     for want in wants:
         assert f'href="{want}"' in html, (s['page'], want)
     line = html.split('id="sister-guides-link"')[1]
     assert line.index('</p>') < line.index('id="county-start"'), (s['page'], 'in the body, before the county picker')
+    # Every state page, territories included: the support group finder's veterans section, in the crisis and urgent lines.
+    urgent = re.search(r'<section id="urgent-help".*?</section>', html, re.S).group(0)
+    assert f'href="{sr.SUPPORT_GROUPS_HUB}"' in urgent and html.count(sr.SUPPORT_GROUPS_HUB) == 1, (s['page'], 'support groups hub')
 
 # Veteran program pages: the line for who the program serves, matched to its state.
 groups = bo.load()

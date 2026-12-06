@@ -2,6 +2,7 @@
 import hashlib,json,re
 from html import escape
 import landing
+from sister_routes import SUPPORT_GROUPS_HUB
 
 BASE_URL='https://guide.vethomeguard.org/'
 
@@ -151,7 +152,9 @@ def unified_outputs(root, editions, states):
     unified=unified.replace('<p>Choose a need to see practical starting points. Your county selection stays in place.</p>','')
     unified=unified.replace('<p id="county-intro">County veterans offices can help you explore benefits and the right referral route. If the resident recently moved into a facility, ask which county should handle the referral.</p>','<p id="county-intro">Choose a county to find local contacts.</p>')
     unified=unified.replace('</head>','<link rel="stylesheet" href="assets/unified.css"></head>')
-    unified=re.sub(r'<section id="urgent-help".*?</section>', '<section id="urgent-help" class="help-lines" aria-labelledby="urgent-title"><h2 id="urgent-title">Crisis and urgent lines</h2><p>Crisis: <a href="tel:988">988</a> (veterans: press 1). Immediate danger: <a href="tel:911">911</a>.<br>Veteran housing help: <a href="tel:8774243838">877-424-3838</a> · 24/7.</p><p><a href="?view=crisis">Mental health support</a> · <a href="?view=housing">Housing resources</a></p><p id="world-link">Outside the United States? <a href="world/">Emergency and crisis numbers in other countries</a>, and VA help for U.S. veterans abroad.</p></section>', unified, flags=re.S)
+    # The crisis and urgent lines also point to Earth Rules' support group finder, at its veterans section
+    # (December 6, 2026); each state guide links its own state's finder page too (scripts/sister_routes.py).
+    unified=re.sub(r'<section id="urgent-help".*?</section>', '<section id="urgent-help" class="help-lines" aria-labelledby="urgent-title"><h2 id="urgent-title">Crisis and urgent lines</h2><p>Crisis: <a href="tel:988">988</a> (veterans: press 1). Immediate danger: <a href="tel:911">911</a>.<br>Veteran housing help: <a href="tel:8774243838">877-424-3838</a> · 24/7.</p><p><a href="?view=crisis">Mental health support</a> · <a href="?view=housing">Housing resources</a></p><p id="support-groups-link"><a href="'+SUPPORT_GROUPS_HUB+'">Support groups for veterans and families</a> (Earth Rules): veteran and military groups, AA, NA, Al-Anon, NAMI, grief and caregiver groups.</p><p id="world-link">Outside the United States? <a href="world/">Emergency and crisis numbers in other countries</a>, and VA help for U.S. veterans abroad.</p></section>', unified, flags=re.S)
     unified=unified.replace('<a class="jump" href="#support-vhg">Support VHG</a>', '<a class="jump" data-advocacy-route href="disability-advocacy.html">Disability rights &amp; advocacy</a><a class="jump" data-family-route href="family-guide.html">Families: autism, ADHD &amp; disabilities</a><a class="jump" href="flyers.html">Printable flyers</a><a class="jump" href="packets.html">Printable packets</a><a class="jump" href="world/">Veterans outside the U.S.</a><a class="jump" href="justice.html">Veterans in the justice system</a><a class="jump" href="https://mobilitytalk.org/states/" rel="noopener">Mobility &amp; disability resources in every state</a><a class="jump" href="#support-vhg">Support VHG</a>',1)
     # On a phone the header keeps its first four links and folds the rest behind "More guides",
     # so the chooser and the state picker fit on the first screen. Wider screens show every link.

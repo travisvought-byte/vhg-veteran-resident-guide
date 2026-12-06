@@ -5,7 +5,10 @@ the matching state page on the sister site, not only its home page. The footer l
 names every guide on every page; this module adds the in-body lines where a page's own subject calls for one:
 
 - every state guide page: that state's page on Mobility Talk, Nina's Map and Yoga Mom Talk, and (December 5, 2026)
-  its page in Abuse of Office's family court guide, which covers the 50 states and D.C. (state_line)
+  its page in Abuse of Office's family court guide, which covers the 50 states and D.C. (state_line); and
+  (December 6, 2026) its page in Earth Rules' support group finder (AA, NA, Al-Anon, NAMI, grief and more), which
+  also covers the 50 states and D.C. The finder's veterans section is linked from the crisis and urgent lines on
+  every state page, territories included (scripts/unified_guide.py, SUPPORT_GROUPS_HUB).
 - every veteran program page (scripts/build_opportunities.py, program_block):
   - a program about disability (disabled-veteran plates, adapted homes, adaptive sports, service dogs and so on):
     the state's Mobility Talk page, plus the Mobility Talk topic page when the program fits one
@@ -25,6 +28,9 @@ YMT = 'https://www.yogamomtalk.com/'
 REEFER = 'https://the-reefer.com/'
 AOO_RIGHTS = 'https://abuseofoffice.org/rights.html'
 AOO_FAMILY = 'https://abuseofoffice.org/family-court-guide/'
+# Earth Rules' support group finder: one page per state and D.C. (no territory pages), and its veterans section.
+SUPPORT_GROUPS = 'https://earthrules.org/help-groups/'
+SUPPORT_GROUPS_HUB = 'https://earthrules.org/help-groups.html#veterans'
 
 
 def e(text):
@@ -74,8 +80,13 @@ def reefer_state(name):
     return f'{REEFER}{state_slug(name)}.html'
 
 
+def support_groups_state(name):
+    """The state's page in Earth Rules' support group finder (50 states and D.C.; no territory pages)."""
+    return f'{SUPPORT_GROUPS}{state_slug(name)}.html'
+
+
 def state_line(code, name):
-    """One line on a state guide page: the same state on the three sister guides built for who the reader is."""
+    """One line on a state guide page: the same state on the sister guides built for who the reader is."""
     n = e(name)
     if code in TERRITORY_SLUGS:
         spanish = (f' · <a href="{MOBILITY_SPANISH[code]}" hreflang="es" lang="es">ayuda por discapacidad en {n}</a> '
@@ -86,7 +97,8 @@ def state_line(code, name):
             f'<a href="{mobility_state(name)}">disability and mobility help in {n}</a> (Mobility Talk) · '
             f'<a href="{nina_state(name)}">Native American, Alaska Native and Indigenous help in {n}</a> (Nina\'s Map) · '
             f'<a href="{ymt_state(code)}">help for moms and families in {n}</a> (Yoga Mom Talk) · '
-            f'<a href="{aoo_family_state(name)}">family court in {n}, from custody to appeals</a> (Abuse of Office).</p>')
+            f'<a href="{aoo_family_state(name)}">family court in {n}, from custody to appeals</a> (Abuse of Office) · '
+            f'<a href="{support_groups_state(name)}">support groups in {n}: AA, NA, Al-Anon, NAMI, grief and more</a> (Earth Rules).</p>')
 
 
 # ------------------------------------------------------------------ which veteran programs get which line
