@@ -766,7 +766,7 @@
           "script": "scripts/extract_bingo_report.py (Ohio AG report) and the Ohio finder (scripts/bingo_site.py)"
         }
       ],
-      "next": "Ohio finder: weekly freshness check (scripts/check_schedule_freshness.py)."
+      "next": "Ohio finder: weekly freshness check (scripts/check_schedule_freshness.py). Checked 2026-12-06: the Attorney General's report printed 12/4/2026 (553 pages) could not be downloaded or read in full from the build environment; run scripts/extract_bingo_report.py on that PDF to refresh ohio-bingo-authorized.json."
     },
     {
       "code": "OK",
