@@ -853,6 +853,22 @@ address with ZIP, and the game is open to the public. Arkansas and Maine became 
   2026 events list (weekly bingo at about a dozen posts, no street addresses), Prairie Grove American Legion Post 146 in
   Arkansas, and Connecticut and Rhode Island, which this pass did not reach.
 
+Second pass the same day added 39 places in 9 states, and Rhode Island and Washington, DC became starter states:
+
+- Added: Connecticut (11 town senior centers in Storrs Mansfield, West Hartford, Woodbridge, New Milford, three in
+  Bridgeport, Seymour, Bristol, Glastonbury and Bloomfield), Rhode Island (East Providence, Coventry, North Scituate),
+  Washington, DC (Hayes Senior Wellness Center and two Iona dining sites), Delaware (Lewes), Vermont (East Montpelier,
+  White River Junction), Idaho (Caldwell, Coeur d'Alene Casino in Worley, Shoshone-Bannock Casino in Fort Hall),
+  Louisiana (Gretna Bingo Palace and the two Lafayette senior centers, read again), Nevada (ten casino bingo rooms and
+  the Eureka senior center) and South Carolina (Marion, Mauldin, New Ellenton).
+- Casino bingo rooms count as licensed halls when their own page prints session times. Where a page lists times
+  without days (Edgewater, Plaza), the listing says so.
+- Held out: Pierre (its page gives no bingo time and no current date), St. Matthew in Norwalk (its calendar series ended
+  in June), a Meridian page that does not name the center, and leads with no street address or ZIP (North Charleston,
+  Anderson County, West Baton Rouge).
+- Not reached: Alaska and Wyoming (shared search budget ran out); the DC Lottery charitable events calendar showed no
+  upcoming events.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
