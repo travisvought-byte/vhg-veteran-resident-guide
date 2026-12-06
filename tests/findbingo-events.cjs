@@ -11,11 +11,12 @@ assert.deepEqual(data.events, [], 'the published lists carry no events by defaul
 for (const f of ['findbingo-site/michigan/index.html', 'bingo-site/findbingo/ohio/index.html'])
   assert(!fs.readFileSync(path.join(root, f), 'utf8').includes('class="featured-events"'), f + ': no event box without events');
 
+// Sample event dates sit far in the future so the test does not expire as the lists' review date moves on.
 const sample = [
   {id: 'mi-holiday', title: 'Holiday Designer Bag Bingo', host: 'Sample Legion Post 1', address: '100 Main Street', city: 'Monroe', state: 'MI', zip: '48161',
-   date: '2026-12-12', start: '18:00', end: '21:00', details: 'Doors open at 5 p.m. Twelve games, prizes and a bake sale.', url: 'https://example.org/bag-bingo', paid_on: '2026-11-20'},
+   date: '2099-12-12', start: '18:00', end: '21:00', details: 'Doors open at 5 p.m. Twelve games, prizes and a bake sale.', url: 'https://example.org/bag-bingo', paid_on: '2026-11-20'},
   {id: 'oh-fundraiser', title: 'Fire Department Fundraiser Bingo', host: 'Sample Volunteer Fire Department', address: '1 Firehouse Road', city: 'Marengo', state: 'OH', zip: '43334',
-   date: '2026-12-05', start: '18:30', details: 'Early bird at 6 p.m. Proceeds buy new turnout gear.', phone: '419-555-0100', paid_on: '2026-11-20'},
+   date: '2099-12-05', start: '18:30', details: 'Early bird at 6 p.m. Proceeds buy new turnout gear.', phone: '419-555-0100', paid_on: '2026-11-20'},
   {id: 'mi-past', title: 'Old Event', host: 'Sample Hall', address: '2 Main Street', city: 'Monroe', state: 'MI', zip: '48161',
    date: '2026-01-10', start: '18:00', details: 'Already happened.', paid_on: '2026-01-01'},
 ];
@@ -39,8 +40,8 @@ assert(box && mi.querySelectorAll('section.featured-events').length === 1, 'one 
 assert.equal(box.querySelector('.ad-label').textContent, 'Featured events · paid listings', 'labeled as paid');
 assert(!box.closest('#listings, article, .grid') && !mi.querySelector('#listings .featured-events'), 'never inside the listings');
 assert(box.compareDocumentPosition(mi.getElementById('listings')) & 4, 'above the listings');
-assert.deepEqual([...box.querySelectorAll('article')].map(a => a.dataset.date), ['2026-12-12'], 'only Michigan, only upcoming');
-assert(box.textContent.includes('December 12, 2026') && box.textContent.includes('6 to 9 p.m.'));
+assert.deepEqual([...box.querySelectorAll('article')].map(a => a.dataset.date), ['2099-12-12'], 'only Michigan, only upcoming');
+assert(box.textContent.includes('December 12, 2099') && box.textContent.includes('6 to 9 p.m.'));
 assert.equal(box.querySelector('a[rel~="sponsored"]').href, 'https://example.org/bag-bingo', 'the event link is marked sponsored');
 assert(box.querySelector('a[href="../advertise/#events"]'), 'links to how to feature an event');
 assert(!built['texas/index.html'].includes('class="featured-events"'), 'a state with no events has no box');
@@ -54,8 +55,8 @@ function at(page, when) {
     w.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : when)) } static now() { return new RealDate(...when).getTime() } };
   }}).window.document.querySelector('section.featured-events');
 }
-assert(!at(built['michigan/index.html'], [2026, 11, 12, 20, 0]).hidden, 'shown on the day of the event');
-assert(at(built['michigan/index.html'], [2026, 11, 13, 9, 0]).hidden, 'hidden the day after');
+assert(!at(built['michigan/index.html'], [2099, 11, 12, 20, 0]).hidden, 'shown on the day of the event');
+assert(at(built['michigan/index.html'], [2099, 11, 13, 9, 0]).hidden, 'hidden the day after');
 
 // The advertise page names the price and the rules.
 const adv = new JSDOM(built['advertise/index.html']).window.document;

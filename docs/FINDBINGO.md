@@ -811,6 +811,8 @@ the collection for several states first, then one build and one pull request.
 | Maine | Charitable gaming organizations (January 16, 2026). PDF. **Not loaded (November 23, 2026):** an NPO on the list is authorized for bingo, raffles and games of chance together, so the list cannot say which groups hold bingo, unlike New Mexico's bingo licenses; many addresses are post office boxes, and the PDF would not load on November 23. | linked from `https://www.maine.gov/dps/gcu/charitable-gaming` |
 | North Dakota | Licensed gaming organizations and gaming sites. PDFs. **Not loaded (checked November 19, 2026):** the sites list (August 2026) is mostly bars and restaurants where organizations sell pull-tabs, with no column for the games played, so it is not a list of places to play bingo. | `https://attorneygeneral.nd.gov/gaming-licensees/` |
 | Minnesota | Licensed organizations and the sites where they operate ("Find Gaming Sites", with a tab-separated download dated November 2026). **Not loaded (read in a browser November 23, 2026):** the site list has site, organization, city, county, license and site numbers and address, but no column for the games played, and most sites are bars selling pull-tabs. Per-site game types are only in the Power BI "Site Financial Data" tool, one site at a time. | `https://mn.gov/gcb/data/` |
+| Louisiana | The Office of Charitable Gaming's game sites search: a results table with location, charity, date, time, street and city, filled only after a date or parish search (a plain read on December 6, 2026 showed no rows). Could become a list with days and times. Its commercial lessors page (2026) names the licensed commercial bingo halls by parish, with addresses but no days: a lead list. | `https://www.ocg.louisiana.gov/quick-links/game-sites/` |
+| New Hampshire | The Lottery's commercial bingo hall locations. **Blocked (December 6, 2026):** the site refused this session's browser (Access Denied); not worked around. | `https://compliance.lottery.nh.gov/resources-guidance/commercial-bingo-hall-locations` |
 | District of Columbia | Calendar of licensed charitable events. | `https://dclottery.com/events?type=8&month=all&year=all` |
 | Alaska, Louisiana, Washington | Permit or license lookups by name; not lists. | see each entry |
 
@@ -830,6 +832,42 @@ Midwire/GeoNames file as the ZIP centroids (checksum recorded there): `zip3` map
 to a state and `exceptions` lists the few ZIP codes that sit in another state. The file covers the 50
 states and DC only, so territories and military mail are not found. `zips.json` now holds every one of
 those ZIP codes (about 1 MB before compression).
+
+### Organizer schedules, December 6, 2026
+
+Researched by hand from groups' own pages and city, town and county pages (read December 6, 2026), with the same
+evidence rules as the Claude bingo job: a game is listed only when the page shows it is current, the place has a street
+address with ZIP, and the game is open to the public. Arkansas and Maine became starter states.
+
+- Added: Alabama (Auburn, Moody, Florence, Gulf Shores, Tuscaloosa, McCalla), Arkansas (Bryant, Mayflower), Delaware
+  (Camden-Wyoming Fire Company), Maine (Rockland Elks, Bucksport senior center), Massachusetts (Somerville's two
+  Council on Aging centers, Everett, Braintree, Dorchester's Grove Hall, Whitman Knights of Columbus, Winchendon),
+  Nebraska (four Lincoln senior centers), South Carolina (Batesburg-Leesville), South Dakota (Redfield), Vermont
+  (Heineberg, Burlington) and Wyoming (Casey's Club, Cheyenne).
+- Held out: Maine Elks lodges whose pages do not say bingo is open to the public (Augusta, Saco, Portland, Farmington,
+  Presque Isle), a Bella Vista parish game whose pattern came only from a 2020 listing, a Berkley game known from one
+  February newsletter, and the Pierre and Lafayette senior centers until their pages are read again.
+- No statewide list: Arkansas (the Department of Finance and Administration posts revenue totals only), Delaware,
+  Vermont (no license needed), South Carolina, Maine (license-fee summaries only) and Rhode Island (forms only).
+- Leads for the next pass are in each state's `next` step in the registry: the American Legion Department of Maine's
+  2026 events list (weekly bingo at about a dozen posts, no street addresses), Prairie Grove American Legion Post 146 in
+  Arkansas, and Connecticut and Rhode Island, which this pass did not reach.
+
+Second pass the same day added 39 places in 9 states, and Rhode Island and Washington, DC became starter states:
+
+- Added: Connecticut (11 town senior centers in Storrs Mansfield, West Hartford, Woodbridge, New Milford, three in
+  Bridgeport, Seymour, Bristol, Glastonbury and Bloomfield), Rhode Island (East Providence, Coventry, North Scituate),
+  Washington, DC (Hayes Senior Wellness Center and two Iona dining sites), Delaware (Lewes), Vermont (East Montpelier,
+  White River Junction), Idaho (Caldwell, Coeur d'Alene Casino in Worley, Shoshone-Bannock Casino in Fort Hall),
+  Louisiana (Gretna Bingo Palace and the two Lafayette senior centers, read again), Nevada (ten casino bingo rooms and
+  the Eureka senior center) and South Carolina (Marion, Mauldin, New Ellenton).
+- Casino bingo rooms count as licensed halls when their own page prints session times. Where a page lists times
+  without days (Edgewater, Plaza), the listing says so.
+- Held out: Pierre (its page gives no bingo time and no current date), St. Matthew in Norwalk (its calendar series ended
+  in June), a Meridian page that does not name the center, and leads with no street address or ZIP (North Charleston,
+  Anderson County, West Baton Rouge).
+- Not reached: Alaska and Wyoming (shared search budget ran out); the DC Lottery charitable events calendar showed no
+  upcoming events.
 
 ## The domain
 
