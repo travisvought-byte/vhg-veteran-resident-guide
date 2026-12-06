@@ -595,7 +595,7 @@
   "code": "OH",
   "name": "Ohio",
   "coverage": "ohio_finder",
-  "places": 723,
+  "places": 743,
   "places_with_days": 98,
   "games": 0,
   "counties_listed": 86,
@@ -606,7 +606,7 @@
   "statewide": [
    "Ohio Attorney General: authorized bingo locations: loaded"
   ],
-  "next": "Ohio finder: weekly freshness check (scripts/check_schedule_freshness.py). Checked 2026-12-06: the Attorney General's report printed 12/4/2026 (553 pages) could not be downloaded or read in full from the build environment; run scripts/extract_bingo_report.py on that PDF to refresh ohio-bingo-authorized.json.",
+  "next": "Ohio finder: weekly freshness check (scripts/check_schedule_freshness.py). 2026-12-06: ohio-bingo-authorized.json refreshed from the Attorney General's report printed 12/4/2026 (737 Type I entries). Next: rerun scripts/extract_bingo_report.py when the Attorney General posts a newer report.",
   "thin_rank": 46
  },
  {

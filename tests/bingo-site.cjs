@@ -67,7 +67,7 @@ assert(fs.readFileSync(path.join(old, 'findbingo/robots.txt'), 'utf8').includes(
 
 // Kinds of bingo: posts and lodges licensed for instant bingo outside games, members and guests only.
 const instant = read('instant.html'), rows = JSON.parse(instant.match(/const ROWS=(\[.*?\]);/s)[1]);
-const src = JSON.parse(fs.readFileSync(path.join(root, 'data/source/ohio-bingo-authorizations-2026-10-02.json'), 'utf8')).records;
+const src = JSON.parse(fs.readFileSync(path.join(root, 'data/source/ohio-bingo-authorizations-2026-12-04.json'), 'utf8')).records;
 const c3 = new Set(src.filter(r => r.tax_status === '501(c)(3)').map(r => r.license_number));
 assert(rows.length > 900 && rows.every(r => r.county && !c3.has(r.license_number)), 'no 501(c)(3) bar locations, every row has a county');
 assert(rows.every(r => r.paper || r.electronic));
