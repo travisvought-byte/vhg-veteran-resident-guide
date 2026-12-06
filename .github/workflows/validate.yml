@@ -61,6 +61,8 @@ jobs:
         run: python3 tests/help_at_home.py
       - name: Check the resource-mining pipeline and its generated reports
         run: python3 tests/mining.py
+      - name: Check that each state research sheet regenerates its published county offices
+        run: python3 tests/sheet_offices.py
       - name: Check the veteran programs pages (sources, published-only figures, local-first links, sitemap)
         run: python3 tests/opportunities.py
       - name: Check in-body links to the sister guide that fits the reader (matching state pages)
