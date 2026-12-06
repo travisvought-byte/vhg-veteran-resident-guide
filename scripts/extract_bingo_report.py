@@ -4,6 +4,7 @@ import argparse, subprocess, tempfile
 from pathlib import Path
 parser=argparse.ArgumentParser(description='Extract Ohio authorized bingo locations with page provenance. Requires Poppler pdftotext.')
 parser.add_argument('pdf',type=Path);parser.add_argument('output',type=Path)
+parser.add_argument('--report-date',default='2026-10-02',help='Date printed on the report, YYYY-MM-DD')
 args=parser.parse_args();src=str(args.pdf)
 county_names={r['county'].casefold():r['county'] for r in json.loads((Path(__file__).resolve().parents[1]/'data/public/ohio-county-veterans-offices.json').read_text())}
 with tempfile.NamedTemporaryFile(suffix='.html',delete=False) as f: bbox_path=f.name
@@ -33,7 +34,7 @@ for pi,page in enumerate(doc):
     if not groups or abs(groups[-1][0]-b[1])>2:groups.append([b[1],[]])
     groups[-1][1].append(b)
    return [(y,' '.join(x[4] for x in sorted(g,key=lambda z:z[0]))) for y,g in groups]
-  lc=[lines(c) for c in cols];z=lc[3];ct=z[1][1] if len(z)>1 else None;city_y=lc[2][-1][0] if len(lc[2])>1 else None
+  lc=[lines(c) for c in cols];lc[0]=[(y,t) for y,t in lc[0] if not t.startswith('Total Locations:')];z=lc[3];ct=z[1][1] if len(z)>1 else None;city_y=lc[2][-1][0] if len(lc[2])>1 else None
   street=' '.join(t for y,t in lc[2] if city_y is None or y<city_y-2);city=' '.join(t for y,t in lc[2] if city_y is not None and y>=city_y-2)
   types=[(y,t) for y,t in lc[4] if t.startswith('Type ')]
   auth=[]
@@ -76,7 +77,7 @@ for group in site_groups.values():
  if len(group)>1:
   for row in group: row['quality_flags'].append('repeated_site_in_source')
 args.output.parent.mkdir(parents=True,exist_ok=True)
-json.dump(dict(license_column_rows=license_tokens,bingo_type_entries=type_tokens,license_like_tokens_outside_license_column=outside_license_tokens,source_filename=src.split('/')[-1],source_sha256=hashlib.sha256(open(src,'rb').read()).hexdigest(),report_date='2026-10-02',report_year=2026,pages=len(doc),records=rows),args.output.open('w'),indent=2)
+json.dump(dict(license_column_rows=license_tokens,bingo_type_entries=type_tokens,license_like_tokens_outside_license_column=outside_license_tokens,source_filename=src.split('/')[-1],source_sha256=hashlib.sha256(open(src,'rb').read()).hexdigest(),report_date=args.report_date,report_year=int(args.report_date[:4]),pages=len(doc),records=rows),args.output.open('w'),indent=2)
 
 Path(bbox_path).unlink()
 assert not issues, issues

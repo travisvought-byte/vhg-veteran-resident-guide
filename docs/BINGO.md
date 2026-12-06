@@ -320,4 +320,16 @@ Every Ohio listing that cites the Ohio Bingo Bugle was checked against the Bugle
 - **Ended, rechecked:** the four passed one-day events with readable organizer pages (Junior Achievement Mahoning Valley, Ovarian Cancer Alliance, Pierce's Crew, Union County Humane Society), Knights of Columbus #1610 (still shut down) and Vermilion Boosters (not in the December Bugle, no 2027 dates) carry `ended_rechecked_on: 2026-12-06`. Orrville VFW #3446 could not be rechecked (its newspaper notice did not load) and still needs a call.
 - **Could not confirm:** where the last good check was more than 30 days old or new evidence disagreed, the card now says so in its notes and keeps its values: St. Boniface in Piqua and Fisher Catholic (both now name the older source on the card), and ten senior centers (Van Wert, Austintown, Girard, Darb Snyder, Preble, O'Neill, Northeast Walbridge, Wayne, Bluffton and Coshocton). Northmor Music Boosters is still in the December Bugle, but the boosters have not posted that games resumed. Listings last confirmed on November 23 whose pages failed to load this time were left as they were.
 - **Conflict still open:** Massillon Knights (organizer 6:30 p.m., Bugle 7 p.m.).
-- **License data:** the Attorney General posted a new Type I report printed December 4, 2026. It could not be downloaded from this workspace, so `ohio-bingo-authorized.json` still reflects the October 2 report until the PDF is added and run through `scripts/extract_bingo_report.py`.
+- **License data:** refreshed from the Attorney General's December 4 report the same day; see the next section.
+
+## December 6, 2026: state license refresh
+
+`ohio-bingo-authorized.json` now matches the Attorney General's authorized bingo locations report printed December 4, 2026 (553 pages, 6,398 location rows, 737 Type I entries). The extract is `data/source/ohio-bingo-authorizations-2026-12-04.json`; it replaces the October 2 extract, and `scripts/instant_bingo.py` reads it too. Every Type I card now cites the December report page, and cards that rest only on the state report show December 6 as last checked.
+
+- **Matched:** 701 listings are in both reports. Their record ids stay the same so shared links keep working.
+- **Changed licensed days:** 12 (for example Eagles #2291 in Clyde now lists Sunday, Thursday and Saturday instead of Monday; several one-day licenses gained new dates).
+- **Address changed on the license:** Christ Our Savior in Struthers (764 Fifth St), Friends of Columbia Library (27085 Royalton Road) and St. Mary's in Sandusky (1058 Cleveland Rd).
+- **Added:** 33 Type I entries new to the report, mostly one-day fundraisers; they show as license-only listings until an organizer schedule is found.
+- **Removed:** 13 entries no longer in the report: St. Blaise Parish (Youngstown), Amvets #1994 (Kenton), Greater Cleveland Football Foundation (Parma), Teen Start Program's six locations, the Jackson Street site of Fourteenth Street Community Center (Portsmouth; its 17th Street games stay), the West Street site of Our Lady of Consolation (Carey; Clay Street stays), and the duplicate address rows the state merged for American Legion Post 62 (Chillicothe) and Eagles #2222 (Blanchester). None had an organizer schedule. If a license comes back in a later report, add it back from the report.
+- The extractor now drops the report's closing "Total Locations" line, which had been read into the last organization's name (Zenobia Shriners).
+

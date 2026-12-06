@@ -18,9 +18,9 @@ import math
 from html import escape
 from pathlib import Path
 
-SOURCE = 'data/source/ohio-bingo-authorizations-2026-10-02.json'
+SOURCE = 'data/source/ohio-bingo-authorizations-2026-12-04.json'
 PARTNERS = 'data/public/ohio-bingo-partners.json'
-REPORT_DATE = 'October 2, 2026'
+REPORT_DATE = 'December 4, 2026'
 LAW_CHECKED = 'November 12, 2026'
 KINDS = {'501(c)(19)': 'Veterans organization', '501(c)(8)': 'Fraternal organization',
          '501(c)(10)': 'Fraternal organization', '501(c)(7)': 'Club', '501(c)(4)': 'Organization'}

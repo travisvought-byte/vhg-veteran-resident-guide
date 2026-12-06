@@ -762,11 +762,11 @@
           "label": "Ohio Attorney General: authorized bingo locations",
           "url": "https://charitable.ohioago.gov/Charitable-Bingo/View-Authorized-Bingo-Locations",
           "status": "loaded",
-          "checked_on": "2026-11-15",
+          "checked_on": "2026-12-06",
           "script": "scripts/extract_bingo_report.py (Ohio AG report) and the Ohio finder (scripts/bingo_site.py)"
         }
       ],
-      "next": "Ohio finder: weekly freshness check (scripts/check_schedule_freshness.py). Checked 2026-12-06: the Attorney General's report printed 12/4/2026 (553 pages) could not be downloaded or read in full from the build environment; run scripts/extract_bingo_report.py on that PDF to refresh ohio-bingo-authorized.json."
+      "next": "Ohio finder: weekly freshness check (scripts/check_schedule_freshness.py). 2026-12-06: ohio-bingo-authorized.json refreshed from the Attorney General's report printed 12/4/2026 (737 Type I entries). Next: rerun scripts/extract_bingo_report.py when the Attorney General posts a newer report."
     },
     {
       "code": "OK",
