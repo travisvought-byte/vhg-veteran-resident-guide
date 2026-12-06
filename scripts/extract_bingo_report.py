@@ -4,7 +4,7 @@ import argparse, subprocess, tempfile
 from pathlib import Path
 parser=argparse.ArgumentParser(description='Extract Ohio authorized bingo locations with page provenance. Requires Poppler pdftotext.')
 parser.add_argument('pdf',type=Path);parser.add_argument('output',type=Path)
-parser.add_argument('--report-date',default='2026-10-02',help='Date printed on the report, YYYY-MM-DD')
+parser.add_argument('--report-date',required=True,help='Date printed on the report, YYYY-MM-DD')
 args=parser.parse_args();src=str(args.pdf)
 county_names={r['county'].casefold():r['county'] for r in json.loads((Path(__file__).resolve().parents[1]/'data/public/ohio-county-veterans-offices.json').read_text())}
 with tempfile.NamedTemporaryFile(suffix='.html',delete=False) as f: bbox_path=f.name
