@@ -527,6 +527,11 @@ def business_page(groups, states, ref):
                     '<p>Courses, boot camps and offices that help you plan, certify or grow a business. Several lead '
                     'into the funding above.</p><ul class="opp-rows">'
                     + ''.join(row(r, href(r, st), ' · ' + where(r, sname(st))) for r, st in helps) + '</ul>')
+    # Earth Rules' start-a-business guide (owner direction, December 6, 2026): the steps before any of this funding.
+    body.append('<h2 id="start">Starting from scratch</h2><p>Most of these programs want a registered business with a plan. '
+                '<a href="https://earthrules.org/business/" rel="noopener">Earth Rules: start a business</a> walks through it '
+                'in order, from who your customers are to your structure, state filing, agreements, bank, taxes and loans, '
+                'and its free plan builder turns a few answers into a checklist for your state and a one-page plan.</p>')
     body.append('<h2>How these are checked</h2><p>Each listing comes from the program’s own page, linked, with the date we '
                 f'read it (last {when(ref)}). Amounts, rules and deadlines change every round, so confirm them on the program’s '
                 'site before you apply. Veteran Home Guardians does not take applications and is not paid by any program here.</p>')
