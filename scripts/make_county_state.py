@@ -78,6 +78,11 @@ def build_offices(sheet):
     code, reviewed, spec = sheet['code'], sheet['reviewed_on'], sheet['offices']
     out = []
     for o in spec['list']:
+        if o.get('record'):
+            # A county researched on its own (a county government page, a later review date) carries its whole published
+            # record, so regenerating the state keeps it exactly as reviewed.
+            out.append({'state': code, 'county': o['county'], **{k: v for k, v in o['record'].items() if k not in ('state', 'county')}})
+            continue
         record = {
             'state': code, 'county': o['county'], 'county_type': o.get('county_type', 'county'), 'phone': o['phone'],
             'organization': o.get('organization') or f"{o['county']} County Veterans Service Office",
