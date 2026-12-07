@@ -21,6 +21,15 @@
     ads.src = new URL('ads-measure.js', document.currentScript.src).href;
     document.head.appendChild(ads);
   }
+  // Travis's field comments (assets/field-comments.js): an on/off switch and notes on the pages that have them.
+  // It reads nothing and sends nothing; on pages with no comments it does nothing.
+  if (document.currentScript && document.currentScript.src &&
+      /^(guide\.vethomeguard\.org|localhost|127\.0\.0\.1|[\w-]+\.github\.io)$/.test(location.hostname)) {
+    var fc = document.createElement('script');
+    fc.defer = true;
+    fc.src = new URL('field-comments.js', document.currentScript.src).href;
+    document.head.appendChild(fc);
+  }
   window.goatcounter = {no_onload: true, no_events: true};
   var script = document.createElement('script');
   script.async = true;
