@@ -1,0 +1,30 @@
+# Lists ElevenLabs Voice Library voices (African American narrators first) and the credits left, so a site's
+# "Listen" voice can be picked by ear. Reading the library costs no credits. Output is in the run's log and summary.
+name: ElevenLabs voices
+
+on:
+  workflow_dispatch:
+    inputs:
+      search:
+        description: One more Voice Library search (query string, for example accent=african-american&gender=female)
+        required: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/elevenlabs-voices.yml', 'scripts/list_voices.py']
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: List voices
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE_SEARCH: ${{ inputs.search }}
+        run: |
+          set -o pipefail
+          python3 scripts/list_voices.py | tee -a "$GITHUB_STEP_SUMMARY"
