@@ -423,6 +423,12 @@ Lists updated {_date_label(generated_on)}.
     magic = findbingo_magic.make_pages(root, style, analytics, LOGO, zips)
     assert not set(magic) & set(pages), 'a Magic page would replace another page'
     pages.update(magic)
+    # Travis's field comments (owner direction, December 7, 2026): written into the pages that have comments, so each
+    # page stays one file. The page list is read from the script itself.
+    comments_js = (root / 'templates/findbingo/field-comments.js').read_text()
+    for key in re.findall(r'"page": "([^"]+)"', comments_js):
+        assert key in pages and '</body>' in pages[key], f'field comment for a page that is not built: {key}'
+        pages[key] = pages[key].replace('</body>', '<script>' + comments_js.strip().replace('</', '<\\/') + '</script></body>', 1)
     # Ad pictures are served beside the pages, in ads/.
     pages.update({'ads/' + a['image'].rsplit('/', 1)[1]: (root / a['image']).read_bytes() for a in ads if a.get('image')})
     site = {
