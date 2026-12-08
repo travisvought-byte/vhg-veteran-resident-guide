@@ -91,6 +91,8 @@ def _ic(name):
 ZIP_STATES = {}
 # ZIP code points (the same ones zips.json carries), for pinning state-page cards on the map.
 ZIP_POINTS = {}
+# Street-address points from the Census geocoder (data/public/ohio-bingo-geocodes.json, scripts/geocode_bingo.py).
+ADDRESS_POINTS = {}
 
 
 def _load_zip_states(root):
@@ -305,6 +307,10 @@ def make_findbingo(root, ads=None, events=None):
     page = (root / 'templates/findbingo/index.html').read_text()
     ZIP_POINTS.clear()
     ZIP_POINTS.update(zips)
+    geocodes = root / 'data/public/ohio-bingo-geocodes.json'
+    ADDRESS_POINTS.clear()
+    if geocodes.exists():
+        ADDRESS_POINTS.update(json.loads(geocodes.read_text())['points'])
     for key, value in (('__MAP_BOX__', _map_box('', 'the bingo games listed below')),
                        ('__LOCATE__', place_map.locate_button('zip', 'zip-form', 'zip-status', 'ZIPS', 'Or use my location')),
                        ('__SOURCES__', json.dumps(DATA_SOURCES)), ('__STATE_BUTTONS__', buttons), ('__ABOUT__', about), ('__ICONS__', ICONS), ('__BALLS__', BALLS),
@@ -582,9 +588,17 @@ def _licensed_html(r, s):
 LICENSE_BADGE = 'Licensed for bingo · game days not posted'
 
 
+def _pinned(r):
+    """Whether a card gets a map pin: Ohio cards only at a geocoded street address; other states, for now, at their ZIP code."""
+    return r.get('address') in ADDRESS_POINTS or (r.get('state') != 'OH' and r.get('zip') in ZIP_POINTS)
+
+
 def _pin(r, kind, sub):
-    """Map pin attributes: the middle of the card's ZIP code (from the ZIP code points), or nothing."""
-    at = ZIP_POINTS.get(r.get('zip'))
+    """Map pin attributes: the listing's street address (Census geocoder), else, outside Ohio, the middle of its ZIP code."""
+    at = ADDRESS_POINTS.get(r.get('address'))
+    if at:
+        return f' data-pm-lat="{at["lat"]}" data-pm-lon="{at["lon"]}" data-pm-kind="{kind}" data-pm-sub="{escape(sub)}"'
+    at = ZIP_POINTS.get(r.get('zip')) if r.get('state') != 'OH' else None
     if not at:
         return ''
     return f' data-pm-lat="{at[0]}" data-pm-lon="{at[1]}" data-pm-at="zip" data-pm-kind="{kind}" data-pm-sub="{escape(sub)}"'
@@ -1150,7 +1164,7 @@ def _city_page(s, town, rows, towns, style, analytics, generated_on, ohio=False,
             + week_chart(town, rows, s.get('hours_note', ''))
             + (f'<section class="by-day" aria-labelledby="by-day-title"><h2 id="by-day-title">{_ic("cal")}Bingo in {escape(town)}, day by day</h2>'
                + f'<p>{pick}</p>{by_day}</section>' if by_day else ''))
-    if any(r['zip'] in ZIP_POINTS for r in rows):
+    if any(_pinned(r) for r in rows):
         body += _map_box('../../', f'the {town} bingo listed below', *(('Licensed, game times not posted',) if ohio else ()))
     body += (f'<div id="listings"><h2 id="list-title">Every bingo listing in {escape(town)}</h2><div class="grid">'
              + ''.join((_ohio_card if ohio else _venue_html)(r, s) for r in rows) + '</div></div>')
@@ -1544,7 +1558,7 @@ def _day_page(s, d, rows, town_pages, day_pages, style, analytics, generated_on,
     if len(order) > 4:
         body += (f'<nav class="counties jump" aria-labelledby="jump-title"><h2 id="jump-title">Jump to your town</h2><ul>'
                  + ''.join(f'<li><a href="#town-{_slug(t)}">{escape(t)}</a></li>' for t in order) + '</ul></nav>')
-    if any(r['zip'] in ZIP_POINTS for r in rows):
+    if any(_pinned(r) for r in rows):
         body += _map_box('../../', f'the {day} bingo listed below')
     body += ('<div id="listings">' + ''.join(
         f'<section aria-labelledby="town-{_slug(t)}"><h2 id="town-{_slug(t)}">{escape(t)}</h2><div class="grid">'
@@ -1608,7 +1622,7 @@ def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=()
                  + ''.join(f'<li><a href="#county-{_slug(c)}">{escape(_area(c, short=True))}</a></li>' for c in counties) + '</ul></nav>')
     if rows:
         card = _licensed_html if s['coverage'] == 'licenses' else _venue_html
-        if any(r['zip'] in ZIP_POINTS for r in rows):
+        if any(_pinned(r) for r in rows):
             body += _map_box('../', f'the {name} bingo listed below')
         body += '<div id="listings">' + ''.join(
             f'<section aria-labelledby="county-{_slug(c)}"><h2 id="county-{_slug(c)}">{escape(_area(c))}</h2><div class="grid">'

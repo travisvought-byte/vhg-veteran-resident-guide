@@ -21,6 +21,13 @@ def ohio_records(root):
     known={r['license_number'] for r in records if r['license_number']}
     records += [r for r in authorized if r['license_number'] not in known]
     add_session_extras(root, records)
+    # Street-address map points (scripts/geocode_bingo.py); a listing without one is not pinned.
+    geocodes=root/'data/public/ohio-bingo-geocodes.json'
+    points=json.loads(geocodes.read_text())['points'] if geocodes.exists() else {}
+    for r in records:
+        at=points.get(r.get('address'))
+        if at:
+            r['lat'],r['lon']=at['lat'],at['lon']
     partners=load_partners(root)
     for r in records:
         if r.get('license_number') in partners:
@@ -93,9 +100,9 @@ const BINGO=__DATA__;
 const ZIP_CENTROIDS=__ZIPDATA__;
 let activeZip='';
 function milesBetween(a,b){const rad=x=>x*Math.PI/180;const lat=rad(b[0]-a[0]),lon=rad(b[1]-a[1]);const h=Math.sin(lat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(lon/2)**2;return 3958.7613*2*Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)))}
-function venueCoordinates(r){const zip=r.address.match(/\\bOH\\s+(\\d{5})(?:-\\d{4})?\\b/);return zip?ZIP_CENTROIDS[zip[1]]:null}
-// Map pins: a card is pinned at the middle of its ZIP code (the same point the distance search uses), when that is known.
-function pinAttrs(r,kind,sub){const zip=r.address.match(/\\bOH\\s+(\\d{5})(?:-\\d{4})?\\b/);return zip&&ZIP_CENTROIDS[zip[1]]?' data-pm-zip="'+zip[1]+'" data-pm-kind="'+kind+'" data-pm-sub="'+esc(sub)+'"':''}
+function venueCoordinates(r){if(r.lat!=null&&r.lon!=null)return [r.lat,r.lon];const zip=r.address.match(/\\bOH\\s+(\\d{5})(?:-\\d{4})?\\b/);return zip?ZIP_CENTROIDS[zip[1]]:null}
+// Map pins: a card is pinned at its street address (Census geocoder), only when that is known.
+function pinAttrs(r,kind,sub){return r.lat!=null&&r.lon!=null?' data-pm-lat="'+r.lat+'" data-pm-lon="'+r.lon+'" data-pm-kind="'+kind+'" data-pm-sub="'+esc(sub)+'"':''}
 function nearbyBingo(rows,zip,radius){const origin=ZIP_CENTROIDS[zip];if(!origin)return null;return rows.flatMap(r=>{const coords=venueCoordinates(r);if(!coords)return [];const distanceMiles=milesBetween(origin,coords);return distanceMiles<=radius?[{...r,distanceMiles}]:[]}).sort((a,b)=>a.distanceMiles-b.distanceMiles||a.name.localeCompare(b.name))}
 
 const $=id=>document.getElementById(id);
