@@ -1,0 +1,79 @@
+# Voices afromaps.org's "Listen to this page" with the ElevenLabs key kept here, so the key never leaves this repository.
+# It runs Afromaps' own scripts/narrate.py on a fresh copy of that public repo (travisvought-byte/OCR) and keeps the
+# clips on this repo's voices/afromaps branch (one commit, replaced each run; never published on this site). Afromaps'
+# Copy voice clips workflow brings them into its assets/audio. A piece is voiced once, until its text changes.
+# Pages fill in priority order, up to NARRATE_MAX characters a day, and a run stops while NARRATE_RESERVE credits are
+# still left, so the Earth Rules and SCE narration keep their share of the plan.
+# Voice: Cee Well, a deep, warm African American narrator from the ElevenLabs Voice Library, shared by its owner.
+name: Narrate Afromaps
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: Most characters to voice this run (blank for the daily amount)
+        required: false
+      only:
+        description: Voice only these pages, comma-separated (such as start-a-nonprofit.html), for a test
+        required: false
+      reserve:
+        description: Credits to leave unused (blank for the usual reserve)
+        required: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/narrate-afromaps.yml']
+  schedule:
+    - cron: '52 12 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-voices
+  cancel-in-progress: false
+
+jobs:
+  narrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Get Afromaps and the clips made so far
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 https://github.com/travisvought-byte/OCR site
+          remote="https://x-access-token:${TOKEN}@github.com/${REPO}"
+          if git ls-remote --exit-code "$remote" refs/heads/voices/afromaps >/dev/null; then
+            git clone -q --depth 1 --branch voices/afromaps --single-branch "$remote" out
+          else
+            git init -q out && git -C out remote add origin "$remote"
+          fi
+      - name: Voice new or changed pieces
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_MODEL: eleven_turbo_v2_5
+          ELEVENLABS_VOICE_ID: riqnCDqBJCxuKuDEeenv
+          ELEVENLABS_VOICE_NAME: Cee Well
+          ELEVENLABS_VOICE_OWNER: 67d8c8c87a811c37b950da24b3dde4ae52ef1601e1fd3ea942afbc7cd98c3cc0
+          NARRATE_AUDIO_DIR: ${{ github.workspace }}/out/assets/audio
+          NARRATE_RESERVE: ${{ inputs.reserve || '50000' }}
+          NARRATE_MAX: ${{ inputs.max || '30000' }}
+          NARRATE_ONLY: ${{ inputs.only }}
+          NARRATE_MINUTES: '150'
+        run: |
+          set -o pipefail
+          python3 site/scripts/narrate.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the clips on voices/afromaps
+        if: ${{ !cancelled() }}
+        run: |
+          cd out
+          if [ ! -s assets/audio/manifest.json ]; then echo "No clips yet."; exit 0; fi
+          printf '%s\n' '# Afromaps voice clips' '' \
+            'Made by .github/workflows/narrate-afromaps.yml on main. Copied into travisvought-byte/OCR (afromaps.org).' > README.md
+          git add -A
+          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet; then echo "No new clips."; exit 0; fi
+          git checkout -q --orphan fresh
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Afromaps voice clips"
+          git push -q -f origin fresh:refs/heads/voices/afromaps

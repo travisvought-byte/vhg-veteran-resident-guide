@@ -71,11 +71,11 @@ STYLE = '''<style>
 .partial{background:#fff1ce;color:#5b4210;border-radius:5px;padding:8px 12px;margin:10px 0}.full{background:#e3efe7;color:#21493a;border-radius:5px;padding:8px 12px;margin:10px 0}
 .hero .jumps a{color:inherit;font-weight:700}.hero .opening{font-size:19px}
 .us-block{background:#e8eeea;border-radius:8px;padding:18px 22px}.us-block h3{margin-top:14px}
-table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap{overflow-x:auto;position:relative;margin:0 0 4px}table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .no-agency{background:#fff;border:1px solid var(--line);border-left:6px solid #5b6770;border-radius:8px;padding:16px 20px}
 .tag{display:inline-block;background:#eef0f2;color:#3a444c;border-radius:4px;padding:1px 7px;font-size:14px;white-space:nowrap}
 .country-list{columns:2;padding-left:20px}.country-list li{margin:6px 0;break-inside:avoid}
-@media(max-width:700px){.country-list{columns:1}th,td{padding:6px}.world{padding:16px 16px}}
+@media(max-width:700px){.country-list{columns:1}th,td{padding:6px}.world{padding:16px 16px}.tag{white-space:normal}}
 </style>'''
 
 
@@ -380,10 +380,12 @@ def index_page(data):
         none_note = (f'<p>We found no national veterans agency in {e(names)}. Their pages are marked '
                      '<span class="tag">No national veterans agency</span> below and list the emergency number, the crisis line '
                      'and the help for U.S. veterans living there.</p>')
-    countries = (f'<section id="countries"><h2>Countries covered</h2><p>{len(data["countries"])} countries so far. Each page lists the emergency number, '
+    countries = (f'<section id="countries"><h2 id="countries-title">Countries covered</h2><p>{len(data["countries"])} countries so far. Each page lists the emergency number, '
                  'the official veterans agency, any veterans support line and the national crisis line, with the official page and the date we checked each number. '
                  f'Where a line is not a 24-hour crisis line, the page says so.</p>{none_note}{region_note}'
-                 f'<table><thead><tr><th>Country</th><th>Emergency</th><th>Veterans agency</th></tr></thead><tbody>{rows}</tbody></table></section>')
+                 # On a phone the three columns scroll sideways inside their own box, which a keyboard can reach.
+                 '<div class="table-wrap" role="region" tabindex="0" aria-labelledby="countries-title">'
+                 f'<table><thead><tr><th>Country</th><th>Emergency</th><th>Veterans agency</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
     a = data['us_abroad']
     vcl, fmp, uc = a['vcl'], a['fmp'], a['fmp']['us_canada']
     vcl_rows = ''.join(f'<tr><td>{e(r["label"])}</td><td>{tel(r) if r["dsn"] else e(r["display"])}'
@@ -392,12 +394,14 @@ def index_page(data):
     fmp_rows = ''.join(f'<tr><td>{e(t["country"])}</td><td>{tel(t)}</td></tr>' for t in fmp['toll_free'])
     m = a['manila']
     us = (f'<section id="us-veterans-abroad" class="us-block"><h2>U.S. veterans living abroad</h2>'
-          f'<h3>{e(vcl["name"])}</h3><table><thead><tr><th>Region</th><th>How to call</th></tr></thead><tbody>{vcl_rows}</tbody></table>'
+          f'<h3 id="vcl-title">{e(vcl["name"])}</h3><div class="table-wrap" role="region" tabindex="0" aria-labelledby="vcl-title">'
+          f'<table><thead><tr><th>Region</th><th>How to call</th></tr></thead><tbody>{vcl_rows}</tbody></table></div>'
           f'<ul>{notes}</ul><p><a href="{e(vcl["chat_url"])}" rel="noopener">Veterans Crisis Line online chat</a></p>'
           f'<p class="small source">Source: {source(vcl)}. Checked {when(vcl["checked_on"])}.</p>'
-          f'<h3>{e(fmp["name"])}</h3><p>{e(fmp["covers"])}</p><p>{e(fmp["letter"])}</p><p>{e(fmp["claims"])}</p>'
+          f'<h3 id="fmp-title">{e(fmp["name"])}</h3><p>{e(fmp["covers"])}</p><p>{e(fmp["letter"])}</p><p>{e(fmp["claims"])}</p>'
           f'<p>Toll-free FMP lines from these countries ({e(fmp["hours"])}):</p>'
-          f'<table><thead><tr><th>Country</th><th>FMP toll-free</th></tr></thead><tbody>{fmp_rows}</tbody></table>'
+          f'<div class="table-wrap" role="region" tabindex="0" aria-labelledby="fmp-title">'
+          f'<table><thead><tr><th>Country</th><th>FMP toll-free</th></tr></thead><tbody>{fmp_rows}</tbody></table></div>'
           f'<p class="small source">Sources: {source(fmp)}; <a data-source href="{e(fmp["claims_source_url"])}" rel="noopener">{e(fmp["claims_source_title"])}</a>, '
           f'page dated {when(fmp["claims_source_date"])}. Checked {when(fmp["checked_on"])}.</p>'
           + (f'<p>United States and Canada: {tel(uc)} (TTY: 711), then select 3.</p>' if uc['direct_tel'] == uc['tel'] else

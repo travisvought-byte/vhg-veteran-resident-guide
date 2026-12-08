@@ -161,7 +161,9 @@ The page hides an expired schedule or price offer at display time, so visitors n
 
 `scripts/check_schedule_freshness.py` reports schedules that have ended, end within 14 days, or have not been reviewed in over 30 days, plus price offers that have ended. `.github/workflows/schedule-freshness.yml` runs it every Monday and writes the result into one open issue titled "Bingo schedule freshness (automated weekly report)", creating it if it does not exist. The report never changes data. Work it from the top: recheck the organizer page or call, update `reviewed_on` and the schedule, and rebuild. `tests/freshness.py` covers the classification and runs in CI.
 
-When a dated event has passed and a recheck finds no newer date, keep the past schedule (the page already hides it, and the tests use some of these as date fixtures) and set `ended_rechecked_on` to the recheck date. The report then counts the listing in one line instead of listing it every week. A new schedule replaces the old one as usual.
+When a dated event has passed and a recheck finds no newer date, keep the past schedule (the page already hides it, and the tests use some of these as date fixtures) and set `ended_rechecked_on` to the recheck date. The report then counts the listing in one line instead of listing it every week. A new schedule replaces the old one as usual. An ended price offer on a schedule that keeps running (an October special at a weekly hall) works the same way: once a recheck on or after the offer's last day finds no newer price, set `ended_rechecked_on` and the offer leaves the report. A recheck that did not look at prices (a game directory that lists only days and times) does not count.
+
+The same weekly report ends with the guide's veteran programs and events (`data/opportunities/`) whose own date has passed while they are still marked open, rolling or paused. docs/OPPORTUNITIES.md, "When a date passes", says how to mark each kind.
 
 ## Facilities page paging
 
@@ -333,3 +335,11 @@ Every Ohio listing that cites the Ohio Bingo Bugle was checked against the Bugle
 - **Removed:** 13 entries no longer in the report: St. Blaise Parish (Youngstown), Amvets #1994 (Kenton), Greater Cleveland Football Foundation (Parma), Teen Start Program's six locations, the Jackson Street site of Fourteenth Street Community Center (Portsmouth; its 17th Street games stay), the West Street site of Our Lady of Consolation (Carey; Clay Street stays), and the duplicate address rows the state merged for American Legion Post 62 (Chillicothe) and Eagles #2222 (Blanchester). None had an organizer schedule. If a license comes back in a later report, add it back from the report.
 - The extractor now drops the report's closing "Total Locations" line, which had been read into the last organization's name (Zenobia Shriners).
 
+## December 8, 2026: ended items in the freshness report
+
+Worked from the data already in the repository; no page was read.
+
+- **Orrville VFW #3446** now carries `ended_rechecked_on: 2026-11-23`. Its listed schedule ran through November 18, and the November 23 recheck (`research/bingo-schedule-recheck-2026-11-23.json`, verdict `no_newer_source`) found nothing newer in the Bugle directory, the November Bugle or an organizer page. The page already hides the schedule and the card asks people to call. The August notice announced Wednesdays through April 28 with holiday breaks, so the post still needs a call to confirm December dates.
+- **Grove City Kids Association:** the October special prices ended October 31 and the page hides them. The November 23 and December 6 rechecks confirmed the days and times from text sources but did not read the price ad, so the offer stays on the report until the current Bugle ad or a call gives the price. The report now lets `ended_rechecked_on` clear an ended offer on a schedule that keeps running, once a recheck covers the price.
+- **Ending soon** (Post 186 in Lebanon December 20, St. Ambrose in Brunswick December 18, St. Joseph in Mantua December 19, Brightside in Salem December 10): all four are dated schedules. The Ohio finder (`bingo.html` and findbingo.org/ohio/) drops each date the day after it passes and hides each price after `price_valid_until`, by the visitor's own date, and the static town pages never list dated schedules as weekly games. No change was needed.
+- **Not reviewed in 30 days:** nine senior centers and St. Boniface in Piqua still need their source pages re-read or a call (see the December 6 section).

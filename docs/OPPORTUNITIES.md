@@ -96,6 +96,37 @@ node tests/opportunities.cjs            # the county and kind-of-help picker (js
 To add a state: write `data/opportunities/<st>.json` (same fields), add its regions to `REGIONS` if it has local
 programs, rebuild. Its guide page then links to its own page instead of the nationwide one.
 
+## When a date passes
+
+A listing's `deadline_date` is the date its page shows. Once that date passes, a listing still marked `open` would
+sit on its page as current, so:
+
+- **A one-off event** (one date, or this year's run of a yearly event): set `status` to `closed`. It stays in the data
+  with its date and a note, and its page is no longer built. The build does not delete pages, so remove the old
+  `opportunities/<st>/<slug>.html` (`tests/opportunities.py` fails while it is there).
+- **A series** whose page already listed later dates: drop the passed dates from `deadline` and move `deadline_date`
+  to the next date listed.
+- **A round, cycle or filing deadline that passed** with no next date in the data: set `status` to `paused` and
+  `deadline_date` to `null`, and say in `deadline` when it closed and where to look for the next round. A scholarship
+  that takes applications term by term stays `open` with its recurring term deadlines in `deadline` and
+  `deadline_date` cleared until a fresh read dates the next one.
+- Never add a date the program's page did not give, and leave `checked_on` alone: these changes are not a re-read.
+  Say in `notes` what changed and when.
+
+`scripts/check_schedule_freshness.py`, which writes the weekly freshness issue (`.github/workflows/schedule-freshness.yml`),
+lists every listing not marked `closed` whose `deadline_date` has passed; `tests/freshness.py` covers it.
+
+December 8, 2026: 21 listings were still `open` after their own date. Closed: the Fort Smith Honors Ride and the VHSO
+Holiday Gift and Toy Shop (Arkansas), KANSASWORKS Veteran Connection, the two December DVS outreach days in New York,
+the December ODVA advisory committee meeting and town hall, and the Pearl Harbor Day ceremonies at Patriots Point and
+the Virginia War Memorial. Moved to the next date already on their page: Operation Veteran Services (Anderson), Shelby
+County's doughnuts with the CVSO, Wednesday's at WorkOne, the Massachusetts Women Veterans Network, WDVA's VTSC
+workshops, the NMDVS Mobile Outreach Vehicle and Oregon National Guard State Tuition Assistance (March 1, 2027).
+Paused: Texas Fund for Veterans' Assistance grants, Microsoft Software & Systems Academy, Warrior Expeditions and
+West Virginia's homestead exemption. Term date cleared: the Iowa National Guard Service Scholarship and Idaho's Armed
+Forces and Public Safety Officer Dependent Scholarship. No page was re-read; the paused and cleared listings need a
+fresh read to date their next round.
+
 ## Next states
 
 Ranked November 27, 2026 by how completely each state publishes its own programs on one official page or guide:

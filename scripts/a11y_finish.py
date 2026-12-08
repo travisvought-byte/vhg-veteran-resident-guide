@@ -9,6 +9,11 @@ Where a page does not already have them, it adds:
   for visitors who ask their device for less (smooth scrolling and animations turned off); and
   small symbols beside phone, text-message and email links in the page body.
 
+Since December 8, 2026 it also lets long words and web addresses wrap instead of pushing the page sideways on a
+phone (WCAG 1.4.10), and makes each sideways-scrolling table box (class "table-wrap" or "week-wrap") a named region
+that can take keyboard focus, so it can be scrolled with the arrow keys (WCAG 2.1.1). A page that already has the
+shared styles gets the current ones, so a change here reaches pages kept by hand (404.html, assistant/index.html).
+
 The symbols are line drawings from Lucide (ISC license, https://lucide.dev), drawn in the text
 color with CSS masks so they follow dark mode, print nothing, and show in Windows high contrast.
 They are decoration only: the words beside them carry the meaning, and screen readers skip them.
@@ -42,6 +47,8 @@ _LINK_SKIP = ':not(.phone):not(.button):not(.btn):not(:has(svg,img))'
 
 MARK = '/* a11y-base */'
 CSS = (MARK +
+         # Long words and web addresses wrap rather than widen the page. :where() keeps this below every page rule.
+         ':where(body){overflow-wrap:break-word}'
          # Skip link: off screen until it has keyboard focus, then a high-contrast box at the top left.
          '.a11y-skip{position:absolute;left:8px;top:-200px;z-index:10000;background:#fff;color:#14303f;'
          'padding:10px 14px;border:2px solid #14303f;border-radius:6px;font:700 17px/1.3 system-ui,sans-serif;'
@@ -74,6 +81,28 @@ def _has_skip_link(body):
     return False
 
 
+_SCROLL_BOX = re.compile(r'<div class="(table-wrap|week-wrap)">')
+
+
+def _scroll_regions(html):
+    """A box that scrolls a wide table sideways on a phone gets tabindex="0", so a keyboard can reach and scroll it,
+    and role="region" with a name taken from the table's caption (its first sentence), so a screen reader says what
+    the stop is. Boxes that already have these attributes are left alone."""
+    spanish = re.search(r'<html\b[^>]*\blang="es', html) is not None
+    out, pos = [], 0
+    for m in _SCROLL_BOX.finditer(html):
+        cap = re.match(r'\s*<table\b[^>]*>\s*<caption\b[^>]*>(.*?)</caption>', html[m.end():m.end() + 4000], re.S)
+        name = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', cap.group(1))).strip() if cap else ''
+        # Its first sentence: a full stop after a word of three or more letters, not "St. Louis" or "U.S. Army".
+        name = re.split(r'(?<=[a-z]{3})\. (?=[A-Z])', name, maxsplit=1)[0].rstrip('.') if name else ''
+        name = (name or ('Tabla' if spanish else 'Table')).replace('"', '&quot;')
+        out.append(html[pos:m.start()])
+        out.append(f'<div class="{m.group(1)}" role="region" tabindex="0" aria-label="{name}">')
+        pos = m.end()
+    out.append(html[pos:])
+    return ''.join(out)
+
+
 def finish(html):
     """Return the page with a skip link, a <main> target and the shared accessibility styles."""
     if '</head>' not in html or not re.search(r'<body\b', html):
@@ -88,6 +117,13 @@ def finish(html):
         head_end = html.index('</head>')
         last = html.rfind('</style>', 0, head_end)
         html = (html[:last] + CSS + html[last:]) if last >= 0 else html.replace('</head>', '<style>' + CSS + '</style></head>', 1)
+    else:
+        # The block runs from the mark to the end of its style element; bring it up to date.
+        start = html.index(MARK)
+        end = html.index('</style>', start)
+        if html[start:end] != CSS:
+            html = html[:start] + CSS + html[end:]
+    html = _scroll_regions(html)
     body = re.search(r'<body\b[^>]*>', html)
     if not _has_skip_link(html[body.end():]):
         main = re.compile(r'<main\b([^>]*)>').search(html, body.end())

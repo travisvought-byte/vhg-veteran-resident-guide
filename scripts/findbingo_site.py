@@ -423,6 +423,12 @@ Lists updated {_date_label(generated_on)}.
     magic = findbingo_magic.make_pages(root, style, analytics, LOGO, zips)
     assert not set(magic) & set(pages), 'a Magic page would replace another page'
     pages.update(magic)
+    # Travis's field comments (owner direction, December 7, 2026): written into the pages that have comments, so each
+    # page stays one file. The page list is read from the script itself.
+    comments_js = (root / 'templates/findbingo/field-comments.js').read_text()
+    for key in re.findall(r'"page": "([^"]+)"', comments_js):
+        assert key in pages and '</body>' in pages[key], f'field comment for a page that is not built: {key}'
+        pages[key] = pages[key].replace('</body>', '<script>' + comments_js.strip().replace('</', '<\\/') + '</script></body>', 1)
     # Ad pictures are served beside the pages, in ads/.
     pages.update({'ads/' + a['image'].rsplit('/', 1)[1]: (root / a['image']).read_bytes() for a in ads if a.get('image')})
     site = {
@@ -1687,7 +1693,7 @@ STATE_CSS = ('header a{color:#fff}.intro{font-size:20px;max-width:860px}'
              '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}'
              '.week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 12px;margin:18px 0}'
              '.week h2{font-size:24px;margin:10px 0 6px;display:flex;align-items:center;gap:10px}.week h2 .ic{color:var(--accent)}.week>p{margin:6px 0}'
-             '.week-wrap{overflow-x:auto}.week table{border-collapse:collapse;width:100%;max-width:640px;margin:8px 0;font-size:17px}'
+             '.week-wrap{overflow-x:auto;position:relative}@media(max-width:420px){.week{padding:6px 10px 12px}}.week table{border-collapse:collapse;width:100%;max-width:640px;margin:8px 0;font-size:17px}'
              '.week th,.week td{text-align:center;padding:6px 2px;border-bottom:1px solid var(--line)}.week thead th{font-weight:700;color:var(--head)}'
              '.week tbody th{text-align:left;font-weight:700;padding-right:8px;color:var(--head);line-height:1.2}.week tbody th small{display:block;font-weight:400;font-size:14px;color:inherit;opacity:.85}'
              '.week .off{color:#5b6b64}.week .ball{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--accent);'

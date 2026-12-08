@@ -8,7 +8,7 @@ in the page address, drafts and checklists stay in the browser, and corrections 
 from html import escape
 import place_map
 
-UPDATED = 'November 28, 2026'
+UPDATED = 'December 7, 2026'
 EMAIL = 'travis@vethomeguard.org'
 
 
@@ -44,6 +44,7 @@ def page():
 <h2>What you choose and type</h2>
 <p>The guide works in your browser. When you pick a state, a county or a kind of help, the page shows it from lists that download with the page; nothing is sent to us. Your choices show in the page address so you can bookmark or share them.</p>
 <p>Letters you write on the advocacy pages, checklists you tick and drafts in the guided assistance stay in your browser. We do not store or send them. You copy, print or send them yourself.</p>
+<p>Some pages have a “Travis’s field comments” switch. If you turn it on, your browser remembers that on your device so the comments stay on as you move between pages. That choice is never sent.</p>
 <h2>Maps and “Use my location”</h2>
 <p>The nursing home and assisted living page shows its list on a map. {escape(place_map.TILE_PRIVACY)}Read {_a(place_map.TILE_PRIVACY_URL, 'the OpenStreetMap Foundation’s privacy policy')}. The map code itself (Leaflet) comes from this site. If you hide the map, your browser remembers that on your device, and the map pictures stop loading.</p>
 <p>{escape(place_map.LOCATION_PRIVACY)}</p>

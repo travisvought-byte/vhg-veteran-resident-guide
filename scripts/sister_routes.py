@@ -77,7 +77,7 @@ def aoo_family_state(name):
 
 
 def reefer_state(name):
-    return f'{REEFER}{state_slug(name)}.html'
+    return f'{REEFER}national/{state_slug(name)}.html'
 
 
 def support_groups_state(name):
