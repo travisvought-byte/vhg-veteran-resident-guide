@@ -150,14 +150,16 @@ const settle = () => new Promise(r => setTimeout(r, 120));
   await settle();
   assert(p.d.querySelector('[data-pm-locate]').hidden);
 
-  // The Ohio finder: bingo and senior centers pinned at their ZIP codes, with the searched ZIP code marked.
+  // The Ohio finder: bingo and senior centers pinned at their street addresses (Census geocoder), never at ZIP-code centers.
   p = run('bingo.html', 'https://example.org/bingo.html?zip=43334&radius=25');
   await settle();
-  cards = [...p.d.querySelectorAll('#listings article[data-pm-zip]')];
-  const centroids = p.w.eval('ZIP_CENTROIDS');
+  const geo = JSON.parse(read('data/public/ohio-bingo-geocodes.json')).points;
+  cards = [...p.d.querySelectorAll('#listings article[data-pm-lat]')];
   assert(cards.length, 'Ohio cards near 43334 are pinned');
-  for (const a of cards) assert.equal(a.dataset.pmZip, a.querySelector('.address').textContent.match(/OH (\d{5})/)[1], a.id + ' pinned at the ZIP code in its address');
-  assert.deepEqual(p.log.clusters[0].items.map(m => m.at), cards.map(a => centroids[a.dataset.pmZip]));
+  assert(!p.d.querySelector('#listings article[data-pm-zip]'), 'no Ohio card is pinned at a ZIP-code center');
+  const atStreet = new Set(Object.values(geo).map(g => g.lat + ',' + g.lon));
+  for (const a of cards) assert(atStreet.has(a.dataset.pmLat + ',' + a.dataset.pmLon), a.id + ' pinned at a geocoded street address');
+  assert.deepEqual(p.log.clusters[0].items.map(m => m.at.join(',')), cards.map(a => a.dataset.pmLat + ',' + a.dataset.pmLon));
   assert.equal(p.log.clusters[0].opts.iconCreateFunction, undefined, 'group dots on the Ohio finder show how many places they hold');
   assert(cards.every(a => ['game', 'center', 'nodays'].includes(a.dataset.pmKind)));
   // The Ohio finder on findbingo.org: map files from findbingo.org/assets/map/, Find Bingo's privacy page, numbered group dots.
@@ -167,5 +169,5 @@ const settle = () => new Promise(r => setTimeout(r, 120));
   assert(ohio.querySelector('a[href="../privacy/"]'));
   // Close every page this test opened: a page that keeps a clock (Find Bingo's next-game line) would keep Node running.
   for (const dom of opened) dom.window.close();
-  console.log('PASS place map: pins only at known ZIP code points, numbered group dots on Find Bingo, pin boxes with call, directions and the listing, list buttons, keyboard names, remembered hiding, the map following the list, and Use my location.');
+  console.log('PASS place map: pins only at known points (Ohio bingo at street addresses), numbered group dots on Find Bingo, pin boxes with call, directions and the listing, list buttons, keyboard names, remembered hiding, the map following the list, and Use my location.');
 })().catch(e => { console.error(e); process.exit(1); });
