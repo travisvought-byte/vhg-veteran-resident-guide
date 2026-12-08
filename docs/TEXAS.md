@@ -54,6 +54,7 @@ County provider cards come from VA's FY26 SSVF provider intake list (see [SSVF-H
 
 - **County office details:** addresses and hours for the TexVet directory, which couldn't be fetched this session.
 - **County VA health system map:** needs a VA county list.
+- **Thin-county re-check (Dec 8, 2026):** the 11 statewide-line counties and the regional routes for Lubbock, Midland, Potter, Randall, Gray, Howard, Carson, Crane, Hamilton, Loving, Mitchell and Scurry were looked at again. texvet.org and the TVC 2024 county directory both refused this session's requests, so nothing was reviewed and no record changed. Retry from a browser that can load them.
 
 ## Validation and maintenance
 
