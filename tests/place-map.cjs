@@ -92,6 +92,10 @@ const settle = () => new Promise(r => setTimeout(r, 120));
   const group = Object.assign(new p.w.L.MarkerCluster(), {_icon: p.d.createElement('div')});
   map.fire('layeradd', {layer: group});
   assert(/zoom in/.test(group._icon.getAttribute('aria-label')) && !/\d/.test(group._icon.getAttribute('aria-label')));
+  // A group that shows its number says the same number first, so its name matches what is drawn (WCAG 2.5.3).
+  const counted = Object.assign(new p.w.L.MarkerCluster(), {_icon: p.d.createElement('div'), getChildCount: () => 7});
+  map.fire('layeradd', {layer: counted});
+  assert.equal(counted._icon.getAttribute('aria-label'), '7 places close together. Press to zoom in.');
   // The page does not scroll-zoom or drag-trap until the map is used.
   assert.equal(map.opts.scrollWheelZoom, false);
   map.fire('click');

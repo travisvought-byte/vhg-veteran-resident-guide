@@ -151,6 +151,8 @@ a.vz-who:hover,a.vz-who:focus{background:#eef4f0}
  .vz-local{background:#1a242b;border-color:#3d4d55}.vz-local>figcaption{color:#e4ecef}.vz-local>figcaption strong{color:#dce9f2}
  .vz-local a{color:#9fd0ef}.vz-local .vz-note,.vz-local .vz-loc-key,.vz-local .vz-grid small{color:#b6c4ca}
  .vz-local .vz-grid>li{background:#10181d;border-color:#3d4d55;color:#e4ecef}.vz-local .vz-grid>li>.vi:first-child,.vz-local .vz-stat-n{color:#dce9f2}
+ /* The counts' link words ("counties", "VA medical centers"): light like the link they sit in, not the light-mode navy. */
+ .vz-local .vz-grid strong{color:#dce9f2}.vz-local .vz-grid a strong{color:inherit}
  .vz-local .vz-routes>li{border-color:#3d4d55}.vz-local .vz-when,.vz-local .vz-when .vi,.vz-local .vz-arrow{color:#dce9f2}
  .vz-local .vz-who{border-color:#93d6b1;color:#d7eee1}.vz-local .vz-who .vi{color:#93d6b1}.vz-local a.vz-who:hover,.vz-local a.vz-who:focus{background:#1d2e27}
  .vz-local .vz-loc rect{fill:#26343c;stroke:#8fa39a}.vz-local .vz-loc .vz-loc-cur{fill:#9fd0ef;stroke:#9fd0ef}.vz-local .vz-loc-ring{stroke:#10181d}

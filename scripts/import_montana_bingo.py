@@ -21,6 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/public/montana-bingo-permits.json'
 PDF_URL = 'https://dojmt.gov/wp-content/ftp/gambling/mtR35.pdf'
 SMALL = {'and', 'of', 'the', 'at', 'on', 'in', 'a', 'for'}
+# The list sometimes names a place "TBD" while its name is not yet registered; show where it is instead.
+PLACEHOLDER = re.compile(r'^(tbd|tba|n/?a|unknown|to be determined)$', re.I)
 KEEP_UPPER = {'VFW', 'LLC', 'II', 'III', 'IV', 'BPOE', 'AMVETS', 'MT', 'US', 'NE', 'NW', 'SE', 'SW', 'BBQ', 'KOA'}
 
 
@@ -83,7 +85,10 @@ def records(rows, year, reviewed, listed):
             continue
         street = m.group(1)[:-len(r['city'])].strip()
         city, zipc = words(r['city']), m.group(2)
-        rec = {'id': 'mt-' + r['license'].lower(), 'state': 'MT', 'name': words(' '.join(r['name'])),
+        name = words(' '.join(r['name']))
+        if PLACEHOLDER.match(name):
+            name = f'Unnamed place at {words(street)}'
+        rec = {'id': 'mt-' + r['license'].lower(), 'state': 'MT', 'name': name,
                'address': f'{words(street)}, {city}, MT {zipc}', 'city': city, 'zip': zipc, 'county': words(r['county']),
                'license_number': r['license'],
                'license_type': 'live keno and bingo permit' if r['type'] == 'Keno/Bingo' else 'live bingo permit',

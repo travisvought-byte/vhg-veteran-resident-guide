@@ -2,14 +2,14 @@
    .pattern-box, .board): the same hall look, made for one to four cards that everyone plays at once. Every state shows in
    words or shape as well as color: daubed squares are round, called-but-not-daubed squares get a thick ring, a winning
    card gets a thick border and the word BINGO. */
-.live-wrap{display:grid;gap:18px 24px;align-items:start}
+.live-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 24px;align-items:start}
 @media(min-width:980px){.live-wrap{grid-template-columns:minmax(0,1fr) 320px}}
 .live{background:#fffdf6;border:2px solid #e3d6b4;border-radius:14px;padding:12px 18px 18px;margin:0}
 .live h2{font-size:26px;margin:14px 0 4px}
 .live-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:0 0 6px}
 .live-when{margin:0;font:700 clamp(22px,4.4vw,28px)/1.25 Georgia,"Times New Roman",serif;color:var(--head)}
 .live-room{margin:2px 0 0;font-size:18px}.live-where{margin:2px 0 0;font-size:16px}
-.size-set{display:flex;align-items:center;gap:6px;margin:0;font-size:16px;font-weight:700}
+.size-set{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:16px;font-weight:700}
 .size-set button{min-height:44px;min-width:44px;padding:0 10px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:800;cursor:pointer}
 .size-set button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .size-set .s1{font-size:20px}.size-set .s2{font-size:24px}

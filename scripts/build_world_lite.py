@@ -54,10 +54,10 @@ def head(title, desc, canonical, path):
 
 def foot(full, counter, subject):
     ask = f'mailto:{EMAIL}?subject={quote(subject)}'
-    return (f'<hr><p class="m">Free from Veteran Home Guardians, an independent U.S. nonprofit. Numbers come from official government pages '
+    return (f'<footer><hr><p class="m">Free from Veteran Home Guardians, an independent U.S. nonprofit. Numbers come from official government pages '
             f'and are not telephone-confirmed. <a href="{ask}">Report a wrong number</a></p>'
             f'<p class="m"><a href="index.html">All countries (text only)</a> · <a href="{e(full)}">Full page</a> · '
-            f'<a href="https://guide.vethomeguard.org/privacy.html">Privacy</a></p>{counter}</body></html>\n')
+            f'<a href="https://guide.vethomeguard.org/privacy.html">Privacy</a></p>{counter}</footer></body></html>\n')
 
 
 def checked(item):
@@ -184,7 +184,7 @@ def country_page(data, c):
         desc = f'Low-data, text-only page for veterans living in {place}: emergency number, veterans agency, crisis lines and VA help for U.S. veterans.'
         h1 = f'Veterans in {e(place)}'
     top, counter = head(title, desc, full, c['slug'] + '.html')
-    body = [f'<p class="m"><a href="#share">Send to someone</a> · <a href="{e(full)}">Full page</a> · <a href="index.html">Other countries</a></p>',
+    body = [f'<nav aria-label="Page links"><p class="m"><a href="#share">Send to someone</a> · <a href="{e(full)}">Full page</a> · <a href="index.html">Other countries</a></p></nav>',
             f'<main id="main"><h1>{h1}</h1>', emergency(c)]
     if region:
         body.append(f'<p>{e(c["name"])} is a {e(w.lower_first(c["kind_label"]))}. See also <a href="{e(parent["slug"])}.html">{e(parent["name"])}</a>.</p>')

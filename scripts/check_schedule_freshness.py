@@ -5,6 +5,10 @@ Usage: python3 scripts/check_schedule_freshness.py [--today YYYY-MM-DD] [--stale
 
 Prints a Markdown report. It never changes data. The page already hides expired schedules at display time;
 this report tells the maintainer which listings need a fresh look so the directory does not quietly decay.
+
+It also lists the guide's veteran programs and events (data/opportunities/*.json) whose own date has passed while
+they are still marked open, rolling or paused, so a past event or a closed round never sits on a page as current.
+docs/OPPORTUNITIES.md ("When a date passes") says how to mark each kind.
 """
 import argparse, json
 from datetime import date, timedelta
@@ -20,6 +24,20 @@ def load():
                 seen.add(r['id'])
                 out.append(r)
     return out
+
+def load_opportunities():
+    """Every veteran program and event in data/opportunities/, each with its file's state (or US)."""
+    out = []
+    for path in sorted((ROOT / 'data/opportunities').glob('*.json')):
+        data = json.loads(path.read_text())
+        out.extend({**r, 'state': r.get('state') or data.get('state') or 'US'} for r in data['listings'])
+    return out
+
+def past_date_opportunities(listings, today):
+    """Listings not marked closed whose own deadline_date is before today, oldest first."""
+    return sorted(((r, r['deadline_date']) for r in listings
+                   if r.get('status') != 'closed' and r.get('deadline_date') and r['deadline_date'] < today.isoformat()),
+                  key=lambda x: (x[1], x[0]['id']))
 
 def last_date(r):
     """Last date a published schedule runs through, or None for open-ended weekly schedules."""
@@ -38,6 +56,13 @@ def rechecked_after_end(r, today):
     end = last_date(r)
     return bool(end and end < today.isoformat() and r.get('ended_rechecked_on') and r['ended_rechecked_on'] >= end)
 
+def offer_rechecked(r):
+    """An ended price offer that someone rechecked on or after its last day and found no newer price.
+
+    The same `ended_rechecked_on` date covers an offer on a schedule that keeps running (an October special at a
+    weekly hall): the page already hides the old price, so the listing leaves the offers list."""
+    return bool(r.get('price_valid_until') and r.get('ended_rechecked_on') and r['ended_rechecked_on'] >= r['price_valid_until'])
+
 def classify(records, today, stale_days=30, soon_days=14):
     expired, soon, stale, offers = [], [], [], []
     for r in records:
@@ -53,7 +78,8 @@ def classify(records, today, stale_days=30, soon_days=14):
         if age > stale_days:
             stale.append((r, age))
     for r in records:
-        if r.get('price_valid_until') and r['price_valid_until'] < today.isoformat() and r.get('cost') and not rechecked_after_end(r, today):
+        if (r.get('price_valid_until') and r['price_valid_until'] < today.isoformat() and r.get('cost')
+                and not rechecked_after_end(r, today) and not offer_rechecked(r)):
             offers.append((r, r['price_valid_until']))
     return expired, soon, stale, offers
 
@@ -61,7 +87,17 @@ def line(r, note):
     contact = r.get('phone') or r.get('official_url') or 'no public contact'
     return f"- **{r['name'][:70]}** ({r['county']}) {note}. {contact}"
 
-def report(records, today, stale_days=30, soon_days=14):
+def opportunity_lines(listings, today):
+    past = past_date_opportunities(listings, today)
+    lines = [f"## Veteran programs and events still listed after their date ({len(past)})",
+             'Mark a one-off event `closed`, move a series to the next date its page lists, or mark a round whose '
+             'deadline passed `paused` with no date (docs/OPPORTUNITIES.md, "When a date passes").']
+    lines.extend(f"- **{r['name'][:70]}** ({r['state']}, {r['status']}) dated {d}, checked {r['checked_on']}. "
+                 f"{r.get('source_url') or 'no source'}" for r, d in past) if past else lines.append('None.')
+    lines.append('')
+    return lines
+
+def report(records, today, stale_days=30, soon_days=14, opportunities=None):
     expired, soon, stale, offers = classify(records, today, stale_days, soon_days)
     total = sum(1 for r in records if r.get('schedule'))
     lines = [f"Bingo schedule freshness, {today.isoformat()}", '',
@@ -78,6 +114,8 @@ def report(records, today, stale_days=30, soon_days=14):
         lines.append(f"## {title} ({len(items)})")
         lines.extend(line(r, fmt(e)) for r, e in items) if items else lines.append('None.')
         lines.append('')
+    if opportunities is not None:
+        lines.extend(opportunity_lines(opportunities, today))
     return '\n'.join(lines)
 
 if __name__ == '__main__':
@@ -86,4 +124,4 @@ if __name__ == '__main__':
     p.add_argument('--stale-days', type=int, default=30)
     p.add_argument('--soon-days', type=int, default=14)
     a = p.parse_args()
-    print(report(load(), date.fromisoformat(a.today), a.stale_days, a.soon_days))
+    print(report(load(), date.fromisoformat(a.today), a.stale_days, a.soon_days, load_opportunities()))

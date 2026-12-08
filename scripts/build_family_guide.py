@@ -212,7 +212,8 @@ def outputs():
         f'<option value="{esc(c["county"])}">{esc(c["county"])} County</option>' for c in counties)
     stage_buttons = ('<button type="button" class="stage" data-stage="all" aria-pressed="true"><strong id="st-all" data-i18n="stage-all">Show everything</strong>'
                      '<span data-i18n="stage-all-desc">All ages and topics</span></button>') + ''.join(
-        f'<button type="button" class="stage" data-stage="{s["id"]}" aria-pressed="false" aria-labelledby="st-{s["id"]}" aria-describedby="sd-{s["id"]}">'
+        # The button's name is all of its words (label, ages, summary), so it matches what is shown (WCAG 2.5.3).
+        f'<button type="button" class="stage" data-stage="{s["id"]}" aria-pressed="false">'
         f'{icon(STAGE_ICONS[s["id"]])}<strong id="st-{s["id"]}" data-i18n-stage="{s["id"]}:label">{esc(s["label"])}</strong><span class="ages" data-i18n-stage="{s["id"]}:ages">{esc(s["ages"])}</span>'
         f'<span class="desc" id="sd-{s["id"]}" data-i18n-stage="{s["id"]}:summary">{esc(s["summary"])}</span></button>'
         for s in data['stages'])
