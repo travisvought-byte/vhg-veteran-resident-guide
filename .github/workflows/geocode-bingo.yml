@@ -1,0 +1,46 @@
+name: Geocode Ohio bingo addresses
+
+# Looks up the street address of every Ohio bingo and senior-center listing with the U.S. Census Geocoder
+# (scripts/geocode_bingo.py), so map pins sit on the real address, then rebuilds the pages and commits.
+# Only new addresses are looked up on a normal run. Runs Mondays, or by hand (Actions > Run workflow).
+
+on:
+  schedule:
+    - cron: '41 11 * * 1'   # Mondays, about 6:41 a.m. Eastern
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Look up every address again, not only new ones'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geocode-bingo
+  cancel-in-progress: false
+
+jobs:
+  geocode:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Geocode
+        env:
+          ALL: ${{ inputs.all && '--all' || '' }}
+        run: python3 scripts/geocode_bingo.py $ALL
+      - name: Rebuild and check
+        run: |
+          python3 scripts/build_public.py
+          python3 scripts/build_public.py --check
+          python3 scripts/validate_public.py
+      - name: Commit
+        run: |
+          git config user.name 'bingo geocoder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -m "Ohio bingo: street-address map points from the Census geocoder (${{ github.event_name }})"
+          git pull --rebase origin main
+          git push origin HEAD:main
