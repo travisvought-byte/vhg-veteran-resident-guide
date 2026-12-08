@@ -32,7 +32,7 @@
     '.pm-show{min-height:44px;font-size:16px;padding:4px 14px;margin:4px 0}',
     '.pm-locate{display:inline-flex;align-items:center;gap:8px}',
     '.pm-map{height:min(62vh,480px);min-height:300px;border-radius:10px;border:1px solid var(--line,#cfd8d2);background:#dfe7e4;z-index:0}',
-    '.pm-map:focus-visible{outline:3px solid #b8862b;outline-offset:2px}',
+    '.pm-map:focus-visible{outline:3px solid #ab7b27;outline-offset:2px}',
     '.pm-hint,.pm-note{font-size:16px;line-height:1.45;margin:8px 0 0}',
     '.pm-legend{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px}',
     '.pm-legend li{display:flex;align-items:center;gap:8px;margin:0}',
@@ -41,7 +41,7 @@
     '.pm-k-game{background:#2f7a4f}.pm-k-nodays{background:#9a6b12}.pm-k-center{background:#1d5f8a}',
     '.pm-k-facility{background:#183449}.pm-k-assisted{background:#6a4a8c}.pm-k-vhg{background:#b5462a}',
     '.pm-you{display:block;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:#d0451b;border:4px solid #fff;box-shadow:0 0 0 3px #d0451b}',
-    '.pm-icon:focus{outline:none}.pm-icon:focus-visible .pm-pin,.pm-icon:focus-visible .pm-you,.pm-cluster:focus-visible span{outline:4px solid #b8862b;outline-offset:2px}',
+    '.pm-icon:focus{outline:none}.pm-icon:focus-visible .pm-pin,.pm-icon:focus-visible .pm-you,.pm-cluster:focus-visible span,.pm-map .marker-cluster:focus-visible{outline:3px solid #183449;outline-offset:2px;box-shadow:0 0 0 2px #fff,0 0 0 8px #f2c94c}',
     '.pm-cluster span{display:block;box-sizing:border-box;width:38px;height:38px;border-radius:50%;background:#2f5a45;border:4px solid #fff;',
     'box-shadow:0 0 0 7px rgba(47,90,69,.3),0 1px 6px rgba(0,0,0,.4)}',
     '.pm-map .marker-cluster{background:rgba(24,52,73,.25);border-radius:50%}',
@@ -247,8 +247,10 @@
       var icon = e.layer && e.layer._icon;
       if (!icon) return;
       if (L.MarkerCluster && e.layer instanceof L.MarkerCluster) {
-        icon.setAttribute('aria-label', 'A group of places close together. Press to zoom in.');
-        icon.setAttribute('title', 'Places close together: press to zoom in');
+        // The name starts with the number shown on the group, so speech users can say what they see.
+        var n = e.layer.getChildCount ? e.layer.getChildCount() : 0;
+        icon.setAttribute('aria-label', (n ? n + ' places' : 'A group of places') + ' close together. Press to zoom in.');
+        icon.setAttribute('title', (n ? n + ' places' : 'Places') + ' close together: press to zoom in');
       } else if (e.layer.options && e.layer.options.title) {
         icon.setAttribute('aria-label', e.layer.options.title);
       }

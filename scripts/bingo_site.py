@@ -106,7 +106,7 @@ article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:
 .share{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}.share img{width:180px;height:180px;background:#fff}
 textarea{width:100%;font:inherit;padding:12px;border:1px solid #6f8078;border-radius:6px;min-height:96px}
 footer{max-width:1060px;margin:0 auto;padding:20px;font-size:14px;border-top:1px solid var(--line)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:3px solid #ab7b27;outline-offset:3px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.share{grid-template-columns:1fr}}
 '''
 
@@ -215,6 +215,7 @@ def poster_page(stats):
 .poster .facts{font-size:19px;max-width:6.4in;margin:0 auto .2in}.poster .small{font-size:14px;color:#555}
 .screen-only{max-width:8.5in;margin:16px auto 0;display:flex;gap:12px;flex-wrap:wrap}
 @media print{body{background:#fff}.screen-only{display:none}.poster{border:0;margin:0;padding:0;max-width:none}@page{size:letter;margin:.5in}}
+@media screen and (max-width:640px){.poster{padding:18px 14px}.poster h1{font-size:34px}.poster .lead{font-size:20px}.poster .qr{width:100%;max-width:3.4in;height:auto;aspect-ratio:1}.poster .url{font-size:26px}}
 '''
     body = f'''<main><div class="screen-only"><button type="button" class="button" onclick="window.print()">Print this poster</button><a class="button alt" href="partners.html">Back to partners</a></div>
 <section class="poster">
