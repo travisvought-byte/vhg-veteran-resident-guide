@@ -146,7 +146,7 @@ def finish_named(name, text):
     visible change. Scripts that also write pages on their own (build_flyers_page.py, build_packets.py)
     call this too, so their --check agrees with build_public.py. Every finished page also gets the
     "More free guides" line in its footer (scripts/related_guides.py; November 28, 2026), and the home pages
-    get the High Ground summit card until the event ends (scripts/summit_promo.py). State pages get their
+    lose any old High Ground summit card (scripts/summit_promo.py; removed December 9, 2026). State pages get their
     review date and a plain list of every resource written in (scripts/review_date.py,
     scripts/static_list.py; November 30, 2026)."""
     if name.endswith('.html') and isinstance(text, str) and not name.startswith(('tests/', 'flyers/')):
