@@ -143,8 +143,9 @@ def nav(eyebrow, h1, intro):
 def footer(subject):
     return (f'<footer class="con" style="margin:auto;padding:18px 24px"><p>Free from <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, '
             'an Ohio nonprofit that visits veterans and publishes free guides. Listings and prices come from the public sources named on each page, '
-            f'read on the dates shown. See something wrong? <a href="{e(mailto(subject))}">Email us</a> ({EMAIL}).</p>'
-            '<p><a href="../">Back to the Veteran Resource Guide</a> · <a href="../privacy.html">Privacy</a></p></footer>\n</body></html>\n')
+            f'read on the dates shown. See something wrong? <a href="{e(mailto(subject))}" data-siteform-link="Veteran guide: contractors">Tell us</a> (or email {EMAIL}).</p>'
+            '<p><a href="../">Back to the Veteran Resource Guide</a> · <a href="../privacy.html">Privacy</a></p></footer>\n'
+            '<script src="../assets/site-forms.js?v=20261209" defer></script>\n</body></html>\n')
 
 
 # ---------------------------------------------------------------- directory
@@ -182,8 +183,8 @@ def card(r, labels, checked):
     out.append(f'<p class="small">Public listing from the SBA VetCert registry, read {when(checked)}.{updated} Not a VHG partner.</p>')
     out.append(f'<p class="more"><a href="{e(r["sba_profile"])}" rel="noopener">SBA profile</a> · '
                f'<a href="join.html?claim={e(r["id"])}#apply">Your business? Claim it free</a> · '
-               f'<a href="{e(mailto("Remove contractor listing: " + r["name"], "Please remove this listing from the Veteran Resource Guide contractor directory: " + r["name"] + " (" + r["id"] + ")."))}">Ask us to remove it</a> · '
-               f'<a href="{e(mailto("Contractor listing problem: " + r["name"], "Listing: " + r["name"] + " (" + r["id"] + ")" + chr(10) + "What happened or what is wrong:" + chr(10)))}">Report a problem</a></p>')
+               f'<a href="{e(mailto("Remove contractor listing: " + r["name"], "Please remove this listing from the Veteran Resource Guide contractor directory: " + r["name"] + " (" + r["id"] + ")."))}" data-siteform-link="Veteran guide: contractors">Ask us to remove it</a> · '
+               f'<a href="{e(mailto("Contractor listing problem: " + r["name"], "Listing: " + r["name"] + " (" + r["id"] + ")" + chr(10) + "What happened or what is wrong:" + chr(10)))}" data-siteform-link="Veteran guide: contractors">Report a problem</a></p>')
     out.append('</article>')
     return ''.join(out)
 
@@ -230,9 +231,9 @@ def local_card(p, labels, progs):
         lic.append('says bonded and insured' if lic else 'Says bonded and insured')
     out.append(f'<dt>License and insurance</dt><dd>{"; ".join(lic) + "." if lic else "Not shared with us yet."}</dd></dl>')
     out.append(f'<p class="small">{e(p["source"])}, {when(p["added_on"])}. Listed at the owner’s request. Not a VHG partner.</p>')
-    out.append(f'<p class="more"><a href="{e(mailto("Remove contractor listing: " + p["name"], "Please remove this listing from the Veteran Resource Guide contractor directory: " + p["name"] + " (" + p["id"] + ")."))}">Ask us to remove it</a> · '
-               f'<a href="{e(mailto("Contractor listing problem: " + p["name"], "Listing: " + p["name"] + " (" + p["id"] + ")" + chr(10) + "What happened or what is wrong:" + chr(10)))}">Report a problem</a> · '
-               f'<a href="{e(mailto("Contractor review: " + p["name"], "Listing: " + p["name"] + " (" + p["id"] + ")" + chr(10) + "What work they did, roughly when, and how it went:" + chr(10)))}">Tell us how a job went</a></p>')
+    out.append(f'<p class="more"><a href="{e(mailto("Remove contractor listing: " + p["name"], "Please remove this listing from the Veteran Resource Guide contractor directory: " + p["name"] + " (" + p["id"] + ")."))}" data-siteform-link="Veteran guide: contractors">Ask us to remove it</a> · '
+               f'<a href="{e(mailto("Contractor listing problem: " + p["name"], "Listing: " + p["name"] + " (" + p["id"] + ")" + chr(10) + "What happened or what is wrong:" + chr(10)))}" data-siteform-link="Veteran guide: contractors">Report a problem</a> · '
+               f'<a href="{e(mailto("Contractor review: " + p["name"], "Listing: " + p["name"] + " (" + p["id"] + ")" + chr(10) + "What work they did, roughly when, and how it went:" + chr(10)))}" data-siteform-link="Veteran guide: contractors">Tell us how a job went</a></p>')
     out.append('</article>')
     return ''.join(out)
 
@@ -476,7 +477,7 @@ def fair_prices(prices, reg):
             f'<p>Ask the business for the itemized bill Ohio law requires. If you can’t settle it, file a complaint with the {e(c["agency"])}: '
             f'<a href="{e(c["form_url"])}" rel="noopener">file online</a> or call <a href="tel:{c["phone"].replace("-", "")}">{e(c["phone"])}</a> '
             f'(<a href="{e(c["url"])}" rel="noopener">Attorney General’s complaint page</a>).</p>'
-            f'<p>If the business is in <a href="./">our directory</a>, tell us too: <a href="{e(mailto("Contractor complaint"))}">email us</a>. '
+            f'<p>If the business is in <a href="./">our directory</a>, tell us too: <a href="{e(mailto("Contractor complaint"))}" data-siteform-link="Veteran guide: contractors">tell us</a>. '
             'Profiles that break our rules come down.</p></section>'
             '<section id="method" aria-labelledby="method-h"><h2 id="method-h">How these ranges were put together</h2>'
             f'<p class="small">Read {when(checked)} from the cost-guide pages linked in each row (Angi, HomeGuide, HomeAdvisor, Housecall Pro, Fixr, '
@@ -500,10 +501,13 @@ add('Business name',el.business.value);if(el.claim.value)add('Claiming listing',
 add('Email',el.email.value);add('Website',el.site.value);add('Town and ZIP',el.town.value);add('Trades',t.join(', '));add('Towns or counties served',el.serve.value);
 add('Veteran-owned',(f.querySelector('input[name=proof]:checked')||{}).value);add('SBA VetCert profile link',el.vetcert.value);
 add('License or registration numbers',el.license.value);add('Insurance company',el.insurer.value);add('Normal hourly rate',el.rate.value);
-add('Trip or service fee and what it covers',el.trip.value);add('House-call rate for veterans and seniors',el.house_call.value);add('After-hours rate',el.after.value);var pg=[];[].forEach.call(f.querySelectorAll('input[name=programs]:checked'),function(c){pg.push(c.value)});add('VA programs done paid work through',pg.join(', '));lines.push('Three common jobs and price ranges:');lines.push(el.jobs.value.trim());
+add('Trip or service fee and what it covers',el.trip.value);add('House-call rate for veterans and seniors',el.house_call.value);add('After-hours rate',el.after.value);var pg=[];[].forEach.call(f.querySelectorAll('input[name=programs]:checked'),function(c){pg.push(c.value)});add('VA programs done paid work through',pg.join(', '));add('Three common jobs and price ranges',el.jobs.value);
 add('Agrees to the rules',el.agree.checked?'Yes':'No');
-var body=lines.join('\\n');location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Contractor profile request: '+el.business.value.trim())+'&body='+encodeURIComponent(body);
-document.getElementById('sent').hidden=false})})();
+var body=lines.join('\\n');var subj='Contractor profile request: '+el.business.value.trim(),body=lines.join('\\n'),btn=f.querySelector('[type=submit]'),sent=document.getElementById('sent');
+function byEmail(){location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);sent.textContent='That did not go through, so your email app is opening with your answers filled in. Press Send there to reach us.';sent.hidden=false}
+if(!window.SiteForms){byEmail();return}
+btn.disabled=true;sent.textContent='Sending...';sent.hidden=false;
+window.SiteForms.send({type:'Veteran guide: contractor profile request',fields:lines.map(function(l){var n=l.indexOf(': ');return n<0?['',l]:[l.slice(0,n),l.slice(n+2)]}),name:el.owner.value,email:el.email.value,phone:el.phone.value,organization:el.business.value,details:body}).then(function(){f.reset();sent.textContent='Thank you. We got your answers and will be in touch before anything goes on the site.'},byEmail).then(function(){btn.disabled=false})})})();
 </script>'''
 
 
@@ -571,10 +575,10 @@ def join(reg, programs):
             '<label for="j-jobs">Three common jobs and your price range for each</label><p class="hint" id="j-jobs-hint">For example: replace a toilet, $250 to $450.</p>'
             '<textarea id="j-jobs" name="jobs" aria-describedby="j-jobs-hint"></textarea>'
             '<label class="check"><input type="checkbox" name="agree" required> I’ve read the rules above and my business will follow them.</label>'
-            '<p><button type="submit">Open my email to send this</button></p>'
-            '<p class="small">This opens your email app with your answers filled in, addressed to us. Nothing is sent until you press Send there, and nothing goes on the site '
+            '<p><button type="submit">Send</button></p>'
+            '<p class="small">Send saves your answers to a private form that only Veteran Home Guardians staff can read. If it can’t, your email app opens with them filled in. Nothing goes on the site '
             f'until we’ve checked it and you’ve approved your profile. No email app? Send the same details to <a href="{e(mailto("Contractor profile request"))}">{EMAIL}</a>.</p>'
-            '<p id="sent" class="notice" role="status" hidden>Your email app should open now. Press Send there to reach us.</p></form>'
+            '<p id="sent" class="notice" role="status" aria-live="polite" hidden></p></form>'
             f'<script type="application/json" id="claim-names">{names_json}</script>')
     return (head(title, desc, 'contractors/join.html') + nav('For contractors and home-service businesses', 'List your business free', e(intro)) +
             '<main class="con" id="main">'

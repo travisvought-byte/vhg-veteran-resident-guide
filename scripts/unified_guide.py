@@ -204,7 +204,8 @@ def unified_outputs(root, editions, states):
             text=text.replace('<!--'+key+'-->',value)
         return text.replace('<!--place-map-->',place_map(states,state,world_count,open_map),1)
     def scripts(state):
-        return '\n<script src="'+files[state]+'"></script><script src="'+versioned('assets/guide.js',guide)+'"></script></body></html>\n'
+        # Report links open a note window that saves to the shared Wix intake (assets/site-forms.js); email stays the fallback.
+        return '\n<script src="'+files[state]+'"></script><script src="'+versioned('assets/guide.js',guide)+'"></script><script src="'+versioned('assets/site-forms.js',(root/'assets/site-forms.js').read_text())+'" defer></script></body></html>\n'
     home=landings[base]
     result['index.html']=landing.set_head(with_map(unified,base,True),home['title'],home['description'],BASE_URL,home['og_title'])+scripts(base)
     # Every other state gets the same page at its own address, so search engines can list it on its own:

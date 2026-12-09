@@ -78,8 +78,9 @@ def nav(eyebrow, h1, intro):
 def footer(subject):
     return (f'<footer class="con" style="margin:auto;padding:18px 24px"><p>Free from <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, '
             'an Ohio nonprofit that visits veterans and publishes free guides. Program details and prices come from the sources named on each page, '
-            f'read on the dates shown. See something wrong? <a href="{e(mailto(subject))}">Email us</a> ({EMAIL}).</p>'
-            '<p><a href="../">Back to the Veteran Resource Guide</a> · <a href="../privacy.html">Privacy</a></p></footer>\n</body></html>\n')
+            f'read on the dates shown. See something wrong? <a href="{e(mailto(subject))}" data-siteform-link="Veteran guide: help at home">Tell us</a> (or email {EMAIL}).</p>'
+            '<p><a href="../">Back to the Veteran Resource Guide</a> · <a href="../privacy.html">Privacy</a></p></footer>\n'
+            '<script src="../assets/site-forms.js?v=20261209" defer></script>\n</body></html>\n')
 
 
 def county_words(counties):
@@ -143,7 +144,7 @@ def provider_card(p, services, counties):
     if p.get('vouched_by'):
         out.append(f'<p class="small">Vouched for by {e(p["vouched_by"])}.</p>')
     out.append(f'<p class="small">Listed {when(p["accepted_on"])}, with their OK. They pay nothing to be listed and nothing per call.</p>')
-    out.append(f'<p class="more"><a href="{e(mailto("Help at home feedback: " + p["name"], FEEDBACK_BODY.replace("Provider:", "Provider: " + p["name"])))}">Tell us how a job went</a></p>')
+    out.append(f'<p class="more"><a href="{e(mailto("Help at home feedback: " + p["name"], FEEDBACK_BODY.replace("Provider:", "Provider: " + p["name"])))}" data-siteform-link="Veteran guide: help at home">Tell us how a job went</a></p>')
     out.append('</article>')
     return ''.join(out)
 
@@ -189,7 +190,7 @@ def service_section(s, data, prices):
     if empty_in:
         listing += (f'<p class="empty" data-county="{e(" ".join(empty_in))}"><strong>First providers coming.</strong> '
                     f'We’re asking veterans who they trust for {e(s["label"].lower())} near them. '
-                    f'<a href="{e(mailto("Help at home: I recommend a provider", RECOMMEND_BODY))}">Recommend someone good</a>, '
+                    f'<a href="{e(mailto("Help at home: I recommend a provider", RECOMMEND_BODY))}" data-siteform-link="Veteran guide: help at home">Recommend someone good</a>, '
                     'or, if you do this work, <a href="join.html">sign up here</a>.</p>')
     also = ''.join(f'<li><a href="{e(a["href"])}"{NOOPENER if a["href"].startswith("http") else ""}>{e(a["text"])}</a></li>' for a in s['also'])
     also_html = f'<h3>More help</h3><ul>{also}</ul>' if also else ''
@@ -367,8 +368,11 @@ add('Kinds of help',picked('service'));add('Veteran-owned',(f.querySelector('inp
 add('Veteran who vouches for you',el.voucher.value);add('Their phone',el.voucher_phone.value);add('How they know your work',el.voucher_how.value);
 add('Rates',el.rates.value);add('Takes VA-paid work',picked('va'));add('License or registration numbers',el.license.value);add('Insurance',el.insurer.value);
 add('Agrees to the rules',el.agree.checked?'Yes':'No');
-location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Help at home listing request: '+(el.business.value.trim()||el.owner.value.trim()))+'&body='+encodeURIComponent(lines.join('\\n'));
-document.getElementById('sent').hidden=false})})();
+var subj='Help at home listing request: '+(el.business.value.trim()||el.owner.value.trim()),body=lines.join('\\n'),btn=f.querySelector('[type=submit]'),sent=document.getElementById('sent');
+function byEmail(){location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);sent.textContent='That did not go through, so your email app is opening with your answers filled in. Press Send there to reach us.';sent.hidden=false}
+if(!window.SiteForms){byEmail();return}
+btn.disabled=true;sent.textContent='Sending...';sent.hidden=false;
+window.SiteForms.send({type:'Veteran guide: help at home listing request',fields:lines.map(function(l){var n=l.indexOf(': ');return n<0?['',l]:[l.slice(0,n),l.slice(n+2)]}),name:el.owner.value,email:el.email.value,phone:el.phone.value,organization:el.business.value,details:body}).then(function(){f.reset();sent.textContent='Thank you. We got your answers and will be in touch before anything goes on the site.'},byEmail).then(function(){btn.disabled=false})})})();
 </script>'''
 
 
@@ -426,11 +430,11 @@ def join(data):
             '<label for="h-license">License or registration numbers, if your work needs them</label><input id="h-license" name="license" type="text">'
             '<label for="h-insurer">Insurance company</label><input id="h-insurer" name="insurer" type="text">'
             '<label class="check"><input type="checkbox" name="agree" required> I’ve read the rules above and will follow them.</label>'
-            '<p><button type="submit">Open my email to send this</button></p>'
-            '<p class="small">This opens your email app with your answers filled in, addressed to us. Nothing is sent until you press Send there, and nothing goes on the site '
+            '<p><button type="submit">Send</button></p>'
+            '<p class="small">Send saves your answers to a private form that only Veteran Home Guardians staff can read. If it can’t, your email app opens with them filled in. Nothing goes on the site '
             f'until we’ve talked with the veteran who vouched for you and you’ve approved your listing. No email app? Send the same details to '
             f'<a href="{e(mailto("Help at home listing request"))}">{EMAIL}</a>.</p>'
-            '<p id="sent" class="notice" role="status" hidden>Your email app should open now. Press Send there to reach us.</p></form>')
+            '<p id="sent" class="notice" role="status" aria-live="polite" hidden></p></form>')
     return (head(title, desc, 'help-at-home/join.html') + nav('For providers', 'Providers sign up here', intro) +
             '<main class="con" id="main">'
             '<section id="steps" aria-labelledby="steps-h"><h2 id="steps-h">How it works</h2><ol class="steps">'
@@ -441,7 +445,7 @@ def join(data):
             f'<section id="apply" aria-labelledby="apply-h"><h2 id="apply-h">Ask for a free listing</h2>{form}</section>'
             '<section id="recommend" aria-labelledby="recommend-h"><h2 id="recommend-h">Know someone good?</h2>'
             '<p>A veteran who knows a provider worth listing can tell us about them, and we’ll ask whether they want to join. '
-            f'<a href="{e(mailto("Help at home: I recommend a provider", RECOMMEND_BODY))}">Recommend a provider</a>.</p></section>'
+            f'<a href="{e(mailto("Help at home: I recommend a provider", RECOMMEND_BODY))}" data-siteform-link="Veteran guide: help at home">Recommend a provider</a>.</p></section>'
             '</main>' + SCRIPT_JOIN + footer('Veteran Resource Guide help-at-home listings'))
 
 
