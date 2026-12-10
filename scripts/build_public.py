@@ -38,6 +38,7 @@ from build_veteran_topics import outputs as veteran_topic_outputs, pages as vete
 import visuals
 import state_visuals
 import page_visuals
+import app_feed
 
 ROOT = Path(__file__).resolve().parents[1]
 # Hand-written pages, finished with the rest so their footers name the other free guides too.
@@ -273,6 +274,9 @@ def outputs():
     # other free guides at the end of each footer (scripts/a11y_finish.py, scripts/related_guides.py).
     # It also adds structured data for search engines to any page that has none (scripts/seo_finish.py).
     result.update(a11y_finish_all(result))
+    # The phone app's offline data (app/v1/): one file per state, D.C. and territory, U.S.-wide and outside the U.S.,
+    # from the same canonical files as the pages (scripts/app_feed.py).
+    result.update(app_feed.outputs(ROOT))
     return result
 
 
