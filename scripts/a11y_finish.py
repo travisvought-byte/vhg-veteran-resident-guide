@@ -25,6 +25,7 @@ import related_guides
 import summit_promo
 import review_date
 import static_list
+import seo_finish
 
 # Lucide icon drawings (24x24, 2px round strokes), ISC license.
 ICONS = {
@@ -148,9 +149,10 @@ def finish_named(name, text):
     "More free guides" line in its footer (scripts/related_guides.py; November 28, 2026), and the home pages
     lose any old High Ground summit card (scripts/summit_promo.py; removed December 9, 2026). State pages get their
     review date and a plain list of every resource written in (scripts/review_date.py,
-    scripts/static_list.py; November 30, 2026)."""
+    scripts/static_list.py; November 30, 2026). Last, a page with no structured data gets a WebPage and breadcrumb
+    (scripts/seo_finish.py; December 10, 2026)."""
     if name.endswith('.html') and isinstance(text, str) and not name.startswith(('tests/', 'flyers/')):
-        return finish(static_list.add(name, review_date.add(name, related_guides.add(name, summit_promo.add(name, text)))))
+        return seo_finish.add_one(name, finish(static_list.add(name, review_date.add(name, related_guides.add(name, summit_promo.add(name, text))))))
     return text
 
 

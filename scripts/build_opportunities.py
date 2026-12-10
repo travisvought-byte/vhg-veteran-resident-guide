@@ -20,11 +20,12 @@ Outputs:
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 from build_county_pages import BASE_URL, STYLE, e, label, slug, tel, urgent, when
 import sister_routes
 from visuals import ICONS, count_bars, icon, stylesheet
+from seo_finish import ld
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = 'opportunities'
@@ -229,7 +230,35 @@ def row(r, href, extra=''):
             f' <span class="small">· {e(r["organization"])}{e(extra)}</span>{dl}</li>')
 
 
-def page(title, description, path, crumbs, hero, body, depth, script=False):
+def structured(title, description, canonical, crumbs, service=None):
+    """WebPage, its breadcrumb and, on a program's own page, the program as a service: only what the page shows."""
+    items = [{'@type': 'ListItem', 'position': i + 1, 'name': text, 'item': urljoin(canonical, href) if href else canonical}
+             for i, (text, href) in enumerate(crumbs)]
+    data = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': canonical, 'inLanguage': 'en',
+             'description': description, 'isPartOf': {'@type': 'WebSite', 'name': 'Veteran Resource Guide', 'url': BASE_URL}},
+            {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}]
+    if service:
+        data.append({'@context': 'https://schema.org', **service})
+    return ld(data)
+
+
+def service_data(r, sname, canonical):
+    """State and federal benefits are government services; other programs are services of the organization named."""
+    data = {'@type': 'GovernmentService' if r['category'] == 'benefits' else 'Service', 'name': r['name'],
+            'description': r['summary'], 'serviceType': CAT[r['category']][0],
+            'provider': {'@type': 'Organization', 'name': r['organization']},
+            'areaServed': where(r, sname) if r['scope'] != 'travel' or not r.get('host') else (r.get('location') or ''),
+            'mainEntityOfPage': canonical}
+    if r.get('apply_url'):
+        data['url'] = r['apply_url']
+    if r.get('phone'):
+        data['provider']['telephone'] = r['phone']
+    if not data['areaServed']:
+        del data['areaServed']
+    return data
+
+
+def page(title, description, path, crumbs, hero, body, depth, script=False, service=None):
     up = '../' * depth
     canonical = BASE_URL + path.replace('index.html', '')
     trail = ' › '.join(f'<a href="{e(href)}">{e(text)}</a>' if href else e(text) for text, href in crumbs)
@@ -240,7 +269,7 @@ def page(title, description, path, crumbs, hero, body, depth, script=False):
             f'<meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(canonical)}">'
             f'<meta property="og:image" content="{BASE_URL}assets/vhg-logo.png">\n'
             f'<link rel="icon" href="{up}favicon.ico"><style>{STYLE}h3{{color:var(--navy)}}{EXTRA_STYLE}</style>'
-            + (stylesheet(up) if 'class="vi"' in body else '') + '</head>\n'
+            + (stylesheet(up) if 'class="vi"' in body else '') + structured(title, description, canonical, crumbs, service) + '</head>\n'
             f'<body><header><nav aria-label="Breadcrumb" class="small">{trail}</nav>{hero}</header>\n'
             f'<main id="main">{body}</main>\n'
             '<footer><p>Free from <a href="https://www.vethomeguard.org/about.html">Veteran Home Guardians</a>, an independent '
@@ -406,7 +435,18 @@ def detail_page(r, state, siblings, folder):
     desc = r['summary'] if len(r['summary']) <= 155 else r['summary'][:152].rsplit(' ', 1)[0] + '…'
     crumbs = [('Veteran Resource Guide', '../../'), ('Veteran programs', '../'),
               (sname or 'Open in every state', './'), (r['name'], None)]
-    return rel, page(f'{r["name"]} | Veteran programs in {place} | Veteran Resource Guide', desc, rel, crumbs, hero, ''.join(body), 2)
+    # Two programs with one name in the same place (each county's own office) get the place, or the organization, in the title.
+    same = [x for x in siblings if x['id'] != r['id'] and x['name'].lower() == r['name'].lower()]
+    name = r['name']
+    if same:
+        here = where(r, sname)
+        name += f' ({organization_or(r, here, same, sname)})'
+    return rel, page(f'{name} | Veteran programs in {place} | Veteran Resource Guide', desc, rel, crumbs, hero, ''.join(body), 2,
+                     service=service_data(r, sname, BASE_URL + rel))
+
+
+def organization_or(r, here, same, sname):
+    return r['organization'] if any(where(x, sname) == here for x in same) else here
 
 
 def us_page(national, ref):
