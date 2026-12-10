@@ -42,6 +42,7 @@ import page_visuals
 ROOT = Path(__file__).resolve().parents[1]
 # Hand-written pages, finished with the rest so their footers name the other free guides too.
 COMMITTED_PAGES = ['404.html', 'assistant/index.html']
+GOOGLE_VERIFY = 'googleae90b5079bda9bbc.html'
 
 def outputs():
     resources = json.loads((ROOT / 'prototype-data.json').read_text())
@@ -61,7 +62,10 @@ def outputs():
         if n != 1:
             raise ValueError('Missing embedded ' + name)
     regional = sorted((r for r in resources if r.get('regional_role')), key=lambda r: r['program_id'])
-    share = add_share_links((ROOT / 'share.html').read_text(), states)
+    # share.html is read back as the template for every state's sharing page, without the structured data its last
+    # build gave it (each page gets its own at the end, scripts/seo_finish.py).
+    share = re.sub(r'<script type="application/ld\+json">.*?</script>', '', (ROOT / 'share.html').read_text(), flags=re.S)
+    share = add_share_links(share, states)
     result = {
         'index.html': html,
         'data/public/ohio-regional-referrals.json': json.dumps(regional, indent=2, ensure_ascii=False) + '\n',
@@ -176,10 +180,18 @@ def outputs():
         link = opp_links.get(s['code'], opp_links.get('*'))
         if link:
             result[s['page']] = result[s['page']].replace('<section id="county-start"', link + '<section id="county-start"', 1)
-    # The same state on the sister guides built for who the reader is: Mobility Talk, Nina's Map and Yoga Mom Talk
-    # (scripts/sister_routes.py), in the page body next to the state's other "every ..." links.
+    # The same state on the family's other free guides (owner direction, December 10, 2026): every state page ends its
+    # main content with the shared "More for <State> from our other free guides" list (scripts/family_states.py, the
+    # same file in every guide's repository), just before the email sign-up. The five territories, which most sister
+    # guides have no page for, keep their one in-body line to Mobility Talk (scripts/sister_routes.py).
     for s in states:
-        result[s['page']] = result[s['page']].replace('<section id="county-start"', sister_routes.state_line(s['code'], s['name']) + '<section id="county-start"', 1)
+        page = s['page']
+        if s.get('territory'):
+            result[page] = result[page].replace('<section id="county-start"', sister_routes.state_line(s['code'], s['name']) + '<section id="county-start"', 1)
+            continue
+        marker = '<section id="email-signup"'
+        assert result[page].count(marker) == 1, page
+        result[page] = result[page].replace(marker, sister_routes.family_section(s['code'], s['name']) + marker, 1)
     for page, block in opp_county.items():
         marker = '<section class="notice" aria-labelledby="now">'
         assert result[page].count(marker) == 1, page
@@ -240,7 +252,11 @@ def outputs():
     # Help at home: find help, who pays, provider signup.
     urls += [BASE_URL + page for page in help_at_home_pages()]
     result['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>' + u.replace('&', '&amp;') + '</loc></url>\n' for u in urls) + '</urlset>\n'
-    result['robots.txt'] = 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE_URL + 'sitemap.xml\n'
+    # Build inputs that are served but are not pages (partial templates, flyer sources) stay out of search results.
+    result['robots.txt'] = ('User-agent: *\nAllow: /\nDisallow: /templates/\nDisallow: /flyers/src/\n\n'
+                            'Sitemap: ' + BASE_URL + 'sitemap.xml\n')
+    # Google Search Console's ownership file (the same token as the owner's other sites), served from the site root.
+    result[GOOGLE_VERIFY] = 'google-site-verification: ' + GOOGLE_VERIFY
     # Each state page's at-a-glance map and counts and its who-to-call-first diagram, and the tile map on the
     # by-state hub pages (scripts/state_visuals.py).
     result.update(state_visuals.add(result, editions))
@@ -255,6 +271,7 @@ def outputs():
         result.setdefault(page, (ROOT / page).read_text())
     # Last step: a skip link, a <main> target, reduced motion and link symbols on every page, and the line naming the
     # other free guides at the end of each footer (scripts/a11y_finish.py, scripts/related_guides.py).
+    # It also adds structured data for search engines to any page that has none (scripts/seo_finish.py).
     result.update(a11y_finish_all(result))
     return result
 

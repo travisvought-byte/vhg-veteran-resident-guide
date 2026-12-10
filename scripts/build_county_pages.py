@@ -149,7 +149,7 @@ def partner_section(partners, name):
 
 def page(title, description, path, crumbs, hero, body, depth, robots='', head='', style=''):
     up = '../' * depth
-    canonical = BASE_URL + path
+    canonical = BASE_URL + path.removesuffix("index.html")  # folder pages: the address the sitemap lists
     trail = ' › '.join(f'<a href="{e(href)}">{e(text)}</a>' if href else e(text) for text, href in crumbs)
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{e(title)}</title>\n<meta name="description" content="{e(description)}">\n'

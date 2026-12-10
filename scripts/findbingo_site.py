@@ -15,6 +15,7 @@ from urllib.parse import quote
 import place_map
 import bingo_local_causes
 import findbingo_magic
+import family_states
 from visuals import locator
 from bingo_edition import ohio_records
 
@@ -658,7 +659,7 @@ def _send_times(s, up='../'):
         body += f'<p class="small">Checked {_date_label(max(x["reviewed_on"] for x in h["sources"]))}. Sources: {_rule_links(h)}. This is a summary, not legal advice; your regulator has the final word.</p>'
         if s.get('partner'):
             body += (f'<p>We also ask every {name} hall to consider supporting our local partner, '
-                     + ('the ' if s['partner'].get('the') else '') + f'<a href="#partner">{escape(s["partner"]["name"])}</a>. It is never a condition of being listed.</p>')
+                     + ('the ' if s['partner'].get('the') else '') + f'<a href="{"#partner" if up == "../" else "../#partner"}">{escape(s["partner"]["name"])}</a>. It is never a condition of being listed.</p>')
         body += f'<p>{escape(HALL_PITCH[h["money"]].format(name=s["name"]))}</p>'
     else:
         body += '<h3>More help for your hall</h3><p>Beyond the free listing:</p>'
@@ -1644,6 +1645,10 @@ def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=()
              + ('<p>Listings come from halls and players who write to us, and from schedules that organizers publish. Each listing will show its own source.</p>' if pending else
                 f'<p>Checked {_date_label(s["reviewed_on"])}{as_of}. Sources: {" · ".join(_out(u, l) for u, l in pairs)}</p>') +
              '<p>Game days and hours can change, especially around holidays. Call ahead before you go, and ask about parking, steps and seating if that matters for you.</p></section>')
+    # The same state on the family's other free guides (owner direction, December 10, 2026): the shared list from
+    # scripts/family_states.py, the same in every guide's repository, after the sources and kept off paper.
+    body += family_states.state_section(code, name, slug, leave_out=('bingo',), cls='panel noprint',
+                                        icon='<span aria-hidden="true">🧭</span> ')
     others = ''.join(f'<a href="../{SLUGS[o["code"]]}/">{escape(o["name"])}</a>' for o in states if o['code'] != code)
     zip_form = ('<form class="zip-box" action="../" method="get"><div class="tools">'
                 '<div><label for="zip">Type your ZIP code</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="Your 5-digit ZIP" required></div>'

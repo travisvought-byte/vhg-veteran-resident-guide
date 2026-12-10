@@ -4,11 +4,13 @@ Owner direction, November 28, 2026: the guides link to each other by how visitor
 the matching state page on the sister site, not only its home page. The footer line (scripts/related_guides.py)
 names every guide on every page; this module adds the in-body lines where a page's own subject calls for one:
 
-- every state guide page: that state's page on Mobility Talk, Nina's Map and Yoga Mom Talk, and (December 5, 2026)
-  its page in Abuse of Office's family court guide, which covers the 50 states and D.C. (state_line); and
-  (December 6, 2026) its page in Earth Rules' support group finder (AA, NA, Al-Anon, NAMI, grief and more), which
-  also covers the 50 states and D.C. The finder's veterans section is linked from the crisis and urgent lines on
-  every state page, territories included (scripts/unified_guide.py, SUPPORT_GROUPS_HUB).
+- every state guide page of the 50 states and D.C. (December 10, 2026): the shared "More for <State> from our other
+  free guides" list near the end of the main content (family_section, from scripts/family_states.py, the same file in
+  every guide's repository), with the same state on Mobility Talk, Yoga Mom Talk, Nina's Map, Afromaps, Abuse of
+  Office's family court guide, The Reefer, Find Bingo and Earth Rules' support group finder. It replaced the older
+  one-line list. A territory guide keeps that line, Mobility Talk only (state_line). The support group finder's
+  veterans section is linked from the crisis and urgent lines on every state page, territories included
+  (scripts/unified_guide.py, SUPPORT_GROUPS_HUB).
 - every veteran program page (scripts/build_opportunities.py, program_block):
   - a program about disability (disabled-veteran plates, adapted homes, adaptive sports, service dogs and so on):
     the state's Mobility Talk page, plus the Mobility Talk topic page when the program fits one
@@ -99,6 +101,14 @@ def state_line(code, name):
             f'<a href="{ymt_state(code)}">help for moms and families in {n}</a> (Yoga Mom Talk) · '
             f'<a href="{aoo_family_state(name)}">family court in {n}, from custody to appeals</a> (Abuse of Office) · '
             f'<a href="{support_groups_state(name)}">support groups in {n}: AA, NA, Al-Anon, NAMI, grief and more</a> (Earth Rules).</p>')
+
+
+def family_section(code, name, leave_out=('vets',), cls='handoff'):
+    """The shared "More for <State> from our other free guides" list (scripts/family_states.py) for a state page of
+    the 50 states and D.C. The Veteran Resource Guide leaves itself out; Find Bingo passes leave_out=('bingo',)."""
+    import family_states
+    return family_states.state_section(code, name, state_slug(name), leave_out=leave_out, cls=cls,
+                                       icon='<span aria-hidden="true">🧭</span> ')
 
 
 # ------------------------------------------------------------------ which veteran programs get which line

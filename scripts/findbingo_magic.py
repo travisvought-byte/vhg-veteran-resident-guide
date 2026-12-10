@@ -215,7 +215,7 @@ def hub_page(ctx):
             choose.append((f"magic/{s['folder']}/prices/", f"Compare {s['name']} store prices",
                            'What stores charge for sealed product, next to the TCGplayer market price.'))
     choose.append(('magic/start/', 'New to Magic? Start here', 'Ways to play, what to buy first, and what a store night is like.'))
-    cards = ''.join(f'<li><a href="../{href[len("magic/"):]}"><strong>{escape(label)}</strong><span>{escape(sub)}</span></a></li>'
+    cards = ''.join(f'<li><a href="{href[len("magic/"):]}"><strong>{escape(label)}</strong><span>{escape(sub)}</span></a></li>'
                     for href, label, sub in choose)
     live = ', '.join(s['name'] for s in states)
     body = (f'<ul class="choose">{cards}</ul>'
