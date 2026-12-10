@@ -180,10 +180,18 @@ def outputs():
         link = opp_links.get(s['code'], opp_links.get('*'))
         if link:
             result[s['page']] = result[s['page']].replace('<section id="county-start"', link + '<section id="county-start"', 1)
-    # The same state on the sister guides built for who the reader is: Mobility Talk, Nina's Map and Yoga Mom Talk
-    # (scripts/sister_routes.py), in the page body next to the state's other "every ..." links.
+    # The same state on the family's other free guides (owner direction, December 10, 2026): every state page ends its
+    # main content with the shared "More for <State> from our other free guides" list (scripts/family_states.py, the
+    # same file in every guide's repository), just before the email sign-up. The five territories, which most sister
+    # guides have no page for, keep their one in-body line to Mobility Talk (scripts/sister_routes.py).
     for s in states:
-        result[s['page']] = result[s['page']].replace('<section id="county-start"', sister_routes.state_line(s['code'], s['name']) + '<section id="county-start"', 1)
+        page = s['page']
+        if s.get('territory'):
+            result[page] = result[page].replace('<section id="county-start"', sister_routes.state_line(s['code'], s['name']) + '<section id="county-start"', 1)
+            continue
+        marker = '<section id="email-signup"'
+        assert result[page].count(marker) == 1, page
+        result[page] = result[page].replace(marker, sister_routes.family_section(s['code'], s['name']) + marker, 1)
     for page, block in opp_county.items():
         marker = '<section class="notice" aria-labelledby="now">'
         assert result[page].count(marker) == 1, page

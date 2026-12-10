@@ -11,6 +11,7 @@ import json
 import re
 from instant_bingo import instant_page
 import findbingo_magic
+import family_states
 from findbingo_site import (indexed_state_pages, indexed_city_pages, indexed_day_pages, INFO_PAGES, LIVE_LINE, load_landing, load_events, upcoming_events,
                             events_html, EVENT_CSS, ohio_towns, ohio_days, _slug, DAY_NAMES, DAY_SLUGS, GUIDE_LINKS, newbie_line)
 from html import escape
@@ -82,6 +83,10 @@ def standalone_finder(page, words=None):
     page = _replace(page, '<h1>Ohio Bingo &amp; Senior Centers</h1>',
                     f'<p class="site-name">Ohio Bingo Finder · findbingo.org/ohio</p><h1>{escape(words["h1"])}</h1>', 1)
     page = _replace(page, '.source-note{', '.site-name{margin:10px 0 0;font-size:16px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.source-note{', 1)
+    # The same state on the family's other free guides (owner direction, December 10, 2026): the shared list from
+    # scripts/family_states.py, the same in every guide's repository, at the end of the finder's main content.
+    page = _replace(page, '\n<footer>', family_states.state_section('OH', 'Ohio', 'ohio', leave_out=('bingo',), cls='help-box family-states',
+                                                                    icon='<span aria-hidden="true">🧭</span> ') + '\n<footer>', 1)
     page = _replace(page, '</footer>', '<p><a href="partners.html">Partner with the Ohio Bingo Finder</a> · <a href="instant.html">Kinds of bingo</a> · '
                     '<a href="poster.html">Print a poster</a> · <a href="../">Bingo in other states</a> · '
                     f'<a href="{GUIDE}/?view=community">Veteran Resident Resource Guide</a></p></footer>', 1)
