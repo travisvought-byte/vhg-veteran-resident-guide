@@ -1,4 +1,6 @@
-// Page views only. Never send directory filters, ZIPs, searches or form values.
+// Page views and a few named events. Never send directory filters, ZIP codes, typed searches or form values.
+// A ZIP search sends only its outcome (the ZIP's state, the distance, and whether anything was found), so we can see
+// where people look for games and find none.
 (function () {
   'use strict';
   if (window.vhgAnalyticsLoaded) return;
@@ -85,6 +87,12 @@
       }
       if (kind) counter.count({path: 'click/' + kind, title: 'Win: ' + kind, event: true});
     }, true);
+    // Search demand: pages dispatch 'vhg:search' with a short outcome path such as bingo-zip/oh/none. Nothing typed.
+    document.addEventListener('vhg:search', function (ev) {
+      var p = String(ev && ev.detail && ev.detail.path || '');
+      if (!/^[a-z0-9-]+(\/[a-z0-9-]+){0,3}$/.test(p)) return;
+      counter.count({path: 'search/' + p, title: 'Search: ' + p, event: true});
+    });
     // Which state's guide people read: the page marks the state it shows on <html data-edition>.
     var root = document.documentElement, shown = root.dataset.edition || '';
     if (window.MutationObserver) new MutationObserver(function () {

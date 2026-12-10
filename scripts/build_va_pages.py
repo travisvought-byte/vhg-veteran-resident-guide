@@ -43,7 +43,8 @@ def registry():
 
 
 def card(r):
-    parts = [f'<article class="office" id="{e(r["id"])}"><h3 style="margin:0 0 4px;font-size:20px">{e(r["name"])}</h3>']
+    at = (f' data-lat="{r["lat"]:.5f}" data-lon="{r["long"]:.5f}"' if r.get('lat') is not None and r.get('long') is not None else '')
+    parts = [f'<article class="office" id="{e(r["id"])}"{at}><h3 style="margin:0 0 4px;font-size:20px">{e(r["name"])}</h3>']
     if r.get('classification'):
         parts.append(f'<p class="meta" style="margin:0">{e(r["classification"])}</p>')
     parts.append(f'<p class="phone">{tel(r["phone"])}</p>')
@@ -70,7 +71,7 @@ def page(title, description, path, crumbs, hero, body, depth):
             f'<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">'
             f'<meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(canonical)}">'
             f'<meta property="og:image" content="{BASE_URL}assets/vhg-logo.png">\n'
-            f'<link rel="icon" href="{up}favicon.ico"><style>{STYLE}h3{{color:var(--navy)}}</style>'
+            f'<link rel="icon" href="{up}favicon.ico"><style>{STYLE}h3{{color:var(--navy)}}{NEAR_STYLE}</style>'
             + (stylesheet(up) if 'class="vi"' in body else '') + '</head>\n'
             f'<body><header><nav aria-label="Breadcrumb" class="small">{trail}</nav>{hero}</header>\n'
             f'<main id="main">{body}</main>\n'
@@ -83,12 +84,63 @@ def page(title, description, path, crumbs, hero, body, depth):
             f'<script defer src="{up}assets/analytics.js"></script></body></html>\n')
 
 
+NEAR_STYLE = ('.near{background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:9px;padding:20px 22px;margin:14px 0}'
+              '.near h2{margin-top:0}.near form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}'
+              '.near label{display:block;font-weight:650;margin-bottom:4px}'
+              '.near input{font:inherit;font-size:20px;width:9ch;padding:8px 10px;border:2px solid #52665c;border-radius:6px}'
+              '.near button{font:inherit;font-weight:650;padding:10px 16px;border-radius:6px;border:2px solid var(--green);cursor:pointer;'
+              'background:var(--green);color:#fff}.near button.quiet{background:#fff;color:var(--green)}'
+              '.near ol{padding-left:24px}.near li{margin:8px 0}.near .bad{color:#8f1d1d;font-weight:700}')
+
+
+def state_zips(code, centroids, zip_states):
+    """The ZIP code points in one state (same GeoNames file the bingo finders use), rounded to about a kilometer."""
+    exceptions, zip3 = zip_states['exceptions'], zip_states['zip3']
+    return {z: [round(p[0], 2), round(p[1], 2)] for z, p in sorted(centroids.items())
+            if (exceptions.get(z) or zip3.get(z[:3])) == code}
+
+
+def near_box(code, sname, zips):
+    """Type a ZIP code (or use your location) and see the five closest locations on this page, closest first."""
+    low = code.lower()
+    return (f'<section class="near" aria-labelledby="near-h"><h2 id="near-h">Closest to you</h2>'
+            f'<p>Type your ZIP code to see the five VA locations in {e(sname)} closest to you. Miles are as the crow flies.</p>'
+            '<form id="near-form" action="#near-h"><div><label for="near-zip">Your ZIP code</label>'
+            '<input id="near-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" aria-describedby="near-status"></div>'
+            '<button type="submit">Show closest</button><button type="button" class="quiet" id="near-locate" hidden>Use my location</button></form>'
+            '<p id="near-status" role="status" aria-live="polite" class="meta">Your ZIP code and location stay on your device. We count only that a search was made.</p>'
+            '<ol id="near-list" hidden></ol></section>'
+            '<script>(function(){var Z=' + json.dumps(zips, separators=(',', ':')) + ',$=function(i){return document.getElementById(i)},'
+            'places=[].slice.call(document.querySelectorAll("article.office[data-lat]")).map(function(a){'
+            'return {id:a.id,name:a.querySelector("h3").textContent,lat:+a.dataset.lat,lon:+a.dataset.lon,'
+            'kind:kindOf(a)}});'
+            'function kindOf(a){for(var n=a.previousElementSibling;n;n=n.previousElementSibling)if(n.tagName==="H2")return n.textContent.replace(/ in .*$/,"");return ""}'
+            'function miles(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);'
+            'return 7917.6*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}'
+            'function say(m,bad){var s=$("near-status");s.textContent=m;s.className=bad?"bad":"meta"}'
+            'function count(p){if(typeof CustomEvent==="function"&&document.dispatchEvent)document.dispatchEvent(new CustomEvent("vhg:search",{detail:{path:"va-zip/' + low + '/"+p}}))}'
+            'function show(lat,lon,where){var list=$("near-list"),top=places.map(function(p){return {p:p,m:miles(lat,lon,p.lat,p.lon)}})'
+            '.sort(function(a,b){return a.m-b.m}).slice(0,5);list.innerHTML="";top.forEach(function(t){var li=document.createElement("li"),a=document.createElement("a");'
+            'a.href="#"+t.p.id;a.textContent=t.p.name;li.appendChild(a);li.appendChild(document.createTextNode(" · "+(t.m<1?"under 1 mile":Math.round(t.m)+" miles")+(t.p.kind?" · "+t.p.kind:"")));list.appendChild(li)});'
+            'list.hidden=!top.length;say("Closest to "+where+", nearest first. Tap a name for its phone, address and hours.")}'
+            '$("near-form").addEventListener("submit",function(ev){ev.preventDefault();var z=$("near-zip").value.trim();'
+            'if(!/^[0-9]{5}$/.test(z)){say("Please type the five numbers of your ZIP code.",true);count("bad");return}'
+            'if(!Z[z]){$("near-list").hidden=true;say("ZIP code "+z+" is in another state. Open VA locations by state, at the bottom of this page.",true);count("other-state");return}'
+            'show(Z[z][0],Z[z][1],"ZIP "+z);count("found")});'
+            'if(navigator.geolocation){var b=$("near-locate");b.hidden=false;b.addEventListener("click",function(){say("Finding your location on your device...");'
+            'navigator.geolocation.getCurrentPosition(function(pos){show(pos.coords.latitude,pos.coords.longitude,"your location");count("location")},'
+            'function(){say("Your location is not available. Type your ZIP code instead.",true)},{maximumAge:600000,timeout:15000})})}'
+            '}());</script>')
+
+
 def summary(counts):
     return ', '.join(f'{counts[k]} {NOUN[k]}' for k, _, _ in SECTIONS if counts.get(k))
 
 
 def outputs(root=ROOT):
     states = registry()
+    centroids = json.loads((root / 'data/public/us-zip-centroids.json').read_text())
+    zip_states = json.loads((root / 'data/public/zip-states.json').read_text())
     out, urls, rows, links = {}, [], [], {}
     for path in files():
         data = json.loads(path.read_text())
@@ -103,6 +155,7 @@ def outputs(root=ROOT):
         # The same counts as a small chart; each row jumps to its section.
         body.append(count_bars([(SHORT[k], counts[k], '#' + k, KIND_ICON[k]) for k, _, _ in SECTIONS if counts.get(k)],
                                'kinds', f'VA locations in {sname}, by kind', 'Locations', '../../'))
+        body.append(near_box(code, sname, state_zips(code, centroids, zip_states)))
         for kind, heading, blurb in SECTIONS:
             items = [r for r in data['rows'] if r['kind'] == kind]
             if items:
@@ -119,9 +172,9 @@ def outputs(root=ROOT):
                 f'<p>Every VA medical center, clinic, Vet Center, benefits office and veterans cemetery in {e(sname)}, '
                 'with phones, addresses and hours.</p>')
         rel = f'{FOLDER}/{low}/index.html'
-        out[rel] = page(f'VA medical centers, clinics and Vet Centers in {sname} | Veteran Resource Guide',
-                        f'Every VA medical center, clinic, Vet Center, benefits office and veterans cemetery in {sname}: '
-                        'phones, addresses and hours from VA’s facility data.',
+        out[rel] = page(f'VA hospitals, clinics and Vet Centers in {sname}: find the closest | Veteran Resource Guide',
+                        f'Type your ZIP code to find the closest VA medical center, clinic or Vet Center in {sname}. Every VA '
+                        'location in the state, with phones, addresses and hours from VA’s facility data.',
                         rel, [('Veteran Resource Guide', '../../'), ('VA locations', '../'), (sname, None)], hero, ''.join(body), 2)
         urls.append(BASE_URL + f'{FOLDER}/{low}/')
         rows.append(f'<li><a href="{low}/">{e(sname)}</a> <span class="meta">({len(data["rows"])})</span></li>')
