@@ -658,7 +658,7 @@ def _send_times(s, up='../'):
         body += f'<p class="small">Checked {_date_label(max(x["reviewed_on"] for x in h["sources"]))}. Sources: {_rule_links(h)}. This is a summary, not legal advice; your regulator has the final word.</p>'
         if s.get('partner'):
             body += (f'<p>We also ask every {name} hall to consider supporting our local partner, '
-                     + ('the ' if s['partner'].get('the') else '') + f'<a href="#partner">{escape(s["partner"]["name"])}</a>. It is never a condition of being listed.</p>')
+                     + ('the ' if s['partner'].get('the') else '') + f'<a href="{"#partner" if up == "../" else "../#partner"}">{escape(s["partner"]["name"])}</a>. It is never a condition of being listed.</p>')
         body += f'<p>{escape(HALL_PITCH[h["money"]].format(name=s["name"]))}</p>'
     else:
         body += '<h3>More help for your hall</h3><p>Beyond the free listing:</p>'
