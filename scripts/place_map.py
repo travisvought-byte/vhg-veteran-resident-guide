@@ -4,9 +4,10 @@ assets/map/place-map.js is written into each page (so a page stays one file) and
 clustering add-on from the site itself, only once the list has places to show. The list stays the page:
 every pin is a card in the list, the map box stays hidden without JavaScript, and the plain list is the fallback.
 
-Pins come only from data the guide already has. No list here has street-level coordinates, so a card is
+Pins come only from data the guide already has. Most lists have no street-level coordinates, so a card is
 pinned at the middle of its ZIP code (the same ZIP code points the distance search uses), and each pin's box
-says so. A card without a known ZIP code point stays in the list without a pin.
+says so. A card without a known ZIP code point stays in the list without a pin. Emily's Guide (scripts/build_emily.py)
+pins VA locations on the coordinates VA's facility data gives for each street address (box(..., street=True)).
 Map pictures come from OpenStreetMap; every page with a map says so beside it and in its privacy page.
 """
 from html import escape
@@ -30,8 +31,9 @@ def script(root=ROOT):
     return '<script>' + js.strip() + '</script>'
 
 
-def box(list_id, base, *, title, label, legend, privacy_href, zip_table='', numbers=True, dark=False, extra_hint=''):
-    """The map box, hidden until place-map.js has places to show. legend: (kind, words) pairs; 'you' is the searched ZIP code."""
+def box(list_id, base, *, title, label, legend, privacy_href, zip_table='', numbers=True, dark=False, extra_hint='', street=False):
+    """The map box, hidden until place-map.js has places to show. legend: (kind, words) pairs; 'you' is the searched ZIP code.
+    street: the pins sit on each place's own street address (data-pm-lat/lon from the source), not mid-ZIP."""
     keys = ''.join(f'<li><span class="{"pm-you" if kind == "you" else "pm-pin pm-k-" + kind}" aria-hidden="true"></span>{escape(words)}</li>'
                    for kind, words in legend)
     hint = 'Tap or click a pin to call or get directions. Press Tab to move between pins and Enter to open one.'
@@ -47,7 +49,8 @@ def box(list_id, base, *, title, label, legend, privacy_href, zip_table='', numb
             f'<div class="pm-area" id="map-area"><div class="pm-map" role="region" aria-label="{escape(label)}"></div>'
             f'<ul class="pm-legend">{keys}</ul>'
             f'<p class="pm-hint" data-touch="{escape(touch)}" data-awake="{escape(hint)}">{escape(hint)}</p>'
-            '<p class="pm-note">Pins sit in the middle of each ZIP code, not at the door, so use the address or the Directions button to get there. '
+            '<p class="pm-note">' + ('Pins sit on each street address the source gives. ' if street else
+            'Pins sit in the middle of each ZIP code, not at the door, so use the address or the Directions button to get there. ') +
             'The map pictures come from OpenStreetMap, which sees the area you look at. '
             f'<a href="{escape(privacy_href)}" data-pm-privacy>Privacy</a></p></div></section>')
 

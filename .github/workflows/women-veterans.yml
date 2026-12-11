@@ -1,0 +1,51 @@
+name: Women veteran groups (Emily's Guide)
+
+# Reads the IRS exempt organizations files and the 990-N e-Postcards for every group whose registered name says it is
+# for women veterans or servicewomen (scripts/mining/women_veteran_groups.py), rebuilds the guide and commits the data.
+# The IRS host can't be reached from every machine, so the download runs here. Quarterly on main; on a claude/
+# branch, a push that changes the script or this file runs it and commits the data back to that branch for review.
+
+on:
+  schedule:
+    - cron: '29 12 12 1,4,7,10 *'   # the 12th of January, April, July and October
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - scripts/mining/women_veteran_groups.py
+      - .github/workflows/women-veterans.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: women-veterans-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  groups:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the IRS files
+        run: python3 scripts/mining/women_veteran_groups.py "$RUNNER_TEMP/irs" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild and check
+        id: checks
+        run: |
+          python3 scripts/build_public.py
+          python3 scripts/build_public.py --check
+          python3 scripts/validate_public.py
+      - name: Commit when anything changed
+        if: always() && (steps.checks.outcome == 'success' || github.ref != 'refs/heads/main')
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Women veteran groups from the IRS files ($(date +%B\ %Y))"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
