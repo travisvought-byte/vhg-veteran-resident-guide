@@ -18,6 +18,8 @@ import math
 from html import escape
 from pathlib import Path
 
+from hidden_listings import drop_hidden
+
 SOURCE = 'data/source/ohio-bingo-authorizations-2026-12-04.json'
 PARTNERS = 'data/public/ohio-bingo-partners.json'
 REPORT_DATE = 'December 4, 2026'
@@ -42,7 +44,8 @@ def _norm(text):
 
 
 def load_source(root):
-    return json.loads((Path(root) / SOURCE).read_text())['records']
+    # data/hidden-listings.json: hidden posts stay in the state report file but are left off every page.
+    return drop_hidden(json.loads((Path(root) / SOURCE).read_text())['records'], root)
 
 
 def load_partners(root):

@@ -2,6 +2,7 @@
 import json
 from datetime import date
 from instant_bingo import add_session_extras, load_partners
+from hidden_listings import drop_hidden
 import place_map
 
 def ohio_records(root):
@@ -20,6 +21,7 @@ def ohio_records(root):
     authorized=json.loads((root/'data/public/ohio-bingo-authorized.json').read_text())
     known={r['license_number'] for r in records if r['license_number']}
     records += [r for r in authorized if r['license_number'] not in known]
+    records=drop_hidden(records, root)  # data/hidden-listings.json: kept in the data, left off every page
     add_session_extras(root, records)
     # Street-address map points (scripts/geocode_bingo.py); a listing without one is not pinned.
     geocodes=root/'data/public/ohio-bingo-geocodes.json'

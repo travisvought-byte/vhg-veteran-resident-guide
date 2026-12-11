@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from hidden_listings import matcher  # noqa: E402  (data/hidden-listings.json)
 import findbingo_site as fb  # noqa: E402  (the site's own file wiring, so the pipeline never disagrees with the build)
 
 PUBLIC = ROOT / 'data/public'
@@ -63,12 +64,16 @@ def _files():
     return sorted(out)
 
 
-def load(root=ROOT):
+def load(root=ROOT, hidden=True):
+    """Every listing, hidden ones included (so merges and mining never add them twice); hidden=False drops the
+    listings in data/hidden-listings.json, as every published output does."""
     states = json.loads((root / 'data/public/bingo-states.json').read_text())
+    is_hidden = (lambda r: False) if hidden else matcher(root)
     records = []
     for code, name, level in _files():
         for r in json.loads((root / 'data/public' / name).read_text()):
-            records.append((code, name, level, r))
+            if not is_hidden(r):
+                records.append((code, name, level, r))
     return states, records
 
 
@@ -212,7 +217,7 @@ def coverage_md(cov):
 
 
 def outputs(root=ROOT):
-    states, records = load(root)
+    states, records = load(root, hidden=False)
     reg = registry()
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=CSV_FIELDS, lineterminator='\n')
@@ -240,7 +245,7 @@ def cmd_check(_):
 
 def cmd_queue(a):
     today = a.today or date.today().isoformat()
-    states, records = load()
+    states, records = load(hidden=False)
     due = defaultdict(list)
     for code, name, level, r in records:
         _, d = _when(r, level)

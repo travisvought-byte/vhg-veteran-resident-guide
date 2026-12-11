@@ -10,6 +10,10 @@ Travis confirmed Cardington and Marengo bingo activity from firsthand attendance
 
 Official organizer sources establish the other activities. Northmor's earlier full school page listed Tuesday 7 p.m.; the later page renders without this text. The venue still confirms Tuesday bingo, but the start time remains a recheck. SourcePoint's full Fall 2026 flyer was reviewed in the earlier research; later retrieval failed. Preserve its stated quarter and holiday inconsistency, and recheck before January 2, 2027. All six venues have unverified accessibility. Marion offers bingo but no current session time was established.
 
+## Hidden listings
+
+`data/hidden-listings.json` lists records that stay in the data with every field but are left off every page, map, game, list and download (bingo.html, Find Bingo's Ohio pages, the instant-ticket page, the games CSV and coverage counts). Mining and merges still see a hidden record, so a refresh of the AG list does not add it back. To show one again, delete its entry (or set `"hidden": false`) and run `python3 scripts/build_public.py`. Since December 11, 2026, on the owner's word: Marengo Memorial Post 710, The American Legion (AG license 1006-39).
+
 ## Statewide source
 
 Source: https://charitable.ohioago.gov/Charitable-Bingo/View-Authorized-Bingo-Locations

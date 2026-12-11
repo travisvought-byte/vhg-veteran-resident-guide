@@ -15,12 +15,16 @@ from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT / 'scripts'))
+from hidden_listings import matcher  # noqa: E402
+HIDDEN = matcher(ROOT)  # hidden listings need no recheck
 
 def load():
     seen, out = set(), []
     for name in ('ohio-bingo-authorized.json', 'ohio-bingo.json', 'ohio-community-centers.json'):
         for r in json.loads((ROOT / 'data/public' / name).read_text()):
-            if r['id'] not in seen:
+            if r['id'] not in seen and not HIDDEN(r):
                 seen.add(r['id'])
                 out.append(r)
     return out
