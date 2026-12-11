@@ -35,6 +35,7 @@ from build_help_at_home import outputs as help_at_home_outputs, pages as help_at
 from build_topic_pages import outputs as topic_outputs, pages as topic_pages, add_language_links
 from build_claims_appeals import outputs as claims_outputs, pages as claims_pages
 from build_veteran_topics import outputs as veteran_topic_outputs, pages as veteran_topic_pages
+from build_emily import outputs as emily_outputs
 import visuals
 import state_visuals
 import page_visuals
@@ -172,6 +173,14 @@ def outputs():
     for s in states:
         if s['code'] in va_links:
             result[s['page']] = result[s['page']].replace('<section id="county-start"', va_links[s['code']] + '<section id="county-start"', 1)
+    # Emily's Guide for women veterans (scripts/build_emily.py): the national page and one page per state, D.C. and
+    # territory. Each state page's "Emily's Guide" card opens that state's own page.
+    emily_pages, emily_urls = emily_outputs(ROOT)
+    result.update(emily_pages)
+    for s in states:
+        card = 'href="emily/" data-emily'
+        if card in result[s['page']]:
+            result[s['page']] = result[s['page']].replace(card, f'href="emily/{s["code"].lower()}/" data-emily')
     # Programs, grants, scholarships, events and benefits open to veterans (scripts/build_opportunities.py): a page per
     # state that has data, local ones first, and a nationwide page. Every state guide links to its own page, or to the
     # nationwide one until its state is added; every Ohio county office page lists the local programs that serve it.
@@ -248,6 +257,8 @@ def outputs():
     urls += [BASE_URL + page for page in claims_pages()]
     # Travel pay, community care, women veterans, LGBTQ+ veterans and homelessness.
     urls += [BASE_URL + page for page in veteran_topic_pages()]
+    # Emily's Guide for women veterans: the national page and each state's.
+    urls += emily_urls
     # Veteran-owned Ohio contractors: the directory, fair prices and the free-profile page.
     urls += [BASE_URL + page for page in contractor_pages()]
     # Help at home: find help, who pays, provider signup.

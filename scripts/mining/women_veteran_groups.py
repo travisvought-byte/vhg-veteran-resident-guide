@@ -43,18 +43,20 @@ UA = 'VHG-Veteran-Resource-Guide/1.0 (+https://guide.vethomeguard.org/)'
 PLACES = [s['code'] for s in json.loads((ROOT / 'states/registry.json').read_text())]
 
 MATCH = [
-    re.compile(r"\b(women|womens|woman|female|lady|ladies)\b.{0,40}\b(veteran|veterans|vets|military|servicemembers?|warriors?|marines|soldiers|sailors|airmen|armed forces|army|navy|air force|coast guard)\b", re.I),
+    re.compile(r"\b(women|womens|woman|womans|female)\b.{0,40}\b(veteran|veterans|vets|military|servicemembers?|marines|armed forces)\b", re.I),
     re.compile(r"\b(veteran|veterans|vets|military)\b.{0,30}\b(women|womens|woman|female)\b", re.I),
+    re.compile(r"\b(lady|ladies) veterans?\b", re.I),
     re.compile(r"\bservice ?wom[ae]ns?\b", re.I),
+    re.compile(r"\b(womens? army corps?|wac veterans|army women united|women in the air force|women in military service|"
+               r"women airforce service pilots|women'?s overseas service league|she served|sister veterans?)\b", re.I),
     # National groups for women veterans whose names do not say so.
     re.compile(r"\b(final salute|grace after fire)\b", re.I),
-    re.compile(r"\b(womens? army corps|wac veterans|women marines|wives? and women in the military|women in military service|"
-               r"women airforce service pilots|navy waves|women'?s overseas service league|she served|sister veterans?)\b", re.I),
 ]
-# Names that use the words for something else: auxiliaries of men's posts, and groups for wives and mothers of service
-# members rather than for women who served.
-SKIP = re.compile(r"\b(auxiliary|ladies auxiliary|mothers? of|gold star mothers?|blue star mothers?|wives club|spouses? club|"
-                  r"officers wives|military wives|military spouses?)\b", re.I)
+# Names that use the words for something else: auxiliaries of men's posts, groups for wives and mothers of service
+# members rather than for women who served, women's clubs, the fire service, and "men and women" groups.
+SKIP = re.compile(r"\b(auxiliary|aux|mothers? of|gold star mothers?|blue star mothers?|wives club|spouses? club|"
+                  r"officers wives|military wives|military spouses?|fire service|womans club|womens club|gfwc|against|"
+                  r"men (and|&) women)\b", re.I)
 SUBSECTIONS = {'03', '04', '07', '08', '10', '19', '23'}
 
 
@@ -96,9 +98,11 @@ def read_csv(path):
 
 
 def is_match(name):
-    if not name or SKIP.search(name):
-        return False
-    return any(m.search(name) for m in MATCH)
+    return bool(name) and any(m.search(name) for m in MATCH)
+
+
+def skipped(*names):
+    return any(n and SKIP.search(n) for n in names)
 
 
 def smart_title(name):
@@ -145,11 +149,13 @@ def main(src):
                 continue
             name = (r.get('NAME') or '').strip()
             sort = (r.get('SORT_NAME') or '').strip()
-            if not (is_match(name) or is_match(sort)):
+            if skipped(name, sort) or not (is_match(name) or is_match(sort)):
                 continue
+            # A chapter registered under its parent's name ("AMERICAN LEGION") says who it is in the sort name.
+            shown = smart_title(name) if is_match(name) or not sort else f'{smart_title(name)}: {smart_title(sort)}'
             ein = (r.get('EIN') or '').strip()
             groups[ein] = {
-                'ein': ein, 'name': smart_title(name), 'irs_name': name, 'sort_name': sort,
+                'ein': ein, 'name': shown, 'irs_name': name, 'sort_name': sort,
                 'city': smart_title((r.get('CITY') or '').strip()), 'state': st, 'zip': (r.get('ZIP') or '')[:5],
                 'subsection': (r.get('SUBSECTION') or '').strip().zfill(2), 'affiliation': (r.get('AFFILIATION') or '').strip(),
                 'classification': (r.get('CLASSIFICATION') or '').strip(), 'ruling': (r.get('RULING') or '').strip(),
@@ -189,8 +195,9 @@ def main(src):
              'files': [EPOSTCARD]},
         ],
         'retrieved_on': date.today().isoformat(), 'evidence_level': 'B', 'review_method': 'official_dataset',
-        'match_rule': 'name says women (or female, servicewomen) and veterans or military service, or names a women\'s '
-                      'service association; auxiliaries and groups for wives or mothers of service members are left out',
+        'match_rule': 'name (or IRS sort name) says women and veterans or military service, or names a women\'s service '
+                      'association; auxiliaries, women\'s clubs, the fire service and groups for wives or mothers of '
+                      'service members are left out',
         'count': len(rows), 'by_state': by_state, 'groups': rows,
     }, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'women veteran groups: {len(rows)} in {len(by_state)} places, {hits} with a website from the 990-N', flush=True)
