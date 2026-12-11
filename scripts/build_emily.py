@@ -261,7 +261,9 @@ def va_rows(code):
     keep = []
     for r in data['rows']:
         cls = r.get('classification') or ''
-        if (r['kind'] == 'health' and ('Medical Center' in cls or 'Health Care Center' in cls)) or r['kind'] == 'vet_center' \
+        # Mobile Vet Centers are left out, as on the county pages: their listed address is where the van is kept.
+        if (r['kind'] == 'health' and ('Medical Center' in cls or 'Health Care Center' in cls)) \
+                or (r['kind'] == 'vet_center' and 'Mobile' not in r['name']) \
                 or (r['kind'] == 'benefits' and 'Regional' in cls):
             keep.append(r)
     order = {'health': 0, 'benefits': 1, 'vet_center': 2}
