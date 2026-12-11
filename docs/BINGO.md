@@ -12,7 +12,7 @@ Official organizer sources establish the other activities. Northmor's earlier fu
 
 ## Hidden listings
 
-`data/hidden-listings.json` lists records that stay in the data with every field but are left off every page, map, game, list and download (bingo.html, Find Bingo's Ohio pages, the instant-ticket page, the games CSV and coverage counts). Mining and merges still see a hidden record, so a refresh of the AG list does not add it back. To show one again, delete its entry (or set `"hidden": false`) and run `python3 scripts/build_public.py`. Since December 11, 2026, on the owner's word: Marengo Memorial Post 710, The American Legion (AG license 1006-39).
+`data/hidden-listings.json` lists records that stay in the data with every field but are left off every page, map, game, list and download (bingo.html, Find Bingo's Ohio pages, the instant-ticket page, the games CSV and coverage counts). Mining and merges still see a hidden record, so a refresh of the AG list does not add it back. To show one again, delete its entry (or set `"hidden": false`) and run `python3 scripts/build_public.py`. The list is empty: nothing is hidden now.
 
 ## Statewide source
 
