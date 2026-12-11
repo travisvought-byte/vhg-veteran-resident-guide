@@ -358,6 +358,22 @@ def add(result):
                                      ('Housing help in your state', 'pin'), ('More help for some veterans', 'people')])
     page('homeless-veterans.html', homeless)
 
+    # Dental care (scripts/build_veteran_topics.py, December 11, 2026): the four places dental coverage can come from.
+    def dental(html, path):
+        _check(html, path, ['inextricably linked to the clinical success of another Medicare-covered treatment',
+                            'must provide or obtain routine and 24-hour emergency dental care', 'VA Dental Insurance Program (VADIP)'])
+        up = _up(path)
+        fig = tiles('dental-cap', 'Four places dental coverage can come from', 'Each is explained on this page.', [
+            ('tooth', 'Original Medicare', 'Dental work tied to a transplant, heart valve, cancer or dialysis treatment'),
+            ('card', 'Medicare Advantage or Medicaid', 'Depends on your plan or your state'),
+            ('building', 'Your nursing home', 'Must help you get routine and emergency dental care'),
+            ('flag', 'VA dental or VADIP', 'By your VA dental class, or lower-cost insurance')], up)
+        html = _before(html, '<h2 id="medicare">', fig, path)
+        return h2_icons(html, path, [('Original Medicare does pay', 'tooth'), ('Medicare Advantage plans', 'card'), ('Medicaid and dental care', 'medical'),
+                                     ('If you live in a nursing home', 'building'), ('VA dental care', 'flag'), ('VADIP', 'shield'),
+                                     ('State and county veteran dental programs', 'pin')])
+    page('dental-care.html', dental)
+
     # Families: autism, ADHD and disabilities (headings the language switcher does not rewrite).
     page('family-guide.html', lambda html, path: h2_icons(html, path, [
         ('Military and veteran families', 'flag'), ('Words you', 'book'), ('What\'s changing', 'calendar'),

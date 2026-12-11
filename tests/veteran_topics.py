@@ -72,6 +72,12 @@ FACTS = {
                                'Supportive Services for Veteran Families', 'rapid re-housing', 'Grant and Per Diem (GPD)',
                                'Health Care for Homeless Veterans (HCHV)', 'Contract Residential Services', 'one- to three-day events',
                                'Veterans Justice Outreach'],
+    'dental-care.html': ['inextricably linked to the clinical success of another Medicare-covered treatment', 'organ transplant',
+                         'heart valve replacement', 'head and neck cancer', 'dialysis for end-stage renal disease (ESRD)',
+                         'Pulling infected teeth (extractions)', 'Use a dentist who is enrolled in Medicare',
+                         'Federal law sets no minimum for adults', 'must provide or obtain routine and 24-hour emergency dental care',
+                         'refer the resident within 3 days', 'incurred medical expense', 'A temporary 100% rating doesn’t count',
+                         'VA Dental Insurance Program (VADIP)', 'Delta Dental and MetLife', 'you pay the whole premium and the copayments'],
 }
 SECTIONS = {
     'beneficiary-travel.html': ['who', 'caregivers', 'what', 'deductible', 'file', 'special-mode', 'rides'],
@@ -79,6 +85,8 @@ SECTIONS = {
     'women-veterans.html': ['call-center', 'program-managers', 'maternity', 'mst', 'housing'],
     'lgbtq-veterans.html': ['care', 'dadt', 'apply', 'benefits', 'mst'],
     'homeless-veterans.html': ['call', 'programs', 'hud-vash', 'ssvf', 'hchv', 'stand-downs', 'your-state', 'more'],
+    'dental-care.html': ['medicare', 'medicare-when', 'medicare-what', 'medicare-how', 'medicare-advantage', 'medicaid', 'nursing-homes',
+                         'va-dental', 'vadip', 'programs'],
 }
 # Links the page must carry: the guide's own pages and the sister guides that fit the reader (PR #275's routing).
 MUST_LINK = {
@@ -87,6 +95,7 @@ MUST_LINK = {
     'women-veterans.html': ['mst.html', 'homeless-veterans.html', b.YMT_PREGNANCY, b.YMT_HOUSING, b.YMT_STATES],
     'lgbtq-veterans.html': ['bad-paper/boards.html', 'bad-paper/free-help.html', 'bad-paper/va-without-upgrade.html', 'va-claims-appeals.html', 'mst.html'],
     'homeless-veterans.html': ['women-veterans.html#housing', 'justice.html', b.YMT_HOUSING, b.MOBILITY_HOUSING],
+    'dental-care.html': ['counties/', 'elder-abuse.html', 'opportunities/oh/franklin-county-vsc-dental.html', b.MOBILITY_DENTAL],
 }
 
 registry = json.loads((ROOT / 'states/registry.json').read_text())
@@ -122,8 +131,9 @@ for slug, p in b.PAGES.items():
 
     # Every source is an official https page, listed under Sources with the date it was read.
     srcs = main[main.index('id="sources"'):]
-    assert b.CHECKED in srcs, slug + ': sources give the date read'
-    assert f'Facts checked against official sources on {b.CHECKED}' in html, slug + ': checked date in the header'
+    checked = p.get('checked', b.CHECKED)
+    assert checked in srcs, slug + ': sources give the date read'
+    assert f'Facts checked against official sources on {checked}' in html, slug + ': checked date in the header'
     for label, url in p['sources']:
         assert official(url), f'{slug}: unofficial source {url}'
         assert f'href="{url}"' in srcs.replace('&amp;', '&'), f'{slug}: cites {url}'

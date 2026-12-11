@@ -18,6 +18,7 @@ CSS = 'assets/visuals.css'
 
 # name: the inner drawing (stroke only; the stroke color is the text color around it).
 ICONS = {
+    'tooth': '<path d="M7 3C4.5 3 3 5 3 7.5c0 2 .8 3.4 1.5 5 .7 1.8.8 4 1.5 6.5.4 1.5 1 2 1.6 2 .9 0 1.2-1.2 1.6-3 .4-1.9.9-3 2.8-3s2.4 1.1 2.8 3c.4 1.8.7 3 1.6 3 .6 0 1.2-.5 1.6-2 .7-2.5.8-4.7 1.5-6.5.7-1.6 1.5-3 1.5-5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>',
     'doc': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
     'doc-check': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/>',
     'folder': '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 11h18"/>',

@@ -11,6 +11,10 @@
   homeless-veterans.html   Homeless or about to be: the National Call Center for Homeless Veterans, HUD-VASH, SSVF,
                            Grant and Per Diem, Health Care for Homeless Veterans, stand downs, and each state guide's
                            housing list
+  dental-care.html         Dental care (December 11, 2026): when Original Medicare pays for dental work (the "inextricably
+                           linked" rule: transplants, heart valve surgery, cancer treatment, dialysis), Medicare
+                           Advantage, Medicaid, nursing home duties under 42 CFR 483.55, VA dental classes, VADIP, and
+                           the guide's state and county veteran dental programs
 
 Run by scripts/build_public.py. Every fact on a page comes from a page in that page's sources (VA, DoD, HUD and the
 Code of Federal Regulations on eCFR), read on CHECKED. A figure no official page stated was left out. VA changes the
@@ -28,6 +32,8 @@ from build_core_care import CSS, report_link
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://guide.vethomeguard.org/'
 CHECKED = 'November 30, 2026'
+# The dental page's sources were read later than the first five pages'.
+CHECKED_DENTAL = 'December 11, 2026'
 
 # The sister guides' pages these topics route to (owner direction, November 28, 2026: guides link to each other by
 # how visitors identify). Checked against the sister repositories on CHECKED.
@@ -35,15 +41,16 @@ MOBILITY = 'https://mobilitytalk.org/'
 MOBILITY_TRAVEL = MOBILITY + 'accessible-travel.html'
 MOBILITY_LOCAL = MOBILITY + 'local-help.html'
 MOBILITY_HOUSING = MOBILITY + 'disability-housing.html'
+MOBILITY_DENTAL = MOBILITY + 'dental-coverage.html'
 YMT = 'https://www.yogamomtalk.com/'
 YMT_PREGNANCY = YMT + 'help.html#pregnancy-baby'
 YMT_HOUSING = YMT + 'help.html#housing'
 YMT_MILITARY = YMT + 'help.html#military'
 YMT_STATES = YMT + 'states.html'
-SISTER = {MOBILITY_TRAVEL, MOBILITY_LOCAL, MOBILITY_HOUSING, YMT_PREGNANCY, YMT_HOUSING, YMT_MILITARY, YMT_STATES}
+SISTER = {MOBILITY_TRAVEL, MOBILITY_LOCAL, MOBILITY_HOUSING, MOBILITY_DENTAL, YMT_PREGNANCY, YMT_HOUSING, YMT_MILITARY, YMT_STATES}
 
 # Official domains every outside link and source must sit on (tests/veteran_topics.py checks them).
-OFFICIAL = ('va.gov', 'defense.gov', 'hud.gov', 'ecfr.gov', 'congress.gov', 'federalregister.gov')
+OFFICIAL = ('va.gov', 'defense.gov', 'hud.gov', 'ecfr.gov', 'congress.gov', 'federalregister.gov', 'cms.gov', 'hhs.gov')
 
 
 def tel(display, digits=None):
@@ -368,6 +375,115 @@ def homeless_body():
 
 
 # ---------------------------------------------------------------- the pages
+
+# ---------------------------------------------------------------- Dental care
+DENTAL_SOURCES = [
+    ('CMS: Medicare dental coverage (dental services inextricably linked to covered medical services)', 'https://www.cms.gov/MedicareDentalCoverage/'),
+    ('42 CFR 483.55, Dental services (nursing homes)', 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.55'),
+    ('HHS: Does Medicaid cover dental care?', 'https://www.hhs.gov/answers/medicare-and-medicaid/does-medicaid-cover-dental-care/index.html'),
+    ('VA: VA dental care (eligibility classes)', 'https://www.va.gov/health-care/about-va-health-benefits/dental-care/'),
+    ('VA: VA Dental Insurance Program (VADIP)', 'https://www.va.gov/health-care/about-va-health-benefits/dental-care/dental-insurance/'),
+    ('VA News: VA selects providers for dental insurance program', 'https://news.va.gov/press-room/va-selects-providers-for-dental-insurance-program/'),
+]
+
+
+def dental_programs():
+    """The guide's own state and county veteran dental programs (data/opportunities), one line each, so this list
+    never repeats or contradicts the program pages."""
+    import re
+    rows = []
+    for f in sorted((ROOT / 'data/opportunities').glob('*.json')):
+        for r in json.loads(f.read_text())['listings']:
+            if not re.search(r'dental', r['id'] + ' ' + r.get('name', ''), re.I):
+                continue
+            st, _, rest = r['id'].partition('-')
+            page = f'opportunities/{st}/{rest}.html'
+            if (ROOT / page).is_file():
+                rows.append((r.get('state') or st.upper(), r['name'], r.get('organization') or '', page))
+    rows.sort()
+    return ''.join(f'<li><a href="{escape(pg)}"><strong>{escape(n)}</strong></a> · {escape(o)} ({escape(stt)})</li>' for stt, n, o, pg in rows)
+
+
+def dental_body():
+    return f'''
+<h2 id="medicare">Original Medicare does pay for some dental care</h2>
+<p>Medicare leaves out routine dental care, such as cleanings, fillings and dentures. But since 2023, Medicare Part A and Part B pay for dental care when it is <strong>inextricably linked to the clinical success of another Medicare-covered treatment</strong>. In plain words: when your doctor’s treatment can’t safely go ahead until your mouth is cleared of infection, Medicare can pay the dentist too. Many people, and many dentists, still don’t know this.</p>
+<h3 id="medicare-when">When Medicare pays for dental care</h3>
+<ul>
+<li>Before or with an <strong>organ transplant</strong>, including a stem cell or bone marrow transplant.</li>
+<li>Before <strong>heart valve replacement</strong> or valvuloplasty.</li>
+<li>With <strong>cancer treatment</strong>: chemotherapy, CAR T-cell therapy, or high-dose antiresorptive therapy used to treat cancer.</li>
+<li>For <strong>head and neck cancer</strong> treated with radiation, chemotherapy, surgery or a combination, including treating dental problems caused by the cancer treatment afterward.</li>
+<li>With <strong>dialysis for end-stage renal disease (ESRD)</strong>.</li>
+<li>Rebuilding the jaw ridge during tumor removal surgery, stabilizing teeth when a broken jaw is set, and dental splints as part of treating a covered condition such as a dislocated jaw.</li>
+</ul>
+<h3 id="medicare-what">What Medicare pays for in those cases</h3>
+<ul>
+<li>A dental or oral exam as part of the workup before the medical treatment.</li>
+<li>Diagnosis and treatment to get rid of a mouth or tooth infection before or during the treatment. Pulling infected teeth (extractions) is often how a dentist clears that infection.</li>
+<li>The anesthesia, the x-rays and the operating room.</li>
+<li>More than one visit, when the care needs it.</li>
+</ul>
+<p><strong>Still not covered:</strong> routine dental care, pulling an impacted tooth, and work to prepare the mouth for dentures.</p>
+<h3 id="medicare-how">How to get Medicare to pay</h3>
+<ol class="steps-list">
+<li><strong>Tell the doctor running your treatment</strong> (the transplant, heart, cancer or dialysis team) that you need dental care first, and ask them to send you to a dentist.</li>
+<li><strong>Use a dentist who is enrolled in Medicare.</strong> Ask before your visit. A hospital dental clinic or an oral surgeon is often the easiest place to find one.</li>
+<li><strong>Your doctor and your dentist have to talk to each other</strong>, and that coordination has to be written in your medical record. Medicare won’t pay without it.</li>
+<li><strong>Ask the dentist to bill Medicare first.</strong> If Medicare denies the claim, the dentist can then send it to your other coverage, such as Medicaid.</li>
+</ol>
+
+<h2 id="medicare-advantage">Medicare Advantage plans</h2>
+<p>Some Medicare Advantage (Part C) plans cover routine dental care, such as cleanings, fillings or dentures, as an extra benefit. What they cover, and how much, differs from plan to plan. Check your plan’s coverage before you book.</p>
+
+<h2 id="medicaid">Medicaid and dental care</h2>
+<p>Medicaid dental coverage for adults is up to each state. Federal law sets no minimum for adults. Most states cover at least emergency dental care for adults, and fewer than half cover comprehensive dental care. Some states cover routine dental care for people who have both Medicare and Medicaid. Ask your state Medicaid agency what it covers.</p>
+
+<h2 id="nursing-homes">If you live in a nursing home</h2>
+<p>Federal rules (42 CFR 483.55) require every Medicare and Medicaid nursing home to help residents get dental care.</p>
+<ul>
+<li>The home <strong>must provide or obtain routine and 24-hour emergency dental care</strong> for residents.</li>
+<li>If needed or asked, it must <strong>help make dental appointments and arrange transportation</strong>.</li>
+<li>Lost or broken dentures: the home must <strong>refer the resident within 3 days</strong>, and it may not charge for dentures lost or damaged when its own policy says that was the home’s responsibility.</li>
+<li>A Medicaid nursing facility must help residents apply to have dental bills counted as an <strong>incurred medical expense</strong> under the state Medicaid plan.</li>
+<li>A skilled nursing facility may charge a Medicare resident for routine and emergency dental care, so ask about cost first.</li>
+</ul>
+<p>Concerns about care? See <a href="elder-abuse.html">abuse, neglect or money taken</a>.</p>
+
+<h2 id="va-dental">VA dental care</h2>
+<p>VA dental care has its own rules, separate from VA health care. Who qualifies, and for how much care, depends on your <strong>dental class</strong>. You need to be enrolled in VA health care first.</p>
+<div class="table-wrap"><table><caption>VA dental classes</caption>
+<thead><tr><th scope="col">If you</th><th scope="col">You can get</th><th scope="col">Class</th></tr></thead>
+<tbody>
+<tr><td>Have a service-connected dental disability or condition that VA pays compensation for</td><td>Any needed dental care</td><td>I</td></tr>
+<tr><td>Are a former prisoner of war</td><td>Any needed dental care</td><td>IIC</td></tr>
+<tr><td>Have service-connected disabilities rated 100%, or are paid at the 100% rate because you can’t work (TDIU). A temporary 100% rating doesn’t count.</td><td>Any needed dental care</td><td>IV</td></tr>
+<tr><td>Have a service-connected dental condition VA doesn’t pay compensation for, or one from combat wounds or service trauma</td><td>Care needed to keep your teeth working</td><td>IIA</td></tr>
+<tr><td>Have a dental condition that a VA dentist finds is making a service-connected condition worse</td><td>Treatment of that dental condition</td><td>III</td></tr>
+<tr><td>Served 90 days or more on active duty in the Persian Gulf War era, applied within 180 days of discharge, and meet VA’s other conditions</td><td>One-time dental care</td><td>II</td></tr>
+<tr><td>Are in a Veteran Readiness and Employment (Chapter 31) program</td><td>Care needed to reach your program goals</td><td>V</td></tr>
+<tr><td>Are getting VA care for a health condition that a dental problem makes harder to treat</td><td>Treatment of that dental problem</td><td>VI</td></tr>
+<tr><td>Are enrolled in the Homeless Veterans Dental Program</td><td>A one-time course of care</td><td>IIB</td></tr>
+<tr><td>Are in a VA hospital, nursing home or domiciliary</td><td>Dental care needed to manage the condition you are being treated for</td><td>Inpatient</td></tr>
+</tbody></table></div>
+<p>Not sure of your class? Ask the enrollment office at your VA medical center, or a free accredited helper at your <a href="counties/">county veterans service office</a>.</p>
+
+<h2 id="vadip">VADIP: lower-cost dental insurance through VA</h2>
+<p>If you don’t qualify for VA dental care, the <strong>VA Dental Insurance Program (VADIP)</strong> lets you buy private dental insurance at a reduced cost.</p>
+<ul>
+<li><strong>Who can join:</strong> veterans enrolled in VA health care, and CHAMPVA beneficiaries.</li>
+<li><strong>The insurers:</strong> Delta Dental and MetLife. You choose a plan and enroll with the insurer.</li>
+<li><strong>The cost:</strong> you pay the whole premium and the copayments.</li>
+<li><strong>Your VA dental care isn’t affected:</strong> joining VADIP doesn’t change whether you qualify for VA dental care.</li>
+</ul>
+
+<h2 id="programs">State and county veteran dental programs</h2>
+<p>Some states and counties pay for dental care for veterans who don’t qualify for VA dental care. These are the programs in this guide so far:</p>
+<ul class="related">{dental_programs()}</ul>
+<p>Your <a href="counties/">county veterans service office</a> knows the local help, including emergency money some counties give for dental work. Not a veteran, or helping someone with a disability? Our sister guide Mobility Talk explains <a href="{MOBILITY_DENTAL}">Medicare and Medicaid dental coverage</a> for everyone.</p>
+'''
+
+
 PAGES = {
     'beneficiary-travel.html': {
         'title': 'VA Travel Pay: Who Qualifies, Mileage, Deductible and Filing in BTSSS | VHG',
@@ -425,6 +541,18 @@ PAGES = {
         'body': homeless_body, 'sources': HOMELESS_SOURCES, 'urgent': True,
         'card': ('Homeless or about to be', '24/7 VA call center, HUD-VASH, SSVF, stand downs and your state’s housing list'),
     },
+    'dental-care.html': {
+        'title': 'Dental Care for Veterans: Medicare, Medicaid, VA Dental and VADIP | VHG',
+        'description': 'When Medicare pays for dental work and extractions, Medicaid and nursing home dental rules, VA dental classes, VADIP and veteran dental programs.',
+        'eyebrow': 'FOR EVERY VETERAN AND FAMILY', 'h1': 'Dental care: Medicare, Medicaid and VA',
+        'intro': 'Medicare does pay for some dental care, including pulling infected teeth before certain treatments. Here is when, plus Medicaid, nursing home rules, VA dental care and lower-cost insurance.',
+        'nav': [('#medicare', 'Medicare'), ('#va-dental', 'VA dental'), ('#related', 'Other topics')],
+        'toc': [('medicare', 'Original Medicare'), ('medicare-advantage', 'Medicare Advantage'), ('medicaid', 'Medicaid'),
+                ('nursing-homes', 'In a nursing home'), ('va-dental', 'VA dental care'), ('vadip', 'VADIP insurance'),
+                ('programs', 'State and county programs'), ('sources', 'Sources')],
+        'body': dental_body, 'sources': DENTAL_SOURCES, 'urgent': False, 'checked': CHECKED_DENTAL,
+        'card': ('Dental care: Medicare, Medicaid and VA', 'When Medicare pays for dental work, nursing home rules, VA dental and VADIP'),
+    },
 }
 
 # Other pages of the guide a reader of these pages may need. Each page lists the others, and these.
@@ -443,9 +571,9 @@ def related(current):
     return f'<h2 id="related">More help in this guide</h2><ul class="related">{items}</ul>'
 
 
-def sources(items):
+def sources(items, checked=CHECKED):
     lis = ''.join(f'<li>{a(u, label)}</li>' for label, u in items)
-    return (f'<h2 id="sources">Sources</h2><p class="small">Each fact on this page comes from one of these official pages, read on {CHECKED}. '
+    return (f'<h2 id="sources">Sources</h2><p class="small">Each fact on this page comes from one of these official pages, read on {checked}. '
             'Agencies change their rates, hours and programs; the linked page is the final word.</p><ul class="sources">' + lis + '</ul>')
 
 
@@ -459,7 +587,8 @@ def page(slug):
     if p['urgent']:
         urgent = (f'<h2 id="urgent-lines">Crisis and urgent lines</h2><p>Veterans Crisis Line: call {tel("988")} and press 1, '
                   f'or text <a href="sms:838255">838255</a>. If someone is in danger right now, call {tel("911")}.</p>\n')
-    content = p['body']() + related(slug) + urgent + sources(p['sources'])
+    checked = p.get('checked', CHECKED)
+    content = p['body']() + related(slug) + urgent + sources(p['sources'], checked)
     nav = ''.join(f'<a href="{h}">{escape(t)}</a>' for h, t in p['nav'])
     extra = '.steps-list li{margin:10px 0;scroll-margin-top:12px}.state-links{columns:3 12em;padding-left:20px}.state-links li{break-inside:avoid}'
     return f'''<!doctype html>
@@ -478,7 +607,7 @@ def page(slug):
 <script src="assets/analytics.js" defer></script></head><body>
 <a class="skip" href="#main">Skip to the page</a>
 <header><nav aria-label="Main"><a href="./">Veteran Resource Guide</a>{nav}</nav>
-<div class="hero"><p class="eyebrow">{escape(p['eyebrow'])}</p><h1>{escape(p['h1'])}</h1><p>{escape(p['intro'])}</p><p class="checked">Facts checked against official sources on {CHECKED}.</p></div></header>
+<div class="hero"><p class="eyebrow">{escape(p['eyebrow'])}</p><h1>{escape(p['h1'])}</h1><p>{escape(p['intro'])}</p><p class="checked">Facts checked against official sources on {checked}.</p></div></header>
 <main class="topic" id="main">
 {toc_html}
 {content}
