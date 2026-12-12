@@ -715,14 +715,13 @@ HALL_HOW = (
     + '<div><h3>Become a community partner</h3><p>In Ohio, name Veteran Home Guardians as a charitable recipient of part of your bingo proceeds. '
     'Outside Ohio, name the local partner shown on your state’s page.</p>'
     '<p class="hall-links"><a href="../ohio/partners.html#sponsors">Partnering in Ohio</a> · <a href="#partners">Local partners in other states</a></p></div></li>'
-    '<li>' + _hall_icon('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/>')
-    + '<div><h3>Free tools for running your games</h3><p>A profit calculator, a policy and procedure drafter, a session schedule builder and bingo bookkeeping, '
-    'written for Ohio’s bingo rules. Senior centers, nursing homes and small groups also get a bingo caller that reads the numbers aloud and free large-print cards.</p>'
-    '<p class="hall-links"><a href="https://www.ohiobingo.org/tools.html" target="_blank" rel="noopener noreferrer">Free hall tools ↗</a> · '
-    '<a href="https://www.ohiobingo.org/seniors.html" target="_blank" rel="noopener noreferrer">Tools for senior groups ↗</a></p></div></li>'
     '<li>' + _hall_icon('<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>')
     + '<div><h3>Paid help, if you prefer</h3><p>Would your hall rather pay for help? Ask us about a game website built for your hall and kept current, '
     'a featured event in local results, or help with advertising.</p><p class="hall-links"><a href="../advertise/">See the paid options</a></p></div></li></ul>'
+    '<p><strong>Free tools for running your games:</strong> a profit calculator, a policy and procedure drafter, a session schedule builder and bingo bookkeeping, '
+    'written for Ohio’s bingo rules, plus a bingo caller that reads the numbers aloud and large-print cards for senior centers, nursing homes and small groups. '
+    '<a href="https://www.ohiobingo.org/tools.html" target="_blank" rel="noopener noreferrer">Free hall tools ↗</a> · '
+    '<a href="https://www.ohiobingo.org/seniors.html" target="_blank" rel="noopener noreferrer">Tools for senior groups ↗</a></p>'
     '<div class="big-actions"><a class="solid" href="'
     + escape(_mailto('Help for our bingo hall', 'Hall or group name:\nState and town:\nWhat would help most:\nBest way to reach us:\n'))
     + '">Talk with us about your hall</a></div></section>')
