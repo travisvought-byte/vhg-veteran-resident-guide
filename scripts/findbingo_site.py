@@ -718,6 +718,10 @@ HALL_HOW = (
     '<li>' + _hall_icon('<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>')
     + '<div><h3>Paid help, if you prefer</h3><p>Would your hall rather pay for help? Ask us about a game website built for your hall and kept current, '
     'a featured event in local results, or help with advertising.</p><p class="hall-links"><a href="../advertise/">See the paid options</a></p></div></li></ul>'
+    '<p><strong>Free tools for running your games:</strong> a profit calculator, a policy and procedure drafter, a session schedule builder and bingo bookkeeping, '
+    'written for Ohio’s bingo rules, plus a bingo caller that reads the numbers aloud and large-print cards for senior centers, nursing homes and small groups. '
+    '<a href="https://www.ohiobingo.org/tools.html" target="_blank" rel="noopener noreferrer">Free hall tools ↗</a> · '
+    '<a href="https://www.ohiobingo.org/seniors.html" target="_blank" rel="noopener noreferrer">Tools for senior groups ↗</a></p>'
     '<div class="big-actions"><a class="solid" href="'
     + escape(_mailto('Help for our bingo hall', 'Hall or group name:\nState and town:\nWhat would help most:\nBest way to reach us:\n'))
     + '">Talk with us about your hall</a></div></section>')
@@ -1465,7 +1469,9 @@ def _ohio_send():
             'listing so players always see your latest times.</p>'
             '<div class="big-actions"><a class="solid" href="../#submit-details">Add or update your game</a>'
             f'<a class="outline" href="{OHIO_CLAIM}" target="_blank" rel="noopener noreferrer">Claim your listing ↗</a></div>'
-            '<p><a href="../../halls/">How Find Bingo works for bingo halls</a> · <a href="../partners.html">Partner with the Ohio Bingo Finder</a></p></section>')
+            '<p><a href="../../halls/">How Find Bingo works for bingo halls</a> · <a href="../partners.html">Partner with the Ohio Bingo Finder</a></p>'
+            '<p>Free for every hall: <a href="https://www.ohiobingo.org/tools.html" target="_blank" rel="noopener noreferrer">profit calculator, policy drafter and schedule builder ↗</a> · '
+            '<a href="https://www.ohiobingo.org/seniors.html" target="_blank" rel="noopener noreferrer">bingo caller and large-print cards for senior groups ↗</a></p></section>')
 
 
 # ---- Day pages (findbingo.org/texas/monday/, findbingo.org/ohio/friday/ and so on) -----------------------------------
