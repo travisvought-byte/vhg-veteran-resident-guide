@@ -347,3 +347,12 @@ Worked from the data already in the repository; no page was read.
 - **Grove City Kids Association:** the October special prices ended October 31 and the page hides them. The November 23 and December 6 rechecks confirmed the days and times from text sources but did not read the price ad, so the offer stays on the report until the current Bugle ad or a call gives the price. The report now lets `ended_rechecked_on` clear an ended offer on a schedule that keeps running, once a recheck covers the price.
 - **Ending soon** (Post 186 in Lebanon December 20, St. Ambrose in Brunswick December 18, St. Joseph in Mantua December 19, Brightside in Salem December 10): all four are dated schedules. The Ohio finder (`bingo.html` and findbingo.org/ohio/) drops each date the day after it passes and hides each price after `price_valid_until`, by the visitor's own date, and the static town pages never list dated schedules as weekly games. No change was needed.
 - **Not reviewed in 30 days:** nine senior centers and St. Boniface in Piqua still need their source pages re-read or a call (see the December 6 section).
+
+## December 13, 2026: search for game times at licensed halls with none
+
+The 194 Ohio Type I licenses with 26 or more weeks of play and no published schedule were searched for an organizer page, an official venue or county page, or the Ohio Bingo Bugle. Facebook, aggregators and search snippets counted as leads only. Evidence is in `research/bingo-schedule-search-2026-12-13.json`.
+
+- **Published (4):** Knights of Columbus #3269 at Ragan Hall, Avon (Friday, doors 4 p.m., early bird 6 p.m.; the page reader served a copy dated October 5, 2026, so the card asks people to call first); Elks #1013, Bellevue (Wednesday 6:45 p.m., Ohio Elks Association lodge page); Huber Heights Senior Center (Tuesday 1 p.m., city newsletter for November 2026); Elks #510, New Philadelphia (Wednesday and Thursday, no times posted, Ohio Elks Association lodge page).
+- **Held (2):** United Senior Services in Springfield (its newsletter does not print the weekday beside bingo) and Tri-County Auxiliary (the Bugle gives 1066 East State Street, Newcomerstown; the license gives 530 South College Street).
+- **Not found:** 170. Most of these halls post only on Facebook. 18 halls were not searched because the search budget ran out; the research file names them.
+- **Flag:** Huber Heights Athletic Foundation's revocation notice is already on its card (see the November enforcement notes).
