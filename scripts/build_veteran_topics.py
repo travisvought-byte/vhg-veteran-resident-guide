@@ -558,6 +558,7 @@ PAGES = {
 # Other pages of the guide a reader of these pages may need. Each page lists the others, and these.
 RELATED_MORE = [
     ('va-claims-appeals.html', 'VA claims and appeals, step by step', 'Intent to file, free help and the three decision reviews'),
+    ('state-veterans-homes/', 'State veterans homes in every state', 'Address, phone, care, who can apply and cost for each home'),
     ('mst.html', 'Help after military sexual trauma', 'Free VA care, Vet Centers, claims and discharge help'),
     ('bad-paper/', 'Other-than-honorable or bad-conduct discharge', 'What VA can still do, how upgrades work and free help'),
     ('toxic-exposure.html', 'Agent Orange, the PACT Act and toxic exposure', 'Conditions VA presumes, screening and survivor benefits'),

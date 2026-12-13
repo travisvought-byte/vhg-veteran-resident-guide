@@ -244,19 +244,19 @@ def state_page(code, sname, rows, note, all_rows):
     count = len(homes) or (len(systems) and 'several')
     towns = sorted({r['city'] for r in homes if r.get('city')})
     hero = (f'<small>Veteran Resource Guide · {e(sname)}</small><h1>State veterans homes in {e(sname)}</h1>'
-            f'<p>Long-term care run by the state for veterans, and in many homes their spouses: where each home is, its phone, '
+            f'<p>Long-term care run by {"the District" if code == "DC" else "the state"} for veterans, and in many homes their spouses: where each home is, its phone, '
             'the care it offers, who can apply, what it costs and how to apply, from the state’s own pages.</p>')
     body = []
     if rows:
         lead = (f'<p><strong>{len(homes)} state veterans home{"s" if len(homes) != 1 else ""} on file</strong>'
                 + (f' in {", ".join(e(t) for t in towns[:-1])}{" and " if len(towns) > 1 else ""}{e(towns[-1])}' if towns else '')
-                + '.' if homes else f'<p><strong>{e(sname)} runs its homes as one statewide system.</strong>')
+                + '.' if homes else f'<p><strong>{e(sname)}’s homes are on file as one statewide listing</strong>, without each home’s street address.')
         body.append(lead + ' Each card shows only what the state publishes; where a figure is missing, the state did not post it.</p>')
     else:
         body.append(f'<p>{e(note)}</p>')
         body.append('<p>Nearby: <a href="../md/">Maryland</a> · <a href="../va/">Virginia</a></p>' if code == 'DC' else '')
     body.append('<div class="box"><h2 style="margin-top:0">Before you call</h2><ul>'
-                f'<li>{icon("folder", up)}Have the veteran’s discharge papers (DD214) ready. Homes ask for them first.</li>'
+                f'<li>{icon("folder", up)}Have the veteran’s discharge papers (DD214) ready. Applications ask for them.</li>'
                 f'<li>{icon("people", up)}The <a href="{up}counties/{low}/">county veterans service office</a> can help fill in the '
                 'application and gather records, at no charge.</li>'
                 f'<li>{icon("dollar", up)}Ask what the daily rate is, what VA pays toward it and whether there is a waiting list. Veterans '
