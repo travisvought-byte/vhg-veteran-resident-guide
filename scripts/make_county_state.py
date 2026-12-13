@@ -96,6 +96,8 @@ def build_offices(sheet):
             record['hours'] = o['hours']
         if o.get('other_offices'):
             record['other_offices'] = o['other_offices']
+        if o.get('directory_url'):  # an official list that finds the local office (Massachusetts towns, Alaska communities)
+            record['directory_url'], record['directory_title'] = o['directory_url'], o['directory_title']
         # An office may name its own source when the state's list is stitched from two (Minnesota); otherwise the list's apply.
         src_url = o.get('source_url', spec['source_url'])
         record.update({

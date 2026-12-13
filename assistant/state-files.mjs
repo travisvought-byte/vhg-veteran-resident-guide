@@ -35,7 +35,6 @@ export const STATES=Object.freeze({
   "NE": "Nebraska",
   "NM": "New Mexico",
   "MS": "Mississippi",
-  "ID": "Idaho",
   "SD": "South Dakota",
   "NH": "New Hampshire",
   "ME": "Maine",
@@ -46,17 +45,18 @@ export const STATES=Object.freeze({
   "WY": "Wyoming",
   "DC": "District of Columbia",
   "MT": "Montana",
-  "AK": "Alaska",
   "ND": "North Dakota",
   "IA": "Iowa",
   "CT": "Connecticut",
-  "MA": "Massachusetts",
   "AR": "Arkansas",
   "PR": "Puerto Rico",
   "GU": "Guam",
   "VI": "U.S. Virgin Islands",
   "MP": "Northern Mariana Islands",
-  "AS": "American Samoa"
+  "AS": "American Samoa",
+  "ID": "Idaho",
+  "MA": "Massachusetts",
+  "AK": "Alaska"
 });
 export const STATE_FILES=Object.freeze({
   "OH": [
@@ -195,10 +195,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/mississippi-resources.json",
     "data/public/mississippi-county-veterans-offices.json"
   ],
-  "ID": [
-    "data/public/idaho-resources.json",
-    "data/public/idaho-county-veterans-offices.json"
-  ],
   "SD": [
     "data/public/south-dakota-resources.json",
     "data/public/south-dakota-county-veterans-offices.json"
@@ -239,10 +235,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/montana-resources.json",
     "data/public/montana-county-veterans-offices.json"
   ],
-  "AK": [
-    "data/public/alaska-resources.json",
-    "data/public/alaska-county-veterans-offices.json"
-  ],
   "ND": [
     "data/public/north-dakota-resources.json",
     "data/public/north-dakota-county-veterans-offices.json"
@@ -254,10 +246,6 @@ export const STATE_FILES=Object.freeze({
   "CT": [
     "data/public/connecticut-resources.json",
     "data/public/connecticut-county-veterans-offices.json"
-  ],
-  "MA": [
-    "data/public/massachusetts-resources.json",
-    "data/public/massachusetts-county-veterans-offices.json"
   ],
   "AR": [
     "data/public/arkansas-resources.json",
@@ -282,6 +270,18 @@ export const STATE_FILES=Object.freeze({
   "AS": [
     "data/public/american-samoa-resources.json",
     "data/public/american-samoa-county-veterans-offices.json"
+  ],
+  "ID": [
+    "data/public/idaho-resources.json",
+    "data/public/idaho-county-veterans-offices.json"
+  ],
+  "MA": [
+    "data/public/massachusetts-resources.json",
+    "data/public/massachusetts-county-veterans-offices.json"
+  ],
+  "AK": [
+    "data/public/alaska-resources.json",
+    "data/public/alaska-county-veterans-offices.json"
   ]
 });
 export const localityLabel=row=>row?(["independent_city","statewide","borough","census_area","city_and_county"].includes(row.county_type)?row.county:row.county+(row.county_type==="parish"?" Parish":" County")):"";
