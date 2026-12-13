@@ -204,6 +204,9 @@ def office_card(r, name, sharing=1, in_state=0, unit='counties', sname=''):
         parts.append(f'<p><a href="{e(r["website"])}" rel="noopener">Office website</a></p>')
     if r.get('note'):
         parts.append(f'<p class="small">{e(r["note"])}</p>')
+    if r.get('directory_url'):
+        # Where the state finds the local office by town or community, the card links the state's own list.
+        parts.append(f'<p><a href="{e(r["directory_url"])}" rel="noopener">{e(r["directory_title"])}</a></p>')
     parts.append(f'<p class="meta">Source: <a href="{e(r["source_url"])}" rel="noopener">{e(r["source_title"])}</a>. '
                  f'Checked {when(r.get("details_reviewed_on") or r["reviewed_on"])}. Published numbers are not telephone-confirmed.</p></article>')
     return ''.join(parts)

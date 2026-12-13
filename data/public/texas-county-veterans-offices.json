@@ -700,19 +700,29 @@
     "state": "TX",
     "county": "Bosque",
     "county_type": "county",
-    "phone": "800-252-8387",
-    "organization": "Texas Veterans Commission — statewide referral",
-    "office_type": "state",
-    "source_url": "https://tvc.texas.gov/claims/",
-    "source_title": "Texas Veterans Commission — Claims statewide call center",
-    "reviewed_on": "2026-10-19",
+    "phone": "254-435-2382",
+    "organization": "Bosque County Veterans Services",
+    "office_type": "county",
+    "source_url": "https://www.bosquecounty.gov/221/Veterans-Services",
+    "source_title": "Bosque County, Texas: Veterans Services",
+    "reviewed_on": "2026-12-13",
     "contact_status": "official_website",
     "evidence": {
       "review_method": "full_official_page_text",
       "direct_agency_confirmation": false,
-      "selection": "Current county-government publication where established; otherwise the state-referred Texas A&M directory, or explicitly labeled statewide fallback."
+      "selection": "Bosque County’s Veterans Services page (read 2026-12-13), linked from the county Departments page, gives 110 South Main Street, PO Box 647, Meridian 76665 and 254-435-2382 in its contact block."
     },
     "source_evidence": [
+      {
+        "url": "https://www.bosquecounty.gov/221/Veterans-Services",
+        "fields_supported": [
+          "county Veterans Services department",
+          "courthouse phone and address"
+        ],
+        "reviewed_on": "2026-12-13",
+        "published_or_revised_on": null,
+        "access_method": "page_text_reviewed"
+      },
       {
         "url": "https://tvc.texas.gov/claims/",
         "fields_supported": [
@@ -733,7 +743,7 @@
         "access_method": "page_text_reviewed"
       }
     ],
-    "note": "No undisputed county or assigned regional veterans phone was established from the reviewed official publications. Use TVC statewide routing; not a separate county office. The TVC-hosted 2025 directory marks NO VCSO; another official publication lists a contact. Confirm the current contact before travel; TVC statewide help is 800-252-8387.",
+    "note": "Bosque County lists a Veterans Services department. Its page gives the county’s main courthouse number and address rather than a direct desk line, so ask for Veterans Services. TVC statewide help: 800-252-8387. The TVC-hosted 2025 directory marks no county veterans service officer here; confirm before travel.",
     "published_source_differences": [
       {
         "other_published_value": "NOVCSO",
@@ -742,7 +752,8 @@
         "comparison_source_url": "https://texvet.org/cvso",
         "reviewed_on": "2026-10-19"
       }
-    ]
+    ],
+    "address": "Bosque County Courthouse, 110 S. Main St. (PO Box 647), Meridian, TX 76665"
   },
   {
     "state": "TX",
@@ -5287,19 +5298,28 @@
     "state": "TX",
     "county": "Jones",
     "county_type": "county",
-    "phone": "800-252-8387",
-    "organization": "Texas Veterans Commission — statewide referral",
-    "office_type": "state",
-    "source_url": "https://tvc.texas.gov/claims/",
-    "source_title": "Texas Veterans Commission — Claims statewide call center",
-    "reviewed_on": "2026-10-19",
+    "phone": "325-823-3812",
+    "organization": "Jones County Veterans Service Officer",
+    "office_type": "county",
+    "source_url": "https://www.taylorcounty.texas.gov/197/Veterans-Services",
+    "source_title": "Taylor County, Texas: Veterans Services (service officers for neighboring counties)",
+    "reviewed_on": "2026-12-13",
     "contact_status": "official_website",
     "evidence": {
       "review_method": "full_official_page_text",
       "direct_agency_confirmation": false,
-      "selection": "Current county-government publication where established; otherwise the state-referred Texas A&M directory, or explicitly labeled statewide fallback."
+      "selection": "Taylor County’s official Veterans Services page (read 2026-12-13) lists county veterans service officers for non-residents, including Jones County at (325) 823-3812. The officer’s name is left out."
     },
     "source_evidence": [
+      {
+        "url": "https://www.taylorcounty.texas.gov/197/Veterans-Services",
+        "fields_supported": [
+          "Jones County Veterans Service Officer phone"
+        ],
+        "reviewed_on": "2026-12-13",
+        "published_or_revised_on": null,
+        "access_method": "page_text_reviewed"
+      },
       {
         "url": "https://tvc.texas.gov/claims/",
         "fields_supported": [
@@ -5311,7 +5331,7 @@
         "access_method": "page_text_reviewed"
       }
     ],
-    "note": "No undisputed county or assigned regional veterans phone was established from the reviewed official publications. Use TVC statewide routing; not a separate county office."
+    "note": "Taylor County’s veterans office lists this number for the Jones County Veterans Service Officer; no office address or hours are printed, so call first. TVC statewide help: 800-252-8387."
   },
   {
     "state": "TX",
@@ -5814,9 +5834,18 @@
         "reviewed_on": "2026-10-19",
         "published_or_revised_on": null,
         "access_method": "page_text_reviewed"
+      },
+      {
+        "url": "https://newtools.cira.state.tx.us/page/lamb.Veterans",
+        "fields_supported": [
+          "county states it has no Veterans Service Officer"
+        ],
+        "reviewed_on": "2026-12-13",
+        "published_or_revised_on": null,
+        "access_method": "page_text_reviewed"
       }
     ],
-    "note": "No undisputed county or assigned regional veterans phone was established from the reviewed official publications. Use TVC statewide routing; not a separate county office. The TVC-hosted 2025 directory marks NO VCSO; another official publication lists a contact. Confirm the current contact before travel; TVC statewide help is 800-252-8387.",
+    "note": "Lamb County’s own veterans page says it does not have a Veterans Service Officer at this time. Use TVC statewide routing; not a separate county office. Lamb County courthouse: 100 6th Drive, Littlefield, 806-385-4222.",
     "published_source_differences": [
       {
         "other_published_value": "NOVCSO",
