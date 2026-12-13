@@ -36,6 +36,7 @@ from build_topic_pages import outputs as topic_outputs, pages as topic_pages, ad
 from build_claims_appeals import outputs as claims_outputs, pages as claims_pages
 from build_veteran_topics import outputs as veteran_topic_outputs, pages as veteran_topic_pages
 from build_emily import outputs as emily_outputs
+from build_state_homes import outputs as state_home_outputs
 import visuals
 import state_visuals
 import page_visuals
@@ -211,6 +212,17 @@ def outputs():
         marker = '<section class="notice" aria-labelledby="now">'
         assert result[page].count(marker) == 1, page
         result[page] = result[page].replace(marker, block + marker, 1)
+    # State veterans homes (scripts/build_state_homes.py): a page per state and D.C. with each home's address, phone, care,
+    # who can apply and cost; the state's homes, nearest first, on every county page; and a link from each state guide.
+    home_pages, home_urls, home_county, home_links = state_home_outputs(ROOT)
+    result.update(home_pages)
+    for page, block in home_county.items():
+        marker = '<section class="notice" aria-labelledby="now">'
+        assert result[page].count(marker) == 1, page
+        result[page] = result[page].replace(marker, block + marker, 1)
+    for s in states:
+        if s['code'] in home_links:
+            result[s['page']] = result[s['page']].replace('<section id="county-start"', home_links[s['code']] + '<section id="county-start"', 1)
     # Other-than-honorable and bad-conduct discharges (templates/bad-paper/); each page carries the visit counter.
     result.update(bad_paper_outputs(result))
     # Each entry page speaks to the person most likely to land on it (data/landing/): the sharing kits to the
@@ -259,6 +271,8 @@ def outputs():
     urls += [BASE_URL + page for page in veteran_topic_pages()]
     # Emily's Guide for women veterans: the national page and each state's.
     urls += emily_urls
+    # State veterans homes: the every-state page and each state's.
+    urls += home_urls
     # Veteran-owned Ohio contractors: the directory, fair prices and the free-profile page.
     urls += [BASE_URL + page for page in contractor_pages()]
     # Help at home: find help, who pays, provider signup.
