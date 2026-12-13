@@ -356,3 +356,12 @@ The 194 Ohio Type I licenses with 26 or more weeks of play and no published sche
 - **Held (2):** United Senior Services in Springfield (its newsletter does not print the weekday beside bingo) and Tri-County Auxiliary (the Bugle gives 1066 East State Street, Newcomerstown; the license gives 530 South College Street).
 - **Not found:** 170. Most of these halls post only on Facebook. 18 halls were not searched because the search budget ran out; the research file names them.
 - **Flag:** Huber Heights Athletic Foundation's revocation notice is already on its card (see the November enforcement notes).
+
+## December 13, 2026: second search for game times
+
+A second pass covered the 18 license-only halls the first pass ran out of searches for, plus the 45 Type I listings with no schedule whose organizations had the highest receipts in the Attorney General's FY2024 bingo financial report. Evidence is in `research/bingo-schedule-search-2026-12-13-pass2.json`.
+
+- **Published:** American Legion #330, Wapakoneta: first and third Tuesdays (`session_monthly`), from the post's own events page; no time, price or building is posted, so the card says to call. Marengo Legion Post 710 was rechecked and is unchanged.
+- **Contact details added (no schedule):** official website and phone, from the organizer's own or parent-organization page at the licensed address, for Lakewood Elks 1350, Legion 83 Sandusky, VFW 1079 Elyria, Eagles 2223 North Canton, Elks 1346 Wooster (website only), Eagles 471 Delphos, Chillicothe Moose 1626, AMVETS 45 Salem, AMVETS 148 Medway and Legion 677 Lithopolis.
+- **Held (4):** Legion 677 (its only bingo page is a November 2024 event), Queen of Peace (a newsletter names a volunteer date only), Harry Clevenger Scholarship Foundation (license status after the revocation notice is unclear) and All Saints, Rossford (the parish says bingo is postponed).
+- Most large halls post schedules only on Facebook, which stays a lead, not evidence.
