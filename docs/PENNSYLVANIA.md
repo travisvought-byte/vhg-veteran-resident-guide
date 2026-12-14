@@ -105,5 +105,7 @@ All 67 county veterans office cards now show the office address from the PA DMVA
 
 - Fields: `address`, `hours` (Wyoming only: "Fridays only"), `other_phones` (Beaver, Warren), `details_source_url`, `details_source_page`, `details_reviewed_on`, `details_review_method: full_official_pdf`.
 - Every primary phone in the PDF matched the phone already published. No phones were changed.
-- Director names, staff first names that appear next to phone numbers, and email addresses were left out.
+- Director names, staff first names that appear next to phone numbers, and email addresses were left out. Since the
+  owner's decision of December 14, 2026, each county carries its director's first name only (`contact_first_name`),
+  from the department's county directors list.
 - Addresses are as printed. Adams lists only the city and ZIP. Montgomery lists a street location plus a P.O. Box. Snyder is served through the Union-Snyder Community Action Agency.

@@ -108,3 +108,21 @@ for r in ut_regional:
     assert r['public_contact']['phone'] and r['evidence']['phone_source_url'] == r['official_url']
     assert r['evidence']['direct_agency_confirmation'] is False
 print('PASS: Utah independent aging and ombudsman maps cover exactly 29 counties.')
+
+# Office contacts: first name only (owner's decision, December 14, 2026; CLAUDE.md). One given name, never a surname,
+# with the date it was read; a separate source page must be an https official page.
+import re as _re
+named = 0
+for path in sorted((ROOT / 'data/public').glob('*-county-veterans-offices.json')):
+    for r in json.loads(path.read_text()):
+        name = r.get('contact_first_name')
+        if name is None:
+            assert 'contact_reviewed_on' not in r and 'contact_source_url' not in r, (path.name, r['county'])
+            continue
+        assert _re.fullmatch(r"[A-Z][A-Za-z\u00c0-\u017f'\u2019-]{1,24}", name), (path.name, r['county'], name)
+        assert _re.fullmatch(r'2\d{3}-\d\d-\d\d', r.get('contact_reviewed_on', '')), (path.name, r['county'])
+        assert r.get('office_type') != 'statewide', (path.name, r['county'])
+        if r.get('contact_source_url'):
+            assert r['contact_source_url'].startswith('https://'), (path.name, r['county'])
+        named += 1
+print(f'PASS: {named} local veterans offices name a contact by first name only, each with its check date.')
