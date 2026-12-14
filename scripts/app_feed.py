@@ -14,8 +14,8 @@ Built from the same canonical files as the pages, never from the pages:
   - veteran programs, grants and events: data/opportunities/ (published listings only, as on the pages)
   - outside the U.S.: data/world/countries.json
 Every field a record has is kept: the common fields the app shows, and everything else under "more". The only fields
-left out are the personal names some county lists give (representatives, regional_manager): docs/MINING.md keeps
-personal names out of the guide.
+left out are the full personal names some county lists give (representatives, regional_manager): docs/MINING.md keeps
+full names out of the guide. An office's contact_first_name (first name only, owner's decision of December 14, 2026) is kept.
 
 Points: VA locations sit at the latitude and longitude VA publishes for them ("address"). Offices, programs and grants
 that serve named counties get the middle of each county (data/public/us-county-points.json, "county"), which the app

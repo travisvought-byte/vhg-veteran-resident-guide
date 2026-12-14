@@ -185,6 +185,9 @@ def office_card(r, name, sharing=1, in_state=0, unit='counties', sname=''):
     org = r.get('organization') or f'{name} veterans service office'
     parts = [f'<article class="office"><h2 style="margin-top:0">{e(org)}</h2>']
     parts.append(f'<p class="phone">{tel(r["phone"])}</p>')
+    if r.get('contact_first_name'):
+        # Owner decision, Dec 14, 2026: name the person to ask for, first name only, where the official source lists one.
+        parts.append(f'<p class="ask-for"><span aria-hidden="true">&#128100; </span>Ask for: <strong>{e(r["contact_first_name"])}</strong></p>')
     # Said plainly, so nobody calls expecting a desk in their own county.
     if sharing > 1 and sharing == in_state:
         parts.append(f'<p class="small"><strong>This is a statewide number, not a local {e(name)} office.</strong> '

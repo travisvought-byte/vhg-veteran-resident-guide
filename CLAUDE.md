@@ -22,7 +22,11 @@ Corrections contact: travis@vethomeguard.org.
   AI output) is never published. Search results are leads, not reviews.
 - A page that fails to load, asks for a bot check or refuses the request is not a review: note it and skip it.
   Never work around a block.
-- Leave out personal names, personal emails, cell and fax numbers. Keep record dates honest: record the date a source
+- Leave out personal names, personal emails, cell and fax numbers. One exception, by the owner's decision of
+  December 14, 2026 ("it's a phone book... it gives somebody to reach out to"): a county or local veterans office may
+  carry `contact_first_name`, the FIRST name only of the officer its official source prints, shown as "Ask for:" beside
+  the office phone. Never a surname, never from LinkedIn, news or other unofficial pages; blank when the source names
+  no one. `scripts/validate_public.py` enforces one given name. Keep record dates honest: record the date a source
   was actually read, not a scheduled date.
 - `uncertain` and `phone_conflict` candidates wait for a person.
 

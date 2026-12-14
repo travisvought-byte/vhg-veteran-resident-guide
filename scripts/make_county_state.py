@@ -81,13 +81,18 @@ def build_offices(sheet):
         if o.get('record'):
             # A county researched on its own (a county government page, a later review date) carries its whole published
             # record, so regenerating the state keeps it exactly as reviewed.
-            out.append({'state': code, 'county': o['county'], **{k: v for k, v in o['record'].items() if k not in ('state', 'county')}})
+            rec = {'state': code, 'county': o['county'], **{k: v for k, v in o['record'].items() if k not in ('state', 'county')}}
+            rec.update({k: o[k] for k in ('contact_first_name', 'contact_source_url', 'contact_reviewed_on') if o.get(k)})
+            out.append(rec)
             continue
         record = {
             'state': code, 'county': o['county'], 'county_type': o.get('county_type', 'county'), 'phone': o['phone'],
             'organization': o.get('organization') or f"{o['county']} County Veterans Service Office",
             'office_type': o.get('office_type', 'county'),
         }
+        for key in ('contact_first_name', 'contact_source_url', 'contact_reviewed_on'):  # first name only (CLAUDE.md)
+            if o.get(key):
+                record[key] = o[key]
         if o.get('other_phones'):
             record['other_phones'] = o['other_phones']
         if o.get('address'):  # a territory office whose page prints no street address leaves it out

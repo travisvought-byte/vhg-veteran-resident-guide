@@ -70,7 +70,8 @@ the committed snapshot when you want that.
    `source_title`, `retrieved_on`, `review_method` (a method on the evidence ladder) and `how_read`, then one row per
    listing: `state`, `county`, `category`, `name`, `organization`, `phone`, `other_phones`, `address`, `hours`,
    `confidence` (`clear` or `uncertain`) and `note`. A row with no phone, or a value the source does not tie to it, is
-   `uncertain` and its note says why. Leave out personal names, personal emails, cell and fax numbers.
+   `uncertain` and its note says why. Leave out personal names, personal emails, cell and fax numbers, except an
+   office contact's first name (`contact_first_name`, owner's decision of December 14, 2026; never a surname).
 3. Run `python3 scripts/mining/candidates.py`. Rows marked `new` are ready to move into the state's source sheet
    (`data/source/states/<code>.json`, then `scripts/make_county_state.py`). `phone_conflict` and `uncertain` rows wait
    for a person.
