@@ -2531,7 +2531,7 @@ PRIVACY = (
 CONTACT = _mailto('FindBingo.org')
 ABOUT_PAGE = (
     'About Find Bingo: Who Runs It and How to Reach Us | FindBingo.org',
-    'Who runs FindBingo.org: Veteran Home Guardians, an Ohio nonprofit, with a Marine veteran who ran his Legion’s bingo. Where listings come from and how to reach us.',
+    'Who runs FindBingo.org: Veteran Home Guardians, an Ohio nonprofit, with a Marine veteran who helped run his Legion’s bingo. Where listings come from and how to reach us.',
     'About Find Bingo',
     'Wondering who is behind this site? Find Bingo is a free finder from Veteran Home Guardians, an Ohio nonprofit, made by a Marine Corps veteran who helped run bingo at his American Legion for three years.',
     '<h2>Who runs it</h2>'
