@@ -56,7 +56,7 @@ def page():
 <h2>Advertising on the guide</h2>
 <p>The guide does not show ads and has no affiliate links. When a business or group sponsors a guide to help keep it free, its spot is labeled “Sponsored”, and sponsorship never changes the free listings or their order.</p>
 <h2>Email and corrections</h2>
-<p>If you send us a note with “Report a problem” or a sign-up form, what you write is saved to a private Wix form that only Veteran Home Guardians staff can read; your name and email address are kept only if you type them. If you email us a correction, we get your email address and what you write. We use it to fix the guide and to reply, and we never sell or share it. Please send public resource information only, never a resident’s personal or health details.</p>
+<p>If you send us a note with “Report a problem” or a sign-up form, what you write is saved to a private Wix form that only Veteran Home Guardians can read; your name and email address are kept only if you type them. If you email us a correction, we get your email address and what you write. We use it to fix the guide and to reply, and we never sell or share it. Please send public resource information only, never a resident’s personal or health details.</p>
 <h2>Children</h2>
 <p>The guide is not directed to children under 13, and we do not knowingly collect information from them.</p>
 <h2>Questions</h2>

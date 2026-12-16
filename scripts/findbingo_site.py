@@ -2533,10 +2533,10 @@ ABOUT_PAGE = (
     'About Find Bingo: Who Runs It and How to Reach Us | FindBingo.org',
     'Who runs FindBingo.org: Veteran Home Guardians, an Ohio nonprofit, with a Marine veteran who ran his Legion’s bingo. Where listings come from and how to reach us.',
     'About Find Bingo',
-    'Wondering who is behind this site? Find Bingo is a free finder from Veteran Home Guardians, an Ohio nonprofit, made by a Marine Corps veteran who ran and advertised bingo at his American Legion for three years.',
+    'Wondering who is behind this site? Find Bingo is a free finder from Veteran Home Guardians, an Ohio nonprofit, made by a Marine Corps veteran who helped run bingo at his American Legion for three years.',
     '<h2>Who runs it</h2>'
-    '<p>FindBingo.org is run by <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, an Ohio nonprofit that places veteran visitors in nursing homes. '
-    'It is made by <a href="https://travisvought.com/">Travis Vought</a>, a Marine Corps veteran who ran and advertised bingo at his local American Legion for three years.</p>'
+    '<p>FindBingo.org is run by <a href="https://www.vethomeguard.org/">Veteran Home Guardians</a>, an Ohio nonprofit that visits veterans in nursing homes. '
+    'It is made by <a href="https://travisvought.com/">Travis Vought</a>, a Marine Corps veteran who helped run bingo at his local American Legion for three years.</p>'
     '<figure class="portrait" style="margin:16px 0 8px;max-width:300px"><img src="../assets/travis-bingo-board.jpg" alt="Travis Vought smiling under a lit bingo flashboard" '
     'width="720" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)">'
     '<figcaption style="margin-top:6px;font-size:16px">Travis Vought, who makes Find Bingo.</figcaption></figure>'

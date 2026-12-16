@@ -431,7 +431,7 @@ def join(data):
             '<label for="h-insurer">Insurance company</label><input id="h-insurer" name="insurer" type="text">'
             '<label class="check"><input type="checkbox" name="agree" required> I’ve read the rules above and will follow them.</label>'
             '<p><button type="submit">Send</button></p>'
-            '<p class="small">Send saves your answers to a private form that only Veteran Home Guardians staff can read. If it can’t, your email app opens with them filled in. Nothing goes on the site '
+            '<p class="small">Send saves your answers to a private form that only Veteran Home Guardians can read. If it can’t, your email app opens with them filled in. Nothing goes on the site '
             f'until we’ve talked with the veteran who vouched for you and you’ve approved your listing. No email app? Send the same details to '
             f'<a href="{e(mailto("Help at home listing request"))}">{EMAIL}</a>.</p>'
             '<p id="sent" class="notice" role="status" aria-live="polite" hidden></p></form>')

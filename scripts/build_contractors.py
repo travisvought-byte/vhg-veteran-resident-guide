@@ -576,7 +576,7 @@ def join(reg, programs):
             '<textarea id="j-jobs" name="jobs" aria-describedby="j-jobs-hint"></textarea>'
             '<label class="check"><input type="checkbox" name="agree" required> I’ve read the rules above and my business will follow them.</label>'
             '<p><button type="submit">Send</button></p>'
-            '<p class="small">Send saves your answers to a private form that only Veteran Home Guardians staff can read. If it can’t, your email app opens with them filled in. Nothing goes on the site '
+            '<p class="small">Send saves your answers to a private form that only Veteran Home Guardians can read. If it can’t, your email app opens with them filled in. Nothing goes on the site '
             f'until we’ve checked it and you’ve approved your profile. No email app? Send the same details to <a href="{e(mailto("Contractor profile request"))}">{EMAIL}</a>.</p>'
             '<p id="sent" class="notice" role="status" aria-live="polite" hidden></p></form>'
             f'<script type="application/json" id="claim-names">{names_json}</script>')
