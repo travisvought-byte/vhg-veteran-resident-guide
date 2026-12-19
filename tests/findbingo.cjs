@@ -357,6 +357,18 @@ assert.equal(p.d.querySelector('#quick-days button[data-day="weekend"]').getAttr
   assert(cards.length && cards.every(a => a.querySelector('[data-act="share"]')), 'every Texas card can be shared');
   assert(cards.every(a => !!a.querySelector('[data-act="ics"]') === !!a.querySelector('ul.sessions[data-weekly] li[data-start]')), 'calendar only for weekly games with a start time');
 }
+// Street-address points (Census geocoder, data/public/findbingo-geocodes.json): a listing with a point is measured from
+// and pinned at its street address; the others keep their ZIP code's point.
+{
+  const moved = JSON.parse(JSON.stringify(data)), v = moved.venues.find(x => x.state === 'FL' && x.zip !== '33040');
+  v.point = zips['33040'];
+  const q = await open('?zip=33040', {served_data: moved});
+  const card = q.d.getElementById(v.id);
+  assert(card && /Under 1 mile away/.test(card.querySelector('.where').textContent), 'distance from the street-address point');
+  assert.equal(card.getAttribute('data-pm-lat'), String(zips['33040'][0]));
+  assert(!card.hasAttribute('data-pm-zip'), 'pinned at the address, not the ZIP code');
+  assert(data.venues.every(x => !x.point || (Array.isArray(x.point) && x.point.length === 2)), 'points are [lat, lon]');
+}
 // Florida's starter list: Jacksonville senior centers from the city's dated monthly calendars.
 const fl = data.venues.filter(v => v.state === 'FL');
 assert(fl.length >= 5 && fl.every(v => v.kind && v.source_url && v.schedule_note)

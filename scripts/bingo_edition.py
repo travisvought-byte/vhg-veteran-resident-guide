@@ -4,6 +4,7 @@ from datetime import date
 from instant_bingo import add_session_extras, load_partners
 from hidden_listings import drop_hidden
 import place_map
+import zip_points
 
 def ohio_records(root):
     """Every Ohio record the finder lists (researched games, senior centers and the state's authorized bingo list),
@@ -56,6 +57,7 @@ def make_bingo(root):
     records, counties = ohio_records(root)
     payload=json.dumps(records,ensure_ascii=True).replace('<','\\u003c')
     all_zips=json.loads((root/'data/public/us-zip-centroids.json').read_text())
+    zip_points.fix(all_zips,root)  # metro ZIP codes with a shared, county-wide point get the Census ZCTA point
     nearby=lambda z: 430<=int(z[:3])<=459 or 150<=int(z[:3])<=196 or 247<=int(z[:3])<=268 or 400<=int(z[:3])<=427 or 460<=int(z[:3])<=499
     zip_data=json.dumps({z:c for z,c in all_zips.items() if nearby(z)},separators=(',',':'))
     options=''.join('<option>'+c['county']+'</option>' for c in counties)
