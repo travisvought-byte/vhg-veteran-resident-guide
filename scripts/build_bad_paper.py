@@ -140,7 +140,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}th,td{t
 .cards a strong{display:block;color:var(--sky);text-decoration:underline;text-underline-offset:3px;font-size:18px}.cards a span{display:block;font-size:15px;color:#3d4f48;margin-top:4px}.cards a:hover{border-color:var(--green)}
 #your-state .agency{font-size:18px}#your-state select{max-width:360px}
 .sources ol{padding-left:22px;font-size:15px}.sources li{margin:6px 0}
-.report{font-size:15px}
+.report{font-size:15px;display:inline-block;padding:6px 0;min-height:24px}
 @media(max-width:700px){.section-menu ol{columns:1}.bp{padding:16px}th,td{padding:6px}.steps>li{padding-left:56px}}
 @media print{header nav,.section-menu,.next,#your-state select{display:none}body{background:#fff}}
 </style>'''

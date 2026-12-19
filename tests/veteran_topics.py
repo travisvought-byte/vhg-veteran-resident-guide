@@ -78,6 +78,10 @@ FACTS = {
                          'Federal law sets no minimum for adults', 'must provide or obtain routine and 24-hour emergency dental care',
                          'refer the resident within 3 days', 'incurred medical expense', 'A temporary 100% rating doesn’t count',
                          'VA Dental Insurance Program (VADIP)', 'Delta Dental and MetLife', 'you pay the whole premium and the copayments'],
+    'va-health-care.html': ['24 continuous months or the full period', 'didn’t receive a dishonorable discharge', 'VA Form 10-10EZ',
+                            'Health Eligibility Center, PO Box 5207, Janesville, WI 53547-5207', '877-222-8387',
+                            'Monday through Friday, 8:00 a.m. to 8:00 p.m. ET', '8 priority groups', 'less than 1 week',
+                            'Veteran Health Identification Card (VHIC)', 'Character of Discharge review'],
 }
 SECTIONS = {
     'beneficiary-travel.html': ['who', 'caregivers', 'what', 'deductible', 'file', 'special-mode', 'rides'],
@@ -85,6 +89,7 @@ SECTIONS = {
     'women-veterans.html': ['call-center', 'program-managers', 'maternity', 'mst', 'housing'],
     'lgbtq-veterans.html': ['care', 'dadt', 'apply', 'benefits', 'mst'],
     'homeless-veterans.html': ['call', 'programs', 'hud-vash', 'ssvf', 'hchv', 'stand-downs', 'your-state', 'more'],
+    'va-health-care.html': ['who', 'discharge', 'apply', 'free-help', 'ready', 'priority', 'after'],
     'dental-care.html': ['medicare', 'medicare-when', 'medicare-what', 'medicare-how', 'medicare-advantage', 'medicaid', 'nursing-homes',
                          'va-dental', 'vadip', 'programs'],
 }
@@ -95,6 +100,8 @@ MUST_LINK = {
     'women-veterans.html': ['mst.html', 'homeless-veterans.html', b.YMT_PREGNANCY, b.YMT_HOUSING, b.YMT_STATES],
     'lgbtq-veterans.html': ['bad-paper/boards.html', 'bad-paper/free-help.html', 'bad-paper/va-without-upgrade.html', 'va-claims-appeals.html', 'mst.html'],
     'homeless-veterans.html': ['women-veterans.html#housing', 'justice.html', b.YMT_HOUSING, b.MOBILITY_HOUSING],
+    'va-health-care.html': ['toxic-exposure.html', 'bad-paper/va-without-upgrade.html', 'counties/', 'community-care.html',
+                            'beneficiary-travel.html', 'va-claims-appeals.html', b.MOBILITY_LOCAL],
     'dental-care.html': ['counties/', 'elder-abuse.html', 'opportunities/oh/franklin-county-vsc-dental.html', b.MOBILITY_DENTAL],
 }
 

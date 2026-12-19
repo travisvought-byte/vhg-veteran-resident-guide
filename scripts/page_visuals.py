@@ -374,6 +374,20 @@ def add(result):
                                      ('State and county veteran dental programs', 'pin')])
     page('dental-care.html', dental)
 
+    # Getting VA health care (scripts/build_veteran_topics.py, December 19, 2026): the four ways to apply.
+    def health(html, path):
+        _check(html, path, ['VA Form 10-10EZ', 'Health Eligibility Center, PO Box 5207, Janesville, WI 53547-5207', '8 priority groups'])
+        up = _up(path)
+        fig = tiles('health-cap', 'Four ways to apply for VA health care', 'Each uses VA Form 10-10EZ.', [
+            ('medical', 'Online', 'On VA’s how to apply page'),
+            ('phone', 'By phone', '877-222-8387, weekdays 8 a.m. to 8 p.m. ET'),
+            ('doc', 'By mail', 'To the Health Eligibility Center in Janesville, Wisconsin'),
+            ('building', 'In person', 'At your nearest VA medical center or clinic')], up)
+        html = _before(html, '<h2 id="who">', fig, path)
+        return h2_icons(html, path, [('Who can get VA health care', 'check'), ('Four ways to apply', 'doc'),
+                                     ('What to have ready', 'clipboard'), ('Priority groups', 'people'), ('After you apply', 'calendar')])
+    page('va-health-care.html', health)
+
     # Families: autism, ADHD and disabilities (headings the language switcher does not rewrite).
     page('family-guide.html', lambda html, path: h2_icons(html, path, [
         ('Military and veteran families', 'flag'), ('Words you', 'book'), ('What\'s changing', 'calendar'),
