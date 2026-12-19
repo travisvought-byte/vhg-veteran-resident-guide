@@ -1109,6 +1109,23 @@ Chicago, Illinois, Pennsylvania, Florida and Minnesota gained nothing: the leads
 2014, a 2015 CBS list, pages with no date, monthly or seasonal games, residents-only senior programs and sites that did
 not load. Each is named in its state's registry note so the next pass does not repeat it.
 
+**Fifth pass, same day (5 places, Illinois and Pennsylvania).** New source kinds were tried: Chicago and suburban
+parish pages, park district and township senior programs, Moose, Eagles and Elks lodges, and county firemen's
+association calendars. Each place was read December 19, 2026:
+
+- **Illinois (2):** Worth Township's Early Bird Bingo at the township hall in Alsip (Wednesday mornings; event page last
+  modified July 2026 with a December 23, 2026 date) and North Berwyn Park District's free Club 55 bingo in Berwyn
+  (Mondays and Wednesdays, ages 55 and up; the page lists 2026 closures).
+- **Pennsylvania (3):** American Legion Cloister Post 429 in Ephrata (Wednesdays, from the post's own August and
+  September 2026 newsletters; ZIP from the Census geocoder), and Paradise Leaman Place Fire Company (Thursdays) and
+  Columbia Borough Fire Department (Sundays), both weekly entries on the Lancaster County Firemen's Association
+  calendar (lcfa.com/event/), a source worth checking for other counties' associations.
+
+Chicago itself still has no listing: parish pages found only one-off or undated events, the Copernicus annex bingo says
+"Schedule is TBA", and city senior centers post no bingo schedule. Residents-only (Orland Township), seasonal
+(Leyden United Senior Club), members' (Elmhurst Park District) and address-less listings (Tuscola Moose, Mendota Moose,
+Pleasant Hall VFC) are named in the registry notes.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
