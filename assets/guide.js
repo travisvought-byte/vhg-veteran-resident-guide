@@ -9,7 +9,7 @@ const tel=p=>{const parts=p.split(/\s+ext\.?\s*/i);return 'tel:'+parts[0].replac
 function localityLabel(value){const c=typeof value==='string'?COUNTIES.find(c=>c.county===value):value;return c?(['independent_city','statewide','borough','census_area','city_and_county'].includes(c.county_type)?c.county:c.county+(c.county_type==='parish'?' Parish':' County')):(value||'')}
 const phoneLink=p=>p?'<a class="phone" href="'+esc(tel(p))+'">'+esc(p)+'</a>':'';
 const sourceURL=c=>c.source_url+(c.source_page?'#page='+c.source_page:'');
-function officeCard(...args){return EDITIONS[STATE].officeCard(...args)}
+function officeCard(...args){return withDirections(EDITIONS[STATE].officeCard(...args),args[0])}
 // Owner decision, Dec 14, 2026: an office card may name the person to ask for, by first name only (contact_first_name).
 officeCard=(base=>function(c){const h=base.apply(this,arguments);if(!c||!c.contact_first_name)return h;const at=h.indexOf('</p>',h.indexOf('class="phone"'));if(at<0)return h;return h.slice(0,at+4)+'<p class="ask-for"><span aria-hidden="true">&#128100; </span>Ask for: <strong>'+esc(c.contact_first_name)+'</strong></p>'+h.slice(at+4)})(officeCard);
 function regionalContact(x,title,help){return `<section class="regional-contact"><h3>${esc(title)}</h3><p class="small">${esc(x.organization)}</p><p>${phoneLink(x.public_contact.phone)}</p><p class="small">${esc(help)}</p><p class="meta"><a href="${esc(x.official_url)}" target="_blank" rel="noopener">Contact source · region ${esc(x.region_id)}</a></p></section>`}
@@ -41,6 +41,27 @@ const EDITIONS=window.VHG_EDITIONS=window.VHG_EDITIONS||{};
 const EDITION_FILES={"OH": "assets/editions/oh.js?v=22c1024bcf", "PA": "assets/editions/pa.js?v=0ea1eff0ff", "NY": "assets/editions/ny.js?v=bc7b29de17", "MI": "assets/editions/mi.js?v=8978f34330", "KY": "assets/editions/ky.js?v=042011d375", "UT": "assets/editions/ut.js?v=041d9a6adb", "IN": "assets/editions/in.js?v=7c531bb8b5", "WV": "assets/editions/wv.js?v=9c69e7cf40", "TX": "assets/editions/tx.js?v=0fbc994d38", "FL": "assets/editions/fl.js?v=9a7d914229", "CA": "assets/editions/ca.js?v=a44d4ed201", "VA": "assets/editions/va.js?v=a1b726f70f", "NC": "assets/editions/nc.js?v=aa1d4f005e", "GA": "assets/editions/ga.js?v=bd9bb709d8", "AZ": "assets/editions/az.js?v=05cb5fdcad", "WA": "assets/editions/wa.js?v=d5b9a0977d", "TN": "assets/editions/tn.js?v=088a132a2c", "SC": "assets/editions/sc.js?v=63844bd996", "IL": "assets/editions/il.js?v=cf70fd3b6f", "MO": "assets/editions/mo.js?v=617d877473", "CO": "assets/editions/co.js?v=d088a652e5", "MD": "assets/editions/md.js?v=9cdad2b45f", "WI": "assets/editions/wi.js?v=3cb2238112", "MN": "assets/editions/mn.js?v=0109846e46", "OR": "assets/editions/or.js?v=b9d6f845dc", "LA": "assets/editions/la.js?v=3aca396889", "MS": "assets/editions/ms.js?v=f9257e5824", "SD": "assets/editions/sd.js?v=2fc5ee2f54", "DE": "assets/editions/de.js?v=ef12e3b354", "CT": "assets/editions/ct.js?v=9461f3cac5", "AR": "assets/editions/ar.js?v=8fd21207f4", "PR": "assets/editions/pr.js?v=c93858f7d0", "GU": "assets/editions/gu.js?v=41da6bd94a", "VI": "assets/editions/vi.js?v=fcd06f1768", "MP": "assets/editions/mp.js?v=c38911c8a4", "AS": "assets/editions/as.js?v=7fcd2ad103", "ID": "assets/editions/id.js?v=8a9e77d68d", "MA": "assets/editions/ma.js?v=b15bb69f32", "AK": "assets/editions/ak.js?v=68d65b9320", "KS": "assets/editions/ks.js?v=c750e291cb", "ME": "assets/editions/me.js?v=b6f5eeee63", "NJ": "assets/editions/nj.js?v=2d94651cf3", "OK": "assets/editions/ok.js?v=110017622f", "NE": "assets/editions/ne.js?v=79345dd8fa", "NH": "assets/editions/nh.js?v=a7ae1a34db", "IA": "assets/editions/ia.js?v=14e71d69f7", "DC": "assets/editions/dc.js?v=6d07afa9df", "WY": "assets/editions/wy.js?v=a0b19627a3", "ND": "assets/editions/nd.js?v=0233026868", "VT": "assets/editions/vt.js?v=3e94e000dd", "RI": "assets/editions/ri.js?v=95c0136e09", "HI": "assets/editions/hi.js?v=d3c2827bec", "MT": "assets/editions/mt.js?v=48546a2266", "AL": "assets/editions/al.js?v=59f511ef53", "NV": "assets/editions/nv.js?v=27bef75118", "NM": "assets/editions/nm.js?v=b52d2cec78"};
 const STATE_PAGES={"OH": "", "PA": "pa.html", "NY": "ny.html", "MI": "mi.html", "KY": "ky.html", "UT": "ut.html", "IN": "in.html", "WV": "wv.html", "TX": "tx.html", "FL": "fl.html", "CA": "ca.html", "VA": "va.html", "NC": "nc.html", "GA": "ga.html", "AZ": "az.html", "WA": "wa.html", "TN": "tn.html", "SC": "sc.html", "IL": "il.html", "MO": "mo.html", "CO": "co.html", "MD": "md.html", "WI": "wi.html", "MN": "mn.html", "OR": "or.html", "LA": "la.html", "MS": "ms.html", "SD": "sd.html", "DE": "de.html", "CT": "ct.html", "AR": "ar.html", "PR": "pr.html", "GU": "gu.html", "VI": "vi.html", "MP": "mp.html", "AS": "as.html", "ID": "id.html", "MA": "ma.html", "AK": "ak.html", "KS": "ks.html", "ME": "me.html", "NJ": "nj.html", "OK": "ok.html", "NE": "ne.html", "NH": "nh.html", "IA": "ia.html", "DC": "dc.html", "WY": "wy.html", "ND": "nd.html", "VT": "vt.html", "RI": "ri.html", "HI": "hi.html", "MT": "mt.html", "AL": "al.html", "NV": "nv.html", "NM": "nm.html"};
 let helperActive=false,helperShowingResults=false,helperRoute='benefits';
+// Directions to an office (December 19, 2026). Only a published street address gets a link, read from its street
+// number on: a building name before it is left out, and a post office box, a mailing address or a line saying there is
+// no local office never gets one. The link opens the visitor's own map app; the guide sends nothing. The same rule
+// draws the links on county pages (directions_url in scripts/build_county_pages.py).
+function directionsURL(address,state){
+ const parts=String(address||'').replace(/\([^)]*\)/g,' ').split(',').map(p=>p.replace(/\s+/g,' ').trim().replace(/^[A-Za-z ]+ office:\s*(?=\d)/i,'')).filter(Boolean);
+ const mail=parts.findIndex(p=>/^mail(?:ing)?\b/i.test(p));
+ const kept=(mail<0?parts:parts.slice(0,mail)).filter(p=>!/^(?:P\.?\s*O\.?\s*(?:Box|Drawer)|Box)\b/i.test(p));
+ const start=kept.findIndex(p=>/^(?:#|[NSEW])?\d+[A-Za-z]?(?:-\w+)?\s+\S/.test(p));
+ if(start<0||kept.length-start<2)return '';
+ let text=kept.slice(start).join(', ');
+ if(state&&!/\b[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?$/.test(text))text+=', '+state;
+ return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(text);
+}
+function withDirections(html,c){
+ const url=directionsURL(c&&c.address,c&&c.state);
+ if(!url)return html;
+ const extra=(html.includes(esc(c.address))?'':'<p>'+esc(c.address)+'</p>')+'<p class="office-actions"><a class="directions" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Directions to this office<span class="sr-only"> (opens a map)</span></a></p>';
+ const end=html.lastIndexOf('</article>');
+ return end<0?html+extra:html.slice(0,end)+extra+html.slice(end);
+}
 function agingContactsHTML(...args){return EDITIONS[STATE].agingContactsHTML(...args)}
 function countyContactsHTML(...args){return EDITIONS[STATE].countyContactsHTML(...args)}
 function veteransContactsHTML(c){return EDITIONS[STATE].veteransContactsHTML(c)}
@@ -54,6 +75,9 @@ function setState(state,initial=false){
  }
  STATE=state;const config=EDITIONS[state];DATA=config.data;COUNTIES=config.counties;
  ({priority,routes,seniorTopics,routeNames}=config.configure());
+ // "Start here" (scripts/state_start.py): switching state in place points VA health care at that state's VA locations.
+ const startVA=document.querySelector('#start-here [data-start-va]');
+ if(startVA&&!initial){startVA.href='va-locations/'+state.toLowerCase()+'/';startVA.querySelector('span').textContent='VA medical centers and clinics in '+config.name+', nearest first.'}
  // National records every state shares join the state's own counseling and housing lists, whatever order the state set them in.
  Object.entries({crisis:['va-vet-centers','va-vet-center-mst','va-women-veterans-call-center'],housing:['va-home-loans']}).forEach(([key,ids])=>{const own=routes[key]||[];routes[key]=[...own,...ids.filter(id=>!own.includes(id)&&DATA.some(x=>x.program_id===id))]});
  if(routes.crisis.length)routeNames.crisis='Counseling and mental health';

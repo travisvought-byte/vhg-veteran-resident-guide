@@ -11,7 +11,7 @@ Outputs:
 import json
 from pathlib import Path
 
-from build_county_pages import BASE_URL, STYLE, e, tel, urgent, when
+from build_county_pages import BASE_URL, STYLE, directions_url, e, tel, urgent, when
 from visuals import count_bars, stylesheet
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +51,10 @@ def card(r):
     if r.get('mental_health_phone'):
         parts.append(f'<p>Mental health clinic: {tel(r["mental_health_phone"])}</p>')
     parts.append(f'<p>{e(r["address"])}, {e(r["city"])}, {e(r["state"])} {e(r["zip"])}</p>')
+    # Directions to the address in VA's own data, opened in the visitor's map app (December 19, 2026).
+    url = directions_url(f'{r["address"]}, {r["city"]}, {r["state"]} {r["zip"]}')
+    if url:
+        parts.append(f'<p class="directions"><a href="{e(url)}" rel="noopener">Directions</a></p>')
     if r.get('hours'):
         parts.append(f'<p><strong>Hours:</strong> {e(r["hours"])}</p>')
     if r.get('notice'):

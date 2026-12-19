@@ -1,4 +1,25 @@
 let helperActive=false,helperShowingResults=false,helperRoute='benefits';
+// Directions to an office (December 19, 2026). Only a published street address gets a link, read from its street
+// number on: a building name before it is left out, and a post office box, a mailing address or a line saying there is
+// no local office never gets one. The link opens the visitor's own map app; the guide sends nothing. The same rule
+// draws the links on county pages (directions_url in scripts/build_county_pages.py).
+function directionsURL(address,state){
+ const parts=String(address||'').replace(/\([^)]*\)/g,' ').split(',').map(p=>p.replace(/\s+/g,' ').trim().replace(/^[A-Za-z ]+ office:\s*(?=\d)/i,'')).filter(Boolean);
+ const mail=parts.findIndex(p=>/^mail(?:ing)?\b/i.test(p));
+ const kept=(mail<0?parts:parts.slice(0,mail)).filter(p=>!/^(?:P\.?\s*O\.?\s*(?:Box|Drawer)|Box)\b/i.test(p));
+ const start=kept.findIndex(p=>/^(?:#|[NSEW])?\d+[A-Za-z]?(?:-\w+)?\s+\S/.test(p));
+ if(start<0||kept.length-start<2)return '';
+ let text=kept.slice(start).join(', ');
+ if(state&&!/\b[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?$/.test(text))text+=', '+state;
+ return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(text);
+}
+function withDirections(html,c){
+ const url=directionsURL(c&&c.address,c&&c.state);
+ if(!url)return html;
+ const extra=(html.includes(esc(c.address))?'':'<p>'+esc(c.address)+'</p>')+'<p class="office-actions"><a class="directions" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Directions to this office<span class="sr-only"> (opens a map)</span></a></p>';
+ const end=html.lastIndexOf('</article>');
+ return end<0?html+extra:html.slice(0,end)+extra+html.slice(end);
+}
 function agingContactsHTML(...args){return EDITIONS[STATE].agingContactsHTML(...args)}
 function countyContactsHTML(...args){return EDITIONS[STATE].countyContactsHTML(...args)}
 function veteransContactsHTML(c){return EDITIONS[STATE].veteransContactsHTML(c)}
@@ -12,6 +33,9 @@ function setState(state,initial=false){
  }
  STATE=state;const config=EDITIONS[state];DATA=config.data;COUNTIES=config.counties;
  ({priority,routes,seniorTopics,routeNames}=config.configure());
+ // "Start here" (scripts/state_start.py): switching state in place points VA health care at that state's VA locations.
+ const startVA=document.querySelector('#start-here [data-start-va]');
+ if(startVA&&!initial){startVA.href='va-locations/'+state.toLowerCase()+'/';startVA.querySelector('span').textContent='VA medical centers and clinics in '+config.name+', nearest first.'}
  // National records every state shares join the state's own counseling and housing lists, whatever order the state set them in.
  Object.entries({crisis:['va-vet-centers','va-vet-center-mst','va-women-veterans-call-center'],housing:['va-home-loans']}).forEach(([key,ids])=>{const own=routes[key]||[];routes[key]=[...own,...ids.filter(id=>!own.includes(id)&&DATA.some(x=>x.program_id===id))]});
  if(routes.crisis.length)routeNames.crisis='Counseling and mental health';
