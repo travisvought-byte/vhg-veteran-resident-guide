@@ -61,3 +61,24 @@ About half the guide's visitors are on phones, so the generated files carry the 
   whenever its name appears anywhere in the page scripts, so a new field shows up again as soon as a script uses it.
 - `flyers.html` shows each flyer as a 560-pixel WebP (`flyers/<id>-preview.webp`, written by
   `scripts/build_flyers_page.py` from the PNG) with the PNG as fallback.
+
+## "Start here" and directions (December 19, 2026)
+
+Benchmarked against VA's facility pages, findhelp.org, 211 sites and state veterans agency finders, which open with
+the few needs most people come for and give each office call and directions buttons.
+
+- Every state page (the Ohio front page included) opens with "Start here" between the heading and "I'm here as…": the
+  three most common needs (claims and benefits help at the local veterans office, VA health care at the state's VA
+  locations page, housing) and "On this page" jump links. Code: `scripts/state_start.py`; it only links pages and
+  sections the build already makes, and it is navigation, not a crisis or help banner.
+- Each county office card ends with "Directions to this office" when its record publishes a street address
+  (`withDirections` in `assets/guide-runtime.js`, added to every state's `officeCard` by `scripts/unified_guide.py`,
+  so no adapter changes). The link is read from the street number on; post office boxes, mailing addresses and
+  "no local office" lines get none, and a missing state is added from the record. County office pages and VA
+  location pages use the same rule (`directions_url` in `scripts/build_county_pages.py`). The office phone on each
+  card is a 44-pixel tap target.
+- "Open now" is not shown: county office hours are free text ("by appointment", "closed 12–1") and VA's data gives no
+  time zone, so the guide prints the hours as published.
+- Tests: `tests/state_start.py` (also checks that the browser and the county pages read every address the same way)
+  and `tests/office-directions.cjs` (part of `npm test`).
+

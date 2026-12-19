@@ -28,6 +28,7 @@ from build_core_care import (outputs as core_care_outputs, pages as core_care_pa
                              add_cards as core_care_cards, add_facilities_links)
 from build_bad_paper import outputs as bad_paper_outputs, pages as bad_paper_pages
 import landing
+import state_start
 import sister_routes
 from build_justice import outputs as justice_outputs
 from build_contractors import outputs as contractor_outputs, pages as contractor_pages
@@ -191,6 +192,8 @@ def outputs():
         link = opp_links.get(s['code'], opp_links.get('*'))
         if link:
             result[s['page']] = result[s['page']].replace('<section id="county-start"', link + '<section id="county-start"', 1)
+    # "Start here" at the top of every state page: the three most common needs and jump links (scripts/state_start.py).
+    result.update(state_start.add(result, states))
     # The same state on the family's other free guides (owner direction, December 10, 2026): every state page ends its
     # main content with the shared "More for <State> from our other free guides" list (scripts/family_states.py, the
     # same file in every guide's repository), just before the email sign-up. The five territories, which most sister

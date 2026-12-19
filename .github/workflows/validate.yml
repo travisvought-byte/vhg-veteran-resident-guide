@@ -77,6 +77,8 @@ jobs:
         run: python3 tests/zip_points.py
       - name: Check link-check sorting, report wording and coverage
         run: python3 tests/link_check.py
+      - name: Check Start here on every state page and directions beside published office addresses
+        run: python3 tests/state_start.py
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

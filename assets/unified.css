@@ -76,6 +76,17 @@ a.phone::before{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 @media(max-width:960px){.who-options{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.who-options{gap:8px}.who-options span{display:none}.who-options a{padding:9px 10px;font-size:16px}.who-start{padding:14px}}@media(max-width:340px){.who-options{grid-template-columns:1fr}}@media print{.who-start{display:none}}
 /* "More help made for you" under the chooser (November 28, 2026): the other free guides, by who each is built for. A gold edge sets them apart from the guide's own options; the words name each guide. */
 .who-start h3.more-help-title{margin:18px 0 4px;font-size:19px;color:var(--navy)}.more-help-intro{margin:0 0 10px;font-size:15px;color:#52665c}.more-help a{border-left-color:var(--gold)}
+/* "Start here" at the top of every state page (December 19, 2026, scripts/state_start.py): the three most common needs and the page's own jump links, sized for a thumb on a phone. */
+.start-here{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:9px;padding:16px 18px;margin:0 0 20px}.start-here h2{margin:0}.start-intro{margin:2px 0 10px;font-size:15px;color:#52665c}
+.start-needs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.start-needs li{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:7px;padding:10px 12px}
+.start-main{display:block;text-decoration:none;color:inherit;min-height:44px}.start-main strong{display:block;font-size:18px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}.start-main span{display:block;font-size:15px;color:#52665c;margin-top:2px}
+.start-sub{display:inline-block;margin-top:6px;padding:6px 0;font-size:15px;color:var(--navy)}.start-main:focus-visible,.start-sub:focus-visible,.on-page a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.start-on-page{margin:14px 0 6px;font-size:15px;color:#52665c;font-weight:600}.on-page{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.on-page a{display:inline-block;padding:9px 12px;min-height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:999px;color:var(--navy);font-size:15px;text-decoration:none}.on-page a:hover{text-decoration:underline}
+@media(max-width:760px){.start-needs{grid-template-columns:1fr;gap:8px}.start-here{padding:14px}.start-main strong{font-size:17px}}@media print{.start-here{display:none}}
+/* Office cards: the phone number is a full-size button to tap, and a card whose record has a street address ends with directions to it (withDirections in assets/guide-runtime.js). */
+.office-card a.phone{display:inline-block;min-height:44px;box-sizing:border-box;padding:8px 14px;border:2px solid var(--green);border-radius:8px;text-decoration:none;line-height:1.2}.office-card a.phone:hover{text-decoration:underline}
+.office-actions a.directions{display:inline-block;min-height:44px;box-sizing:border-box;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-weight:600}
+@media print{.office-card a.phone{border:0;padding:0;min-height:0}.office-actions{display:none}}
 @media screen and (prefers-color-scheme:dark){
 .who-start,.who-options a{background:#1a242b;border-color:#3d4d55}.who-options a{border-left-color:#93d6b1}.more-help a{border-left-color:#ecd28c}.who-start h3.more-help-title{color:#dce9f2}.more-help-intro{color:#b6c4ca}.who-options strong{color:#dce9f2}.who-options span{color:#b6c4ca}.who-options a:hover,.who-options a:focus{background:#1d2e27}
 :root{color-scheme:dark;--paper:#10181d;--line:#3d4d55}body{color:#e4ecef}header{background:#0d2333}
@@ -148,3 +159,4 @@ article,.empty,.handoff,.office-directory,.skip,.edition-picker,.quick-links but
  /* The monthly email box sets light colors in its own style attribute; dark mode needs !important to replace them. */
  .email-signup[style]{background:#1a242b!important;color:#e4ecef!important;border-color:#93d6b1!important}
 }
+@media screen and (prefers-color-scheme:dark){.start-here,.start-needs li{background:#1a242b;border-color:#3d4d55}.start-here{border-top-color:#9fd0ef}.start-needs li{border-left-color:#93d6b1}.start-main strong,.start-sub,.on-page a{color:#dce9f2}.start-main span,.start-intro,.start-on-page{color:#b6c4ca}.on-page a{border-color:#3d4d55}.office-card a.phone{border-color:#93d6b1}.start-main:focus-visible,.start-sub:focus-visible,.on-page a:focus-visible{outline-color:#f2c94c}}

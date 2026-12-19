@@ -51,6 +51,26 @@ FINDBINGO_ROOT = 'https://www.findbingo.org/'
 BINGO_LISTED = {'times', 'licenses', 'starter', 'ohio_finder'}
 
 
+
+def directions_url(address, state=''):
+    """A map link to a published street address, read from its street number on, or '' (December 19, 2026).
+
+    A post office box, a mailing address and a line saying there is no local office get none. The same rule as
+    directionsURL in assets/guide-runtime.js, which draws the link on each state page's office card.
+    """
+    parts = [re.sub(r'\s+', ' ', p).strip() for p in re.sub(r'\([^)]*\)', ' ', str(address or '')).split(',')]
+    parts = [re.sub(r'^[A-Za-z ]+ office:\s*(?=\d)', '', p, flags=re.I) for p in parts if p]
+    mail = next((i for i, p in enumerate(parts) if re.match(r'mail(?:ing)?\b', p, re.I)), None)
+    kept = [p for p in (parts if mail is None else parts[:mail])
+            if not re.match(r'(?:P\.?\s*O\.?\s*(?:Box|Drawer)|Box)\b', p, re.I)]
+    start = next((i for i, p in enumerate(kept) if re.match(r'(?:#|[NSEW])?\d+[A-Za-z]?(?:-\w+)?\s+\S', p)), None)
+    if start is None or len(kept) - start < 2:
+        return ''
+    text = ', '.join(kept[start:])
+    if state and not re.search(r'\b[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?$', text):
+        text += ', ' + state
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + quote(text, safe='')
+
 def e(text):
     return html.escape(str(text or ''), quote=True)
 
@@ -199,6 +219,9 @@ def office_card(r, name, sharing=1, in_state=0, unit='counties', sname=''):
         parts.append(f'<p>Also: {tel(other)}</p>')
     if r.get('address'):
         parts.append(f'<p>{e(r["address"])}</p>')
+        url = directions_url(r['address'], r.get('state') or '')
+        if url:
+            parts.append(f'<p class="directions"><a href="{e(url)}" rel="noopener">Directions to this office</a></p>')
     if r.get('hours'):
         parts.append(f'<p><strong>Hours:</strong> {e(r["hours"])}</p>')
     if r.get('email'):

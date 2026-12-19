@@ -118,6 +118,11 @@ def unified_outputs(root, editions, states):
     common=common[:begin]+common[end:]
     for name in override_names:
         common=re.sub(r'^function '+name+r'\(.*$', 'function '+name+'(...args){return EDITIONS[STATE].'+name+'(...args)}',common,flags=re.M)
+    # Every office card, whichever state drew it, ends with directions to the address its record publishes
+    # (withDirections in assets/guide-runtime.js); a card whose record has no street address is unchanged.
+    card='function officeCard(...args){return EDITIONS[STATE].officeCard(...args)}'
+    assert common.count(card)==1,'officeCard dispatcher'
+    common=common.replace(card,'function officeCard(...args){return withDirections(EDITIONS[STATE].officeCard(...args),args[0])}')
     # Only labels a state actually uses for statewide records count as statewide. A state
     # name alone is not enough: New York, Ohio and Utah are also county names.
     common=re.sub(r'^const national=.*$',"const national=a=>['statewide','national','federal',...EDITIONS[STATE].statewideNames].includes(a.toLowerCase());",common,flags=re.M)
