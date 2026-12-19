@@ -5,7 +5,7 @@ const authorized=JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-bin
 const nodes=Object.fromEntries(['bingo-county','bingo-kind','bingo-day','bingo-time','hidden-note','flyer','bingo-search','bingo-reset','bingo-print','count','listings','bingo-submit','submit-venue','submit-county','submit-info','submit-source','submit-contact','bingo-nearby','bingo-zip','bingo-radius','nearby-status'].map(id=>[id,{value:'',innerHTML:'',textContent:'',options:[],addEventListener(){}}]));nodes['bingo-county'].options=[{value:''},...JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-county-veterans-offices.json'),'utf8')).map(c=>({value:c.county}))];
 class GuideDate extends Date {constructor(...args){super(...(args.length?args:['2026-10-09T12:00:00Z']))}}
 const context=vm.createContext({Date:GuideDate,URL,URLSearchParams,document:{getElementById:id=>nodes[id]},location:{href:'https://example.org/bingo.html',search:''},history:{replaceState(){}},window:{print(){}}});vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
-const built=JSON.parse(vm.runInContext('JSON.stringify(BINGO)',context));assert(built.filter(r=>r.also_sold).length>300&&built.every(r=>!r.also_sold||r.license_number),'session extras come from the state report');assert.deepEqual(built.map(({also_sold,lat,lon,...r})=>r),combined);{const pts=JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-bingo-geocodes.json'),'utf8')).points;assert(built.every(r=>pts[r.address]?r.lat===pts[r.address].lat&&r.lon===pts[r.address].lon:r.lat===undefined),'map points come only from the street-address geocodes');assert(built.filter(r=>r.lat!=null).length>600,'most listings have a street-address point')}
+const built=JSON.parse(vm.runInContext('JSON.stringify(BINGO)',context));assert(built.filter(r=>r.also_sold).length>300&&built.every(r=>!r.also_sold||r.license_number),'session extras come from the state report');assert.deepEqual(built.map(({also_sold,lat,lon,calendar,...r})=>r),combined);{const pts=JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-bingo-geocodes.json'),'utf8')).points;assert(built.every(r=>pts[r.address]?r.lat===pts[r.address].lat&&r.lon===pts[r.address].lon:r.lat===undefined),'map points come only from the street-address geocodes');assert(built.filter(r=>r.lat!=null).length>600,'most listings have a street-address point')}
 assert.equal(vm.runInContext("filteredBingo('Morrow','charitable','').length",context),3);assert.equal(vm.runInContext("filteredBingo('Knox','senior','').length",context),1);assert.equal(vm.runInContext("filteredBingo('Morrow','senior','').length",context),0);assert.equal(vm.runInContext("filteredBingo('','','cardington').length",context),1);
 assert.equal(new Set(canonical.map(r=>r.id)).size,canonical.length);assert.equal(canonical.filter(r=>r.firsthand_confirmation).length,2);
 for(const r of canonical){assert.equal(r.state,'OH');assert.equal(!!r.license_number,r.category==='charitable');assert.equal(r.accessibility,null);assert(r.sources.length);for(const s of r.sources)assert(new URL(s.url).protocol==='https:');const card=nodes.listings.innerHTML.split(`id="${r.id}"`)[1]?.split('</article>')[0];assert(!card.includes('Not yet verified'));assert(card.includes('Add or update details'));}
@@ -248,3 +248,26 @@ for(const [confirmed,today,expected] of [[null,'2026-11-12',false],['2026-11-12'
 assert(vm.runInContext(`verifiedBadge({hall_confirmed_on:'2026-03-04'},'2026-11-12')`,context).includes('Verified · Mar 2026'));
 assert.equal(vm.runInContext(`verifiedBadge({hall_confirmed_on:'2024-03-04'},'2026-11-12')`,context),'');
 console.log('PASS: November closures, monthly calendar precedence and Humane Society venue isolation.');
+
+// December 19, 2026: the national finder's few-or-none help, "This weekend" and calendar data on the Ohio finder.
+assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(weekendDates('2026-10-09'))",context)),['2026-10-10','2026-10-11']);
+assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(weekendDates('2026-10-11'))",context)),['2026-10-11']);
+assert.equal(vm.runInContext("nextBingoDate(BINGO.find(r=>r.id==='cardington-legion-97'),'weekend','2026-10-09')",context),'2026-10-10');
+assert.equal(vm.runInContext("nextBingoDate(BINGO.find(r=>r.id==='cardington-legion-97'),'weekend','2026-10-12')",context),'2026-10-17');
+assert(html.includes('day=weekend#count">Bingo this weekend</a>')&&html.includes('<option value="weekend">This weekend</option>'));
+assert(vm.runInContext("whenLabel('2026-10-09','2026-10-09')",context).startsWith('Today, ')&&vm.runInContext("whenLabel('2026-10-10','2026-10-09')",context).startsWith('Tomorrow, '));
+vm.runInContext("activeZip='43334'",context);
+const near=vm.runInContext("widenNote({rows:[],all:nearbyBingo(filteredBingo('','bingo','').filter(r=>!licenseOnly(r,'2026-10-09')),'43334',Infinity),radius:10,day:'',time:'',county:'',q:'',kind:'bingo',limited:true,today:'2026-10-09'})",context);
+assert(/The closest place is (under 1 mile|about \d+ miles?) away\./.test(near)&&near.includes('data-radius="25"')&&near.includes('findbingo.org/?zip=43334&amp;radius=10'),near);
+assert(!/\d+ (places|games|halls)/.test(near),'distances only, never a count');
+const many=vm.runInContext("widenNote({rows:new Array(6).fill({}),all:[],radius:50,day:'',time:'',county:'',q:'',kind:'',limited:true,today:'2026-10-09'})",context);assert.equal(many,'');
+vm.runInContext("activeZip='15001'",context);
+assert(vm.runInContext("widenNote({rows:new Array(6).fill({}),all:[],radius:50,day:'',time:'',county:'',q:'',kind:'',limited:true,today:'2026-10-09'})",context).includes('is outside Ohio'));
+vm.runInContext("activeZip=''",context);
+// Calendar buttons only for weekly games whose wording gives a clear first-game time (scripts/bingo_calendar.py).
+assert.deepEqual(built.find(r=>r.id==='cardington-legion-97').calendar,[{day:6,start:'18:00',end:''}]);
+const cal=built.filter(r=>r.calendar);assert(cal.length>=30,'most clear weekly schedules get a calendar button');
+assert(cal.every(r=>r.session_days&&!r.session_monthly&&!r.session_dates&&!r.session_excluded_dates&&!r.schedule_source&&!r.schedule_valid_until&&!/not every|about|call for|varies/i.test(r.schedule)));
+assert(cal.every(r=>r.calendar.every(c=>r.session_days.includes(c.day)&&/^\d\d:\d\d$/.test(c.start))));
+assert(html.includes('<ul class="sessions" data-weekly hidden>'));
+console.log('PASS: closest places and one-tap widen, outside-Ohio hand-off, this weekend, Today/Tomorrow labels and weekly calendar times.');
