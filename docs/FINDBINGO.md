@@ -78,6 +78,24 @@ finder no longer stops there:
 - Distances only, never a count of places (the no-counts rule). `tests/findbingo.cjs` checks Key West, Denver, Atlanta
   on a Monday, Philadelphia and an Ohio ZIP.
 
+**The Ohio finder (findbingo.org/ohio/) got the same help the same day** (`scripts/bingo_edition.py`):
+
+- With fewer than five places in range, "The closest places we know of" (none in range) or "A little farther away" lists
+  the nearest ones beyond the distance, and a box under the count says how far the closest is and offers "Search within
+  N miles" for the next distances that find more, "Show any day and time" and "Clear the county and name search" when
+  those filters hide places in range. Each tap counts as `search/ohio-zip/widen/...`. The "N places within X miles"
+  count line is unchanged (Travis is deciding its wording).
+- A ZIP code outside Ohio (the finder reads neighboring states' ZIP codes too) gets a link to the national finder with
+  the same ZIP; a short list in Ohio gets "Near a state line? See bingo in nearby states on Find Bingo".
+- "Bingo this weekend" joins the quick searches and the day menu (the coming Saturday and Sunday; just Sunday on a
+  Sunday). Quick searches now filter in place, keep the ZIP code and show which one is on.
+- "Next game" reads "Today, ..." or "Tomorrow, ..." when it is.
+- **Calendar buttons** ("Add Saturday's game to my calendar", Google Calendar) appear only on weekly games whose
+  wording leaves no doubt: `scripts/bingo_calendar.py` reads the first-game time from the schedule sentence and gives
+  none for monthly or listed-date games, skipped dates, end dates, older or secondhand sources, hedged wording ("not
+  every", "about", "call for", "holiday"...) or more than one possible start time. Doors, kitchen and sales times are
+  not game times. `tests/bingo.cjs` checks it.
+
 ## Calendar, share and quick days (added December 19, 2026)
 
 Event finders (Eventbrite, Meetup, Google's event results) let people save and pass on a game in one tap. Find Bingo
