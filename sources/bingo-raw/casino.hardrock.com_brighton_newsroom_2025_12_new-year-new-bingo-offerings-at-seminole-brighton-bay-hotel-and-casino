@@ -1,0 +1,2835 @@
+
+
+
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head>
+<link href="/brighton/-/media/feature/experience-accelerator/bootstrap/bootstrap/styles/optimized-min.css?rev=47abd0c853044730bae334807ab277bb&t=20201009T153503Z" rel="stylesheet" /><link href="/brighton/-/media/themes/shrss/base/shrss-core-libraries/styles/optimized-min.css?rev=74fa772d5e2a4975aab73829662e4522&t=20240516T132815Z" rel="stylesheet" /><link href="/brighton/-/media/base-themes/main-theme/styles/optimized-min.css?rev=1618bc220a75456bbfe6b9d05e394ea4&t=20210608T024411Z" rel="stylesheet" /><link href="/brighton/-/media/themes/shrss/hotel-and-casino/hotel-and-casino-theme/styles/optimized-min.css?rev=5948162c423a49119b05ea5f8864a71e&t=20240703T135100Z" rel="stylesheet" />    
+    
+
+
+<script type='text/javascript' src='//tags.tiqcdn.com/utag/hardrock/main/prod/utag.sync.js'></script>
+
+
+<!-- OneTrust -->
+<script>
+(function (w, d) {
+  var host = (w.location.hostname || "").toLowerCase();
+  var isHardrock = (host === "hardrock.com" || host.endsWith(".hardrock.com"));
+  if (!isHardrock) return;
+
+  var CFG = {
+    lang: "en",
+    ids: {
+      "landing.hardrock.com":       "68ff37f9-7cef-4ab3-9b0f-3af768e194e8",
+      "seminole.hardrock.com":      "68ff37f9-7cef-4ab3-9b0f-3af768e194e8",
+      "casino.hardrock.com":        "68ff37f9-7cef-4ab3-9b0f-3af768e194e8",
+      "careers.hardrock.com":       "68ff37f9-7cef-4ab3-9b0f-3af768e194e8",
+      "rocktane.hardrock.com":      "68ff37f9-7cef-4ab3-9b0f-3af768e194e8",
+      "entertainment.hardrock.com": "68ff37f9-7cef-4ab3-9b0f-3af768e194e8",
+      "rocksino.hardrock.com":      "68ff37f9-7cef-4ab3-9b0f-3af768e194e8"
+    },
+    defaultId: "68ff37f9-7cef-4ab3-9b0f-3af768e194e8"
+  };
+
+  var otId = CFG.ids[host] || CFG.defaultId;
+
+  w.OptanonWrapper = w.OptanonWrapper || function () {};
+
+  var s = d.createElement("script");
+  s.src = "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js";
+  s.async = true;
+  s.type = "text/javascript";
+  s.charset = "UTF-8";
+  s.setAttribute("data-domain-script", otId);
+  s.setAttribute("data-language", CFG.lang);
+  (d.head || d.getElementsByTagName("head")[0] || d.documentElement).appendChild(s);
+
+})(window, document);
+</script>
+<!-- OneTrust -->
+
+<style>
+/* Global */
+html{scroll-behavior:smooth;}
+:target{scroll-margin-top:100px;}
+.youtube-video {aspect-ratio: 16 / 9; width: 100%;} /* YouTube Responsive Embed */
+.mt-30, .mt-32 { margin-top: 32px !important; }
+.pl-15 { padding-left: 15px !important; }
+.pr-15 { padding-right: 15px !important; }
+.pb-15 { padding-bottom: 15px !important; }
+.pt-15 { padding-top: 15px !important; }
+.pl-30 { padding-left: 30px !important; }
+.pr-30 { padding-right: 30px !important; }
+.pb-30 { padding-bottom: 30px !important; }
+.pt-30 { padding-top: 30px !important; }
+.custom-terms {font-size: .76666666667rem !important; line-height: 1.5 !important;}
+.custom-center { text-align: center; display: block; margin: 0 auto; }
+.custom-red { color: red !important; }
+.text-center { text-align: center !important; display: block !important;  }
+.text-uppercase { text-transform: uppercase !important;}
+.text-bold { font-weight: bold !important;}
+.text-italics { font-style: italic !important;}
+.text-weight-300 { font-weight: 300 !important; }
+.text-underline { text-decoration: underline !important; font-weight: 700;; }
+.custom-cols-2 {   -webkit-column-count: 2; /* Chrome, Safari, Opera */    -moz-column-count: 2; /* Firefox */    column-count: 2;}
+.custom-cols-3 {   -webkit-column-count: 3; /* Chrome, Safari, Opera */    -moz-column-count: 3; /* Firefox */    column-count: 3;}
+.custom-cols-4 {   -webkit-column-count: 4; /* Chrome, Safari, Opera */    -moz-column-count: 4; /* Firefox */    column-count: 4;}
+.custom-cols-2 li, .custom-cols-3 li, .custom-cols-4 li { list-style-type: disc; }
+.no-transform {text-transform: none !important;}
+.grid-subheading { text-transform: uppercase; font-size: 1.6rem;}
+.hide-fromallbutpage  { display: none; }
+.text-transform-none {     text-transform: none !important; }
+.component-content-800 { display: block; margin:0 auto; width: 100%; max-width: 800px !important; padding: 0 32px !important;  }
+.component-content-600 { display: block; margin:0 auto; width: 100%; max-width: 600px !important; padding: 0 32px !important;  }
+#header > .row > .component.container-fluid.col-12.col-xs-12 { background-color: #474747; }
+/* Crown */
+.main-header .main-header-top__right .link a, .main-header .main-header-logo__text .link a { padding: 12px 16px !important ; }
+.is-hardrock-tampa-hollywood .main-header-top { border-bottom: 1px solid #1F1F1F !important; }
+.link-brand { color: #eee !important; }
+.link-brand-sga { color: #000 !important; }
+.link-brand span, .link-brand-sga span { padding-left:8px; color: #cf9f35 !important }
+.link-brand, .link-brand-sga, .main-header .main-header-logo__text ul li:first-child a { padding-right: 0 !important; }
+.link-lob { text-transform: none !important; color: #999 !important; }
+.main-header .main-header-logo__text ul li:not(.first) a { padding: 12px 8px !important; }
+@media only screen and (max-width:1023px) {
+     .link-lob, .link-brand-sga { padding: 8px 0 8px 10% !important;  text-transform: none !important }
+     .hide-menu-desktop a { text-transform: none !important }
+    .is-hardrock-tampa-hollywood .main-navigation__item.main-navigation__item--active, .is-hardrock-tampa-hollywood .main-navigation__item:hover, .is-hardrock-tampa-hollywood .main-navigation li.main-navigation__item--active, .is-hardrock-tampa-hollywood .main-navigation li:hover {    background: #1F1F1F !important; ; }
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(1) { background: #181818 !important; }
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(2) { background: #181818 !important; }
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(3) { border-bottom: none !important;  margin-top: 24px; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(4) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(5) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(6) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(7) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(8) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(9) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(10) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(11) { border-bottom: none !important; } 
+   .is-hardrock-tampa-hollywood .main-header--dark .main-navigation ul.main-navigation__list li:nth-child(12) { border-bottom: none !important; } 
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(3) a, .main-navigation__list-hob .main-navigation__list li a:nth-child(3) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(4) a, .main-navigation__list-hob .main-navigation__list li:nth-child(4) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(5) a, .main-navigation__list-hob .main-navigation__list li:nth-child(5) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(6) a, .main-navigation__list-hob .main-navigation__list li:nth-child(6) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(7) a, .main-navigation__list-hob .main-navigation__list li:nth-child(7) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(8) a, .main-navigation__list-hob .main-navigation__list li:nth-child(8) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(9) a, .main-navigation__list-hob .main-navigation__list li:nth-child(9) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(10) a, .main-navigation__list-hob .main-navigation__list li:nth-child(10) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(11) a, .main-navigation__list-hob .main-navigation__list li:nth-child(11) a { padding: 8px 0 8px 10% !important; }
+   .main-navigation__toplink--mobile .main-navigation__list li:nth-child(12) a, .main-navigation__list-hob .main-navigation__list li:nth-child(12) a { padding: 8px 0 8px 10% !important; }
+}
+/* SP-3735: Accordion */
+.component-accordion .component-content { max-width: 1140px !important; padding: 0 !important;}
+.component-accordion__title {  text-transform: none !important; font-weight: bold !important; font-size: 18px !important; font-size: 1.125rem !important; }
+.component-accordion__item p { padding-bottom: 8px; }
+.component-accordion h3, .component-accordion .h3 { padding-top: 32px !important; padding-bottom: 8px !important; font-weight: bold; font-size: 16px !important;}
+.component-accordion h4, .component-accordion .h4 { padding-top: 24px !important; padding-bottom: 8px !important; font-weight: bold; font-size: 14px !important;}
+.component-accordion__content ul li {line-height: 1.5; padding-bottom: 8px;}
+/* SP-3563: FILTER DATE RANGE */
+.facet-eventdaterange .facetContainer LI:first-child {display: none !important;}
+.facet-search-filter .selectall {display: none !important;}
+/* SP-4803: RTE Buttons */
+.btn_w184 { width: 245px !important; margin: 40px 0 !important; }
+.btn_245 { width: 245px !important;  }
+/* SP-4804: Page Headings */
+.heading__title, h1, .h1, .sectionheading__title { font-size: 42px !important; front-size: 2.625rem !important; line-height: 50px !important; text-align: left !important; font-weight:normal !important; margin-bottom: 30px !important;}
+h2, .h2 { font-size: 24px !important; front-size: 1.500rem !important; line-height: 26px !important; padding-bottom: 16px;  }
+h3, .h3 { font-size: 18px !important; front-size: 1.125rem !important; line-height: 22px !important; padding-bottom: 16px; }
+/* Loyalty */
+@media screen and (min-width: 992px) {   .main-header-dashboard__col--status .dial-personalized { padding-left: 10px !important;}   .main-header-dashboard__col--status .dial-personalized:before { left: 0 !important; } }
+/* Booking Widget */
+.tabs-container { min-height: 331px !important;  }
+.tabs-heading li>div { padding: 4px 4px !important; }
+.tabs-heading li>div .field-heading { font-size: 14px !important;}
+.drawer-tabs .tabs-heading li { margin: 8px 4px 0 0 !important; } 
+@media screen and (min-width: 768px) { .booking__inner .booking-hotel__special-rates {min-height: 350px !important;  } }
+@media screen and (max-width: 767px) {.drawer-tabs .tabs-inner { padding: 20px 8px !important; } }
+/* Forms */
+form h2 { padding-bottom: 32px !important; padding-top: 0 !important; font-weight: bold; padding-left: 15px !important; padding-right: 15px !important;}
+/* Multi Column */
+.component-multi-feature--column h3, .component-multi-feature--column .h3 { padding-bottom: 8px !important; padding-top: 16px !important; }
+.component-multi-feature--column h2, .component-multi-feature--column .h2 { padding-bottom: 16px !important; padding-top: 0 !important;  }
+/* Grid Heading */
+.contentgrid__title .heading__title { text-align: center !important; margin-bottom: 30px !important; font-weight: 500 !important;}
+/* Card Heading */
+.ccard--event__content { padding-top: 15px!important; padding-bottom: 0 !important; }
+.event-detail--title { text-align: left !important; margin-bottom: 30px !important;}
+.ccard--event__title {font-size: 22px !important; front-size: 1.375rem !important; line-height: 28px !important; padding-bottom: 0 !important; padding-top: 8px !important; letter-spacing: 0 !important;} 
+.listCCard__title {font-size: 24px !important; front-size: 1.500rem !important; line-height: 30px !important; padding-bottom: 0 !important; padding-top: 4px !important; letter-spacing: 0 !important;} 
+.gcard__title {font-size: 22px !important; front-size: 1.375rem !important; line-height: 28px !important; padding-bottom: 0 !important; padding-top:0 !important; color: #000 !important; letter-spacing: 0 !important;} 
+ /* Section Heading */
+.sectionheading__title { font-size: 42px !important; front-size: 2.625rem !important; line-height: 50px !important; text-align: center !important; font-weight:normal !important;  text-transform: none !important; padding-top: 0 !important; padding-bottom:0 !important; }
+.sectionheading h3, .sectionheading h4 { padding-top: 32px !important; padding-bottom: 8px !important;}
+.sectionheading h3:first-child, .sectionheading h4:first-child { padding-top: 0px !important;}
+/* Text */
+.heading p { text-align:  left !important; }
+.font-small { font-size: 12px; font-size: 0.750rem; line-height: 20px; }
+/* Lists */
+main .component.content ul, ul, main .component.content ol, ol { list-style-position: inside !important;}
+.heading ul { padding: 24px 0 32px 0; line-height: 1.75;} 
+/* Events & Promos */
+ul.search-result-list li .ccard.promoCard .ccard__image {  height: 200px !important }
+@media screen and (max-width: 991px) { ul.search-result-list li .ccard.promoCard .ccard__image {  height: 126px !important} }
+@media screen and (max-width: 767px) { ul.search-result-list li .ccard.promoCard .ccard__image {  height: 287px !important} }
+@media screen and (max-width: 449px) { ul.search-result-list li .ccard.promoCard .ccard__image {  height: 213px !important} }
+/* Hide & Show */
+@media screen and (min-width: 768px) {  .hide-desktop { display: none !important; } }
+@media screen and (max-width: 768px) {  .hide-mobile { display: none !important; } }
+@media screen and (max-width: 1023px) {  .hide-tablet-portrait { display: none !important; } }
+ @media only screen and (min-width: 768px) and (max-width: 1200px)  {  .hide-tablet { display: none !important; } }
+.hide-all, .hide { display: none !important}
+
+/* Legal Pages */
+.custom-legal_pages .custom-legal_dates { margin-bottom: 32px; }
+.custom-legal_pages .custom-legal_dates small { display: block; margin-bottom: 8px; font-size:95% !important;}
+.custom-legal_pages h2 {  padding-top: 32px !important; }
+.custom-legal_pages .alert-secondary {color: #41464b !important; background-color: #e2e3e5 !important; border: 1px solid #d3d6d8 !important; border-radius: none !important; }
+.custom-legal_light p, .custom-legal_light h2 { color: #666 !important;}
+
+/* Event Cards in Grid */
+@media screen and (min-width: 1200px) {  .is-hardrock-tampa-hollywood .search-results.horizontal ul.search-result-list .ccard.jsCard.eventCard .ccard--event__footer .ccard--event__btn-buy { max-width: 136px !important; min-width:130px !important; } }
+
+/* Generic Card */
+.is-hardrock-tampa-hollywood .search-results-carousel.contentgrid__wrapper.horizontal .ccard--event__content, .is-hardrock-tampa-hollywood .search-results.contentgrid__wrapper.horizontal .ccard--event__content {padding-bottom: 0 !important; }
+@media screen and (min-width: 768px) { event__content__inner, .ccard--event__content__inner {padding-bottom: 0px; } }
+
+/* Stories */
+.story-detail__content p, .is-sga-corporate .story-detail__content p, .is-hardrock-tampa-hollywood .story-detail__content p { line-height: 145% !important;  }
+
+/* Events */
+.phone__free { background-color: #002A9D;padding: 4px 12px;color: #fff;border-radius: 20px;display: inline-block;margin-bottom: 8px;margin-top: 4px;font-size: 10px;text-transform: uppercase; }
+.event-detail--disclaimer .text-black { color: #000 !important; }
+</style>
+
+<style>
+/* Map */
+@media screen and (max-width: 767px) { .map-container { margin: 32px 0  !important; min-height: 465px !important;  } }
+@media screen and (min-width: 768px) { .map-container { min-height: 510px  !important;  } }
+@media screen and (min-width: 992px) { .map-container { min-height: 465px !important;  } }
+.btn__tertiary { background: #333; color: #fff !important; border: 1px solid #333; }
+
+/* SP-7488: Hero Secondary Button */
+.btn-hero-white .btn__secondary { color: #fff !important; border-color: #fff !important }
+.btn-hero-black .btn__secondary { color: #000 !important; border-color: #000 !important }
+.btn-hero-white .btn__secondary:hover, .btn-hero-black .btn__secondary:hover { color: #ccc !important; border-color: #ccc !important }
+</style>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://player.vimeo.com/api/player.js"></script>
+
+<noscript>
+<style>
+/* breakpoints */
+.main-slider { visibility: visible;  opacity: 1;  height: auto;}
+.main-slider .main-slider--left-aligned { position: relative; }
+.main-slider .main-slider--left-aligned .caption { position: absolute;  opacity: 1; }
+#content .component.row-splitter, #footer .component.row-splitter {  display: block; }
+ul.search-result-list {  flex-wrap: wrap !important;  justify-content: center !important;}
+@media only screen and (max-width: 767px) {  .main-header .logo-image-container {    display: block !important;  } }
+@media only screen and (max-width: 767px) {  .main-header-bottom .main-header-wildcard,  .main-header-logo { display: none !important;  } }
+.imageGallery__main.js_imageGalleryMain {  position: relative;  width: 100%;  margin: 0; }
+.imageGallery__main.js_imageGalleryMain .imageGallery__main__item {  position: relative;  display: block;  width: 100%;  z-index: 1;  margin: 10px auto; }
+.imageGallery__main.js_imageGalleryMain .imageGallery__main__item.overlay {  position: relative;  display: block;  width: 100%;  z-index: 1;  margin: 10px auto; }
+.imageGallery__main.js_imageGalleryMain .imageGallery__main__item.overlay img {  width: 100%; }
+@media only screen and (max-width: 767px) {  .imageGallery__main.js_imageGalleryMain .imageGallery__main__item.overlay { padding: 0px 20px;  } }
+.imageGallery__main.js_imageGalleryMain .imageGallery__main__item img {  width: 100%; }
+@media only screen and (max-width: 767px) {  .imageGallery__main.js_imageGalleryMain .imageGallery__main__item {    padding: 0px 20px;  } }
+.imageGallery__thumbnails.js_imageGalleryThumbnails {  display: none !important; }
+
+@media only screen and (max-width: 767px) {
+  .imageGallery__main__item__content { display: block; position: absolute; bottom: 0px; width: 92%;    padding: 0 20px 20px;  }
+  .imageGallery__main__item__content h2 {    padding-bottom: 0;  }
+  .imageGallery__main__item__content h2.imageGallery__item__title {    color: #ffffff;  }
+  .imageGallery__main__item__content .imageGallery__item__description {    color: #ffffff;}
+}
+.embed-player.slide-media {  width: 100%; }
+.component.shrss-facet-summary {  display: none !important;}
+.event-filter, .search-box {  display: none !important;}
+.search-results.contentgrid__wrapper.horizontal ul.search-result-list > li:has(div.listCCard) {  flex: unset !important;  max-width: 100% !important;  width: 100% !important;  display: block; }
+.search-results.contentgrid__wrapper.horizontal ul.search-result-list > li:has(div.tilecard__wrapper) {  padding-bottom: 10px; }
+.search-results.contentgrid__wrapper.horizontal ul.search-result-list > li:has(div.promoCard),
+.search-results-carousel.contentgrid__wrapper.horizontal.contentgridcarousel ul.search-result-list li:not(.slick-slide) {  padding-bottom: 10px !important; }
+.component-content > div.no-results {  display: none !important;  position: relative; }
+.component-content > div.no-results:after {  /*content: "";    position: absolute;    background: #fff;    width: 100%;    height: 100px;    left: 0;*/ }
+.component-content > div.no-results + .progress {  display: none !important; }
+body.story-detail--body .search-results.contentgrid__wrapper.horizontal ul.search-result-list > li {  padding-bottom: 10px; }
+body.story-detail--body .search-results.scard--vertical .storylist__content {  width: calc(100% - 150px);   float: left;}
+body.story-detail--body .vertical.scard--vertical .storylist__image__wrapper {  width: 150px; }
+body.story-detail--body .component-content:has(div.no-results) {  display: none !important; }
+body.story-detail--body .contentgrid__wrapper:has(div.component-content):has(div.no-results) {display: none !important;}
+body.story-detail--body .contentgrid__wrapper:has(div.component-content):has(div.js-disabled) {display: block !important; text-align: center !important;}
+.contentgrid__wrapper:has(div.component-content):has(div.no-results) {  display: none !important; }
+.contentgrid__wrapper:has(div.component-content):has(div.js-disabled) {  display: block !important;  text-align: center !important; }
+noscript {  width: 100%; }
+.search-result-list li .hasMultipleEvents + .hasMultipleEvents {  display: none; }
+</style>
+</noscript>
+
+<!-- Browser Icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="https://casino.hardrock.com/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/logos-and-icons/brighton-bay-favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://casino.hardrock.com/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/logos-and-icons/brighton-bay-favicon-16x16.png">
+<!-- End Browser Icons -->
+
+<style>
+/* hamburger menu*/
+@media only screen and (max-width:1023px) {
+    .main-navigation__mobile li:nth-child(10) { padding-top: 24px !important;}
+   .main-navigation__mobile.hide .primary-link--mobile:nth-child(n+10)  a { text-transform: none !important; padding-top: 8px !important; padding-bottom: 8px !important;  color: #999 !important }
+}
+#header > .row > .component.container-fluid.col-12.col-xs-12 { background-color: transparent !important; }
+</style>
+
+<style>
+/* Footer & Contact Us Page */
+.inquiries-items .chat, #contact-options .chat, #launchChatButton {display:flex!important;} /* change to "flex" to unhide , change to "none" to hide */
+@media only screen and (min-width: 768px) { .is-seminole-brighton  .main-footer { padding: 24px 0; } }
+/* Footer Main Links */
+.is-seminole-brighton  .main-footer .link .footer_heading { color: #FFF; font-size: 14px; font-weight: 700; line-height: 22px; text-decoration: none; display: block;  }
+.is-seminole-brighton  .main-footer .link .footer_heading:hover, .is-seminole-brighton  .main-footer .link .footer_heading:focus,  .is-seminole-brighton  .main-footer .link .footer_heading:active {  color: #FFF !important;  text-decoration: none !important;  opacity: 1 !important; cursor: default; }
+.is-seminole-brighton  .main-footer-nav li { line-height: 180% !important }
+.is-seminole-brighton  .main-footer .link .footer_last_link { padding-bottom: 24px; }
+.is-seminole-brighton  .main-footer .link .footer_last_link_fix { padding-bottom: 48px; }
+@media(max-width:768px){ .is-seminole-brighton  .main-footer .link .footer_last_link_fix { padding-bottom: 24px; } }
+/* Inquiries */
+#inquiries_block{width:100%;height:100%;display:inline-flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:4px;margin-bottom:48px;}
+#inquiries_block .inquiries-title{text-align:center;display:flex;flex-direction:column;justify-content:center;color:#fff;font-size:14px;font-weight:700;line-height:22px;}
+.inquiries-items{display:inline-flex;justify-content:center;align-items:center;gap:16px;}
+.inquiry-item{display:flex;align-items:center;gap:4px;overflow:hidden;}
+.inquiry-item img{width:22px;height:22px;display:block;}
+.inquiry-item a{text-decoration:none;color:#CDCDCD;font-size:14px;font-weight:600;line-height:22px;display:flex;flex-direction:column;justify-content:center;}
+.inquiry-item a:hover, .inquiry-item:hover {color:#fff !important;}
+@media(max-width:768px){  #inquiries_block{align-items:center;margin-top:24px;}  .inquiries-items{flex-direction:column;gap:12px;} }
+/* 3rd Col responsiveness */
+@media (min-width: 768px) {  .is-seminole-brighton  .main-footer-info__wrap h5, .is-seminole-brighton  .main-footer h5 { text-align: left !important;  } }
+@media (max-width: 767px) {  
+  .is-seminole-brighton  .main-footer-info #get_directions { margin-top: 24px !important;  } 
+  .is-seminole-brighton  .main-footer-info #get_directions { align-items: center !important;    text-align: center !important;}
+  .is-seminole-brighton  .main-footer-info #get_directions > div { justify-content: center !important;  }
+  .is-seminole-brighton  .main-footer-info #get_directions a { text-align: center !important;  }
+  .is-seminole-brighton  .main-footer-info #inquiries_block { align-items: center !important; text-align: center !important; margin-bottom: 24px !important;  }
+  .is-seminole-brighton  .main-footer-info #inquiries_block > div:first-child { align-items: center !important; text-align: center !important;  }
+  .is-seminole-brighton  .main-footer-info #inquiries_block > div:nth-child(2) { justify-content: center !important; align-items: center !important; gap: 16px !important;  }
+  .is-seminole-brighton  .main-footer-info #inquiries_block > div:nth-child(2) > div { justify-content: center !important; align-items: center !important;  }
+  .is-seminole-brighton  .main-footer-info #inquiries_block a { text-align: center !important; align-items: center !important;  }
+  .is-seminole-brighton  .main-footer-info__wrap { text-align: center !important; width: 100% !important; display: flex !important; justify-content: center !important;  }
+  .is-seminole-brighton  .main-footer-info__wrap .component-content { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;  }
+  .is-seminole-brighton  .main-footer-info__wrap h5, .is-seminole-brighton  .main-footer h5 { text-align: center !important; width: 100%;  }
+  .is-seminole-brighton  .main-footer-info__wrap ul { display: flex !important; justify-content: center !important; align-items: center !important; gap: 16px !important; padding: 0;  }
+  .is-seminole-brighton  .main-footer-info__wrap ul li { display: flex !important; justify-content: center !important; align-items: center !important;  }
+  .is-seminole-brighton  .main-footer-info__wrap .footer-social-link i { font-size: 20px !important;  }
+  .main-footer-info__wrap::before { display: none !important; .main-footer-info__wrap::before !important;}
+}
+/* Footer Social Icons */
+.is-seminole-brighton  .main-footer h5 { color: white; font-size: 14px; font-weight: 700; line-height: 22px; text-transform: capitalize; }
+.main-footer-info__wrap { padding: 15px !important; }
+.is-seminole-brighton  .main-footer h5 { margin-bottom: 4px !important;  text-align: left; }
+.is-seminole-brighton  .main-footer-info__wrap .component-content ul { text-align: left !important; }
+</style>
+
+
+    <title>New Year, New Bingo Offerings at Seminole Brighton Bay Hotel & Casino</title>
+
+
+<link rel="canonical" href="https://casino.hardrock.com/brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino" />
+
+
+
+    <link href="https://casino.hardrock.com/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/logos-and-icons/brighton-bay-favicon.ico?rev=8192ed79293f437a85b221b006225124" rel="shortcut icon" />
+
+
+
+<meta property="og:description"  content="Seminole Brighton Bay Hotel & Casino is kicking off the New Year with exciting new Bingo offerings beginning January 4, 2026, including an updated schedule and enhanced programming." /><meta property="og:type"  content="website" /><meta property="og:image"  content="https://casino.hardrock.com/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/newsroom/category-images/hc-bri-bingo-newsroom-708x400.jpg?rev=0948eabd39214a7b8dc138aa34373475" /><meta property="og:title"  content="New Year, New Bingo Offerings" /><meta property="og:url"  content="https://casino.hardrock.com/brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino" /><meta property="og:image"  content="https://casino.hardrock.com/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/newsroom/category-images/hc-bri-bingo-newsroom-708x400.jpg?rev=0948eabd39214a7b8dc138aa34373475" />
+
+
+<meta  name="description" content="Seminole Brighton Bay Hotel & Casino is kicking off the New Year with exciting new Bingo offerings beginning January 4, 2026, including an updated schedule and enhanced programming." />
+
+
+
+
+
+<meta property="twitter:image"  content="https://casino.hardrock.com/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/newsroom/category-images/hc-bri-bingo-newsroom-708x400.jpg?rev=0948eabd39214a7b8dc138aa34373475" /><meta property="twitter:description"  content="Seminole Brighton Bay Hotel & Casino is kicking off the New Year with exciting new Bingo offerings beginning January 4, 2026, including an updated schedule and enhanced programming." /><meta property="twitter:title"  content="New Year, New Bingo Offerings" /><meta property="twitter:card"  content="summary" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://player.vimeo.com/api/player.js"></script>
+
+<link rel="preload" href="/-/media/themes/shrss/hotel-and-casino/hotel-and-casino-theme/fonts/webfonts/fa-brands-400-woff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/-/media/themes/shrss/hotel-and-casino/hotel-and-casino-theme/fonts/webfonts/fa-regular-400-woff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/-/media/themes/shrss/hotel-and-casino/hotel-and-casino-theme/fonts/webfonts/fa-solid-900-woff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/-/media/themes/shrss/hotel-and-casino/hotel-and-casino-theme/fonts/webfonts/fa-v4compatibility-woff.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/-/media/themes/shrss/base/shrss-core-libraries/styles/allmin.css">
+
+
+</head>
+<body class="story-detail--body default-device bodyclass is-seminole-brighton">
+    
+
+
+<script type="text/javascript" id="tealium-data" data-page-lob="casino">
+var utag_data = {
+  site_language: "en",
+  page_brand: "hri",
+  page_location_country: "united states",
+  page_lob: "casino",
+  page_location_property_id: "cc032",
+  user_device_platform: "web",
+  tealium_event: "casino_page_view",
+  page_name: "new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino",
+  page_domain_name: "casino.hardrock.com/brighton",
+  page_full_url: "https://casino.hardrock.com/brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino",
+  page_url: "https://casino.hardrock.com/brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino",
+  page_short_name: "new year new bingo offerings at seminole brighton bay hotel and casino",
+  page_title: "new year, new bingo offerings at seminole brighton bay hotel & casino",
+  previous_page: "",
+  page_site_section: "newsroom",
+  page_sub_section_1: "2025",
+  page_sub_section_2: "12",
+  page_sub_section_3: "new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino",
+  page_path: "brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino",
+  user_login_status: "logged out"
+};
+</script>
+<script type="text/javascript" id="tealium-tracking"> (function(a,b,c,d){ a='//tags.tiqcdn.com/utag/hardrock/main/prod/utag.js'; b=document; c='script'; d=b.createElement(c); d.src=a; d.type='text/java'+c; d.async=true; a=b.getElementsByTagName(c)[0]; a.parentNode.insertBefore(d,a); })(); </script>
+
+
+
+<!-- HCS-25338  -->
+<script>
+setTimeout(() => {
+    const elements = document.querySelectorAll('.is-sga-careers .tilecard__wrapper .tilecard__image');
+    elements.forEach(element => {
+      element.style.height = "233px";
+    });
+  }, 3000);
+</script>
+
+<!-- Language Selector Update for all sites HCS-28294 -->
+<script>
+setTimeout(function () {
+    // Get the current URL
+    var currentUrl = window.location.href;
+
+    // Select all links in the language selector
+    var languageSelectorItems = document.querySelectorAll('.language-selector-item a');
+
+    // Update each language link to preserve the current page
+    languageSelectorItems.forEach(function (link) {
+        // Get the language code from the language selector item
+        var languageCode = link.closest('.language-selector-item').dataset.languageCode;
+
+        // Construct the new URL
+        var newUrl;
+        if (currentUrl.match(/\/([a-z]{2})\//)) {
+            // If a language code exists in the URL, replace it with the new language code
+            newUrl = currentUrl.replace(/\/[a-z]{2}\//, '/' + languageCode + '/');
+        } else {
+            // If no language code exists, insert the new language code in the URL
+            var urlParts = currentUrl.split('/');
+            urlParts.splice(3, 0, languageCode);
+            newUrl = urlParts.join('/');
+        }
+
+        // Update the link's href attribute with the new URL
+        link.setAttribute('href', newUrl);
+    });
+}, 1000); // Delay execution for 1 seconds
+</script>
+
+
+
+
+    
+<!-- #wrapper -->
+<div id="wrapper">
+    <!-- #header -->
+    <div class="sticky-wrapper">
+        <header class="main-header main-header--dark">
+            <div id="header" class="">
+                <div class="row">
+                    
+<div class="component banners" data-uniqueid="banners-328b52ba4ab04bd29a31eab501d08fc0">
+    <div class="component-content">
+    </div>
+</div>
+
+
+<div class="component container-fluid main-header-top" data-uniqueid="container_fluid-58c211cc5b894b4aa3f5c873b650b13b">
+    <div class="component-content" >
+
+
+
+<div class="component container main-header__inner" data-uniqueid="container-d95a84e0b9314b31ba9057f8be536bb1">
+    <div class="component-content" >
+
+<div class="component logo-image file-type-icon-media-link image main-header-logo--sticky main-header-logo" data-uniqueid="logo_image-1b10c91ccecf454fb7aa4678c3ef7e4c">
+    <div class="component-content">
+<a href="/brighton" class="main-header-logo__link" title="">
+    <img src="/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/logos-and-icons/brighton-bay-crown.png?h=53&amp;iar=0&amp;w=70&amp;rev=e235d9348d0a4feba51232cf7820992a" alt="Seminole Brighton Bay Hotel &amp; Casino" width="70" height="53" />
+    
+        <span class="image-caption field-locator"></span>
+    
+</a>    </div>
+</div>
+
+
+<div class="component smart-link-list main-header-logo__text" data-uniqueid="smart_link_list-aa107f06f375438d99f43fc39cf5142a">
+    <div class="component-content">
+                        <ul class="main-navigation__top_link">
+            <li class="">
+                    <div class="component drawer" data-uniqueid="drawer-1d487dae1d6b4449b5c5ad6020dd0590" >
+        <div class="component-content">
+
+    
+        
+        
+            <button class="main-header-top__link-mobile main-header-top__link--primary     toggle-drawer main-header-top__link "
+                            data-target="af2061d51fbf475ca9da9fa287c20e1a">
+                        
+                            Book Your Experience
+                        
+            </button>
+        
+    
+        </div>
+    </div>
+
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="text-weight-300 primary-link   " href="https://unity.hardrock.com" target="_blank" title="Explore Unity by Hard Rock">Sign in | Join <span class="text-bold"> Unity by Hard Rock</span></a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+        <ul id="95a21e93e69741e1b7d628040bc02a89">
+
+
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-brand-sga primary-link   " href="https://www.hardrock.com" target="_blank" title="Explore Hard Rock">HardRock.com<span class="hide-mobile">|</span></a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="https://casino.hardrock.com" target="_blank" title="Explore Hard Rock Casinos">Casinos</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="https://hotel.hardrock.com" target="_blank" title="Explore Hard Rock Hotels">Hotels</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="https://entertainment.hardrock.com" target="_blank" title="Explore Hard Rock Entertainment">Entertainment</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="https://cafe.hardrock.com" target="_blank" title="Explore Hard Rock Cafes">Cafes</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="https://shop.hardrock.com" target="_blank" title="Explore Rock Shop Online">Shop</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href=" https://www.hardrockgames.com/Brighton-casino-games" target="_blank" title="Explore Hard Rock Games">Games</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="more">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="https://www.hardrock.bet" target="_blank" title="Explore Hard Rock Bet">Bet Online</a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+
+
+<div class="component smart-link-list main-header-top__right" data-uniqueid="smart_link_list-3209695b7a3f4929bcf33e9ff8e4f233">
+    <div class="component-content">
+                        <ul id="c75b9bedd23a4cfab77d0c89deaa6971">
+
+
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="text-weight-300 primary-link   " href="https://unity.hardrock.com" target="_blank" title="Explore Unity by Hard Rock">Sign in | Join <span class="text-bold"> Unity by Hard Rock</span></a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="more">
+                    <div class="component drawer" data-uniqueid="drawer-1d487dae1d6b4449b5c5ad6020dd0590" >
+        <div class="component-content">
+
+    
+        
+        
+            <button class="main-header-top__link-mobile main-header-top__link--primary     toggle-drawer main-header-top__link "
+                            data-target="af2061d51fbf475ca9da9fa287c20e1a">
+                        
+                            Book Your Experience    
+                        
+            </button>
+        
+    
+        </div>
+    </div>
+
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+    </div>
+</div>    </div>
+</div>
+
+
+<div class="component container-fluid drawer-container" data-uniqueid="container_fluid-4e3aa0963b5647e1802adb3525a76da2">
+    <div class="component-content" >
+    <div class="component drawer custom-select__list header-drawer" data-uniqueid="drawer-bd56fb7c70be44efaa2fb8e2d7f84eab" id=af2061d51fbf475ca9da9fa287c20e1a>
+            <div class="container">
+                <button type="button" class="drawer__close"></button>
+            </div>
+        <div class="component-content">
+<div>
+    
+<div class="component drawer-tabs" data-uniqueid="drawer_tabs-45c69ec9c687479baceb2bfe3a100155">
+    <div class="component-content">
+        <div class="tabs-inner">
+            
+
+    <div class="component rich-text hidden-xs" data-uniqueid="reusablerichtext-1dbd4af6f8784abb821df38ec3a3d726">
+        <div class="component-content">
+<div class="drawer-tabs__title-wrap">
+<p class="drawer-tabs__title">I WANT TO</p>
+<p class="drawer-tabs__subtitle">RESERVE:</p>
+</div>        </div>
+    </div>
+
+            <ul class="tabs-heading">
+
+
+
+    <li tabindex="-1">
+        <div>
+
+<div class="component content" data-uniqueid="page_content-889190e8a23a45c5aee2c0a81b47b76c">
+    <div class="component-content">
+<div class="field-heading">Room</div>    </div>
+</div>
+
+        </div>
+    </li>
+
+            </ul>
+        </div>    
+        <div class="tabs-container container">
+
+
+
+    <div class="tab">
+
+
+<div class="component booking-widget-hotel" data-uniqueid="booking_widget_hotel-5c9932b765aa4de2a3ea288c075481a6">
+    <div class="booking-hotel-content container tab__content tab__content--active">
+
+        <div class="booking-hotel booking-hotel-content__rates booking ">
+            <div class="booking__inner container">
+                <form class="booking-hotel__form" action="/wcapi/Booking/HotelBooking" method="post" data-booking-hotel-id="0316bf4e-432f-4ac3-af27-d1d67d3dd787">
+
+                    <div class="form__global__message form__global__message--error"></div>
+
+                    <div class="booking-hotel__sections ">
+                        <section class="booking-hotel__section booking-hotel__section--dates">
+
+                            <div class="form__items">
+                                <div class="form__item">
+                                    <div class="form__item__controls">
+                                        <div class="form__item__control">
+                                            <label for="CheckinDate60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">ARRIVAL</label>
+                                            <div class="input-group input-group--light">
+                                                <input id="CheckinDate60d6f3acece94889805395f76dea1316"
+                                                       name="CheckinDate"
+                                                       type="text"
+                                                       value="Sat, Dec 19"
+                                                       class="input datepicker__trigger datepicker__trigger--start"
+                                                       data-target="datepicker--hotel-arrive"
+                                                       data-date-format="ddd, MMM DD"
+                                                       data-full-date="2026-12-19"
+                                                       data-full-date-format="YYYY-MM-DD"
+                                                       data-max-months="12"
+                                                       data-analytics="bkg-hotel-arrival"
+                                                       readonly />
+                                                <i class="fa fa-search fa-calendar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="booking__datepicker booking__datepicker--mobile">
+                                    <div class="datepicker datepicker--hotel-arrive" data-months="1"></div>
+                                </div>
+                                <div class="form__spacer"></div>
+                                <div class="form__item">
+                                    <div class="form__item__controls">
+                                        <div class="form__item__control">
+                                            <label for="CheckoutDate60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">DEPARTURE</label>
+                                            <div class="input-group input-group--light">
+                                                <input id="CheckoutDate60d6f3acece94889805395f76dea1316"
+                                                       name="CheckoutDate"
+                                                       type="text"
+                                                       value="Sun, Dec 20"
+                                                       class="input datepicker__trigger datepicker__trigger--end"
+                                                       data-target="datepicker--hotel-departure"
+                                                       data-date-format="ddd, MMM DD"
+                                                       data-full-date="2026-12-20"
+                                                       data-full-date-format="YYYY-MM-DD"
+                                                       data-default-number-of-nights="1"
+                                                       data-max-number-of-nights="30"
+                                                       data-analytics="bkg-hotel-departure"
+                                                       readonly />
+                                                <i class="fa fa-search fa-calendar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking__datepicker booking__datepicker--mobile">
+                                <div class="datepicker datepicker--hotel-departure" data-months="1"></div>
+                            </div>
+
+                        </section>
+
+                        <section class="booking-hotel__section booking-hotel__section--guests">
+
+                            <div class="form__items">
+                                <div class="form__item">
+                                    <div class="form__item__controls dropdown--adults">
+                                        <div class="form__item__control custom-select-web">
+                                            <label for="NoOfAdults60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">ADULTS</label>
+                                            <div class="select select--fancy select--light custom-select">
+                                                <select id="NoOfAdults60d6f3acece94889805395f76dea1316" name="NoOfAdults" data-analytics="bkg-hotel-adults">
+                                                                <option>1</option>
+                                                                <option selected>2</option>
+                                                                <option>3</option>
+                                                                <option>4</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form__spacer"></div>
+                                <div class="form__item">
+                                    <div class="form__item__controls dropdown--children">
+                                        <div class="form__item__control custom-select-web">
+                                            <label for="NoOfChildren60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">CHILDREN</label>
+                                            <div class="select select--fancy select--light custom-select">
+                                                <select id="NoOfChildren60d6f3acece94889805395f76dea1316" name="NoOfChildren" data-analytics="bkg-hotel-children">
+                                                                <option selected>0</option>
+                                                                <option>1</option>
+                                                                <option>2</option>
+                                                                <option>3</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="booking-hotel__section booking-hotel__section--promo">
+                            <div class="form__items">
+                                <div class="form__item">
+                                    <div class="form__item__controls">
+                                        <div class="form__item__control">
+                                            <span class="js-click__toggle-special-rates booking-hotel__special-rates-applied-display">
+                                                <label for="OfferCode60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">SPECIAL RATES</label>
+                                                <input id="OfferCode60d6f3acece94889805395f76dea1316" name="OfferCode" class="input input--light" type="text" readonly="readonly" data-value-format="{0} applied" value="" data-analytics="bkg-hotel-offer" />
+                                                <button class="booking-hotel__special-rates-applied-cancel js-click__cancel-special-rates" data-analytics="bkg-hotel-remove-special-rates"></button>
+                                            </span>
+                                            <button class="js-click__toggle-special-rates booking-hotel__special-rates-toggle btn btn__dark" data-analytics="bkg-hotel-show-special-rates">SPECIAL RATES</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="booking-hotel__special-rates">
+                        <div class="container">
+                            <span class="js-click__cancel-special-rates btn btn__secondary close-btn" data-analytics="bkg-hotel-cancel-special-rates">x</span>
+                            <div class="booking-hotel__sections ">
+                                <section class="booking-hotel__section booking-hotel__section--rates">
+                                    <div class="form__items">
+                                        <div class="form__item form__item__promo-code">
+                                            <div class="form__item__controls">
+                                                <div class="form__item__control">
+                                                    <label for="PromoCode60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">PROMO CODE</label>
+                                                    <input id="PromoCode60d6f3acece94889805395f76dea1316" name="PromoCode" class="input input--light" type="text" value=""
+                                                           data-analytics="bkg-hotel-promo" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                            <div class="form__spacer with-text"><span>OR</span></div>
+                                            <div class="form__item form__item__group-code">
+                                                <div class="form__item__controls">
+                                                    <div class="form__item__control">
+                                                        <label for="GroupCode60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">GROUP CODE</label>
+                                                        <input id="GroupCode60d6f3acece94889805395f76dea1316" name="GroupCode" class="input input--light" type="text" value=""
+                                                               data-analytics="bkg-hotel-group" autocomplete="off" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form__spacer with-text"><span>OR</span></div>
+                                            <div class="form__item form__item__iata">
+                                                <div class="form__item__controls">
+                                                    <div class="form__item__control">
+                                                        <label for="IATA60d6f3acece94889805395f76dea1316" class="form__item__label form__item__label--light">IATA / TA #</label>
+                                                        <input id="IATA60d6f3acece94889805395f76dea1316" name="IATA" class="input input--light" type="text" value=""
+                                                               data-analytics="bkg-hotel-iata" autocomplete="off" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="booking__rates-actions">
+                                <div class="booking__rates-actions-button-wrap">
+                                    <input class="js-click__accept-special-rates btn btn__primary" type="button" value="Apply" data-analytics="bkg-hotel-apply-special-rates" />
+                                    <input class="js-click__cancel-special-rates btn btn__secondary" type="button" value="Cancel" data-analytics="bkg-hotel-cancel-special-rates" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking__datepicker booking__datepicker--desktop">
+                        <div class="datepicker datepicker--hotel-arrive" data-months="2"></div>
+                        <div class="datepicker datepicker--hotel-departure" data-months="2"></div>
+                    </div>
+
+                    <div class="booking__actions booking-hotel__booking-actions">
+                        <input typeof="submit" class="booking-hotel__submit btn btn__primary" type="submit" value="Book Now" data-analytics="bkg-hotel-book" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>    </div>
+
+        </div>
+    </div>
+</div>
+
+</div>        </div>
+    </div>
+    <div class="component drawer custom-select__list header-drawer" data-uniqueid="drawer-90cafa2b92784e04b6803ccfadcdc821" id=af2061d51fbf475ca9da9fa287c20e1a>
+            <div class="container">
+                <button type="button" class="drawer__close"></button>
+            </div>
+        <div class="component-content">
+<div>
+    
+</div>        </div>
+    </div>
+    </div>
+</div>
+
+
+<div class="component main-header-bottom" data-uniqueid="wrapper-9c46124a3d2a40eab03b84430276a7f0">
+    <div class="component-content" >
+
+
+
+<div class="component container main-header__inner" data-uniqueid="container-7588d9de8fc14c05bdd8143c63d5b74b">
+    <div class="component-content" >
+
+
+<div class="row component column-splitter">
+        <div class="visible-xs-inline-block col-1 main-header-nav--mobile" data-uniqueid="column_splitter-4be7d0fae72c4abd98586fd69bde2d35-0">
+            <div class="component plain-html main-header-nav__button" data-uniqueid="reusable_plain_html-ffa0957136eb41369e33a467ade5e45c">
+    <div class="component-content">
+<button type="button" class="main-header-nav__trigger">
+    <i class="fa fa-bars" aria-hidden="true"></i>
+</button>    </div>
+</div>
+        </div>
+        <div class="col-md-5 main-header-logo col-5" data-uniqueid="column_splitter-4be7d0fae72c4abd98586fd69bde2d35-1">
+            
+<div class="component logo-image file-type-icon-media-link image main-header-logo__image--desktop" data-uniqueid="logo_image-a5e53e2058f74e02af80bb173f2f600f">
+    <div class="component-content">
+<a href="/brighton" class="main-header-logo__link" title="">
+    <img src="/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/logos-and-icons/brighton-bay-header.png?h=119&amp;iar=0&amp;w=158&amp;rev=bc4b0e40295d4be8ab6bcf6488b341c9" alt="Seminole Brighton Bay Hotel &amp; Casino" width="158" height="119" />
+    
+        <span class="image-caption field-locator"></span>
+    
+</a>    </div>
+</div>
+
+        </div>
+        <div class=" col-6 main-header-wildcard visible-id-block" data-uniqueid="column_splitter-4be7d0fae72c4abd98586fd69bde2d35-2">
+            
+        </div>
+        <div class="col-md-11 col-11 logo-image-container" data-uniqueid="column_splitter-4be7d0fae72c4abd98586fd69bde2d35-4">
+            
+
+<div class="mobile-crown-column-splitter ">
+    <div class="container component-mobile-crown-column-splitter">
+        <div class="row component column-splitter">
+                <div class="col-12 col-xs-12" data-uniqueid="mobile_crown_column_splitter-4d2e5fa58d114ee9ad314968760dbe67-0">
+                    
+<div class="component logo-image file-type-icon-media-link image" data-uniqueid="logo_image-5342a94bedc443619fa072358dc562a7">
+    <div class="component-content">
+<a href="/brighton" class="" title="">
+    <img src="/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/logos-and-icons/brighton-bay-crown.png?h=53&amp;iar=0&amp;w=70&amp;rev=e235d9348d0a4feba51232cf7820992a" alt="Seminole Brighton Bay Hotel &amp; Casino" width="70" height="53" />
+    
+        <span class="image-caption field-locator"></span>
+    
+</a>    </div>
+</div>
+
+                </div>
+        </div>
+    </div>
+</div>
+        </div>
+        <div class="col-sm-12 col-md-10 hidden-xs main-navigation col-12" data-uniqueid="column_splitter-4be7d0fae72c4abd98586fd69bde2d35-3">
+            
+
+<div class="component smart-link-list main-navigation__toplink--mobile" data-uniqueid="smart_link_list-a6f4df9fdb244b829df8fe89b1bfa7d7">
+    <div class="component-content">
+                        <button type="button" class="main-header-nav__close"
+                data-target="522d11b58c614fed8e06ea443a753f30">
+            
+        </button>
+        <ul class="main-navigation__list" id="522d11b58c614fed8e06ea443a753f30">
+
+
+            <li class="">
+                    <div class="component drawer" data-uniqueid="drawer-1d487dae1d6b4449b5c5ad6020dd0590" >
+        <div class="component-content">
+
+    
+        
+        
+            <button class="main-header-top__link-mobile main-header-top__link--primary     toggle-drawer main-header-top__link "
+                            data-target="af2061d51fbf475ca9da9fa287c20e1a">
+                        
+                            Book Your Experience
+                        
+            </button>
+        
+    
+        </div>
+    </div>
+
+            </li>
+            <li class="more">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="text-weight-300 primary-link   " href="https://unity.hardrock.com" target="_blank" title="Explore Unity by Hard Rock">Sign in | Join <span class="text-bold"> Unity by Hard Rock</span></a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+
+
+<div class="component smart-link-list main-navigation__desktop" data-uniqueid="smart_link_list-5550dbec06cc4393b1cf66deabd15186">
+    <div class="component-content">
+                        <ul class="main-navigation__top_link">
+            <li class="">
+                    <div class="component drawer" data-uniqueid="drawer-1d487dae1d6b4449b5c5ad6020dd0590" >
+        <div class="component-content">
+
+    
+        
+        
+            <button class="main-header-top__link-mobile main-header-top__link--primary     toggle-drawer main-header-top__link "
+                            data-target="af2061d51fbf475ca9da9fa287c20e1a">
+                        
+                            Book Your Experience
+                        
+            </button>
+        
+    
+        </div>
+    </div>
+
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="text-weight-300 primary-link   " href="https://unity.hardrock.com" target="_blank" title="Explore Unity by Hard Rock">Sign in | Join <span class="text-bold"> Unity by Hard Rock</span></a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+        <ul class="main-navigation__list main-navigation__main" id="316e8397fa8e4f6dba6a0e5c0b8c723d">
+
+
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/casino" target="" title="Casino">Casino</a>
+        
+    
+    </div>
+</div>
+                <div class="secondary-navigation secondary-navigation--four-cols">
+                    <div class="secondary-navigation--wrapper">
+                        <div class="navigation-columns columns-1">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/casino/slots" target="" title="">Slots</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/casino/table-games" target="" title="">Table Games</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+
+                        </div>
+                        <div class="navigation-columns columns-2">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external secondary-link   " href="https://www.theseminolecasinos.com/casinos/casino-credit" target="_blank" title="">Casino Credit</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external secondary-link   " href="https://nccreports.com/application/?seminolefrontmoney" target="_blank" title="">Front Money</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external spacing-top secondary-link   " href="https://www.unitybyhardrock.com/benefits/power-bank" target="_blank" title="">Power Bank</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external secondary-link   " href="https://www.unitybyhardrock.com/benefits/self-pay-jackpot" target="_blank" title="">Self-Pay Jackpot™</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external secondary-link   " href="https://www.unitybyhardrock.com/benefits/quikticket" target="_blank" title="">QuikTicket™</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+
+                        </div>
+                        <div class="navigation-columns columns-3">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external secondary-link   " href=" https://www.hardrockgames.com/Brighton-casino-games" target="_blank" title="Go to Hard Rock Games">Hard Rock Games</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external secondary-link   " href="https://hrbs.onelink.me/vTTH/1z9a7afd" target="_blank" title="Go to Hard Rock Bet website">Hard Rock Bet</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/casino/sportsbook" target="" title="Go to Hard Rock Sportsbook page">Sportsbook</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+
+                        </div>
+                        <div class="navigation-columns columns-4">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external secondary-link   " href="https://unity.hardrock.com" target="_blank" title="Unity by Hard Rock">Unity by Hard Rock</a>
+        
+    
+    </div>
+</div>
+<ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external tertiary-link   " href="https://unity.hardrock.com/benefits/u-wallet" target="_blank" title="Learn more about U-Wallet">U-Wallet</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external tertiary-link   " href="https://unity.hardrock.com/account/win-loss-statements" target="_blank" title="Download Recent Win/Loss Statements, opens in a new tab">Download Recent Win/Loss Statements</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" tertiary-link   " href="/brighton/casino/win-loss-statements" target="" title="Request 2017-2021 Win/Loss Statements">Request 2017-2021 Win/Loss Statements</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" external tertiary-link   " href="https://unity.hardrock.com/account/tax-statements" target="_blank" title="Download Tax Forms">Download Tax Forms</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+    </li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/casino/bingo" target="" title="Bingo">Bingo</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/hotel" target="" title="go to Hotel">Hotel</a>
+        
+    
+    </div>
+</div>
+                <div class="secondary-navigation secondary-navigation--four-cols">
+                    <div class="secondary-navigation--wrapper">
+                        <div class="navigation-columns columns-1">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/hotel/rooms" target="" title="go to Hotel Rooms">Rooms</a>
+        
+    
+    </div>
+</div>
+<ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" tertiary-link   " href="/brighton/hotel/rooms/deluxe-queen" target="" title="go to Deluxe Queen">Deluxe Queen</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" tertiary-link   " href="/brighton/hotel/rooms/deluxe-king" target="" title="go to Deluxe King">Deluxe King</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" tertiary-link   " href="/brighton/hotel/rooms/luxury-king" target="" title="go to Luxury King">Luxury King</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+    </li>
+</ul>
+
+                        </div>
+                        <div class="navigation-columns columns-2">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/hotel/suites" target="" title="go to Suites">Suites</a>
+        
+    
+    </div>
+</div>
+<ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" tertiary-link   " href="/brighton/hotel/suites/seminole-suite" target="" title="go to Seminole Suite">Seminole Suite</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+    </li>
+</ul>
+
+                        </div>
+                        <div class="navigation-columns columns-3">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/hotel/preferred-hotel-partners" target="" title="Preferred Hotel Partners">Preferred Hotel Partners</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/hotel/pool-and-amenity-deck" target="" title="Pool & Amenity Deck">Pool & Amenity Deck</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/dining" target="" title="">Dining</a>
+        
+    
+    </div>
+</div>
+                <div class="secondary-navigation secondary-navigation--four-cols">
+                    <div class="secondary-navigation--wrapper">
+                        <div class="navigation-columns columns-1">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/dining/josiah-steakhouse" target="" title="Josiah Steakhouse">Josiah Steakhouse</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/dining/ee-to-leet-ke-grill" target="" title="EE-TO-LEET-KE Grill">EE-TO-LEET-KE Grill</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/dining/slice" target="" title="Slice">Slice</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/dining/constant-grind" target="" title="Constant Grind">Constant Grind</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/entertainment" target="" title="">Entertainment</a>
+        
+    
+    </div>
+</div>
+                <div class="secondary-navigation secondary-navigation--four-cols">
+                    <div class="secondary-navigation--wrapper">
+                        <div class="navigation-columns columns-1">
+                            <ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" secondary-link   " href="/brighton/entertainment/events" target="" title="">Event Calendar</a>
+        
+    
+    </div>
+</div>
+<ul>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" tertiary-link   " href="/brighton/entertainment/events#d_venue=Center%20Bar" target="" title="Center Bar">Center Bar</a>
+        
+    
+    </div>
+</div>
+    </li>
+    <li>
+        
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" tertiary-link   " href="/brighton/entertainment/events#d_venue=Seminole%20Event%20Center" target="" title="Seminole Event Center">Seminole Event Center</a>
+        
+    
+    </div>
+</div>
+    </li>
+</ul>
+    </li>
+</ul>
+
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/bar-and-lounge/center-bar" target="" title="Go to Center Bar page">Bar & Lounge</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/meetings-and-events" target="" title="Meetings & Events">Meetings & Events</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/promotions" target="" title="">Promotions</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/bowling" target="" title="Go to Brighton Bay Bowling page">Bowling</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/group-information" target="" title="">Transportation</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/gift-cards" target="" title="">Gift Cards</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="/brighton/area-guide" target="" title="">Area Guide</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="https://seminole.hardrock.com" target="_blank" title="Explore Seminole Casinos">SeminoleCasinos.com</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="https://www.hardrock.com" target="_blank" title="Explore Hard Rock">HardRock.com</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="https://hotel.hardrock.com" target="_blank" title="Explore Hard Rock Hotels">Hotels</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="https://cafe.hardrock.com" target="_blank" title="Explore Hard Rock Cafes">Cafes</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="https://shop.hardrock.com" target="_blank" title="Explore Rock Shop Online">Shop</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="https://www.hardrock.com/entertainment.aspx" target="_blank" title="Explore Hard Rock Entertainment">Entertainment</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href=" https://www.hardrockgames.com/Brighton-casino-games" target="_blank" title="Explore Hard Rock Games">Games</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="https://hrbs.onelink.me/vTTH/1z9a7afd" target="_blank" title="Explore Hard Rock Bet">Bet</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class=" hide-menu-desktop ">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class="link-lob primary-link   " href="/brighton/casino/sportsbook" target="" title="Go to Sportsbook page">Sportsbook</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="more">
+                
+
+<div class="component link" data-uniqueid="link-8604bdec6cd047c09d7462a0b952fbec">
+    <div class="component-content">
+
+
+    
+        <a class=" primary-link   " href="http://" target="" title="">More</a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+
+        </div>
+</div>    </div>
+</div>    </div>
+</div>
+
+
+<div class="component container-fluid col-12 col-xs-12" data-uniqueid="container_fluid-e8274f81b7e14a08a962ff0815a1b221">
+    <div class="component-content" >
+
+
+
+<div class="component row-splitter">
+        <div class="container-fluid" data-uniqueid="row_splitter-42a760c956564cdabf62af6324b0b4d7-0">
+            <div class="row">
+                
+<div class="component snippet col-12 col-xs-12 margin-bottom-zero" data-uniqueid="snippet-c3a40c988fc34ec9a98f323c34069500">
+    <div class="component-content">
+            <div class="snippet-inner">
+                <div class="snippet-container">
+
+
+
+<div class="snippet">
+
+
+
+<div class="component row-splitter">
+        <div class=" category-filter__top container-fluid col-12 col-xs-12" data-uniqueid="rows-125d08f4c2664a3f78864c85f93348ac-0" data-getvalue="1">
+            <div class="module module--full-width">
+                <div class="container">
+                    <div class="row" data-rowwrapper="1">
+                        
+<div class="component content category-filter__title" data-uniqueid="page_content-3b0079cf4b2b4337856fc534e3204a90">
+    <div class="component-content">
+
+    <a href="/brighton/newsroom">
+        <h1 class="heading__title js_headingModuleTitle">Newsroom</h1>
+    </a>
+    </div>
+</div>
+
+<div class="component search-box category-filter__searchbar hidden-xs" data-uniqueid="search_box-b03fc2130ed14a658febacd2827fa682" data-properties='{"endpoint":"/brighton/sxa/search/results/","suggestionEndpoint":"/brighton/sxa/search/suggestions/","suggestionsMode":"ShowSearchResults","resultPage":"/brighton/newsroom/search-results","targetSignature":"a","v":"{5A36B26B-4F81-4AB4-9748-00D2953A715C}","s":"{A13C28E9-7964-48A5-AD37-BB0CA4906EB5}","p":5,"l":"","languageSource":"SearchResultsLanguage","searchResultsSignature":"a","itemid":"{78864C85-F933-48AC-93A2-04CE7A11A667}","minSuggestionsTriggerCharacterCount":2}'>
+    <div class="component-content">
+        
+                <input type="text" class="search-box-input" autocomplete="off" name="textBoxSearch" maxlength="100" placeholder="Search" />
+                    <button class="search-box-button-with-redirect" type="submit">
+                        Search
+                    </button>
+    </div>
+</div>
+
+<div class="component content category-filter__button" data-uniqueid="page_content-b02fde61f1304b928a22ec8df5083858">
+    <div class="component-content">
+
+
+ <div class="category-filter__dropdown ">
+    <span class="visible-xs">Filter</span>
+    <span class="hidden-xs">News Categories</span>
+</div>    </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class=" category-filter__options container-fluid col-12 col-xs-12" data-uniqueid="rows-125d08f4c2664a3f78864c85f93348ac-1" data-getvalue="1">
+            <div class="module module--full-width">
+                <div class="container">
+                    <div class="row" data-rowwrapper="1">
+                        
+<div class="component search-box category-filter__searchbar--mobile visible-xs" data-uniqueid="search_box-e6c9e0d1524648afbbefbd4d50a364b8" data-properties='{"endpoint":"/brighton/sxa/search/results/","suggestionEndpoint":"/brighton/sxa/search/suggestions/","suggestionsMode":"ShowSearchResults","resultPage":"/brighton/newsroom/search-results","targetSignature":"a","v":"{ADF176F8-4875-4182-9743-B4337976F804}","s":"{A13C28E9-7964-48A5-AD37-BB0CA4906EB5}","p":5,"l":"","languageSource":"SearchResultsLanguage","searchResultsSignature":"a","itemid":"{78864C85-F933-48AC-93A2-04CE7A11A667}","minSuggestionsTriggerCharacterCount":2}'>
+    <div class="component-content">
+        
+                <input type="text" class="search-box-input" autocomplete="off" name="textBoxSearch" maxlength="100" placeholder="Search" />
+                    <button class="search-box-button-with-redirect" type="submit">
+                        Search
+                    </button>
+    </div>
+</div>
+
+    <div class="component shrss-category-checklist col-12 col-xs-12" data-uniqueid="story_category_checklist-c6a2781cfc734d1abe5eb1c5188bbe05">
+        <input type="hidden" id="hdnStoryListingPage" value="/brighton/newsroom" data-pageType="StoryPages"/>
+        <div class="component-content">
+            <section id="category-filter" class="category-filter">
+                <div class="row">
+                    <div class="container">
+                        <div class="category-filter__wrapper">
+                            <div class="category-filter__bottom col-xs-12">
+                                <div class="category-filter__filters">
+                                    <div class="category-filter__filter">
+                                        <label class="checkbox">
+                                            <input type="checkbox" class="selectall">
+                                            <span class="checkbox__label">All Categories</span>
+                                        </label>
+                                    </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Bingo">
+                                                    <span class="checkbox__label">Bingo</span>
+                                                </label>
+                                            </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Bowling">
+                                                    <span class="checkbox__label">Bowling</span>
+                                                </label>
+                                            </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Casino">
+                                                    <span class="checkbox__label">Casino</span>
+                                                </label>
+                                            </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Dining">
+                                                    <span class="checkbox__label">Dining</span>
+                                                </label>
+                                            </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Entertainment">
+                                                    <span class="checkbox__label">Entertainment</span>
+                                                </label>
+                                            </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Hotel">
+                                                    <span class="checkbox__label">Hotel</span>
+                                                </label>
+                                            </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Jackpots">
+                                                    <span class="checkbox__label">Jackpots</span>
+                                                </label>
+                                            </div>
+                                            <div class="category-filter__filter">
+                                                <label class="checkbox">
+                                                    <input type="checkbox" value="Promotions">
+                                                    <span class="checkbox__label">Promotions</span>
+                                                </label>
+                                            </div>
+                                </div>
+                                <div class="category-filter__actions">
+                                    <div class="category-filter__actions--buttons">
+                                        <a href="#" class="btn btn__primary">Apply</a>
+                                        <a href="#" class="btn btn__secondary">Reset</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</div>
+
+                </div>
+            </div>    
+    </div>
+</div>
+
+            </div>
+        </div>
+</div>    </div>
+</div>
+                </div>
+            </div>
+        </header>
+    </div>
+    <!-- /#header -->
+    <!-- #content -->
+    <main>
+        <div class="main-slider__wrapper">
+            
+        </div>
+        <div id="content" class="container-fluid">
+            <div class="row">
+                
+
+
+<div class="component row-splitter">
+        <div class="container-fluid" data-uniqueid="rows-954a411dcb64489dab0da568f1e647cd-0" data-getvalue="1">
+            <div class="module module--full-width">
+                <div class="container">
+                    <div class="row" data-rowwrapper="1">
+                        
+<div class="component content story-detail col-xs-12" data-uniqueid="page_content-14a103bcf3cf4776b6b0a16ad590694c">
+    <div class="component-content">
+
+<div class="story-detail__tags">
+<span>Bingo, Casino</span>
+</div>
+<div class="story-detail__date">
+ December 10, 2025
+</div>
+<h1 class="story-detail__title">
+New Year, New Bingo Offerings at Seminole Brighton Bay Hotel & Casino
+</h1>
+
+<div class="story-detail__social">
+<span>
+    <div class="component social-sharing-wrapper" data-uniqueid="social_sharing-aed7f7dfc1f04f31a066fcffeaabd84a">
+        <!--SOCIAL SHARING HTML STARTS-->
+        <div class="social-sharing">
+            <div class="social-sharing-items">
+                    <div class="social-sharing-items-list">
+                        <a class="" href="https://www.facebook.com/sharer/sharer.php?u=https://casino.hardrock.com/brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                    </div>
+                    <div class="social-sharing-items-list">
+                        <a class="" href="https://www.linkedin.com/shareArticle?url=https://casino.hardrock.com/brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino&amp;title=New Year, New Bingo Offerings at Seminole Brighton Bay Hotel &amp; Casino">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                    </div>
+                    <div class="social-sharing-items-list">
+                        <a class="no-click copy-link" href="http://https://casino.hardrock.com/brighton/newsroom/2025/12/new-year-new-bingo-offerings-at-seminole-brighton-bay-hotel-and-casino">
+                            <i class="fa-solid fa-link"></i>
+                        </a>
+                    </div>
+                    <div class="social-sharing-items-list">
+                        <a class="no-click" href="/cdn-cgi/l/email-protection#36095459524f0b5e424246450c19195557455f5859185e5744524459555d1855595b1954445f515e42595819585341454459595b1904060403190704195853411b4f5357441b5853411b545f5851591b59505053445f5851451b57421b45535b5f58595a531b54445f515e4259581b54574f1b5e5942535a1b5758521b5557455f58591613040613065713040610575b460d4543545c5355420b755e53555d1659434216425e5f4516455f4253165044595b1665535b5f58595a531674445f515e4259581674574f167e5942535a1610575b460d167557455f5859">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+            </div>
+        </div>
+        <!--SOCIAL SHARING HTML ENDS-->
+    </div>
+
+</span>
+</div>
+
+<div class="story-detail__content">
+<img alt="Bingo" width="708" src="/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/newsroom/category-images/hc-bri-bingo-newsroom-708x400.jpg?h=auto&amp;w=100%25&amp;rev=0948eabd39214a7b8dc138aa34373475" style="height: auto; width: 100%; max-width: 400px; display: block; margin: 0 auto -10px auto;" />
+<p>&nbsp;</p>
+<p>Seminole Brighton Bay Hotel &amp; Casino is kicking off the New Year with exciting new Bingo offerings beginning January 4, 2026, including an updated schedule and enhanced programming.</p>
+<p>Bingo will now be played on Sundays at 1:45 p.m. and Mondays, Tuesdays, and Wednesdays at 6:45 p.m. Thursdays, Fridays and Saturdays will be reserved for spectacular entertainment and special Bingo sessions guests won&rsquo;t want to miss.</p>
+<p><strong></strong></p>
+<h2><strong>New Bingo Packs</strong></h2>
+<p>Enjoy a $100 buy-in, with increasing discounts as you buy more! Buy up to 300 books for the best chances to win. Early Games pay $250, Regular Games pay $1,000, Special Games pay $2,500, and Jackpot Games pay a minimum of $2,500.</p>
+<p><strong>$100 Buy-In</strong>&ndash; Four books, four Block of 9, four Letter X, two U Pick&rsquo;em, two Bonanza, two Jackpot and one Pot of Gold (paper or computer).</p>
+<p><strong>$150 Buy-In ($50 savings)</strong>&ndash; 25 Books, 10 Block of 9, 10 Letter X, 10 U Pick&rsquo;em, 10 Bonanza and 10 Jackpot (paper or computer).</p>
+<p><strong>$300 Buy-In ($110 savings)</strong>&ndash; 50 Books, 20 Block of 9, 20 Letter X, 20 U Pick&rsquo;em, 20 Bonanza and 20 Jackpot (paper or computer).</p>
+<p><strong>$2,000 Buy-In ($525 savings)</strong>&ndash; 300 Books, 125 Block of 9, 125 Letter X, 125 U Pick&rsquo;em, 125 Bonanza and 125 Jackpot (paper or computer).</p>
+<p>Extras are available as follows: Books ($3), Block of 9 ($3), Letter X ($3), U Pick&rsquo;em ($3), Bonanza ($1), and Jackpot ($3).</p>
+<p><strong></strong></p>
+<h2><strong>Special Bingo Sessions</strong></h2>
+<p><strong>Neon Bingo Session<br />
+</strong><strong>Saturday, January 3 &ndash; 7p.m.<br />
+</strong>Party with DJ Mike from Miami while you play Bingo for cash and prizes. Imagine if Bingo and Disco had a baby! There is a $30 buy-in playing 15 Regular Games paying $300 each, two Jackpot Games paying $500 each and a Jackpot Coverall Game paying $1,198.</p>
+<p><strong>Holiday Bingo Session<br />
+</strong><strong>Monday, January 19 &ndash; 2 p.m.<br />
+</strong>Over $125,000 up for grabs! Buy-in is $125 with five early birds paying $250, 15 regular games paying $1,000, four specials paying $2,026 and a coverall guaranteed jackpot of $12,026. Reserve now atticketweb.com, search Seminole Brighton Bay for available sessions for reservations.</p>
+<p>Enjoy the biggest and best High Stakes Bingo action with special games, huge jackpots and more!</p>
+<p>Visit <a href="https://casino.hardrock.com/brighton">casino.hardrock.com/brighton</a> for buy-in, pack and program details. Bingo sessions are subject to change.</p>
+<p style="text-align: center;"><strong># # #</strong></p>
+<p><strong><em></em></strong></p>
+<h2><strong><em>About Seminole&nbsp;Brighton Bay Hotel &amp; Casino</em></strong></h2>
+<p>The new resort, which replaced Seminole Casino Brighton (first opened in 1980), includes a casino with a total of nearly 38,000 square feet, including space for a total of 640 slot machines and 18 tables for blackjack, craps, roulette, and other house-banked card games, along with high-stakes bingo action. Included in the totals are a smoke-free gaming space with 104 slot machines and a high-limit gaming area with 42 slot machines and four table games. Dining options include EE-TO-LEET-KE GRILL with 126 seats, a steak house (Josiah Steakhouse) with 62 seats and a fast-service and carry-out cafe offering a combination of items from a coffee bar (Constant Grind) and pizza kitchen (Slice). The resort also boasts an indoor event space with 400 seats for banquet events or bingo games, or 900 seats set up as a performance hall. In a first for any Seminole Casino, the new resort offers a ten-lane bowling alley (Brighton Bay Bowling) of 7,044 square feet. The complex includes the first hotel to be built on the Brighton Seminole Reservation, featuring 100 guest rooms on four stories, totaling 72,000 square feet. Guest rooms include a mixture of rooms with either one king bed or two queen beds, plus three suites and a fitness center.&nbsp;The resort&rsquo;s name salutes popular sportfishing sites of nearby Lake Okeechobee, where Fisheating Bay is a little more than two miles from the resort.&nbsp;Fisheating Bay and Fisheating Creek get their name from the Seminole name recorded on a military map of 1839, Thlothlopopka-Hatchee, translated as &ldquo;the river where fish are eaten.&rdquo;</p>
+</div>
+    </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+            </div>
+        </div>
+    </main>
+    <!-- /#content -->
+    <!-- #footer -->
+    <footer class="main-footer">
+        <div id="footer" class="container main-footer__inner">
+            <div class="row">
+                
+
+
+
+<div class="component row-splitter">
+        <div class="container-fluid" data-uniqueid="row_splitter-e70478784ef641b29f27136cc5d767d4-0">
+            <div class="row">
+                
+
+<div class="row component column-splitter">
+        <div class="col-md-12 col-lg-4 main-footer-logo" data-uniqueid="column_splitter-0fdd07ff9643450e8d2efcc4b5f141af-0">
+            
+<div class="component logo-image file-type-icon-media-link image main-footer-logo__wrap" data-uniqueid="logo_image-80dfb8e5ea454fcc9139035163038258">
+    <div class="component-content">
+<a href="/brighton" class="" title="">
+    <img src="/brighton/-/media/project/shrss/sga/casinos/seminole/brighton/logos-and-icons/brighton-bay-footer.png?h=279&amp;iar=0&amp;w=362&amp;rev=1f7b8269826e4bc6be40852f111f4244" alt="Seminole Brighton Bay Hotel &amp; Casino" width="362" height="279" />
+    
+        <span class="image-caption field-locator"></span>
+    
+</a>    </div>
+</div>
+
+        </div>
+        <div class="col-md-6 col-lg-4 main-footer-nav" data-uniqueid="column_splitter-0fdd07ff9643450e8d2efcc4b5f141af-1">
+            
+
+<div class="component smart-link-list" data-uniqueid="smart_link_list-43c2e8feda1b468694d0e2c3bcc140db">
+    <div class="component-content">
+                        <ul id="8acb539626954756b01133da9cb13937">
+
+
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_heading  " href="#guest-services" target="" title="Guest Services">Guest Services</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="js-link__disable-login footer_main_link external  " href="https://brighton.reservations.hardrock.com/ibe/index.aspx?propertyID=17671" target="_blank" title="Hotel Reservations">Hotel Reservations</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link  " href="/brighton/meetings-and-events" target="" title="Meetings & Events">Meetings & Events</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link  " href="/brighton/gift-cards" target="" title="Gift Cards">Gift Cards</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link  " href="/brighton/directions" target="" title="Directions">Directions</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link  " href="/brighton/faq" target="" title="FAQ">FAQ</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link footer_last_link  " href="/brighton/contact-us" target="" title="Contact Us">Contact Us</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_heading  " href="#digital" target="" title="Digital Entertainment">Digital Entertainment</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link external  " href="https://www.hardrock.bet" target="_blank" title="Hard Rock Bet">Hard Rock Bet</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link footer_last_link_fix  " href="/brighton/casino/sportsbook" target="" title="Sportsbook">Sportsbook</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_heading  " href="#unity" target="" title="Unity By Hard Rock">Unity By Hard Rock</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link external  " href="https://unity.hardrock.com/sign-up" target="_blank" title="Join / Sign In">Join / Sign In</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link external  " href="https://unity.hardrock.com/how-unity-works" target="_blank" title="Learn about Unity">Learn about Unity</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link external  " href="https://unity.hardrock.com/benefits" target="_blank" title="Unity Member Benefits">Member Benefits</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link external  " href="https://unity.hardrock.com/app" target="_blank" title="Unity Mobile App">Unity Mobile App</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link footer_last_link external  " href="https://unity.hardrock.com/credit-card" target="_blank" title="Unity Credit Card">Unity Credit Card</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_heading  " href="#corporate" target="" title="Our Company">Our Company</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link  " href="/brighton/about-us" target="" title="About Us">About Us</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="  " href="/brighton/careers" target="" title="Go to Careers page">Careers</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link  " href="/brighton/newsroom" target="" title="Newsroom">Newsroom</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link  " href="/brighton/area-guide" target="" title="Area Guide">Area Guide</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="more">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="footer_main_link external  " href="https://playersedge.org/" target="_blank" title="PlayersEdge">PlayersEdge</a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+
+        </div>
+        <div class="col-md-6 col-lg-4 main-footer-info" data-uniqueid="column_splitter-0fdd07ff9643450e8d2efcc4b5f141af-2">
+            
+
+    <div class="component rich-text col-12 col-xs-12" data-uniqueid="reusablerichtext-7c6334feb36c4667a266547edf00ec96">
+        <div class="component-content">
+<div id="get_directions" style="width:100%;height:100%;display:inline-flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:4px;margin-bottom:24px;">
+    <!-- Title -->
+    <div style="text-align:center;display:flex;flex-direction:column;justify-content:center;color:white;font-size:14px;font-weight:700;line-height:22px;">Get Directions</div>
+
+    <!-- Address -->
+    <div style="display:inline-flex;justify-content:center;align-items:center;gap:4px;">
+        <a class="external" href="https://g.page/seminolebrightoncasino?share" target="_blank" style="color:#CDCDCD;font-size:14px;font-weight:400;line-height:22px;text-decoration:none;"> 15005 Reservation Road<br />
+Okeechobee, Florida 34974</a>
+    </div>
+</div>        </div>
+    </div>
+
+
+    <div class="component rich-text col-12 col-xs-12" data-uniqueid="reusablerichtext-5c59914b8f1d43f7b3f79fd75290fd54">
+        <div class="component-content">
+<div id="inquiries_block">
+    <div class="inquiries-title">Inquiries</div>
+
+    <div class="inquiries-items">
+
+        <!-- CHAT -->
+        <a href="##"" id="launchChatButton" class="inquiry-item chat" aria-label="Start chat with support">
+            <img src="/brighton/-/media/project/shrss/global/icons/font-awesome/chat-white.svg?rev=f9d8a494b2194b27954c25f3cf9ee593" alt="" />
+            <span>Chat</span>
+        </a>
+
+        <!-- CONTACT -->
+        <a href="/brighton/contact-us" class="inquiry-item" aria-label="Contact us">
+            <img src="/brighton/-/media/project/shrss/global/icons/font-awesome/envelope-white.svg?rev=f48e1e8436af452cb9502f20364a0b73" alt="" />
+            <span>Contact</span>
+        </a>
+
+        <!-- CALL -->
+        <a href="tel:18634679998" class="inquiry-item" aria-label="Call us at 1-863-467-9998">
+            <img src="/brighton/-/media/project/shrss/global/icons/font-awesome/call-white.svg?rev=d9a593d25e6a4543b7410a8536a506e4" alt="" />
+            <span>Call</span>
+        </a>
+
+    </div>
+</div>        </div>
+    </div>
+
+
+<div class="component smart-link-list position-center main-footer-info__wrap" data-uniqueid="smart_link_list-c57b6fffead2408e88edc8c188a507c0">
+    <div class="component-content">
+                        <h5>Follow Us</h5>
+        <ul id="32bfb9353a434db98c760b93421f0a2d">
+
+
+            <li class="">
+                
+
+<div class="component icon-link" data-uniqueid="icon_link-ddf0870d41834473b71a81d21d970795">
+    <div class="component-content">
+
+
+    
+        
+            <a href="https://www.instagram.com/seminolebrightonbay" class="footer-social-link" target="_blank">
+                <i class=" fa fa-instagram "></i>
+            </a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component icon-link" data-uniqueid="icon_link-ddf0870d41834473b71a81d21d970795">
+    <div class="component-content">
+
+
+    
+        
+            <a href="https://www.facebook.com/seminolecasinobrighton" class="" target="_blank">
+                <i class=" fa fa-facebook "></i>
+            </a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="more">
+                
+
+<div class="component icon-link" data-uniqueid="icon_link-ddf0870d41834473b71a81d21d970795">
+    <div class="component-content">
+
+
+    
+        
+            <a href="https://www.linkedin.com/company/seminole-casino-brighton" class="footer-social-link" target="_blank">
+                <i class=" fa fa-linkedin "></i>
+            </a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+
+        </div>
+</div>
+            </div>
+        </div>
+        <div class=" main-footer-copyright container-fluid" data-uniqueid="row_splitter-e70478784ef641b29f27136cc5d767d4-1">
+            <div class="row">
+                
+
+    <div class="component rich-text col-12 col-xs-12" data-uniqueid="reusablerichtext-96816c02c30741d689297316beeebc25">
+        <div class="component-content">
+Copyright &copy; 2026 Seminole Tribe of Florida. All rights reserved.<br />
+Gambling problem? Call 1-833-PLAYWISE.        </div>
+    </div>
+
+            </div>
+        </div>
+        <div class=" main-footer-copyright__links container-fluid" data-uniqueid="row_splitter-e70478784ef641b29f27136cc5d767d4-2">
+            <div class="row">
+                
+
+<div class="component smart-link-list col-12 col-xs-12" data-uniqueid="smart_link_list-8ed5a1cb978f41b6830ec4bd16c53c6c">
+    <div class="component-content">
+                        <ul id="5945a18b2bf54c449a46d1626ab29b8e">
+
+
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="  " href="/brighton/patron-claims" target="" title="Patron Claims">Patron Claims</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="  " href="/brighton/terms" target="" title="Terms of Use">Terms of Use</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="  " href="/brighton/privacy-policy" target="" title="Privacy Policy">Privacy Policy</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="  " href="/brighton/ccpa" target="" title="CCPA">CCPA</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class=" external  " href="https://casino.hardrock.com/responsible-gaming" target="_blank" title="Responsible Gaming, opens in a new tab">Responsible Gaming</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="  " href="/brighton/cookie-policy" target="" title="Cookie Policy">Cookie Policy</a>
+        
+    
+    </div>
+</div>
+            </li>
+            <li class="more">
+                
+
+<div class="component link" data-uniqueid="link-6f32427820b047afa93a5e2afb226cef">
+    <div class="component-content">
+
+
+    
+        <a class="ot-sdk-show-settings  " href="javascript:var b = document.querySelector('a');b.setAttribute('id', 'ot-sdk-btn');" target="" title="Cookie Settings">Cookie Settings</a>
+        
+    
+    </div>
+</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+
+            </div>
+        </div>
+</div>
+            </div>
+        </div>
+    </footer>
+    <!-- /#footer -->
+</div>
+<!-- /#wrapper -->
+    
+
+
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.addEventListener("DOMContentLoaded", function () {
+  // ---- Update Footer Logo Column ----
+  const logoCol = document.querySelector(".main-footer-logo");
+  if (logoCol) {
+    logoCol.classList.remove("col-lg-4");
+    logoCol.classList.add("col-lg-3");
+  }
+  // ---- Update Footer Navigation Columns ----
+  const navCols = document.querySelectorAll(".main-footer-nav");
+  navCols.forEach(col => {
+    col.classList.remove("col-lg-4");
+    col.classList.add("col-lg-5");
+  });
+});
+</script>
+<script type='text/javascript'> 
+window.addEventListener("onEmbeddedMessagingReady", () => { console.log("Received the onEmbeddedMessagingReady event…");
+// Send data to Salesforce 
+embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({"property" : "Brighton"});
+}); 
+function initEmbeddedMessaging() { try { 
+ embeddedservice_bootstrap.settings.hideChatButtonOnLoad = true;
+embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US' 
+embeddedservice_bootstrap.settings.customDomain = 'melody.hardrock.com'; embeddedservice_bootstrap.init( '00D4x0000023FlI', 'HardRock_SubDomains_Deployment', 'https://melody.hardrock.com', { scrt2URL: 'https://seminolehardrocksupportservices.my.salesforce-scrt.com' } ); } catch (err) { console.error('Error loading Embedded Messaging: ', err); } }; 
+</script> 
+<script type='text/javascript' src='https://melody.hardrock.com/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.getElementById('launchChatButton');
+  
+  button.addEventListener('click', () => {
+  onCustomFabClick();
+  console.log("works");
+  });
+});
+function onCustomFabClick() {
+embeddedservice_bootstrap.utilAPI.launchChat();
+}
+  </script>
+<style>
+.embeddedMessagingLiveRegion {
+height: 0px !important;
+}
+</style>
+
+
+
+
+
+
+
+ <script src="https://www.google.com/recaptcha/api.js?onload=loadRecaptcha&render=explicit"></script>
+<script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/ie-origin-fix.js?rev=da35a9fff7dd49a6929636daa0c17417"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/xaquery.js?rev=00174dca97cf4f77a6cd8486b9ffe773"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/jqueryclamp.js?rev=efe6fd97daa747bdb478ae8e8234c85d"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/slickmin.js?rev=f207f98df217442e8be93bf010fdee9a"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/tweenmaxmin.js?rev=5eb79ea8b16241d79d5d3065183df4a8"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/moment.js?rev=31cf8b1b30a54492a75b870fa66fcffd"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/lo-dash.js?rev=71b0e77c88f3473ead2dab5fd384b716"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/modernizr.js?rev=6e70ce9e40ed484db59ee1bf4539ab15"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/backbone-min.js?rev=db032e48ef194c9cb9fa51f6b7cc477f"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/typeahead.js?rev=fb805479491c4fbbb5d391b138a960b8"></script><script src="/brighton/-/media/themes/shrss/base/shrss-core-libraries/scripts/jqueryselectric.js?rev=1948723200a44f3ebff3b27c05ade081"></script><script src="/brighton/-/media/themes/shrss/base/shrss-sitecore-forms-libraries/scripts/jqueryvalidatemin.js?rev=c94c77fb56a34659afa2a25d22e861b7"></script><script src="/brighton/-/media/themes/shrss/base/shrss-sitecore-forms-libraries/scripts/jqueryvalidateunobtrusivemin.js?rev=c6bdefbd311f4ac5a5914c216d14f8ad"></script><script src="/brighton/-/media/themes/shrss/base/shrss-sitecore-forms-libraries/scripts/jqueryunobtrusive-ajaxmin.js?rev=a4247e2e6a934823a8e63cbbd8d4bbe6"></script><script src="/brighton/-/media/themes/shrss/base/shrss-sitecore-forms-libraries/scripts/formvalidate.js?rev=11a7d2052cef49da971b83e96c866ab1"></script><script src="/brighton/-/media/themes/shrss/base/shrss-sitecore-forms-libraries/scripts/formtracking.js?rev=e3e427077a9347dc834a75ce011a1220"></script><script src="/brighton/-/media/themes/shrss/base/shrss-sitecore-forms-libraries/scripts/formconditions.js?rev=61540f08848f4eb6ae92e4b9cd7f41a8"></script><script src="/brighton/-/media/base-themes/xa-api/scripts/xa.js?rev=ed556ebbb1b448eea18c1ad75c2fc842"></script><script src="/brighton/-/media/base-themes/main-theme/scripts/observer.js?rev=a154f986f4dc4aad8a18fbfc71b33d05"></script><script src="/brighton/-/media/base-themes/main-theme/scripts/partial-design-highlight.js?rev=4fb3001050e54d19a7388a9e1c5fbda2"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search.js?rev=b6fe7fc5d4b74131a851f4b9998bd0cc"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-ajax.js?rev=36190c1d37294eed839bbd1344649394"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-base-model.js?rev=7ea0e689f9c141dcb904d662d3d855e3"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-base-view.js?rev=52466b0d0ecd4a58949cc83223c0d7ee"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-box.js?rev=275aaf1b45de4830bc93df3c0c53fdae"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-facet-data.js?rev=ba25d9990755404eab7f2094137fc774"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-facet-summary.js?rev=61f1b4aa55ea450c96acd97c4420b64c"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-facet-dropdown.js?rev=5f0217bb8a7d4b239060def062176af6"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-load-more.js?rev=b5c3a28a24394de5932c206bef7c9dfc"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-page-selector.js?rev=9e2fc623875147c7bbd8656842e4a7d7"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-page-size.js?rev=c6498b3c1662442c92d3b212440566d5"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-parameters.js?rev=e296335116b44d3792ec141185ea48d7"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-query.js?rev=9046c6f81fcf4319b7ed3196fe07021b"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-results.js?rev=62a342951b304b42aa646afb4484b75e"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-results-count.js?rev=9f20d184432b4967937a1a31d722c39b"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-results-filter.js?rev=00b66cb616b94a3cb87aae9015be1c3f"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-sort.js?rev=f8599023483b42fdb8d1f9f47ab42f17"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-url.js?rev=56f568e2d7984c0bac6009a5354de4f4"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-variant-filter.js?rev=fdce6088cd564fe4b27fcace53717662"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-service.js?rev=2d862dfacb544b0385c06f4715577245"></script><script src="/brighton/-/media/themes/shrss/base/searchtheme/scripts/component-search-router.js?rev=89f16f9fe019480cace742adc141be49"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/accessibility.js?rev=1bf38a45c1204ef2b32b4afddd31f37c"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/component-accordions.js?rev=e71f1e99cc034a7c9da3091f677aab42"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/component-container.js?rev=2c59dedf95f342f19a53f9d0b49bf10e"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/component-overlay.js?rev=6ec595aec48249a58c3a6ba95368ec2c"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/component-snippet.js?rev=f8f62b17fd9640fb85248679e56be28e"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/component-tabs.js?rev=ba66e4219b9f4b1a9193eef40c08fc64"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/component-toggle.js?rev=307de03eee0b4a7e9ed8dd5820cf6cf2"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/fixheight.js?rev=5787846e1a9f40cab8b86709db2539d9"></script><script src="/brighton/-/media/base-themes/components-theme/scripts/search-fixheight.js?rev=25d4753bf16c40938cb4eeba78c7fb8b"></script><script data-ot-ignore src="/brighton/-/media/themes/shrss/hotel-and-casino/hotel-and-casino-theme/scripts/pre-optimized-min.js?rev=bf6385c04fcf4d78a0549d43f6090c86&t=20250130T042411Z"></script>    <!-- /#wrapper -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c7918abeff1345',t:'MTc5NzY5NTQ4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c7918abeff1345',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
