@@ -21,6 +21,10 @@ on:
         description: 'Read the Census ZCTA file again'
         type: boolean
         default: false
+      data_only:
+        description: 'Commit only the two data files to the branch run on, without rebuilding (to review them first)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,10 +45,21 @@ jobs:
         env:
           ALL: ${{ inputs.all && '--all' || '' }}
         run: python3 scripts/geocode_findbingo.py $ALL
+      - name: Commit the data files only
+        if: ${{ inputs.data_only }}
+        run: |
+          git config user.name 'bingo geocoder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/public/zcta-points.json data/public/findbingo-geocodes.json
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -m "Find Bingo: Census ZCTA and street-address points, data only (${{ github.event_name }})"
+          git push origin HEAD:${{ github.ref_name }}
       - uses: actions/setup-node@v4
+        if: ${{ !inputs.data_only }}
         with:
           node-version: '24'
       - name: Rebuild and check
+        if: ${{ !inputs.data_only }}
         run: |
           python3 scripts/build_public.py
           python3 scripts/build_public.py --check
@@ -56,11 +71,12 @@ jobs:
           node tests/bingo-site.cjs
           node tests/place-map.cjs
       - name: Commit
+        if: ${{ !inputs.data_only }}
         run: |
           git config user.name 'bingo geocoder'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
           git commit -m "Find Bingo: Census street-address points and metro ZIP code points (${{ github.event_name }})"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

@@ -84,11 +84,14 @@ for (const dir of ['findbingo-site', 'bingo-site/findbingo'])
   assert(box && box.hidden && box.dataset.pmList === 'listings' && box.dataset.pmBase === '../assets/map/' && box.querySelector('a[href="../privacy/"]'), 'Michigan map box');
   const pinned = [...mi.querySelectorAll('#listings article[data-pm-lat]')];
   assert(pinned.length, 'Michigan cards have pins');
+  // At its street address where the Census geocoder matched it (data.json "point"), else at the middle of its ZIP code.
   for (const a of pinned) {
     const v = data.venues.find(x => x.id === a.id);
-    assert.deepEqual([Number(a.dataset.pmLat), Number(a.dataset.pmLon)], zips[v.zip], a.id + ' is pinned at its ZIP code');
+    assert.deepEqual([Number(a.dataset.pmLat), Number(a.dataset.pmLon)], v.point || zips[v.zip], a.id + ' is pinned at its street address or ZIP code');
+    assert.equal(a.dataset.pmAt === 'zip', !v.point, a.id + ': a ZIP code pin says so');
   }
-  assert.equal(pinned.length, mi.querySelectorAll('#listings article').length - [...mi.querySelectorAll('#listings article')].filter(a => !zips[(data.venues.find(x => x.id === a.id) || {}).zip]).length, 'every card with a known ZIP code is pinned');
+  assert(pinned.some(a => data.venues.find(x => x.id === a.id).point), 'Michigan has street-address pins');
+  assert.equal(pinned.length, mi.querySelectorAll('#listings article').length - [...mi.querySelectorAll('#listings article')].filter(a => { const v = data.venues.find(x => x.id === a.id) || {}; return !v.point && !zips[v.zip]; }).length, 'every card with a known point is pinned');
 }
 
 // Run the page on Monday, November 16, 2026 at 10 a.m. Data requests are answered from this folder.
@@ -129,7 +132,8 @@ assert(p.ok && p.cards.length, 'loads from GitHub Pages when the page is hosted 
 assert.deepEqual(requests.slice(0, 2), ['https://www.findbingo.org/data.json', 'https://www.findbingo.org/zips.json']);
 for (const a of p.d.querySelectorAll('#results article[id]:not(.state-card)')) {
   const r = data.venues.concat(data.licensed).find(x => x.id === a.id);
-  assert.equal(a.dataset.pmZip, zips[r.zip] ? r.zip : undefined, a.id + ' carries its ZIP code for the map');
+  if (r.point) assert(a.dataset.pmLat === String(r.point[0]) && a.dataset.pmLon === String(r.point[1]) && !a.dataset.pmZip, a.id + ' is pinned at its street address');
+  else assert.equal(a.dataset.pmZip, zips[r.zip] ? r.zip : undefined, a.id + ' carries its ZIP code for the map');
   assert(!a.dataset.pmSub || !/\b\d+ (halls|games|places|locations|counties)\b/i.test(a.dataset.pmSub), 'no counts in the pin box');
 }
 p = await open('?zip=48066', {served: []});
@@ -470,7 +474,9 @@ const blacktail = p.d.getElementById('mt-4040442-008-lgt');
 assert.match(blacktail.textContent, /Blacktail Station/);
 assert.match(blacktail.textContent, /Montana license 4040442-008-LGT \(live bingo permit\), on the state list through Jun 30, 2027/);
 assert.match(blacktail.querySelector('.address').textContent, /26 S Montana St, Dillon, MT 59725 · Beaverhead County$/);
-p = await open('?zip=59725&radius=10');
+// Measured from the street address now (Census geocoder): downtown Dillon is about 18 miles from the middle of the
+// big rural ZIP code 59725, so the search uses 25 miles.
+p = await open('?zip=59725&radius=25');
 assert(p.cards.includes('mt-4040442-008-lgt'), 'with no game days nearby, licensed places show');
 // New Mexico: the board's list of groups licensed for bingo, raffles or pull-tabs, with phones; it does not say which.
 const nmRows = data.licensed.filter(r => r.state === 'NM');

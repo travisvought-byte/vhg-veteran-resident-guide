@@ -58,7 +58,8 @@ function run(file, url, {storage = {}, before} = {}) {
 const settle = () => new Promise(r => setTimeout(r, 120));
 
 (async () => {
-  // Find Bingo's Michigan page: plain HTML cards, each pinned at the middle of its ZIP code.
+  // Find Bingo's Michigan page: plain HTML cards, each pinned at its street address (Census geocoder) or, unmatched, at
+  // the middle of its ZIP code, and the pin's box says which.
   let p = run('findbingo-site/michigan/index.html', 'https://www.findbingo.org/michigan/');
   await settle();
   const box = p.d.getElementById('map-box');
@@ -74,7 +75,7 @@ const settle = () => new Promise(r => setTimeout(r, 120));
   // The pin's box: the name, the ZIP code note, Call or a phone lookup, Directions and the full listing.
   const first = pinned[0], pop = cluster.items[0].popup();
   assert.equal(pop.querySelector('strong').textContent, first.querySelector('h3').textContent.trim());
-  assert.match(pop.textContent, /middle of the ZIP code/);
+  pinned.forEach((a, i) => { const note = /middle of the ZIP code/.test(cluster.items[i].popup().textContent); assert.equal(note, a.dataset.pmAt === 'zip', a.id + ': a ZIP code pin says so, a street pin does not'); });
   assert.match(pop.textContent, /Directions/);
   assert.equal([...pop.querySelectorAll('a')].find(a => /Directions/.test(a.textContent)).href,
     [...first.querySelectorAll('a')].find(a => /Directions/.test(a.textContent)).href, 'Directions go to the listed address');
