@@ -48,3 +48,16 @@ A shared link with `?zip=12345` looks itself up.
   links, with the names and phone numbers the panel shows (911 and 988 left out) and a link back. The guide sends
   nothing itself.
 - Test: `tests/zip-finder.cjs` (part of `npm test`).
+
+## Page weight on phones (December 19, 2026)
+
+About half the guide's visitors are on phones, so the generated files carry the same content in fewer bytes
+(`scripts/page_weight.py`):
+
+- The state map on every guide page draws the same outlines from `data/map/us-states.json` written as short relative
+  moves; the build checks that every point is unchanged.
+- Each state's script file (`assets/editions/<state>.js`) keeps only the record fields that some page script reads,
+  written without spaces. Full records stay in `data/public/`, which the pages link for download. A field is kept
+  whenever its name appears anywhere in the page scripts, so a new field shows up again as soon as a script uses it.
+- `flyers.html` shows each flyer as a 560-pixel WebP (`flyers/<id>-preview.webp`, written by
+  `scripts/build_flyers_page.py` from the PNG) with the PNG as fallback.
