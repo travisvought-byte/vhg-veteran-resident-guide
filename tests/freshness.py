@@ -51,4 +51,7 @@ real = m.report(m.load(), today, opportunities=m.load_opportunities())
 assert real.startswith('Bingo schedule freshness, 2026-10-29') and '## Ended' in real and '## Veteran programs' in real
 # December 8, 2026: every listing whose own date had passed was marked closed, paused or moved to its next listed date.
 assert not m.past_date_opportunities(m.load_opportunities(), date(2026, 12, 8)), m.past_date_opportunities(m.load_opportunities(), date(2026, 12, 8))
+# December 19, 2026 (owner: "take down everything that's passed"): the 15 one-day events of December 8 to 15 were
+# closed and their pages removed, so nothing still listed is dated before that day.
+assert not m.past_date_opportunities(m.load_opportunities(), date(2026, 12, 19)), m.past_date_opportunities(m.load_opportunities(), date(2026, 12, 19))
 print('PASS: schedule freshness report classifies ended, ending soon, stale and expired offers, and veteran programs past their date.')

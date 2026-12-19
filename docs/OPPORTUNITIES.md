@@ -281,5 +281,14 @@ transition seminars, the Legal Aid Society Operation Stand Down clinic and WDVA'
 note: the NMDVS Mobile Outreach Vehicle, SC National Guard College Assistance Program (fall window kept), the UNLV
 Military and Veteran Services Center and the Massachusetts Women Veterans Network. Paused: the ADVA Veterans
 Well-Being Grant, the Hiring Our Heroes small business grant and the Pennsylvania Veterans Trust Fund grants. The
-15 one-day events left (December 8 to 15, 2026) keep their pages with the "date has passed" line until someone closes
-them.
+15 one-day events left (December 8 to 15, 2026) were then closed the same day on the owner's direction ("take down
+everything that's passed") and their pages removed: the DC VA mobile food pantry, the 287th Army Band holiday concerts,
+the Delaware Commission of Veterans Affairs December meeting and the Brecknock Park mobile food bank (Delaware), the
+Idaho State Veterans Cemetery wreath laying, the Wreaths Across America ceremony at the Kentucky State House, the NC
+Military Hall of Firsts ceremony, the Northern NJ / Bergen County Stand Down and the Reserve and Guard transition
+workshop (New Jersey), Nevada's dementia webinar, the Delaware County toy drive and Callsign ECHO (Ohio), the Bexar
+County benefits workshop (Texas), and Highly Decorated at Snowbird and the veteran-owned business holiday market
+(Utah). Passed dates were also dropped from the text of the NMDVS Mobile Outreach Vehicle, the Massachusetts Women
+Veterans Network, Veteran Shark Tank and the We Defy athlete scholarship. An old link to a removed page lands on
+404.html, which points it at that state's current list. `tests/opportunities.py` now fails when any published listing
+is dated before the newest `checked_on` in the data, so a passed date cannot sit on a page again.
