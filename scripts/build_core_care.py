@@ -31,6 +31,9 @@ from visuals import icon
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://guide.vethomeguard.org/'
 CHECKED = 'November 23, 2026'
+# VA's pension limits and rates (effective December 1, 2026) were read again on this date from VA's Veterans Pension
+# rates page (last updated December 15, 2026) and Survivors Pension rates page (last updated December 16, 2026).
+PENSION_CHECKED = 'December 19, 2026'
 EMAIL = 'travis@vethomeguard.org'
 
 
@@ -158,13 +161,13 @@ def page(t, title, description, h1, intro, body, toc):
 # ---------------------------------------------------------------- VA pension
 # The worked example on the pension page, drawn to scale (VA's Aid and Attendance maximum for a veteran with no
 # spouse or child, minus an example of the income VA counts). The page's own sentence states the same numbers.
-EXAMPLE_MAX, EXAMPLE_COUNTED = 29093, 20000
+EXAMPLE_MAX, EXAMPLE_COUNTED = 30141, 20000
 
 
 def payment_chart():
     return visuals.payment_chart(EXAMPLE_MAX, EXAMPLE_COUNTED, 'pay-chart', 'How the example payment is figured',
                                  'Yearly maximum with Aid and Attendance (veteran, no spouse or child)',
-                                 'Income VA counts', 'Pension', 'about $757 a month')
+                                 'Income VA counts', 'Pension', 'about $845 a month')
 
 
 def forms_grid():
@@ -202,22 +205,22 @@ def pension_page():
 <p><strong>Aid and Attendance</strong> can be added if at least one is true: the person needs another person's help with daily activities such as bathing, eating or dressing; must stay in bed, or spend much of the day in bed, because of illness; is in a nursing home because of lost mental or physical abilities related to a disability; or has very limited eyesight (5/200 or less in both eyes, or a visual field of 5 degrees or less).</p>
 <p><strong>Housebound</strong> can be added if the person spends most of the time at home because of a permanent disability. A person cannot get both.</p>
 
-<h2 id="limits">The limits and rates (as of {CHECKED})</h2>
-<p><strong>Net worth limit: $163,699</strong> for December 1, 2025, to November 30, 2026. VA adjusts its limits and rates every December 1; check VA's rates page after that date for the new figures.</p>
+<h2 id="limits">The limits and rates (as of {PENSION_CHECKED})</h2>
+<p><strong>Net worth limit: $169,593</strong> for December 1, 2026, to November 30, 2027. VA adjusts its limits and rates every December 1; check VA's rates page after that date for the new figures.</p>
 <p>Net worth is everything owned, minus debts, <strong>plus</strong> yearly income. It does not include the home where the person lives most of the time, the car, or basic household items. A married veteran's net worth includes the spouse's.</p>
-<p>The yearly maximum, called the Maximum Annual Pension Rate, effective December 1, 2025:</p>
-<div class="table-wrap"><table><caption class="sr">VA pension yearly maximums effective December 1, 2025</caption>
+<p>The yearly maximum, called the Maximum Annual Pension Rate, effective December 1, 2026:</p>
+<div class="table-wrap"><table><caption class="sr">VA pension yearly maximums effective December 1, 2026</caption>
 <thead><tr><th scope="col">Who</th><th scope="col">Pension only</th><th scope="col">With Housebound</th><th scope="col">With Aid and Attendance</th></tr></thead>
-<tbody><tr><th scope="row">Veteran, no spouse or child</th><td>$17,441</td><td>$21,313</td><td>$29,093</td></tr>
-<tr><th scope="row">Veteran with 1 dependent (spouse or child)</th><td>$22,839</td><td>$26,710</td><td>$34,488</td></tr>
-<tr><th scope="row">Surviving spouse, no child</th><td>$11,699</td><td>$14,298</td><td>$18,697</td></tr>
-<tr><th scope="row">Surviving spouse with 1 child</th><td>$15,311</td><td>$17,902</td><td>$22,304</td></tr></tbody></table></div>
-<p class="small">Two veterans married to each other, and families with more dependents, have their own amounts on VA's rate tables.</p>
-<p><strong>How the payment is figured:</strong> the yearly maximum minus the income VA counts. Example using VA's table: a veteran with no spouse or child who qualifies for Aid and Attendance has a maximum of $29,093. If VA counts $20,000 of yearly income after medical costs are subtracted, the pension is $9,093 a year, paid monthly (about $757 a month).</p>
+<tbody><tr><th scope="row">Veteran, no spouse or child</th><td>$18,069</td><td>$22,081</td><td>$30,141</td></tr>
+<tr><th scope="row">Veteran with 1 dependent (spouse or child)</th><td>$23,662</td><td>$27,672</td><td>$35,730</td></tr>
+<tr><th scope="row">Surviving spouse, no child</th><td>$12,121</td><td>$14,813</td><td>$19,371</td></tr>
+<tr><th scope="row">Surviving spouse with 1 child</th><td>$15,863</td><td>$18,547</td><td>$23,107</td></tr></tbody></table></div>
+<p class="small">Each dependent beyond the first adds $3,092 a year. Two veterans married to each other have their own amounts on VA's rate tables (for example, $47,805 when both qualify for Aid and Attendance). Figures read on {PENSION_CHECKED} from VA's Veterans Pension rates page (last updated December 15, 2026) and Survivors Pension rates page (last updated December 16, 2026).</p>
+<p><strong>How the payment is figured:</strong> the yearly maximum minus the income VA counts. Example using VA's table: a veteran with no spouse or child who qualifies for Aid and Attendance has a maximum of $30,141. If VA counts $20,000 of yearly income after medical costs are subtracted, the pension is $10,141 a year, paid monthly (about $845 a month).</p>
 {{PAYMENT_CHART}}
 
 <h2 id="care-costs">How nursing home and care costs count</h2>
-<p>VA subtracts <strong>medical expenses you pay yourself and are not paid back for</strong> from the income it counts. Only the part above 5% of the yearly maximum is subtracted: $872 for a veteran with no dependents, $1,141 for a veteran with 1 dependent, $584 for a surviving spouse with no child.</p>
+<p>VA subtracts <strong>medical expenses you pay yourself and are not paid back for</strong> from the income it counts. Only the part above 5% of the yearly maximum is subtracted: $903 for a veteran with no dependents, $1,183 for a veteran with 1 dependent, $606 for a surviving spouse with no child.</p>
 <ul><li><strong>Nursing homes:</strong> payments to a nursing home count as medical expenses, including the meals and lodging the home charges.</li>
 <li><strong>Assisted living and other care facilities:</strong> payments for care count. Meals and lodging also count when the facility provides or arranges health care or custodial care for the person, or when a physician, physician assistant or nurse practitioner states in writing that the person needs to live in that kind of setting to receive care.</li>
 <li><strong>Home care:</strong> paid help with daily activities can count, with rules about who the aide is.</li>
@@ -233,7 +236,7 @@ def pension_page():
 <p>A veteran with a spouse or dependent child is not limited to $90 by this rule. Before changing any benefit, ask an accredited representative and the facility's business office to look at VA and Medicaid together.</p></div>
 
 <h2 id="lookback">The 3-year look-back on gifts and transfers</h2>
-<p>When someone files, VA reviews assets given away or sold for less than they were worth in the <strong>3 years before the claim</strong>. If those assets would have put net worth over the limit, VA can set a <strong>penalty period of up to 5 years</strong> with no pension. VA's penalty rate is $2,874. The look-back never reaches back before October 18, 2018.</p>
+<p>When someone files, VA reviews assets given away or sold for less than they were worth in the <strong>3 years before the claim</strong>. If those assets would have put net worth over the limit, VA can set a <strong>penalty period of up to 5 years</strong> with no pension. VA's penalty rate is $2,977. The look-back never reaches back before October 18, 2018.</p>
 <p>Medicaid has its own, separate look-back. A transfer that seems to help with one program can hurt with the other.</p>
 
 <h2 id="help">Get free, accredited help</h2>
@@ -273,7 +276,7 @@ def pension_page():
     toc = [('what', 'What this benefit is'), ('who', 'Who can qualify'), ('limits', 'The limits and rates'),
            ('care-costs', 'How care costs count'), ('medicaid', 'If Medicaid pays: the $90 rule'), ('lookback', 'The 3-year look-back'),
            ('help', 'Free, accredited help'), ('warning', 'Pension “advisors”'), ('next-steps', 'What to do next'), ('sources', 'Sources')]
-    assert '$29,093' in body and '$20,000' in body and '$9,093' in body and EXAMPLE_MAX - EXAMPLE_COUNTED == 9093
+    assert '$30,141' in body and '$20,000' in body and '$10,141' in body and EXAMPLE_MAX - EXAMPLE_COUNTED == 10141
     body = body.replace('{PAYMENT_CHART}', payment_chart()).replace('{FORMS_GRID}', forms_grid())
     return page(t, 'VA Pension, Aid and Attendance and Housebound for Nursing Home Families | VHG',
                 'Wartime veterans and surviving spouses in a nursing home may qualify for VA pension with Aid and Attendance. Current limits, how care costs count, the $90 Medicaid rule and free accredited help.',
@@ -672,8 +675,8 @@ def flyers():
     out = {}
     t = TOPICS[0]
     out[t['flyer']] = flyer(t, 'VA pension with Aid and Attendance', 'Monthly help for wartime veterans and surviving spouses who need care and have limited income and savings.', '''
-<h2>Who may qualify</h2><ul><li>Wartime service (World War II, Korea, Vietnam era, Gulf War) and not dishonorably discharged, or the surviving spouse of such a veteran.</li><li>Age 65 or older, disabled, or in a nursing home for long-term care because of a disability.</li><li>Net worth (savings and property, not the home or car, plus yearly income) under $163,699 (through November 30, 2026).</li></ul>
-<h2>Why care costs matter</h2><ul><li>Out-of-pocket nursing home costs, including meals and lodging, are subtracted from the income VA counts. That can raise the payment.</li><li>Yearly maximum with Aid and Attendance: $29,093 for a veteran alone; $34,488 with a spouse; $18,697 for a surviving spouse (from December 1, 2025).</li></ul>
+<h2>Who may qualify</h2><ul><li>Wartime service (World War II, Korea, Vietnam era, Gulf War) and not dishonorably discharged, or the surviving spouse of such a veteran.</li><li>Age 65 or older, disabled, or in a nursing home for long-term care because of a disability.</li><li>Net worth (savings and property, not the home or car, plus yearly income) under $169,593 (through November 30, 2027).</li></ul>
+<h2>Why care costs matter</h2><ul><li>Out-of-pocket nursing home costs, including meals and lodging, are subtracted from the income VA counts. That can raise the payment.</li><li>Yearly maximum with Aid and Attendance: $30,141 for a veteran alone; $35,730 with a spouse; $19,371 for a surviving spouse (from December 1, 2026).</li></ul>
 <div class="note"><b>Medicaid pays the nursing home?</b> A resident with no spouse or dependent child gets $90 a month in VA pension, and the facility cannot take it for the cost of care. Ask before changing any benefit.</div>
 <h2>Use only free, accredited help</h2><ul><li>Gifts or transfers in the 3 years before applying can stop the pension for up to 5 years.</li><li>Walk away from anyone who promises you will qualify, sells trusts or annuities to qualify, or charges a fee to file.</li></ul>''',
         [('800-827-1000', 'VA benefits line'), ('800-488-8244', 'VA Inspector General: report a pension scheme'), ('County veterans office', 'Free help filing: find yours in the guide'), ('VA.gov', 'Search “find a VA accredited representative”')])
