@@ -29,3 +29,22 @@ Review the source and distinguish full source review, indexed excerpt, directory
 For Ohio, edit `prototype-data.json` for programs or `data/public/ohio-county-veterans-offices.json` for county contacts. For Pennsylvania, edit `data/public/pa-programs.json` and `data/public/pennsylvania-county-veterans-offices.json`; the combined PA dataset and pages are generated. Shared federal records remain in `prototype-data.json`, with PA inclusion controlled by `data/public/federal-resource-ids.json`. Run `python3 scripts/build_public.py`, then all README checks. This generates both embedded data and the regional JSON from the canonical files; do not hand-edit those projections. It also rebuilds the phone app's offline data in `app/v1/` (`scripts/app_feed.py`, checked by `tests/app_feed.py`). Update the public edition date only for a substantive publication update, while keeping individual record dates honest.
 
 Review the affected route in a browser and inspect printing when print content changes. Publish and verify the live result. Update `docs/VERIFICATION-QUEUE.md` when evidence statuses change; the queue is a dated snapshot, not an automatic status service.
+
+## ZIP code box and "Text or email these contacts" (December 19, 2026)
+
+Every guide page has a "Type your ZIP code" box (above the map on the home page, at the head of the county section on
+state pages). It opens that county's first local contacts on this page, or on the right state's page with `?county=`.
+A shared link with `?zip=12345` looks itself up.
+
+- ZIP table: `data/public/zip-county/z<first digit>.json`, from the Census Bureau's 2020 ZCTA to County Relationship
+  File as reduced by Yoga Mom Talk and Mobility Talk. Rebuild it after a state page's county list changes:
+  `python3 scripts/build_zip_counties.py ../mobility` (a checkout of travisvought-byte/mobility). County names are the
+  state page's own; a ZIP whose county the page names differently (Connecticut's planning regions, Valdez-Cordova)
+  opens the state page without a county.
+- Code: `scripts/zip_finder.py` (markup), `assets/zip-finder.js` (lookup and sending). The page fetches only the one
+  file for the ZIP's first digit; the visit counter hears only the ZIP's state and whether a county was found
+  (`search/guide-zip/county/mi`).
+- Under a county's contacts, "Text or email these contacts" opens the visitor's own share sheet, or text and email
+  links, with the names and phone numbers the panel shows (911 and 988 left out) and a link back. The guide sends
+  nothing itself.
+- Test: `tests/zip-finder.cjs` (part of `npm test`).

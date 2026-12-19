@@ -2,6 +2,7 @@
 import hashlib,json,re
 from html import escape
 import landing
+import zip_finder
 from sister_routes import SUPPORT_GROUPS_HUB
 
 BASE_URL='https://guide.vethomeguard.org/'
@@ -202,10 +203,11 @@ def unified_outputs(root, editions, states):
         for key,value in (('eyebrow','Veteran Home Guardians · '+escape(land['eyebrow'],quote=False)),('h1',land['h1']),('intro',escape(land['intro'],quote=False))):
             assert text.count('<!--'+key+'-->')==1,key
             text=text.replace('<!--'+key+'-->',value)
-        return text.replace('<!--place-map-->',place_map(states,state,world_count,open_map),1)
+        # The ZIP box (scripts/zip_finder.py): above the map on the home page, at the head of the county section elsewhere.
+        return zip_finder.add(text.replace('<!--place-map-->',place_map(states,state,world_count,open_map),1),open_map)
     def scripts(state):
         # Report links open a note window that saves to the shared Wix intake (assets/site-forms.js); email stays the fallback.
-        return '\n<script src="'+files[state]+'"></script><script src="'+versioned('assets/guide.js',guide)+'"></script><script src="'+versioned('assets/site-forms.js',(root/'assets/site-forms.js').read_text())+'" defer></script></body></html>\n'
+        return '\n<script src="'+files[state]+'"></script><script src="'+versioned('assets/guide.js',guide)+'"></script><script src="'+versioned('assets/zip-finder.js',(root/'assets/zip-finder.js').read_text())+'" defer></script><script src="'+versioned('assets/site-forms.js',(root/'assets/site-forms.js').read_text())+'" defer></script></body></html>\n'
     home=landings[base]
     result['index.html']=landing.set_head(with_map(unified,base,True),home['title'],home['description'],BASE_URL,home['og_title'])+scripts(base)
     # Every other state gets the same page at its own address, so search engines can list it on its own:
