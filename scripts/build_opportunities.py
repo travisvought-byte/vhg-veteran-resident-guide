@@ -72,6 +72,7 @@ EXTRA_STYLE = (
     '.cap{background:#eaf1ec;border-left:4px solid var(--green);border-radius:6px;padding:10px 14px;margin:12px 0}'
     '.cap ul{margin:4px 0 0;padding-left:20px}.cap.none{background:#f1f1ec;border-left-color:#6f7a74}'
     '.opp .meta .vi{vertical-align:-6px;margin-right:4px}'
+    '.opp .past{background:#fff4e0;border-left:4px solid #8a5a00;border-radius:6px;padding:8px 12px;color:#4a3200}'
     'form.opp-filter{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:#fff;border:1px solid var(--line);'
     'border-radius:9px;padding:16px 18px;margin:16px 0}'
     'form.opp-filter label{display:flex;flex-direction:column;font-weight:650;color:var(--navy);gap:4px;min-width:0;max-width:100%}'
@@ -128,6 +129,18 @@ def load():
         key = 'national' if path.stem == 'national' else data['state']
         out[key] = sorted((r for r in data['listings'] if published(r)), key=lambda r: r['name'].lower())
     return out
+
+
+# The newest date any listing was checked (set in outputs()). A listed date before it has passed: the card says so,
+# and a funding round whose deadline has passed counts as between rounds, so nothing reads as still open.
+REF = ''
+
+
+def passed(r):
+    global REF
+    if not REF and r.get('deadline_date'):
+        REF = reference_date(load())
+    return bool(REF and r.get('deadline_date') and r['deadline_date'] < REF)
 
 
 def reference_date(groups):
@@ -213,6 +226,9 @@ def card(r, up, sname='', href=None, regions=None, heading='h3'):
     if r.get('phone'):
         parts.append(f'<dt>Phone</dt><dd>{tel(r["phone"])}</dd>')
     parts.append('</dl>')
+    if passed(r):
+        parts.append(f'<p class="past"><strong>This date has passed.</strong> The program listed {when(r["deadline_date"])}; '
+                     'check its site for the next date before you go or apply.</p>')
     if r.get('apply_url'):
         parts.append(f'<p><a class="button" href="{e(r["apply_url"])}" rel="noopener">Apply or learn more'
                      f'<span class="sr-only"> about {e(r["name"])}</span></a> <span class="small">on {e(host(r["apply_url"]))}</span></p>')
@@ -499,6 +515,8 @@ def funding(r):
 def funding_group(r):
     if r.get('invite_only'):
         return 'invite'
+    if r['status'] == 'open' and passed(r):
+        return 'between'
     if r['status'] in ('open', 'rolling'):
         return r['status']
     return 'between'
@@ -513,6 +531,8 @@ def funding_status(r):
         return 'Open year-round'
     if g == 'open':
         return f'Open. Apply by {when(r["deadline_date"])}' if r.get('deadline_date') else 'Open now. Deadline not published'
+    if passed(r):
+        return f'Last round closed {when(r["deadline_date"])}. Next one not announced'
     return f'Next round {when(r["deadline_date"])}' if r.get('deadline_date') else 'Between rounds. Next one not announced'
 
 
@@ -653,7 +673,8 @@ def outputs(root=ROOT):
     national = groups.get('national', [])
     if not groups:
         return out, urls, links, county
-    ref = reference_date(groups)
+    global REF
+    ref = REF = reference_date(groups)
     out[SCRIPT] = (ROOT / 'scripts' / 'opportunities.js').read_text()
     state_rows = []
     for code in sorted(k for k in groups if k != 'national'):
