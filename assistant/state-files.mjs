@@ -22,24 +22,14 @@ export const STATES=Object.freeze({
   "IL": "Illinois",
   "MO": "Missouri",
   "CO": "Colorado",
-  "AL": "Alabama",
   "MD": "Maryland",
   "WI": "Wisconsin",
   "MN": "Minnesota",
   "OR": "Oregon",
   "LA": "Louisiana",
-  "NV": "Nevada",
-  "NM": "New Mexico",
   "MS": "Mississippi",
   "SD": "South Dakota",
-  "HI": "Hawaii",
   "DE": "Delaware",
-  "RI": "Rhode Island",
-  "VT": "Vermont",
-  "WY": "Wyoming",
-  "DC": "District of Columbia",
-  "ND": "North Dakota",
-  "IA": "Iowa",
   "CT": "Connecticut",
   "AR": "Arkansas",
   "PR": "Puerto Rico",
@@ -54,9 +44,19 @@ export const STATES=Object.freeze({
   "ME": "Maine",
   "NJ": "New Jersey",
   "OK": "Oklahoma",
-  "MT": "Montana",
   "NE": "Nebraska",
-  "NH": "New Hampshire"
+  "NH": "New Hampshire",
+  "IA": "Iowa",
+  "DC": "District of Columbia",
+  "WY": "Wyoming",
+  "ND": "North Dakota",
+  "VT": "Vermont",
+  "RI": "Rhode Island",
+  "HI": "Hawaii",
+  "MT": "Montana",
+  "AL": "Alabama",
+  "NV": "Nevada",
+  "NM": "New Mexico"
 });
 export const STATE_FILES=Object.freeze({
   "OH": [
@@ -143,10 +143,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/colorado-resources.json",
     "data/public/colorado-county-veterans-offices.json"
   ],
-  "AL": [
-    "data/public/alabama-resources.json",
-    "data/public/alabama-county-veterans-offices.json"
-  ],
   "MD": [
     "data/public/maryland-resources.json",
     "data/public/maryland-county-veterans-offices.json"
@@ -167,14 +163,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/louisiana-resources.json",
     "data/public/louisiana-county-veterans-offices.json"
   ],
-  "NV": [
-    "data/public/nevada-resources.json",
-    "data/public/nevada-county-veterans-offices.json"
-  ],
-  "NM": [
-    "data/public/new-mexico-resources.json",
-    "data/public/new-mexico-county-veterans-offices.json"
-  ],
   "MS": [
     "data/public/mississippi-resources.json",
     "data/public/mississippi-county-veterans-offices.json"
@@ -183,37 +171,9 @@ export const STATE_FILES=Object.freeze({
     "data/public/south-dakota-resources.json",
     "data/public/south-dakota-county-veterans-offices.json"
   ],
-  "HI": [
-    "data/public/hawaii-resources.json",
-    "data/public/hawaii-county-veterans-offices.json"
-  ],
   "DE": [
     "data/public/delaware-resources.json",
     "data/public/delaware-county-veterans-offices.json"
-  ],
-  "RI": [
-    "data/public/rhode-island-resources.json",
-    "data/public/rhode-island-county-veterans-offices.json"
-  ],
-  "VT": [
-    "data/public/vermont-resources.json",
-    "data/public/vermont-county-veterans-offices.json"
-  ],
-  "WY": [
-    "data/public/wyoming-resources.json",
-    "data/public/wyoming-county-veterans-offices.json"
-  ],
-  "DC": [
-    "data/public/district-of-columbia-resources.json",
-    "data/public/district-of-columbia-county-veterans-offices.json"
-  ],
-  "ND": [
-    "data/public/north-dakota-resources.json",
-    "data/public/north-dakota-county-veterans-offices.json"
-  ],
-  "IA": [
-    "data/public/iowa-resources.json",
-    "data/public/iowa-county-veterans-offices.json"
   ],
   "CT": [
     "data/public/connecticut-resources.json",
@@ -271,10 +231,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/oklahoma-resources.json",
     "data/public/oklahoma-county-veterans-offices.json"
   ],
-  "MT": [
-    "data/public/montana-resources.json",
-    "data/public/montana-county-veterans-offices.json"
-  ],
   "NE": [
     "data/public/nebraska-resources.json",
     "data/public/nebraska-county-veterans-offices.json"
@@ -282,6 +238,50 @@ export const STATE_FILES=Object.freeze({
   "NH": [
     "data/public/new-hampshire-resources.json",
     "data/public/new-hampshire-county-veterans-offices.json"
+  ],
+  "IA": [
+    "data/public/iowa-resources.json",
+    "data/public/iowa-county-veterans-offices.json"
+  ],
+  "DC": [
+    "data/public/district-of-columbia-resources.json",
+    "data/public/district-of-columbia-county-veterans-offices.json"
+  ],
+  "WY": [
+    "data/public/wyoming-resources.json",
+    "data/public/wyoming-county-veterans-offices.json"
+  ],
+  "ND": [
+    "data/public/north-dakota-resources.json",
+    "data/public/north-dakota-county-veterans-offices.json"
+  ],
+  "VT": [
+    "data/public/vermont-resources.json",
+    "data/public/vermont-county-veterans-offices.json"
+  ],
+  "RI": [
+    "data/public/rhode-island-resources.json",
+    "data/public/rhode-island-county-veterans-offices.json"
+  ],
+  "HI": [
+    "data/public/hawaii-resources.json",
+    "data/public/hawaii-county-veterans-offices.json"
+  ],
+  "MT": [
+    "data/public/montana-resources.json",
+    "data/public/montana-county-veterans-offices.json"
+  ],
+  "AL": [
+    "data/public/alabama-resources.json",
+    "data/public/alabama-county-veterans-offices.json"
+  ],
+  "NV": [
+    "data/public/nevada-resources.json",
+    "data/public/nevada-county-veterans-offices.json"
+  ],
+  "NM": [
+    "data/public/new-mexico-resources.json",
+    "data/public/new-mexico-county-veterans-offices.json"
   ]
 });
 export const localityLabel=row=>row?(["independent_city","statewide","borough","census_area","city_and_county"].includes(row.county_type)?row.county:row.county+(row.county_type==="parish"?" Parish":" County")):"";
