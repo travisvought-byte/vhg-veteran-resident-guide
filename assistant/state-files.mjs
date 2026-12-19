@@ -26,8 +26,6 @@ export const STATES=Object.freeze({
   "MD": "Maryland",
   "WI": "Wisconsin",
   "MN": "Minnesota",
-  "OK": "Oklahoma",
-  "NJ": "New Jersey",
   "OR": "Oregon",
   "LA": "Louisiana",
   "NV": "Nevada",
@@ -55,8 +53,10 @@ export const STATES=Object.freeze({
   "AK": "Alaska",
   "NE": "Nebraska",
   "KS": "Kansas",
+  "ME": "Maine",
+  "NJ": "New Jersey",
   "NH": "New Hampshire",
-  "ME": "Maine"
+  "OK": "Oklahoma"
 });
 export const STATE_FILES=Object.freeze({
   "OH": [
@@ -158,14 +158,6 @@ export const STATE_FILES=Object.freeze({
   "MN": [
     "data/public/minnesota-resources.json",
     "data/public/minnesota-county-veterans-offices.json"
-  ],
-  "OK": [
-    "data/public/oklahoma-resources.json",
-    "data/public/oklahoma-county-veterans-offices.json"
-  ],
-  "NJ": [
-    "data/public/new-jersey-resources.json",
-    "data/public/new-jersey-county-veterans-offices.json"
   ],
   "OR": [
     "data/public/oregon-resources.json",
@@ -275,13 +267,21 @@ export const STATE_FILES=Object.freeze({
     "data/public/kansas-resources.json",
     "data/public/kansas-county-veterans-offices.json"
   ],
+  "ME": [
+    "data/public/maine-resources.json",
+    "data/public/maine-county-veterans-offices.json"
+  ],
+  "NJ": [
+    "data/public/new-jersey-resources.json",
+    "data/public/new-jersey-county-veterans-offices.json"
+  ],
   "NH": [
     "data/public/new-hampshire-resources.json",
     "data/public/new-hampshire-county-veterans-offices.json"
   ],
-  "ME": [
-    "data/public/maine-resources.json",
-    "data/public/maine-county-veterans-offices.json"
+  "OK": [
+    "data/public/oklahoma-resources.json",
+    "data/public/oklahoma-county-veterans-offices.json"
   ]
 });
 export const localityLabel=row=>row?(["independent_city","statewide","borough","census_area","city_and_county"].includes(row.county_type)?row.county:row.county+(row.county_type==="parish"?" Parish":" County")):"";

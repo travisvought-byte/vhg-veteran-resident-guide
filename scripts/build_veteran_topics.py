@@ -11,6 +11,8 @@
   homeless-veterans.html   Homeless or about to be: the National Call Center for Homeless Veterans, HUD-VASH, SSVF,
                            Grant and Per Diem, Health Care for Homeless Veterans, stand downs, and each state guide's
                            housing list
+  va-health-care.html      Getting VA health care (December 19, 2026): who qualifies, the four ways to apply (VA Form
+                           10-10EZ), what to have ready, the 8 priority groups and what happens after you apply
   dental-care.html         Dental care (December 11, 2026): when Original Medicare pays for dental work (the "inextricably
                            linked" rule: transplants, heart valve surgery, cancer treatment, dialysis), Medicare
                            Advantage, Medicaid, nursing home duties under 42 CFR 483.55, VA dental classes, VADIP, and
@@ -484,7 +486,86 @@ def dental_body():
 '''
 
 
+# ---------------------------------------------------------------- Getting VA health care (December 19, 2026)
+CHECKED_HEALTH = 'December 19, 2026'
+HEALTH_SOURCES = [
+    ('VA: Eligibility for VA health care', 'https://www.va.gov/health-care/eligibility/'),
+    ('VA: How to apply for VA health care', 'https://www.va.gov/health-care/how-to-apply/'),
+    ('VA: VA priority groups', 'https://www.va.gov/health-care/eligibility/priority-groups/'),
+    ('VA: After you apply for VA health care', 'https://www.va.gov/health-care/after-you-apply/'),
+]
+
+
+def health_body():
+    return f'''
+<h2 id="who">Who can get VA health care</h2>
+<p>You may be able to get VA health care if you served in the active military, naval or air service and didn’t receive a dishonorable discharge.</p>
+<ul>
+<li><strong>Minimum service:</strong> if you enlisted after September 7, 1980, or entered active duty after October 16, 1981, you must have served 24 continuous months or the full period for which you were called to active duty.</li>
+<li><strong>The minimum may not apply</strong> if you were discharged for a disability caused or made worse by active-duty service, discharged for a hardship or an “early out,” or served before September 7, 1980.</li>
+<li><strong>Reserve and National Guard:</strong> you qualify if you were called to active duty by a federal order and completed the full period you were called for. Active duty for training only doesn’t count.</li>
+<li><strong>Toxic exposure and combat service:</strong> veterans who meet the service and discharge rules and were exposed to toxins or other hazards, and combat veterans discharged on or after September 11, 2001, have enhanced eligibility. The <a href="toxic-exposure.html">toxic exposure page</a> lists the places and dates.</li>
+</ul>
+<h3 id="discharge">If your discharge was other than honorable</h3>
+<p>VA says you may not be eligible with an other than honorable, bad conduct or dishonorable discharge, and gives two ways forward: ask for a discharge upgrade, or ask VA for a Character of Discharge review. Our bad paper section explains <a href="bad-paper/va-without-upgrade.html">what VA can do without an upgrade</a> and <a href="bad-paper/free-help.html">where to get free help</a>.</p>
+
+<h2 id="apply">Four ways to apply</h2>
+<p>The application is <strong>VA Form 10-10EZ</strong>, the Application for Health Benefits.</p>
+<ol class="steps-list">
+<li id="apply-online"><strong>Online:</strong> apply on <a href="https://www.va.gov/health-care/how-to-apply/" rel="noopener">VA’s how to apply page</a>.</li>
+<li id="apply-phone"><strong>By phone:</strong> call VA’s toll-free hotline, {tel("877-222-8387")} (TTY: 711), Monday through Friday, 8:00 a.m. to 8:00 p.m. ET.</li>
+<li id="apply-mail"><strong>By mail:</strong> send a signed VA Form 10-10EZ to the Health Eligibility Center, PO Box 5207, Janesville, WI 53547-5207.</li>
+<li id="apply-person"><strong>In person:</strong> bring a signed VA Form 10-10EZ to your nearest VA medical center or clinic.</li>
+</ol>
+<p>On paper, you or someone with your power of attorney must sign and date the form. If you sign with an “X,” two people you know must witness it and sign and print their names.</p>
+<h3 id="free-help">Free help with the application</h3>
+<p>An accredited Veterans Service Organization representative, attorney or claims agent can help, and your state’s veterans department can too. Your <a href="counties/">county veterans service office</a> helps for free.</p>
+
+<h2 id="ready">What to have ready</h2>
+<ul>
+<li>Social Security numbers for you, your spouse and your qualified dependents.</li>
+<li>Your military discharge papers (DD214 or other separation documents), your service history, and any toxin or hazard exposure.</li>
+<li>Insurance cards for all your coverage, including Medicare, private insurance, and insurance through an employer or your spouse.</li>
+<li>Your household’s gross income from the last calendar year, and deductible health care and education expenses from the past year.</li>
+</ul>
+<p>You don’t have to give income and expense information to apply. VA needs it only if you don’t qualify on other grounds.</p>
+
+<h2 id="priority">Priority groups</h2>
+<p>When you enroll, VA puts you in one of <strong>8 priority groups</strong>. Your group affects how quickly you are enrolled and may affect what you pay out of pocket.</p>
+<ul>
+<li><strong>Group 1:</strong> a service-connected disability rated 50% or more, a service-connected condition that makes you unable to work, or the Medal of Honor.</li>
+<li><strong>Group 2:</strong> a service-connected disability rated 30% or 40%.</li>
+<li><strong>Group 3:</strong> former prisoners of war, Purple Heart recipients, a discharge for a disability caused or made worse by active duty, or a service-connected rating of 10% or 20%.</li>
+<li><strong>Group 4:</strong> VA aid and attendance or housebound benefits, or a VA finding that you are catastrophically disabled.</li>
+<li><strong>Group 5:</strong> income below VA’s adjusted income limits for your area, a VA pension, or Medicaid eligibility.</li>
+<li><strong>Group 6:</strong> among others, a 0% compensable rating, toxic exposure (including Agent Orange and ionizing radiation), Camp Lejeune, Gulf War service from August 2, 1990, to November 11, 1998, and combat service after November 11, 1998 for veterans discharged on or after October 1, 2013.</li>
+<li><strong>Groups 7 and 8:</strong> income above VA’s limits, and you agree to pay copays.</li>
+</ul>
+<p>If your income is higher, it still pays to apply: VA decides each application, and the <a href="va-pension-aid-attendance.html">VA pension and aid and attendance page</a> explains the benefits that can move you to a higher group.</p>
+
+<h2 id="after">After you apply</h2>
+<ul>
+<li><strong>Within about a week:</strong> VA says it will contact you in less than 1 week. If more than a week goes by, don’t apply again; call {tel("877-222-8387")}.</li>
+<li><strong>If you’re approved:</strong> VA calls to welcome you, helps schedule your first appointment and mails your Veterans Health Benefits Handbook, which lists your benefits and copays for your priority group.</li>
+<li><strong>Your ID card:</strong> you need a Veteran Health Identification Card (VHIC) to check in at appointments. Request it online or at your nearest VA medical center.</li>
+<li><strong>If you’re not approved:</strong> VA sends a letter with the reason and how to ask for a decision review. The <a href="va-claims-appeals.html">claims and appeals page</a> explains the reviews.</li>
+</ul>
+<p>Once you’re enrolled: VA may pay for <a href="community-care.html">care near you outside VA</a>, and <a href="beneficiary-travel.html">travel pay</a> can cover mileage to your appointments. Living with a disability? Our sister guide Mobility Talk lists <a href="{MOBILITY_LOCAL}">local help</a> in every state.</p>
+'''
+
+
 PAGES = {
+    'va-health-care.html': {
+        'title': 'VA Health Care: Who Qualifies, How to Apply and Priority Groups | VHG',
+        'description': 'Get VA health care: who qualifies, the four ways to apply with VA Form 10-10EZ, what to have ready, the 8 priority groups and what happens next.',
+        'eyebrow': 'FOR EVERY VETERAN', 'h1': 'Getting VA health care, step by step',
+        'intro': 'VA health care starts with one form. Here is who qualifies, how to apply in one sitting, what to have ready and what happens after.',
+        'nav': [('#apply', 'How to apply'), ('#related', 'Other topics')],
+        'toc': [('who', 'Who can get VA health care'), ('apply', 'Four ways to apply'), ('ready', 'What to have ready'),
+                ('priority', 'Priority groups'), ('after', 'After you apply'), ('sources', 'Sources')],
+        'body': health_body, 'sources': HEALTH_SOURCES, 'urgent': False, 'checked': CHECKED_HEALTH,
+        'card': ('Getting VA health care', 'Who qualifies, the four ways to apply, priority groups and what happens next'),
+    },
     'beneficiary-travel.html': {
         'title': 'VA Travel Pay: Who Qualifies, Mileage, Deductible and Filing in BTSSS | VHG',
         'description': 'VA travel pay in plain words: who qualifies, the mileage rate and deductible, filing in BTSSS within 30 days, and ambulance or wheelchair van rides.',
