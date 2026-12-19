@@ -1007,7 +1007,7 @@ Pages this session's network could not reach were read through `.github/workflow
 downloads a URL list on a `claude/bingo-listings-*` branch and commits the files there for reading; the raw files are
 deleted before merge.
 
-**Second pass, same day (31 places).** Aggregator lists (bingonearmetoday.com, bingo-nj.com, old CBS and Time Out
+**Second pass, same day (29 places).** Aggregator lists (bingonearmetoday.com, bingo-nj.com, old CBS and Time Out
 round-ups) were used only as leads; each place below was confirmed on its own current page, read December 19, 2026:
 
 - **Minnesota (7):** Foxhole Bingo Lounge in Maplewood (Hill-Murray Fathers Club, license 04098-012; four sessions
