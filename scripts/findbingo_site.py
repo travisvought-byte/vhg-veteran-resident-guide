@@ -10,6 +10,7 @@ import json
 import re
 from collections import Counter
 from datetime import date
+from pathlib import Path
 from html import escape
 from urllib.parse import quote
 import place_map
@@ -84,6 +85,10 @@ TODAY_SCRIPT = ("<script>(function(){var d=new Date().getDay();document.querySel
                 "var t=document.createElement('span');t.className='today-tag';t.textContent='Today';li.className='today';"
                 "li.appendChild(document.createTextNode(' '));li.appendChild(t)})})()</script>")
 
+# Calendar and share buttons on listing cards (templates/findbingo/card-actions.js, December 19, 2026). Written into each
+# page, like the other small scripts, so every page stays one file.
+CARD_ACTIONS = ('<script>' + (Path(__file__).resolve().parent.parent / 'templates/findbingo/card-actions.js').read_text().strip().replace('</', '<\\/')
+                + '</script>')
 
 def _ic(name):
     return f'<svg class="ic" aria-hidden="true"><use href="#i-{name}"/></svg>'
@@ -345,7 +350,7 @@ Lists updated {_date_label(generated_on)}.
     # assets/analytics.js is written into the page, so index.html stays the whole page with no script files.
     assert page.count('</body>') == 1
     analytics = (root / 'assets/analytics.js').read_text().strip()
-    page = page.replace('</body>', place_map.script(root) + '<script>' + analytics + '</script></body>', 1)
+    page = page.replace('</body>', CARD_ACTIONS + place_map.script(root) + '<script>' + analytics + '</script></body>', 1)
     # Tell search engines what the site is and who publishes it. Event markup for weekly games is on the town
     # pages only (game_events), so the home page and the big state pages stay light.
     publisher = {'@type': 'Organization', 'name': 'Veteran Home Guardians', 'url': 'https://www.vethomeguard.org/',
@@ -542,7 +547,7 @@ def _venue_html(v, s, pick=None):
     bingo days in a line, so a long week of sessions does not bury the day the visitor asked for."""
     many = len(v['organizations']) > 1
     sessions = ''.join(
-        f'<li data-day="{x["day"]}"><strong>{DAY_NAMES[x["day"]]}</strong>, {escape(_time_range(x["start"], x.get("end")))}'
+        f'<li data-day="{x["day"]}"{_time_attr(x)}><strong>{DAY_NAMES[x["day"]]}</strong>, {escape(_time_range(x["start"], x.get("end")))}'
         + (f' <span class="org">· {escape(x["label"])}</span>' if x.get('label') else '')
         + (f' <span class="org">· {escape(x["organization"])}</span>' if many else '') + '</li>' for x in _on_day(v, pick))
     others = [DAY_NAMES[d] for d in WEEK if pick is not None and d != pick and any(x['day'] == d for x in v['sessions'])]
@@ -566,6 +571,13 @@ def _venue_html(v, s, pick=None):
             + f'<details class="sources"><summary>Where this comes from · checked {_date_label(v["reviewed_on"])}</summary><p>{source}</p>'
             + ''.join(f'<p>{escape(n)}</p>' for n in v.get('notes', [])) + '</details>'
             f'<p class="small-links"><a href="{escape(_report(v))}">Report a change</a></p></article>')
+
+
+def _time_attr(x):
+    """data-start (and data-end) on a game with a posted start time, for the card's Add to calendar button."""
+    if not x.get('start'):
+        return ''
+    return f' data-start="{x["start"]}"' + (f' data-end="{x["end"]}"' if x.get('end') else '')
 
 
 def _on_day(v, pick):
@@ -1201,7 +1213,7 @@ def _city_page(s, town, rows, towns, style, analytics, generated_on, ohio=False,
             f'<header>{BALLS}<p class="brand"><a href="../../">FindBingo.org</a> · <a href="../">{escape(name)}</a> · free from Veteran Home Guardians</p>'
             f'<h1>{escape(heading)}</h1><p class="lead">{escape(lead)}</p></header>'
             f'<main>{zip_form}{body}</main>'
-            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
+            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{CARD_ACTIONS}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
 
 
 # ---- Ohio town pages (findbingo.org/ohio/columbus/ and so on) ------------------------------------------------
@@ -1427,7 +1439,7 @@ def _ohio_card(v, s, pick=None):
     sub = ('Senior center bingo' if center else 'Bingo' if v['posted'] else 'Licensed for bingo, game times not posted') + ' · ' + v['city'] + (' · ' + days if days else '')
     if v['posted']:
         sessions = ''.join(
-            f'<li{_day_attr(v, x)}><strong>{DAY_NAMES[x["day"]]}</strong>'
+            f'<li{_day_attr(v, x)}{_time_attr(x) if _weekly(v, x) else ""}><strong>{DAY_NAMES[x["day"]]}</strong>'
             + (f', {escape(_time_range(x["start"]))}' if x.get('start') else '')
             + (f' <span class="org">· {escape(x["label"])}</span>' if x.get('label') else '') + '</li>' for x in _on_day(v, pick))
         if o.get('schedule_source'):
@@ -1596,7 +1608,7 @@ def _day_page(s, d, rows, town_pages, day_pages, style, analytics, generated_on,
             f'<header>{BALLS}<p class="brand"><a href="../../">FindBingo.org</a> · <a href="../">{escape(name)}</a> · free from Veteran Home Guardians</p>'
             f'<h1>{escape(heading)}</h1><p class="lead">{escape(lead)}</p></header>'
             f'<main>{zip_form}{body}</main>'
-            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
+            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{CARD_ACTIONS}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
 
 
 def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=(), events=(), towns=(), day_pages=()):
@@ -1683,7 +1695,7 @@ def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=()
             f'<figcaption id="where-cap">{escape(name)} is the dark square with a ring. Choose another state below.</figcaption></figure>'
             f'<div class="state-buttons">{others}</div>'
             '<p class="small-links"><a href="../">Search every state by ZIP code</a></p></nav></main>'
-            f'{_footer(generated_on)}{TODAY_SCRIPT if weekly else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
+            f'{_footer(generated_on)}{TODAY_SCRIPT if weekly else ""}{CARD_ACTIONS}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
 
 
 def _json_ld(obj):
@@ -2507,6 +2519,11 @@ PRIVACY = (
     '<p>' + place_map.TILE_PRIVACY + 'Read ' + _ext(place_map.TILE_PRIVACY_URL, 'the OpenStreetMap Foundation’s privacy policy') + '. '
     'The map code itself (Leaflet) comes from this site. If you hide the map, your browser remembers that on your device, and the map pictures stop loading.</p>'
     '<p>' + place_map.LOCATION_PRIVACY + '</p>'
+    '<h2 id="calendar">“Add to my calendar” and “Share this game”</h2>'
+    '<p>“Add to my calendar” makes a calendar file on your own device from what the listing says (the place, its address, the weekday and time); '
+    'nothing is sent to us. The “Google Calendar” link opens Google Calendar with those same details filled in, so Google sees them, under '
+    + _ext('https://policies.google.com/privacy', 'Google’s privacy policy') + '. “Share this game” uses your device’s own share menu, '
+    'or copies the link. We count that a button was pressed, never what you shared or with whom.</p>'
     '<h2>Who serves the site</h2>'
     '<p>findbingo.org is served by Cloudflare. Some files, such as the bingo lists, can also load from GitHub Pages, where the site’s code is kept. '
     'Like any web host, Cloudflare and GitHub may keep server logs, including IP addresses, for security. '

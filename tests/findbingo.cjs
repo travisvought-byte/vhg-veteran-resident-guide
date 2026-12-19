@@ -305,6 +305,58 @@ assert.deepEqual([...p.d.querySelectorAll('.nearby-states a')].map(a => a.getAtt
 assert(p.d.querySelector('.nearby-states a[href="new-jersey/"]'), 'and New Jersey, across the river');
 p = await open('?zip=43334');
 assert(!p.d.querySelector('.nearby-states') && p.d.getElementById('widen').hidden, 'an Ohio search hands off to the Ohio finder alone');
+// Calendar and share (December 19, 2026): a weekly game with a posted start time gets "Add <day>'s game to my calendar"
+// (an .ics file for the next game, repeating weekly) and a Google Calendar link; every card gets "Share this game".
+// Games that skip weeks get no calendar button. The page's clock is Monday, November 16, 2026, 10 a.m.
+p = await open('?zip=78205&radius=25');
+{
+  const weekly = [...p.d.querySelectorAll('#results article')].filter(a => a.querySelector('ul.sessions[data-weekly] li[data-start]'));
+  assert(weekly.length, 'San Antonio has weekly games with start times');
+  const a = weekly[0], v = data.venues.find(x => x.id === a.id);
+  assert(!v.schedule_note && a.querySelector('[data-act="share"]'));
+  const times = v.sessions.filter(x => x.start).map(x => { let n = (x.day - 1 + 7) % 7; if (!n && x.start <= '10:00') n = 7; return {n, x}; }).sort((m, k) => m.n - k.n || m.x.start.localeCompare(k.x.start));
+  const g = times[0], d = new Date(2026, 10, 16 + g.n), ymd = '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], BY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  assert.equal(a.querySelector('[data-act="ics"]').textContent, 'Add ' + DAYS[g.x.day] + '\u2019s game to my calendar');
+  const google = new URL(a.querySelector('[data-act="google"]').href);
+  assert.equal(google.hostname, 'calendar.google.com');
+  assert(google.searchParams.get('dates').startsWith(ymd + 'T' + g.x.start.replace(':', '') + '00/'));
+  assert.equal(google.searchParams.get('recur'), 'RRULE:FREQ=WEEKLY;BYDAY=' + BY[g.x.day]);
+  assert.equal(google.searchParams.get('location'), v.address);
+  let file = '';
+  p.w.URL.createObjectURL = b => { b.text().then(t => { file = t; }); return 'blob:test'; };
+  p.w.URL.revokeObjectURL = () => {};
+  p.w.HTMLAnchorElement.prototype.click = function () {};
+  a.querySelector('[data-act="ics"]').click();
+  await new Promise(r => setTimeout(r, 20));
+  for (const line of ['BEGIN:VCALENDAR', 'DTSTART:' + ymd + 'T' + g.x.start.replace(':', '') + '00', 'RRULE:FREQ=WEEKLY;BYDAY=' + BY[g.x.day], 'LOCATION:' + v.address.replace(/,/g, '\\,'), 'END:VCALENDAR'])
+    assert(file.split('\r\n').includes(line), 'calendar file has ' + line);
+  assert(!/PRICE|COST/i.test(file) && (!g.x.end || file.includes('DTEND:' + ymd + 'T' + g.x.end.replace(':', '') + '00')), 'only what the listing says');
+  assert.match(a.querySelector('.card-said').textContent, /^Calendar file ready: /);
+}
+p = await open('?state=MO');
+{
+  const monthly = data.venues.find(v => v.state === 'MO' && v.schedule_note);
+  const a = p.d.getElementById(monthly.id);
+  assert(a && !a.querySelector('[data-act="ics"]') && a.querySelector('[data-act="share"]'), 'a game that skips weeks gets Share but no calendar');
+}
+// Quick day buttons: "This weekend" keeps games on Saturday or Sunday.
+p = await open('?zip=48066&radius=25');
+p.d.querySelector('#quick-days button[data-day="weekend"]').click();
+assert.equal(p.d.getElementById('day').value, 'weekend');
+assert.equal(p.d.querySelector('#quick-days button[data-day="weekend"]').getAttribute('aria-pressed'), 'true');
+{
+  const ids = [...p.d.querySelectorAll('#results article')].map(a => a.id).filter(id => data.venues.some(v => v.id === id));
+  assert(ids.length && ids.every(id => data.venues.find(v => v.id === id).sessions.some(x => x.day === 6 || x.day === 0)), 'weekend games only');
+  assert.equal(new URL(p.w.location.href).searchParams.get('day'), 'weekend');
+}
+// The state, town and day pages get the same buttons (the script is written into each page).
+{
+  const tx = new JSDOM(fs.readFileSync(path.join(site, 'texas', 'index.html'), 'utf8'), {url: 'https://www.findbingo.org/texas/', runScripts: 'dangerously'}).window.document;
+  const cards = [...tx.querySelectorAll('main article[id]')];
+  assert(cards.length && cards.every(a => a.querySelector('[data-act="share"]')), 'every Texas card can be shared');
+  assert(cards.every(a => !!a.querySelector('[data-act="ics"]') === !!a.querySelector('ul.sessions[data-weekly] li[data-start]')), 'calendar only for weekly games with a start time');
+}
 // Florida's starter list: Jacksonville senior centers from the city's dated monthly calendars.
 const fl = data.venues.filter(v => v.state === 'FL');
 assert(fl.length >= 5 && fl.every(v => v.kind && v.source_url && v.schedule_note)

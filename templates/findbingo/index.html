@@ -32,6 +32,8 @@ button.primary,a.primary{display:flex;align-items:center;justify-content:center;
 #count{font-family:Georgia,serif;font-size:clamp(24px,5vw,30px);color:var(--head);line-height:1.25;margin:26px 0 4px;scroll-margin-top:12px}
 #change-search{margin:0 0 6px}#change-search a{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:650}
 .widen{background:#fff6dc;border:2px solid #b8862b;border-radius:12px;padding:6px 16px 10px;margin:8px 0;font-size:19px;max-width:860px}.widen p{margin:6px 0}.widen-buttons{display:flex;flex-wrap:wrap;gap:10px}.widen button{min-height:52px;padding:0 18px;font-size:19px;font-weight:700;border-radius:10px;border:0;background:var(--green);color:#fff;cursor:pointer}
+.small-links .card-act{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--link);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.card-said{flex-basis:100%;font-size:16px;font-weight:650}.card-said:empty{display:none}
+.quick-days{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.quick-days button{min-height:48px;padding:0 18px;font-size:18px;font-weight:700;border-radius:24px;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}.quick-days button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.quick-days button[aria-pressed=true]::before{content:"\2713\00a0"}
 .nearby-states{margin:26px 0 0}.nearby-states h2{font-size:22px;margin:0 0 4px}.nearby-states .small-links{font-size:18px}
 #more-note{font-size:18px}#more-note button{min-height:48px;padding:0 16px;font-size:17px;border-radius:8px;border:0;background:var(--green);color:#fff;cursor:pointer;margin-left:4px}
 #results>section>h2{font-size:28px;margin:24px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -125,7 +127,7 @@ article{border-color:#3d4d55;border-top-color:var(--accent);box-shadow:none}.sta
 /* The featured-events styles come later in the page, so these carry :root to win. */
 :root .email-signup[style]{background:var(--card)!important;color:var(--ink)!important;border-color:var(--accent)!important}:root .featured-events{background:#2a2414;border-color:#a88a3f}:root .featured-events .ad-label{color:#ecd28c}:root .featured-events article{background:var(--card);border-color:#6b5a2c}
 }
-@media print{#play,.widen,.nearby-states,.ad-slot,header,.zip-box,.states,.narrow,#change-search,#more-note button,.small-links,.panel,footer .noprint,.skip{display:none!important}body{background:#fff;font-size:12pt}
+@media print{#play,.card-act,.widen,.nearby-states,.ad-slot,header,.zip-box,.states,.narrow,#change-search,#more-note button,.small-links,.panel,footer .noprint,.skip{display:none!important}body{background:#fff;font-size:12pt}
  main{padding:0}.grid{display:block}article{break-inside:avoid;margin:0 0 10px;padding:8px 10px;border:1px solid #999}.when{background:none;border:0;padding:0}.big-actions{display:none}#count{font-size:16pt;margin:0 0 8px}details.sources{display:none}.sessions li.today{background:none;box-shadow:none;padding:3px 0}.today-tag{background:none;color:#000;border:1px solid #000}.ic{display:none}}
 </style>
 </head><body>
@@ -147,8 +149,9 @@ __ICONS__<a class="skip" href="#count">Skip to the bingo list</a>
 __LOCATE__<p id="zip-status" role="status" aria-live="polite">Miles are approximate, as the crow flies.</p></form>
 <section class="how" aria-labelledby="how-title"><h2 id="how-title">Find a game in three steps</h2><ol><li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><strong>Type your ZIP code</strong><span>Or pick your state below.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><strong>See bingo near you, closest first</strong><span>Narrow it to the day you want to play.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><strong>Call ahead before you go</strong><span>Game days and hours can change, especially around holidays.</span></li></ol></section>
 <nav class="states" aria-labelledby="states-title"><h2 id="states-title">Or pick a state</h2><div class="state-buttons" id="state-buttons">__STATE_BUTTONS__</div></nav>
-<section class="narrow" id="narrow" aria-labelledby="narrow-title"><h2 id="narrow-title">Narrow the list (optional)</h2><div class="tools">
-<div><label for="day">Which day?</label><select id="day"><option value="">Any day</option><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
+<section class="narrow" id="narrow" aria-labelledby="narrow-title"><h2 id="narrow-title">Narrow the list (optional)</h2>
+<div class="quick-days" id="quick-days" role="group" aria-label="When do you want to play?"><button type="button" data-day="">Any day</button><button type="button" data-day="today">Today</button><button type="button" data-day="tomorrow">Tomorrow</button><button type="button" data-day="weekend">This weekend</button></div><div class="tools">
+<div><label for="day">Which day?</label><select id="day"><option value="">Any day</option><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="weekend">This weekend</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
 <div id="county-wrap" hidden><label for="county">County</label><select id="county"><option value="">All counties</option></select></div>
 <div><button id="print" type="button">Print this list</button></div></div></section>
 <p id="count" role="status" aria-live="polite" tabindex="-1"></p>
@@ -213,7 +216,8 @@ function dateLabel(iso,today){return iso===today?'Today':iso===addDays(today,1)?
 function shortDate(iso){return iso?new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):''}
 function clock(t){const [h,m]=t.split(':').map(Number);if(h===12&&m===0)return 'noon';if(h===0&&m===0)return 'midnight';const ap=h<12?'a.m.':'p.m.',hh=h%12||12;return hh+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
 function timeRange(a,b){if(!a)return 'time not posted';if(!b)return clock(a);const x=clock(a),y=clock(b);if(/[ap]\.m\.$/.test(x)&&x.slice(-4)===y.slice(-4)&&!/noon|midnight/.test(x+y))return x.slice(0,-5)+' to '+y;return x+' to '+y}
-function wantedDays(day,today){return day==='today'?[weekday(today)]:day==='tomorrow'?[weekday(addDays(today,1))]:day===''?null:[Number(day)]}
+function dayWords(day){return day==='weekend'?' this weekend':day?' on that day':''}
+function wantedDays(day,today){return day==='weekend'?[6,0]:day==='today'?[weekday(today)]:day==='tomorrow'?[weekday(addDays(today,1))]:day===''?null:[Number(day)]}
 function minutes(t){const [h,m]=t.split(':').map(Number);return h*60+m}
 function endsAt(s){if(!s.start)return 1020;const a=minutes(s.start);if(!s.end)return a+180;const b=minutes(s.end);return b<=a?b+1440:b}
 function nowMinutes(){const d=new Date();return d.getHours()*60+d.getMinutes()}
@@ -235,9 +239,9 @@ function venueCard(v,today,day){const s=STATES[v.state]||{},next=nextGame(v,day,
  return '<article id="'+esc(v.id)+'"'+pin(v,'game',(v.kind==='senior_center'?'Senior center bingo':'Bingo')+' · '+v.city+(next?' · Next bingo day: '+dateLabel(next,today):''))+'><p><span class="badge">'+(v.kind==='senior_center'?'Senior center bingo':'Bingo')+'</span> <span class="badge state">'+esc(s.name||v.state)+'</span></p><h3>'+esc(v.name)+'</h3>'
  +'<p class="where">'+ic('pin')+(Number.isFinite(v.distance)?'<strong>'+milesLabel(v.distance)+'</strong> · ':'')+esc(v.city)+'</p>'
  +(v.audience?'<p class="small">'+esc(v.audience)+'</p>':'')
- +'<div class="when">'+(v.schedule_note?'<p>'+ic('cal')+'<strong>Usual bingo days:</strong></p>':next?'<p>'+ic('cal')+'<strong>Next bingo day:</strong> '+esc(dateLabel(next,today))+'</p>':'')+'<ul class="sessions">'
+ +'<div class="when">'+(v.schedule_note?'<p>'+ic('cal')+'<strong>Usual bingo days:</strong></p>':next?'<p>'+ic('cal')+'<strong>Next bingo day:</strong> '+esc(dateLabel(next,today))+'</p>':'')+'<ul class="sessions"'+(v.schedule_note?'':' data-weekly')+'>'
  // Weekly games on today's weekday get a plain "Today" tag. Monthly patterns (schedule_note) never do: the game may not be this week.
- +v.sessions.map(x=>{const now=!v.schedule_note&&x.day===wd;return '<li'+(now?' class="today"':'')+'><strong>'+DAY_NAMES[x.day]+'</strong>, '+esc(timeRange(x.start,x.end))+(x.label?' <span class="org">· '+esc(x.label)+'</span>':'')+(many?' <span class="org">· '+esc(x.organization)+'</span>':'')+(now?' <span class="today-tag">Today</span>':'')+'</li>'}).join('')+'</ul>'
+ +v.sessions.map(x=>{const now=!v.schedule_note&&x.day===wd;return '<li'+(now?' class="today"':'')+' data-day="'+x.day+'"'+(x.start?' data-start="'+esc(x.start)+'"'+(x.end?' data-end="'+esc(x.end)+'"':''):'')+'><strong>'+DAY_NAMES[x.day]+'</strong>, '+esc(timeRange(x.start,x.end))+(x.label?' <span class="org">· '+esc(x.label)+'</span>':'')+(many?' <span class="org">· '+esc(x.organization)+'</span>':'')+(now?' <span class="today-tag">Today</span>':'')+'</li>'}).join('')+'</ul>'
  +'<p class="note">'+esc(v.schedule_note||s.hours_note||'Call ahead to confirm before you go.')+'</p></div>'
  +'<div class="big-actions">'+(v.phone?'<a class="solid" href="tel:'+esc(v.phone.replace(/[^0-9]/g,''))+'">'+ic('phone')+'Call '+esc(v.phone)+'</a>':'<a class="solid" href="'+esc(mapURL(v.name+' '+v.address))+'" target="_blank" rel="noopener noreferrer">'+ic('search')+'Look up phone number ↗</a>')+'<a class="outline" href="'+esc(mapURL(v.address))+'" target="_blank" rel="noopener noreferrer">'+ic('route')+'Directions ↗</a></div>'
  +'<p class="address">'+esc(v.address)+' · '+esc(area(v.county))+'</p>'
@@ -271,7 +275,7 @@ function fillCounties(code){const wrap=$('county-wrap'),sel=$('county'),keep=sel
 // The next distance that finds more games, the closest game's distance when none is in range, and "any day" when the day
 // filter hides games that are in range. Distances only, never a count of places.
 function widenNote(all,have,radius,day,origin,licensedNear){const parts=[],next=[25,50,100].filter(r=>r>radius&&all.filter(x=>x.distance<=r).length>have);
- if(!have&&all.length)parts.push('The closest '+(licensedNear?'bingo with posted game days':'listed bingo')+(day?' on that day':'')+' is '+milesLabel(all[0].distance).toLowerCase()+'.');
+ if(!have&&all.length)parts.push('The closest '+(licensedNear?'bingo with posted game days':'listed bingo')+dayWords(day)+' is '+milesLabel(all[0].distance).toLowerCase()+'.');
  const buttons=next.slice(0,2).map(r=>'<button type="button" data-radius="'+r+'">Search within '+r+' miles</button>');
  if(day&&!have&&DATA.venues.some(x=>x.sessions.length&&ZIPS[x.zip]&&milesBetween(origin,ZIPS[x.zip])<=radius))buttons.push('<button type="button" data-anyday="1">Show games on any day</button>');
  return parts.length||buttons.length?'<p>'+parts.join(' ')+'</p>'+(buttons.length?'<p class="widen-buttons">'+buttons.join('')+'</p>':''):''}
@@ -296,19 +300,19 @@ function render(){const today=todayISO(),day=$('day').value,radius=Number($('rad
   const found=group('Bingo with game days',v.map(x=>venueCard(x,today,day)))+(showL?group('Licensed groups, game days not posted',l.map(x=>licensedCard(x,today))):'')
    +(farther.length?group(v.length?'A little farther away':l.length?'The closest bingo with posted game days':'The closest bingo we know of',farther.map(x=>venueCard(x,today,day))):'');
   searchResult=(home||'xx').toLowerCase()+'/'+(v.length?(v.length<5?'few':'many'):l.length?'licenses-only':near.OH!=null?'ohio':'none');
-  count=v.length||l.length?'Bingo within '+radius+' miles of '+activeZip+' · closest first':near.OH!=null?'Bingo near '+activeZip+' is on the Ohio bingo finder':'No bingo games listed yet within '+radius+' miles of '+activeZip+(day?' on that day':'')+'.';
+  count=v.length||l.length?'Bingo within '+radius+' miles of '+activeZip+' · closest first':near.OH!=null?'Bingo near '+activeZip+' is on the Ohio bingo finder':'No bingo games listed yet within '+radius+' miles of '+activeZip+dayWords(day)+'.';
   const homeFirst=home&&helpCodes[0]===home&&(STATES[home].coverage!=='starter'||!v.length);
   widen=v.length>=5||ohioOnly&&!v.length?'':widenNote(all,v.length,radius,day,origin,l.length>0);
   html=(near.MI!=null?pendingNote('MI'):'')+((homeFirst?help+found:found+help)||'<p class="empty">Try a larger distance'+(day?' or any day':'')+'. Or <a href="#run-a-game">tell us about a game</a> near you.</p>')+nearbyStates(origin,home);
  }else if(activeState){const s=STATES[activeState];fillCounties(activeState);const inCounty=r=>!county||r.county===county;
-  if(['times','starter'].includes(s.coverage)){const v=venues.filter(x=>x.state===activeState&&inCounty(x)).sort((a,b)=>a.county.localeCompare(b.county)||a.city.localeCompare(b.city)||a.name.localeCompare(b.name));count=s.name+' bingo '+(s.coverage==='times'?'halls':'places')+' with game days'+(county?' in '+area(county):'')+(day?' on that day':'');html=pendingNote(activeState)+(group(s.name+' bingo',v.map(x=>venueCard(x,today,day)))||'<p class="empty">No games match. Try any day or all counties.</p>')+(s.coverage==='starter'?group('Help grow this list',[noListCard(activeState)]):'')}
+  if(['times','starter'].includes(s.coverage)){const v=venues.filter(x=>x.state===activeState&&inCounty(x)).sort((a,b)=>a.county.localeCompare(b.county)||a.city.localeCompare(b.city)||a.name.localeCompare(b.name));count=s.name+' bingo '+(s.coverage==='times'?'halls':'places')+' with game days'+(county?' in '+area(county):'')+dayWords(day);html=pendingNote(activeState)+(group(s.name+' bingo',v.map(x=>venueCard(x,today,day)))||'<p class="empty">No games match. Try any day or all counties.</p>')+(s.coverage==='starter'?group('Help grow this list',[noListCard(activeState)]):'')}
   else if(s.coverage==='licenses'){const l=licensed.filter(x=>x.state===activeState&&inCounty(x)).sort((a,b)=>a.county.localeCompare(b.county)||a.city.localeCompare(b.city)||a.name.localeCompare(b.name));count=(s.license_heading||s.name+' groups licensed for bingo')+(county?' in '+area(county):'');html='<p class="note">'+esc(s.license_note)+'</p>'+group(s.name+' bingo licenses',l.map(x=>licensedCard(x,today)))}
   else if(activeState==='OH'){count='Ohio has its own bingo finder';html=group('Ohio bingo',[ohioCard('',25)])}
   else{count=s.name+': no game list yet';html=group(s.name,[noListCard(activeState)])}
  }else{count='Type your ZIP code above, or pick a state.';}
  $('featured').innerHTML=featured(eventsFor(today,radius),today);
  if(!activeState||activeZip)$('county-wrap').hidden=true;
- $('count').textContent=count;$('results').innerHTML=html;$('widen').innerHTML=widen;$('widen').hidden=!widen;
+ document.querySelectorAll('#quick-days button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.day===day)));$('count').textContent=count;$('results').innerHTML=html;window.fbCardActions&&window.fbCardActions();$('widen').innerHTML=widen;$('widen').hidden=!widen;
  $('more-note').innerHTML=activeZip&&more?(showMore?'<button type="button" data-more="0">Hide groups without game days</button>':'Some groups licensed for bingo nearby haven&rsquo;t posted game days. <button type="button" data-more="1">Show them too</button>'):'';
  const u=new URL(location.href);u.search='';if(activeZip){u.searchParams.set('zip',activeZip);u.searchParams.set('radius',String(radius))}else if(activeState){u.searchParams.set('state',activeState);if(county)u.searchParams.set('county',county)}if(day)u.searchParams.set('day',day);if(showMore)u.searchParams.set('all','1');try{history.replaceState(null,'',u)}catch(e){}}
 function zipMessage(zip){return /^[0-9]{5}$/.test(zip)?'We could not find ZIP code '+zip+'. Please check the five numbers.':'Please type the five numbers of your ZIP code, for example 48161.'}
@@ -319,7 +323,8 @@ function countSearch(){if(searchResult&&typeof CustomEvent==='function'&&documen
 function applyZip(){searchResult='';const zip=$('zip').value.trim();if(!zip){activeZip='';setStatus('Miles are approximate, as the crow flies.');render();return false}if(!/^[0-9]{5}$/.test(zip)||!ZIPS[zip]){activeZip='';setStatus(zipMessage(zip),true);render();searchResult='bad';return false}activeZip=zip;activeState='';setStatus('Miles are approximate, as the crow flies.');render();return true}
 $('zip-form').addEventListener('submit',e=>{e.preventDefault();if(!DATA){setStatus('Still loading the bingo list. Please try again in a moment.');return}const found=applyZip();countSearch();if(found)$('count').scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth',block:'start'})});
 $('state-buttons').addEventListener('click',e=>{const a=e.target.closest('a[data-state]');if(!a||!DATA||!STATES[a.dataset.state])return;e.preventDefault();activeState=a.dataset.state;activeZip='';$('zip').value='';$('county').value='';showMore=false;setStatus('Miles are approximate, as the crow flies.');render();$('count').scrollIntoView?.({block:'start'})});
-$('radius').addEventListener('change',()=>{if(activeZip)render()});$('day').addEventListener('change',()=>{if(DATA)render()});$('county').addEventListener('change',()=>{if(DATA)render()});
+$('radius').addEventListener('change',()=>{if(activeZip)render()});$('day').addEventListener('change',()=>{if(DATA)render()});
+$('quick-days').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b||!DATA)return;$('day').value=b.dataset.day;render();$('count').focus?.()});$('county').addEventListener('change',()=>{if(DATA)render()});
 $('widen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.radius){$('radius').value=b.dataset.radius;searchResult='widen/'+b.dataset.radius}else{$('day').value='';searchResult='widen/any-day'}render();countSearch();$('count').focus?.()});
 $('more-note').addEventListener('click',e=>{const b=e.target.closest('button[data-more]');if(!b)return;showMore=b.dataset.more==='1';render()});
 $('print').addEventListener('click',()=>window.print());
@@ -330,7 +335,7 @@ function validData(d,z){return !!(d&&typeof d.generated_on==='string'&&Array.isA
 async function loadData(){for(const base of DATA_SOURCES){try{const [d,z]=await Promise.all([getJSON(base+'data.json'),getJSON(base+'zips.json')]);if(validData(d,z)){DATA=d;ZIPS=z;return true}}catch(e){}}return false}
 function start(){index();document.querySelectorAll('#state-buttons a').forEach(a=>{a.hidden=!STATES[a.dataset.state]});const params=new URLSearchParams(location.search);
  if(['10','25','50','100'].includes(params.get('radius')))$('radius').value=params.get('radius');
- if(['today','tomorrow','0','1','2','3','4','5','6'].includes(params.get('day')))$('day').value=params.get('day');
+ if(['today','tomorrow','weekend','0','1','2','3','4','5','6'].includes(params.get('day')))$('day').value=params.get('day');
  showMore=params.get('all')==='1';
  const pz=(params.get('zip')||'').trim();
  if(pz){$('zip').value=pz;if(/^[0-9]{5}$/.test(pz)&&ZIPS[pz])activeZip=pz;else setStatus(zipMessage(pz),true)}
