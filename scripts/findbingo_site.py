@@ -91,6 +91,33 @@ TODAY_SCRIPT = ("<script>(function(){var d=new Date().getDay();document.querySel
 CARD_ACTIONS = ('<script>' + (Path(__file__).resolve().parent.parent / 'templates/findbingo/card-actions.js').read_text().strip().replace('</', '<\\/')
                 + '</script>')
 
+# The next game on each card, "Coming up next" and the order buttons on state, town and day pages
+# (templates/findbingo/list-tools.js, December 19, 2026). Worked out on the device from the cards on the page.
+LIST_TOOLS = ('<script>' + (Path(__file__).resolve().parent.parent / 'templates/findbingo/list-tools.js').read_text().strip().replace('</', '<\\/')
+              + '</script>')
+LIST_CSS = ('.next-game{font-size:19px;margin:2px 0 8px;color:var(--head)}'
+            '.up-next{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:6px 20px 12px;margin:18px 0}'
+            '.up-next h2{font-size:24px;margin:10px 0 6px;display:flex;align-items:center;gap:10px}.up-next h2 .ic{color:var(--accent)}'
+            '.up-next ol{list-style:none;padding:0;margin:0}.up-next li{padding:8px 0;border-top:1px solid var(--line);font-size:18px}.up-next li:first-child{border-top:0}'
+            '.up-next a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.up-when{display:block;font-weight:700;color:var(--head)}'
+            '.list-sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px}.list-sort>span{font-weight:700;font-size:18px;margin-right:4px}'
+            '.list-sort button{font:inherit;font-size:18px;font-weight:700;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}'
+            '.list-sort button[aria-pressed="true"]{background:var(--accent);color:#fff}.list-sort button[hidden]{display:none}.list-sort p{flex-basis:100%;margin:4px 0 0}'
+            '.dist-tag{display:inline-block;margin-left:4px}'
+            '@media print{.up-next,.list-sort{display:none!important}}')
+UP_NEXT = ('<section class="up-next" id="up-next" hidden aria-labelledby="up-next-title"><h2 id="up-next-title"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>'
+           'Coming up next</h2><ol></ol><p class="small">Times are the hall’s posted times. Call ahead before you go.</p></section>')
+
+
+def _sort_bar(usual):
+    """The order buttons above a list; hidden until list-tools.js finds something to sort by."""
+    return ('<div class="list-sort" id="list-sort" role="group" aria-labelledby="sort-label" hidden><span id="sort-label">Order the list:</span>'
+            f'<button type="button" data-sort="" aria-pressed="true">{escape(usual)}</button>'
+            '<button type="button" data-sort="soon" aria-pressed="false">Soonest first</button>'
+            '<button type="button" data-sort="near" aria-pressed="false">Closest to me</button>'
+            '<p id="sort-status" class="small" role="status" aria-live="polite"></p></div>')
+
+
 def _ic(name):
     return f'<svg class="ic" aria-hidden="true"><use href="#i-{name}"/></svg>'
 
@@ -386,7 +413,7 @@ Lists updated {_date_label(generated_on)}.
                                              'publisher': publisher}) + '\n</head>', 1)
     # Featured events have their own styles on the home page and every state page.
     page = page.replace('</style>', EVENT_CSS + '</style>', 1)
-    style = re.search(r'<style>.*?</style>', page, re.S).group(0).replace('</style>', STATE_CSS + CITY_CSS + '</style>')
+    style = re.search(r'<style>.*?</style>', page, re.S).group(0).replace('</style>', STATE_CSS + CITY_CSS + LIST_CSS + '</style>')
     # The home page's guide links (guides_panel); the guide pages get the same rules through guide_style.
     page = page.replace('</style>', GUIDE_LINKS_CSS + LIVE_STRIP_CSS + '</style>', 1)
     today = generated_on
@@ -649,7 +676,8 @@ def _map_box(up, what, nodays='Licensed, game days not posted'):
     return place_map.box('results' if not up else 'listings', up + 'assets/map/', title='See them on a map',
                          label=f'Map of {what}. Every place on the map is also in the list.',
                          legend=(('game', 'Bingo with game days'), ('nodays', nodays)) + ((('you', 'Your ZIP code'),) if not up else ()),
-                         privacy_href=up + 'privacy/', zip_table='ZIPS' if not up else '', numbers=True, dark=True)
+                         privacy_href=up + 'privacy/', zip_table='ZIPS' if not up else '', numbers=True, dark=True,
+                         area='filter' if up else 'search:zip:zip-form')
 
 
 def _license_line(r, s):
@@ -1208,13 +1236,13 @@ def _city_page(s, town, rows, towns, style, analytics, generated_on, ohio=False,
                                  for r, x in items) + '</ul>')
     pick = ('Pick your day. Games that run only some weeks say so, and halls with no posted times show the days on their state '
             'license. Call ahead before you go.' if ohio else 'Pick your day. Games that run only some weeks say so. Call ahead before you go.')
-    body = (f'<p class="intro">{escape(s["regulator_note"])}</p>'
+    body = (f'<p class="intro">{escape(s["regulator_note"])}</p>' + UP_NEXT
             + week_chart(town, rows, s.get('hours_note', ''))
             + (f'<section class="by-day" aria-labelledby="by-day-title"><h2 id="by-day-title">{_ic("cal")}Bingo in {escape(town)}, day by day</h2>'
                + f'<p>{pick}</p>{by_day}</section>' if by_day else ''))
     if any(_pinned(r) for r in rows):
         body += _map_box('../../', f'the {town} bingo listed below', *(('Licensed, game times not posted',) if ohio else ()))
-    body += (f'<div id="listings"><h2 id="list-title">Every bingo listing in {escape(town)}</h2><div class="grid">'
+    body += (f'<div id="listings"><h2 id="list-title">Every bingo listing in {escape(town)}</h2>{_sort_bar("By name")}<div class="grid">'
              + ''.join((_ohio_card if ohio else _venue_html)(r, s) for r in rows) + '</div></div>')
     if ohio:  # a local cause halls and players can back, where one is listed (owner direction, November 29, 2026)
         body += bingo_local_causes.block(_local_causes().get((code, town.lower())), town, bingo_local_causes.LEAF)
@@ -1239,7 +1267,7 @@ def _city_page(s, town, rows, towns, style, analytics, generated_on, ohio=False,
             f'<header>{BALLS}<p class="brand"><a href="../../">FindBingo.org</a> · <a href="../">{escape(name)}</a> · free from Veteran Home Guardians</p>'
             f'<h1>{escape(heading)}</h1><p class="lead">{escape(lead)}</p></header>'
             f'<main>{zip_form}{body}</main>'
-            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{CARD_ACTIONS}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
+            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{CARD_ACTIONS}{LIST_TOOLS}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
 
 
 # ---- Ohio town pages (findbingo.org/ohio/columbus/ and so on) ------------------------------------------------
@@ -1610,7 +1638,7 @@ def _day_page(s, d, rows, town_pages, day_pages, style, analytics, generated_on,
                  + ''.join(f'<li><a href="#town-{_slug(t)}">{escape(t)}</a></li>' for t in order) + '</ul></nav>')
     if any(_pinned(r) for r in rows):
         body += _map_box('../../', f'the {day} bingo listed below')
-    body += ('<div id="listings">' + ''.join(
+    body += (_sort_bar('By town') + '<div id="listings">' + ''.join(
         f'<section aria-labelledby="town-{_slug(t)}"><h2 id="town-{_slug(t)}">{escape(t)}</h2><div class="grid">'
         + ''.join(card(r, s, pick=d) for r in towns[t]) + '</div><p class="top">'
         + (f'<a href="../{_slug(t)}/">All bingo in {escape(t)}, day by day</a> · ' if t in town_pages else '')
@@ -1634,7 +1662,7 @@ def _day_page(s, d, rows, town_pages, day_pages, style, analytics, generated_on,
             f'<header>{BALLS}<p class="brand"><a href="../../">FindBingo.org</a> · <a href="../">{escape(name)}</a> · free from Veteran Home Guardians</p>'
             f'<h1>{escape(heading)}</h1><p class="lead">{escape(lead)}</p></header>'
             f'<main>{zip_form}{body}</main>'
-            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{CARD_ACTIONS}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
+            f'{_footer(generated_on, "../../")}{TODAY_SCRIPT}{CARD_ACTIONS}{LIST_TOOLS}{EVENT_DATES_LD if events else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
 
 
 def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=(), events=(), towns=(), day_pages=()):
@@ -1664,6 +1692,8 @@ def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=()
                  f'rel="noopener noreferrer">{escape(s["list_label"])} ↗</a></div>')
     # Paid featured events sit in their own labeled box, above the county list and never inside the listings.
     body += events_html(events, '../')
+    if rows and s['coverage'] != 'licenses':
+        body += UP_NEXT
     body += week_chart(name, rows, s.get('hours_note', ''))
     body += _days_nav(s, day_pages, '')
     body += _towns_nav(s, towns, '')
@@ -1674,7 +1704,7 @@ def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=()
         card = _licensed_html if s['coverage'] == 'licenses' else _venue_html
         if any(_pinned(r) for r in rows):
             body += _map_box('../', f'the {name} bingo listed below')
-        body += '<div id="listings">' + ''.join(
+        body += _sort_bar('By county') + '<div id="listings">' + ''.join(
             f'<section aria-labelledby="county-{_slug(c)}"><h2 id="county-{_slug(c)}">{escape(_area(c))}</h2><div class="grid">'
             + ''.join(card(r, s) for r in rows if r['county'] == c) + '</div><p class="top"><a href="#top">Back to the top</a></p></section>'
             for c in counties) + '</div>'
@@ -1721,7 +1751,7 @@ def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=()
             f'<figcaption id="where-cap">{escape(name)} is the dark square with a ring. Choose another state below.</figcaption></figure>'
             f'<div class="state-buttons">{others}</div>'
             '<p class="small-links"><a href="../">Search every state by ZIP code</a></p></nav></main>'
-            f'{_footer(generated_on)}{TODAY_SCRIPT if weekly else ""}{CARD_ACTIONS}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
+            f'{_footer(generated_on)}{TODAY_SCRIPT if weekly else ""}{CARD_ACTIONS}{LIST_TOOLS if rows else ""}{place_map.script() if "pm-box" in body else ""}<script>{analytics}</script></body></html>\n')
 
 
 def _json_ld(obj):
@@ -2545,6 +2575,9 @@ PRIVACY = (
     '<p>' + place_map.TILE_PRIVACY + 'Read ' + _ext(place_map.TILE_PRIVACY_URL, 'the OpenStreetMap Foundation’s privacy policy') + '. '
     'The map code itself (Leaflet) comes from this site. If you hide the map, your browser remembers that on your device, and the map pictures stop loading.</p>'
     '<p>' + place_map.LOCATION_PRIVACY + '</p>'
+    '<p id="closest">On state, town and day pages, “Closest to me” also asks your browser for your location. If you say yes, the page measures '
+    'how far each listed place is from you on your own device and puts the closest first. Your location is not sent to us or to anyone else, '
+    'and it is not kept. “Soonest first” and the “Next game” line on each listing are worked out from your device’s clock and the listing.</p>'
     '<h2 id="calendar">“Add to my calendar” and “Share this game”</h2>'
     '<p>“Add to my calendar” makes a calendar file on your own device from what the listing says (the place, its address, the weekday and time); '
     'nothing is sent to us. The “Google Calendar” link opens Google Calendar with those same details filled in, so Google sees them, under '

@@ -121,6 +121,35 @@ cards now do the same, from what each listing already says:
   cards do not carry one posted weekly start time per day (its town and day pages do).
 - A shared finder link (`?zip=...#listing-id`) opens on that card once the list loads, outlined in gold.
 
+## Next game, soonest first, closest to me and "search this area" (added December 19, 2026)
+
+Visits (November 19 to December 19, 2026) put the state pages first (Virginia, Michigan, Pennsylvania, Missouri) and Ohio's
+Youngstown town page. Event finders (Eventbrite, Meetup, Google's local results) and the state lookups (Texas, Missouri,
+Virginia) answer "what's on next, near me?" first; Find Bingo now does too, from what each listing already says:
+
+- **"Next game" on each card.** A weekly game with a posted start time reads "Next game: Today, 7 p.m.", "Tomorrow, ..."
+  or "On now, started 6 p.m." (on until its end time, or three hours after it starts); a weekly day with no time reads
+  "Next bingo day: ...". Games that skip weeks or come from a monthly or "usual days" source (Virginia's directory, the
+  starter states, Missouri and Wisconsin patterns) keep "Usual bingo days" and get no date, as before. On the finder
+  (`nextSlot`, `nextWords` in `templates/findbingo/index.html`) and on state, town and day pages
+  (`templates/findbingo/list-tools.js`, `LIST_TOOLS`).
+- **Coming up next** (state and town pages): the soonest weekly games with a posted start time, each linking to its
+  card. Hidden where no game qualifies (Virginia and the starter states), so no date is ever promised.
+- **Order the list** (state, town and day pages): By county / By name / By town, "Soonest first" (day by day from today,
+  by usual days, with a note that some games skip dates) and "Closest to me" (only after the browser shares a location;
+  distance worked out on the device from each card's pin; never sent; privacy page `#closest`). County and town jump
+  links put the usual order back. Today's link in "Bingo by day" is tagged Today. GoatCounter: `bingo-list/sort/...`,
+  `bingo-list/up-next`.
+- **Finder order.** "Order: Closest first / Next game first" (By county on a state view), kept in the address as
+  `sort=soon`; GoatCounter `bingo-zip/sort/...`.
+- **Search this area.** Once the visitor moves the map (drag, zoom, wheel, pinch or keys; never the page's own moves),
+  the map offers "Search this area" on the finder and the Ohio finder (searches the ZIP code nearest the map's middle)
+  and "List only the places in this map area" on state, town and day pages (cards outside the view and empty county
+  sections step aside; every pin stays; "Show the whole list again"). `place_map.box(..., area=...)`,
+  `assets/map/place-map.js`.
+- Tests: `tests/findbingo.cjs` (cards, Coming up next, the order buttons with a fake clock and location, the finder's
+  `sort=soon`), `tests/place-map.cjs` (search this area on a state page and the Ohio finder).
+
 ## Right distances in big cities, pins on street addresses (added December 19, 2026)
 
 The ZIP centroid file (GeoNames via Midwire) gives about 9,000 ZIP codes a point shared with two or more others, nearly

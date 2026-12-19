@@ -66,7 +66,7 @@ def make_bingo(root):
     # The map beside the list (findbingo.org/ohio/ is part of Find Bingo: group dots show how many places they hold).
     box=place_map.box('listings','assets/map/',title='See them on a map',label='Map of the bingo games and senior centers listed below. Every place on the map is also in the list.',
         legend=(('game','Bingo with game times'),('center','Senior center'),('nodays','Bingo hall, game times not posted yet'),('you','Your ZIP code')),
-        privacy_href='privacy.html',zip_table='ZIP_CENTROIDS',numbers=True)
+        privacy_href='privacy.html',zip_table='ZIP_CENTROIDS',numbers=True,area='search:bingo-zip:bingo-nearby')
     locate=place_map.locate_button('bingo-zip','bingo-nearby','nearby-status','ZIP_CENTROIDS','Or use my location')
     # The footer date follows the newest source review in the data, so it never goes stale by hand.
     newest=date.fromisoformat(max(r['reviewed_on'] for r in records if r.get('reviewed_on')))

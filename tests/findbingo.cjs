@@ -179,7 +179,7 @@ assert.equal(p.count, 'Bingo within 10 miles of 48066 · closest first');
 assert.equal(p.cards[0], 'mi-rosemack-bingo-roseville');
 assert.equal(p.groups[0], 'Bingo with game days', 'no counts on the site');
 const rosemack = p.d.getElementById('mi-rosemack-bingo-roseville');
-assert.match(rosemack.querySelector('.when').textContent, /Next bingo day: Today/);
+assert.match(rosemack.querySelector('.when').textContent, /Next game: (Today, |On now, started )/);
 assert.match(rosemack.querySelector('.sessions').textContent, /Monday, 4:30 to 10 p\.m\. · Gesu School/);
 assert.match(rosemack.querySelector('.note').textContent, /Michigan's weekly bingo license list/);
 assert.equal(rosemack.querySelector('.big-actions a.outline').href, 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('20789 E 13 Mile Road, Roseville, MI 48066'));
@@ -255,11 +255,11 @@ assert(moRows.every(v => !!v.schedule_note === v.sessions.some(x => x.label)), '
 p = await open('?zip=65101');
 assert.equal(p.count, 'Bingo within 25 miles of 65101 · closest first');
 assert(p.cards.includes('mo-basinger-sone-memorial-vfw-post-1003-jefferson-city'));
-assert.match(p.d.getElementById('mo-basinger-sone-memorial-vfw-post-1003-jefferson-city').querySelector('.when').textContent, /Next bingo day:.*Friday, 6:30 p\.m\./s);
+assert.match(p.d.getElementById('mo-basinger-sone-memorial-vfw-post-1003-jefferson-city').querySelector('.when').textContent, /Next game: .*6:30 p\.m\./s);
 p = await open('?zip=65265');
 const legion = p.d.getElementById('mo-james-bledsoe-post-26-american-legion-mexico');
 assert.match(legion.querySelector('.when').textContent, /Usual bingo days:.*Saturday, 6:30 p\.m\. · First and third Saturday of the month/s);
-assert(!/Next bingo day/.test(legion.textContent), 'no promised date when some games skip weeks');
+assert(!/Next (bingo day|game)/.test(legion.textContent), 'no promised date when some games skip weeks');
 // Kentucky's starter list: Frankfort finds the VFW post's Thursday game, then the way to send more game times.
 p = await open('?zip=40601');
 assert.equal(p.count, 'Bingo within 25 miles of 40601 · closest first');
@@ -405,7 +405,7 @@ assert.equal(carvill.querySelector('.big-actions a.solid').getAttribute('href'),
 assert.match(carvill.querySelector('.big-actions a.solid').textContent, /Call 904-255-6650/);
 assert.match(carvill.querySelector('.sessions').textContent, /Tuesday, 10 a\.m\./);
 assert.match(carvill.querySelector('.note').textContent, /November 2026 calendar/);
-assert(/Usual bingo days/.test(carvill.querySelector('.when').textContent) && !/Next bingo day/.test(carvill.querySelector('.when').textContent), 'monthly calendars give usual days, not a promised date');
+assert(/Usual bingo days/.test(carvill.querySelector('.when').textContent) && !/Next (bingo day|game)/.test(carvill.querySelector('.when').textContent), 'monthly calendars give usual days, not a promised date');
 assert.equal(carvill.querySelector('details a').href, 'https://www.jacksonville.gov/departments/parks-and-recreation/senior-services/senior-center-calendars');
 assert.match(p.d.getElementById('fl-charlie-t-joseph-senior-center-jacksonville').querySelector('.sessions').textContent, /Monday, time not posted/);
 p = await open('?zip=32246&radius=10');
@@ -526,7 +526,7 @@ assert.equal(p.count, 'Bingo within 10 miles of 23224 · closest first');
 assert(p.cards.includes('va-pops-bingo-world-richmond') && !p.cards.includes('state-VA'), 'a state with its list loaded needs no help card');
 const pops = p.d.getElementById('va-pops-bingo-world-richmond');
 assert.match(pops.querySelector('.sessions').textContent, /Sunday, 2 to 9 p\.m\./);
-assert(/Usual bingo days/.test(pops.querySelector('.when').textContent) && !/Next bingo day/.test(pops.querySelector('.when').textContent), 'the directory skips some dates, so no date is promised');
+assert(/Usual bingo days/.test(pops.querySelector('.when').textContent) && !/Next (bingo day|game)/.test(pops.querySelector('.when').textContent), 'the directory skips some dates, so no date is promised');
 assert.match(pops.querySelector('.address').textContent, /Richmond, VA 23224 · City of Richmond$/, 'an independent city is not called a county');
 assert.equal(pops.querySelector('details a').href, 'https://www.vdacs.virginia.gov/pdf/bingo_events.pdf');
 p = await open('?state=VA');
@@ -1704,6 +1704,62 @@ const townSlug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$
     assert(when.getDay() === 1 && when >= today && (when - today) / 864e5 < 7, 'the next Monday: ' + e.startDate);
   }
   dom.window.close();
+}
+
+// Next game, "Coming up next" and the order buttons on state, town and day pages, and "Next game first" on the finder
+// (December 19, 2026). All worked out on the device; distances only after the browser shares a location.
+{
+  const at = (file, when, geo) => new JSDOM(fs.readFileSync(path.join(site, file), 'utf8'), {url: 'https://www.findbingo.org/' + file.replace(/index\.html$/, ''), runScripts: 'dangerously', beforeParse(w) {
+    const RealDate = w.Date;
+    w.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : when)) } static now() { return new RealDate(...when).getTime() } };
+    if (geo) Object.defineProperty(w.navigator, 'geolocation', {value: {getCurrentPosition: ok => ok({coords: {latitude: geo[0], longitude: geo[1]}})}});
+  }}).window.document;
+  const raw = new JSDOM(fs.readFileSync(path.join(site, 'virginia/index.html'), 'utf8')).window.document;
+  assert(raw.getElementById('up-next').hidden && raw.getElementById('list-sort').hidden, 'without JavaScript the boxes stay hidden');
+  const SAT = [2026, 11, 19, 10, 0];
+  const va = at('virginia/index.html', SAT, [37.54, -77.44]);
+  const mi = at('michigan/index.html', SAT);
+  assert(va.getElementById('up-next').hidden, 'Virginia lists usual days (some dates are skipped), so no game is promised in Coming up next');
+  const up = mi.getElementById('up-next'), items = [...up.querySelectorAll('li')];
+  assert(!up.hidden && items.length >= 1 && items.length <= 5, 'Coming up next lists a few games');
+  for (const li of items) {
+    const a = li.querySelector('a');
+    assert(mi.getElementById(a.getAttribute('href').slice(1)).closest('#listings'), 'each links to a card on the page');
+    assert(/^(Today|Tomorrow|On now|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)/.test(li.querySelector('.up-when').textContent));
+  }
+  assert(/^(Today|On now)/.test(items[0].querySelector('.up-when').textContent), 'Saturday morning in Michigan: the first game is today');
+  assert(!/\b\d+ (places|halls|games|listings)\b/i.test(up.textContent + va.getElementById('list-sort').textContent), 'no counts');
+  assert.equal(va.querySelector('.weekdays a[href="saturday/"] .today-tag').textContent, 'Today', 'today marked in the day links');
+  for (const card of [...va.querySelectorAll('#listings article[id]'), ...mi.querySelectorAll('#listings article[id]')]) {
+    const weekly = card.querySelector('ul.sessions[data-weekly] li[data-day]');
+    assert.equal(!!card.querySelector('.next-game'), !!weekly, card.id + ': a next-game line only on weekly games');
+  }
+  assert(!va.querySelector('ul.sessions:not([data-weekly])') || [...va.querySelectorAll('ul.sessions:not([data-weekly])')].every(u => !u.closest('article').querySelector('.next-game')), 'games that skip weeks promise no date');
+  const bar = va.getElementById('list-sort'), btn = k => bar.querySelector('[data-sort="' + k + '"]');
+  assert(!bar.hidden && !btn('soon').hidden && !btn('near').hidden);
+  const total = va.querySelectorAll('#listings article[id]').length;
+  btn('soon').click();
+  const sorted = va.getElementById('sorted-list');
+  assert(sorted && sorted.querySelectorAll('article[id]').length === total && btn('soon').getAttribute('aria-pressed') === 'true');
+  assert([...va.querySelectorAll('#listings > section')].every(x => x.hidden), 'county sections step aside while sorted');
+  assert(sorted.querySelector('article').querySelector('ul.sessions li[data-day="6"]'), 'Saturday: today’s usual games first');
+  btn('').click();
+  assert(!va.getElementById('sorted-list') && [...va.querySelectorAll('#listings > section')].every(x => !x.hidden && x.querySelector('article')), 'back to counties');
+  assert.equal(va.querySelectorAll('#listings section article[id]').length, total);
+  btn('near').click();
+  const tags = [...va.querySelectorAll('#sorted-list article')].map(a => a.querySelector('.dist-tag')).filter(Boolean).map(t => +((t.textContent.match(/\d+/) || [0])[0]));
+  assert(tags.length && tags.every((d, i) => !i || tags[i - 1] <= d), 'closest first after the browser shares a location');
+  assert(/stays on this device/.test(va.getElementById('sort-status').textContent));
+  va.querySelector('a[href^="#county-"]').click();
+  assert(!va.getElementById('sorted-list') && !va.querySelector('.dist-tag'), 'a county link puts the counties back');
+  const sa = at('texas/san-antonio/index.html', SAT);
+  assert(!sa.getElementById('up-next').hidden && !sa.getElementById('list-sort').hidden && sa.querySelector('[data-sort="near"]').hidden, 'town pages too; no location button without location support');
+  const fri = at('virginia/friday/index.html', SAT);
+  assert(!fri.getElementById('up-next') && !fri.getElementById('list-sort').hidden, 'day pages get the order buttons');
+  const p = await open('?zip=48066&radius=10&sort=soon');
+  assert.equal(p.count, 'Bingo within 10 miles of 48066 · next game first');
+  assert.equal(p.d.getElementById('sort').value, 'soon');
+  assert(/sort=soon/.test(p.w.location.search));
 }
 
 console.log('FindBingo.org checks passed.');
