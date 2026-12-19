@@ -39,6 +39,11 @@
     {
       "name": "Senior centers and parks departments",
       "how": "City and county activity calendars (kind \"senior_center\")."
+    },
+    {
+      "name": "Legionsites post pages",
+      "url": "https://www.legionsites.com/",
+      "how": "Many American Legion posts host their site on Legionsites, often with a /bingo page that states the day and time and a dated footer. Search for the post's page, confirm the footer year and the street address, and skip any page that says its Legionsite subscription has expired."
     }
   ],
   "states": [
@@ -144,7 +149,7 @@
           "note": "The largest local licensing offices checked publish application forms and rules only, no list of licensees or games."
         }
       ],
-      "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
+      "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet. December 19, 2026 added Viejas (Alpine) and Table Mountain (Friant). Lead: Sycuan Casino (El Cajon), whose posted session sheet is from 2022.",
       "blocked_hosts": "California legislative code site turns away automated readers."
     },
     {
@@ -169,7 +174,7 @@
           "note": "2nd quarter 2026 file read through the fetch workflow: licensee name, license number, county and number of bingo occasions, but no address, hall or game days. Used as a lead list (about 200 licensees reported bingo occasions) and to confirm a charity's own bingo page is current."
         }
       ],
-      "next": "Add organizer schedules. The Secretary of State's quarterly revenue-by-licensee file names the charities that held bingo; search each one's own page for its hall and session (that is how Slammers Bingo and The Bingo Company were found on December 19, 2026). Lead: Barry's Bingo, 1860 S Federal Blvd, Denver (named by the Colorado Rapids Youth Soccer Club page with no session times; the hall's own site did not load)."
+      "next": "Add organizer schedules. The Secretary of State's quarterly revenue-by-licensee file names the charities that held bingo; search each one's own page for its hall and session (that is how Slammers Bingo and The Bingo Company were found on December 19, 2026). Lead: Barry's Bingo, 1860 S Federal Blvd, Denver (named by the Colorado Rapids Youth Soccer Club page with no session times; the hall's own site did not load). December 19, 2026 added Ute Mountain Casino (Towaoc). Held out: Sky Ute Casino (Ignacio; bingo page shows no 2026 date) and Gold Mine Bingo (Grand Junction; its calendar page gave this reader no schedule text)."
     },
     {
       "code": "CT",
@@ -249,7 +254,7 @@
           "note": "Florida does not license bingo statewide; the counties that license it publish no list. Seminole casino bingo and city or county senior center calendars are the best sources."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet."
+      "next": "Add organizer schedules in counties with none yet. December 19, 2026 added Bahia Shrine (Apopka), Miccosukee (Miami) and Legion Posts 274 and 336 (Lee County). Held out: Jackpot Bingo Brandon (page lists hours, not sessions) and Legion Post 129 Jacksonville Beach (page copyright 2013, no ZIP)."
     },
     {
       "code": "GA",
@@ -273,7 +278,7 @@
           "note": "Did not load for this session's reader; the Office of Charity Bingo publishes no list of licensees."
         }
       ],
-      "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
+      "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet. December 19, 2026 added VFW Post 5408 (Acworth). Not listed: the Fort Gordon, Fort Stewart, Hunter and Robins AFB bingo halls (installation access needed); Legion Post 7 Gainesville's bingo page gives no day; Post 172 Warner Robins's site says its subscription expired.",
       "blocked_hosts": "Georgia Secretary of State pages turn away automated readers."
     },
     {
@@ -338,7 +343,7 @@
           "note": "A license lookup by name, not a list; the bingo page offers no downloadable list of licensees or locations."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet. Chicago itself still has no listing: St. Juliana and St. Barbara parish pages refused the reader (HTTP 403) on December 19, 2026."
+      "next": "Add organizer schedules in counties with none yet. Chicago itself still has no listing. December 19, 2026: Copernicus Center's Tuesday and Saturday games say 'cancelled until further notice'; Blessed Sacrament's pages no longer mention its Our Lady of Good Counsel game; no own schedule page found for the Rizal Center, Rhine VFW 2729, Two Holy Martyrs, St. Turibius or the Irish American Heritage Center (monthly). St. Juliana and St. Barbara parish pages refused the fetch workflow (HTTP 403). Suburban leads: Park Lawn and VFW 5220 (Oak Lawn), St. George (Tinley Park), Elburn Lions, Woodstock Moose, Cantigny VFW 367 (Joliet)."
     },
     {
       "code": "IN",
@@ -561,9 +566,17 @@
           "status": "blocked",
           "checked_on": "2026-12-19",
           "note": "Redirected to a bot check (ShieldSquare) on December 19, 2026; not worked around. Earlier browser read: no column for the games played."
+        },
+        {
+          "kind": "license_list",
+          "label": "Gambling Control Board: monthly site list (TSV download)",
+          "url": "https://mn.gov/gcb/assets/26%2007%20Site_tcm1192-620882.tsv",
+          "status": "blocked",
+          "checked_on": "2026-12-19",
+          "note": "The board's downloadable site list redirected to the same bot check (perfdrive/ShieldSquare) on December 19, 2026; not worked around. Organization and site address only, no game days."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet. Leads: Rochester Legion Post 92, Fergus Falls VFW 612, and Twin Cities charity halls (Carousel Bingo refused the reader; Pot O' Gold's site did not load; Treasure Island's bingo page showed a bot-check page) on December 19, 2026. Minnesota's Gambling Control Board publishes licensed sites but not game days.",
+      "next": "Add organizer schedules in counties with none yet. December 19, 2026 added Foxhole Bingo Lounge (Maplewood), Mystic Lake, Seven Clans Red Lake, Lino Lakes and Pine Island Legion posts, and two Rochester Elks bar games. Leads not yet confirmed on an own page: North St. Paul Legion Post 39, Mankato Eagles 269, Brainerd Eagles 287, Nisswa Legion 627, Eveleth Elks 1161, Garrison VFW 1816 (Facebook only), Black Bear, Grand Casino Hinckley and Mille Lacs, Jackpot Junction, Treasure Island (bot check), West St. Paul Bingo Palace (own page says two daily sessions but gives no times), Rosemount VFW 9433 (Wednesdays at 7 p.m., but the page has no date), and the other four Rochester Elks bar games (X-Golf, Brother's, Kinney Creek; Elks page undated). Rochester Legion Post 92's site did not load.",
       "blocked_hosts": "mn.gov/gcb turns away automated readers; read it in an ordinary browser."
     },
     {
@@ -717,7 +730,7 @@
           "note": "Refused the fetch workflow (HTTP 403). Registration covers bingo and raffles together and the license comes from the town, so even when readable it would not show which groups play bingo or when."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet. Bergen County senior center calendars (bergencountynj.gov) returned 404 to the fetch workflow on December 19, 2026; try them in a browser.",
+      "next": "Add organizer schedules in counties with none yet. December 19, 2026 added St. Thomas the Apostle (Old Bridge) and Prospect Heights VFC (Ewing). Held out: Boys & Girls Club of Lodi (bgclbergen.org/bingo gives the 2026 schedule but no hall address). Bergen County senior center calendars returned 404 to the fetch workflow; try them in a browser.",
       "blocked_hosts": "New Jersey Consumer Affairs pages turn away automated readers."
     },
     {
@@ -878,7 +891,7 @@
           "note": "Checked again December 19, 2026: county treasurer pages carry applications and the law only, no list of licensees."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet. Philadelphia leads from the Northeast Times community calendar (June 2026): Cannstatter's (9130 Academy Road, Thursdays) and KleinLife Rhawnhurst; neither group's own page was found."
+      "next": "Add organizer schedules in counties with none yet. December 19, 2026 added Lutheran Settlement House (Philadelphia), Leesport, Dickson City, Castle Shannon and Plum. Leads not yet confirmed on an own page: Cannstatter's (Philadelphia), Belle Valley VFD (Erie), Riverside VFD (Johnstown), Jaffa Shrine (Altoona, first Wednesdays), Rajah Shrine and Holy Guardian Angels (Reading), Lehigh Valley Active Life (Allentown), Waynesburg VFW 4793 (Facebook only). Held out: State Street Bingo (Pottstown; its page showed no text to this reader), Citizens Fire Co. Slatedale (dates with no year), Big Run VFC (no address or time), St. Vincent de Paul Milford (summer only, late May to Labor Day)."
     },
     {
       "code": "RI",
