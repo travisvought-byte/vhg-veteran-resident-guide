@@ -1007,6 +1007,32 @@ Pages this session's network could not reach were read through `.github/workflow
 downloads a URL list on a `claude/bingo-listings-*` branch and commits the files there for reading; the raw files are
 deleted before merge.
 
+**Second pass, same day (31 places).** Aggregator lists (bingonearmetoday.com, bingo-nj.com, old CBS and Time Out
+round-ups) were used only as leads; each place below was confirmed on its own current page, read December 19, 2026:
+
+- **Minnesota (7):** Foxhole Bingo Lounge in Maplewood (Hill-Murray Fathers Club, license 04098-012; four sessions
+  Tuesday to Sunday), Mystic Lake (Prior Lake), Seven Clans Red Lake, Lino Lakes Legion Post 566, Pine Island Legion
+  Post 184, and the Rochester Elks' Wednesday game at Broadway Bar & Pizza and Thursday and Saturday games at Charlie's
+  Eatery & Pub (each confirmed on the bar's own page too). The Gambling Control Board's downloadable site list hit the
+  same bot check as its page and was left alone.
+- **Pennsylvania (5):** Lutheran Settlement House's Wednesday morning bingo for 55+ in Fishtown (Philadelphia's first
+  listing), Leesport Fire Company (Berks), Visitation BVM Parish in Dickson City (Lackawanna), Castle Shannon VFD and
+  Legion Post 980 Plum (Allegheny).
+- **Illinois (2):** St. Julie Billiart in Tinley Park (third Sundays) and Legion Post 208 in Arlington Heights (second
+  and fourth Fridays, no posted start time). Chicago itself still has none: Copernicus Center's games say "cancelled
+  until further notice", and no current own page was found for the other city leads.
+- **New Jersey (2):** St. Thomas the Apostle, Old Bridge (five sessions, holiday closures noted) and Prospect Heights
+  Volunteer Fire Company, Ewing.
+- **Florida (4):** Bahia Shrine (Apopka), Miccosukee Casino (Miami), Legion Posts 274 (Fort Myers Beach) and 336
+  (North Fort Myers). **California (2):** Viejas (Alpine, seven days) and Table Mountain (Friant, Sundays except the
+  first). **Colorado (1):** Ute Mountain Casino (Towaoc). **Georgia (1):** VFW Post 5408 (Acworth).
+- **Other thin states (5):** Legion posts in Avondale AZ, Newton MA, Little River SC, Vernon CT and McPherson KS.
+
+Many American Legion posts publish a `/bingo` page on Legionsites with a dated footer; that network is now in the
+registry's `organizer_networks`. Pages whose Legionsite subscription has expired, pages with no year, seasonal
+(summer-only) games, military-installation halls and pages giving no street address were held out; each is named in
+its state's `next` note in the registry.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
