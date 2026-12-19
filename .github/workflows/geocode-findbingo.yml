@@ -65,6 +65,7 @@ jobs:
           python3 scripts/build_public.py --check
           python3 scripts/validate_public.py
           python3 tests/zip_points.py
+          python3 scripts/build_public.py --test-fixtures
           npm ci
           node tests/findbingo.cjs
           node tests/bingo.cjs
