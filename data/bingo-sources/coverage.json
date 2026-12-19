@@ -47,7 +47,7 @@
   "next_review_due": "2027-02-21",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet. Elks lodges whose pages don't say games are open to the public stay out.",
-  "thin_rank": 35
+  "thin_rank": 34
  },
  {
   "code": "AR",
@@ -71,33 +71,35 @@
   "code": "CA",
   "name": "California",
   "coverage": "starter",
-  "places": 19,
-  "places_with_days": 19,
-  "games": 27,
+  "places": 22,
+  "places_with_days": 22,
+  "games": 35,
   "counties_listed": 12,
   "counties_total": 58,
   "county_share": 0.207,
-  "sources_used": 19,
+  "sources_used": 22,
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 42
+  "thin_rank": 43
  },
  {
   "code": "CO",
   "name": "Colorado",
   "coverage": "starter",
-  "places": 9,
-  "places_with_days": 9,
-  "games": 12,
+  "places": 11,
+  "places_with_days": 11,
+  "games": 37,
   "counties_listed": 6,
   "counties_total": 64,
   "county_share": 0.094,
-  "sources_used": 9,
+  "sources_used": 11,
   "next_review_due": "2027-02-21",
-  "statewide": [],
-  "next": "Add organizer schedules. Leads: the commercial bingo halls in the Denver area (Turn II, Bingo Oasis and others), each from its own site. Skip listings found only on recreation-registration sites.",
-  "thin_rank": 25
+  "statewide": [
+   "Colorado Secretary of State: Bingo-raffle revenue by licensee (quarterly XLSX): lead_only"
+  ],
+  "next": "Add organizer schedules. The Secretary of State's quarterly revenue-by-licensee file names the charities that held bingo; search each one's own page for its hall and session (that is how Slammers Bingo and The Bingo Company were found on December 19, 2026). Lead: Barry's Bingo, 1860 S Federal Blvd, Denver (named by the Colorado Rapids Youth Soccer Club page with no session times; the hall's own site did not load).",
+  "thin_rank": 31
  },
  {
   "code": "CT",
@@ -113,7 +115,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 38
+  "thin_rank": 37
  },
  {
   "code": "DE",
@@ -153,33 +155,35 @@
   "code": "FL",
   "name": "Florida",
   "coverage": "starter",
-  "places": 20,
-  "places_with_days": 20,
-  "games": 51,
-  "counties_listed": 12,
+  "places": 22,
+  "places_with_days": 22,
+  "games": 56,
+  "counties_listed": 13,
   "counties_total": 67,
-  "county_share": 0.179,
-  "sources_used": 14,
+  "county_share": 0.194,
+  "sources_used": 16,
   "next_review_due": "2027-02-13",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet.",
-  "thin_rank": 43
+  "thin_rank": 42
  },
  {
   "code": "GA",
   "name": "Georgia",
   "coverage": "starter",
-  "places": 12,
-  "places_with_days": 12,
-  "games": 23,
-  "counties_listed": 9,
+  "places": 17,
+  "places_with_days": 17,
+  "games": 30,
+  "counties_listed": 11,
   "counties_total": 159,
-  "county_share": 0.057,
-  "sources_used": 12,
+  "county_share": 0.069,
+  "sources_used": 17,
   "next_review_due": "2027-03-02",
-  "statewide": [],
+  "statewide": [
+   "Georgia Secretary of State license verification: blocked"
+  ],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 33
+  "thin_rank": 39
  },
  {
   "code": "HI",
@@ -219,17 +223,19 @@
   "code": "IL",
   "name": "Illinois",
   "coverage": "starter",
-  "places": 10,
-  "places_with_days": 10,
-  "games": 11,
+  "places": 11,
+  "places_with_days": 11,
+  "games": 14,
   "counties_listed": 8,
   "counties_total": 102,
   "county_share": 0.078,
-  "sources_used": 10,
+  "sources_used": 11,
   "next_review_due": "2027-02-21",
-  "statewide": [],
-  "next": "Add organizer schedules in counties with none yet. Lead: Crestwood (ZIP 60418 is not in zips.json yet; add it before listing Biela Senior Center or Chicago South Elks #1596).",
-  "thin_rank": 28
+  "statewide": [
+   "Illinois Department of Revenue: Lookup Gaming Licenses (MyTax Illinois): not_usable"
+  ],
+  "next": "Add organizer schedules in counties with none yet. Chicago itself still has no listing: St. Juliana and St. Barbara parish pages refused the reader (HTTP 403) on December 19, 2026.",
+  "thin_rank": 30
  },
  {
   "code": "IN",
@@ -263,7 +269,7 @@
   "next_review_due": "2027-02-21",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet (Elks, Eagles and Legion posts outside the metro areas). Checked 2026-12-06: Iowa DIAL publishes no list of licensed bingo occasions. Added National Cattle Congress (Waterloo), WinnaVegas (Sloan) and Meskwaki (Tama) from their own bingo pages. Leads: Spencer Area Activity Center and the Col Ballroom in Davenport (sites wouldn't load); Cedar Falls Community Center (calendar online is December 2025).",
-  "thin_rank": 29
+  "thin_rank": 27
  },
  {
   "code": "KS",
@@ -281,7 +287,7 @@
    "Kansas list of licensed bingo organizations (PDF): held_out"
   ],
   "next": "Added 2026-12-06: three Wichita Bingo Casino halls and three northeast Kansas casino bingo rooms. Next: senior centers with a weekly game and a printed street address (Park City and Haysville print none), St. Catherine of Siena in Wichita (page did not load), and western Kansas.",
-  "thin_rank": 31
+  "thin_rank": 29
  },
  {
   "code": "KY",
@@ -351,7 +357,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 39
+  "thin_rank": 38
  },
  {
   "code": "MA",
@@ -367,7 +373,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 27
+  "thin_rank": 26
  },
  {
   "code": "MI",
@@ -399,8 +405,10 @@
   "county_share": 0.126,
   "sources_used": 18,
   "next_review_due": "2027-02-21",
-  "statewide": [],
-  "next": "Add organizer schedules in counties with none yet. Leads: Rochester Legion Post 92, Fergus Falls VFW 612. Minnesota's Gambling Control Board publishes licensed sites but not game days.",
+  "statewide": [
+   "Gambling Control Board: Sites Where Gambling is Conducted: blocked"
+  ],
+  "next": "Add organizer schedules in counties with none yet. Leads: Rochester Legion Post 92, Fergus Falls VFW 612, and Twin Cities charity halls (Carousel Bingo refused the reader; Pot O' Gold's site did not load; Treasure Island's bingo page showed a bot-check page) on December 19, 2026. Minnesota's Gambling Control Board publishes licensed sites but not game days.",
   "thin_rank": 41
  },
  {
@@ -487,7 +495,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Casino bingo rooms added 2026-12-06 from their own pages (Station Casinos, Plaza, Arizona Charlie's Decatur, Edgewater). Add Reno and Sparks rooms and senior centers (Washoe County and Sparks calendars did not load), Arizona Charlie's Boulder and Pahrump.",
-  "thin_rank": 34
+  "thin_rank": 33
  },
  {
   "code": "NH",
@@ -505,23 +513,25 @@
    "NH Lottery commercial bingo hall locations: blocked"
   ],
   "next": "Add organizer schedules in counties with none yet. The NH Lottery's bingo hall locator refused this browser on 2026-12-06, so it stays unused.",
-  "thin_rank": 30
+  "thin_rank": 28
  },
  {
   "code": "NJ",
   "name": "New Jersey",
   "coverage": "starter",
-  "places": 14,
-  "places_with_days": 14,
-  "games": 16,
+  "places": 15,
+  "places_with_days": 15,
+  "games": 18,
   "counties_listed": 9,
   "counties_total": 21,
   "county_share": 0.429,
-  "sources_used": 14,
+  "sources_used": 15,
   "next_review_due": "2027-03-02",
-  "statewide": [],
-  "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 37
+  "statewide": [
+   "Legalized Games of Chance Control Commission: Active Registered Organizations (PDF, updated daily): blocked"
+  ],
+  "next": "Add organizer schedules in counties with none yet. Bergen County senior center calendars (bergencountynj.gov) returned 404 to the fetch workflow on December 19, 2026; try them in a browser.",
+  "thin_rank": 36
  },
  {
   "code": "NM",
@@ -639,7 +649,7 @@
   "next_review_due": "2027-02-21",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet (Elks and Eagles lodges east of the Cascades).",
-  "thin_rank": 26
+  "thin_rank": 25
  },
  {
   "code": "PA",
@@ -654,7 +664,7 @@
   "sources_used": 38,
   "next_review_due": "2027-02-14",
   "statewide": [],
-  "next": "Add organizer schedules in counties with none yet.",
+  "next": "Add organizer schedules in counties with none yet. Philadelphia leads from the Northeast Times community calendar (June 2026): Cannstatter's (9130 Academy Road, Thursdays) and KleinLife Rhawnhurst; neither group's own page was found.",
   "thin_rank": 45
  },
  {
@@ -823,7 +833,7 @@
   "next_review_due": "2027-02-15",
   "statewide": [],
   "next": "Add organizer schedules in counties with none yet.",
-  "thin_rank": 36
+  "thin_rank": 35
  },
  {
   "code": "WI",

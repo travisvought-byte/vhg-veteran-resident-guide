@@ -1,0 +1,45 @@
+name: Fetch official bingo source files
+
+# Downloads official state and local bingo lists and organizers' pages that a Claude session's sandbox network cannot
+# reach, and commits them to sources/bingo-raw/ on the branch it runs on, for a person or importer to read. To run it,
+# push a change to sources/bingo-raw/urls.txt (one https URL per line) on a claude/bingo-listings-* branch; it never
+# runs on main. Wait for one run to finish before pushing the next list, or its commit is refused. A download that
+# fails or returns a block page is logged in FETCH-LOG.txt, never retried or worked around. Delete sources/bingo-raw/
+# before the branch's pull request merges: third-party pages, some with ad code, stay off main.
+
+on:
+  push:
+    branches: ['claude/bingo-listings-*']
+    paths: ['sources/bingo-raw/urls.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download
+        run: |
+          if [ ! -f sources/bingo-raw/urls.txt ]; then echo 'No URL list.'; exit 0; fi
+          URLS=$(grep -E '^https://' sources/bingo-raw/urls.txt)
+          mkdir -p sources/bingo-raw
+          for u in $URLS; do
+            case "$u" in https://*) ;; *) echo "skip $u"; continue;; esac
+            name=$(echo "$u" | sed -E 's#https://##; s#[^A-Za-z0-9._-]+#_#g' | cut -c1-150)
+            code=$(curl -sSL --max-time 120 -A 'Mozilla/5.0 (compatible; source-file-check)' -o "sources/bingo-raw/$name" -w '%{http_code}' "$u" || echo 000)
+            echo "$code $u -> $name" | tee -a sources/bingo-raw/FETCH-LOG.txt
+            file "sources/bingo-raw/$name" | tee -a sources/bingo-raw/FETCH-LOG.txt
+          done
+          date -u +%FT%TZ >> sources/bingo-raw/FETCH-LOG.txt
+      - name: Commit
+        run: |
+          [ -d sources/bingo-raw ] || exit 0
+          git config user.name 'bingo source fetch'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sources/bingo-raw
+          if git diff --cached --quiet; then echo 'Nothing new.'; exit 0; fi
+          git commit -m "Find Bingo: raw official source files (fetch run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}
