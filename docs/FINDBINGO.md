@@ -94,11 +94,15 @@ cards now do the same, from what each listing already says:
   page says what each sends (`privacy/#calendar`).
 - **Quick days.** Above the filters: Any day, Today, Tomorrow, This weekend (Saturday and Sunday; `day=weekend`), as
   buttons with `aria-pressed`, beside the existing "Which day?" list.
-- The Ohio finder (findbingo.org/ohio/) is built from the guide's `bingo.html` and does not have these buttons yet.
+- The Ohio finder (findbingo.org/ohio/, built from the guide's `bingo.html` by `scripts/bingo_site.py`) gets Share on every
+  card; the script watches the list and adds buttons after each search. It has no calendar button yet, because its
+  cards do not carry one posted weekly start time per day (its town and day pages do).
+- A shared finder link (`?zip=...#listing-id`) opens on that card once the list loads, outlined in gold.
 
 ## Right distances in big cities, pins on street addresses (added December 19, 2026)
 
-The ZIP centroid file (GeoNames via Midwire) gives about 4,800 metro ZIP codes one shared, county-wide point: all of Los
+The ZIP centroid file (GeoNames via Midwire) gives about 9,000 ZIP codes a point shared with two or more others, nearly
+4,800 of them in metro groups of 20 or more with one county-wide point: all of Los
 Angeles sat at one spot near Torrance (452 ZIP codes), all of Houston at another, and the same for Chicago, Phoenix, Dallas,
 San Diego, El Paso and D.C. A Beverly Hills search measured miles from Torrance, and listings outside Ohio were pinned at
 the middle of their ZIP code. Two U.S. Census Bureau sources fix both, read in GitHub Actions

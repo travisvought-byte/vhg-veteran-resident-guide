@@ -340,6 +340,21 @@ p = await open('?state=MO');
   const a = p.d.getElementById(monthly.id);
   assert(a && !a.querySelector('[data-act="ics"]') && a.querySelector('[data-act="share"]'), 'a game that skips weeks gets Share but no calendar');
 }
+// A shared link opens on the shared card.
+{
+  const id = (await open('?zip=78205&radius=25')).d.querySelector('#results article[id]:not(.state-card)').id;
+  const q = await open('?zip=78205&radius=25#' + id);
+  assert(q.d.getElementById(id).classList.contains('shared'), 'the shared card is marked');
+}
+// The Ohio finder's cards (drawn by its own script after a search) get Share too.
+{
+  const w = new JSDOM(fs.readFileSync(path.join(root, 'bingo-site/findbingo/ohio/index.html'), 'utf8'), {url: 'https://www.findbingo.org/ohio/?zip=43215&radius=25', runScripts: 'dangerously',
+    beforeParse(x) { x.HTMLElement.prototype.scrollIntoView = () => {}; x.fetch = () => Promise.reject(new Error('offline')); }}).window;
+  await new Promise(r => setTimeout(r, 50));
+  const cards = [...w.document.querySelectorAll('#listings article[id]')];
+  assert(cards.length && cards.every(a => a.querySelector('[data-act="share"]')), 'Ohio finder cards can be shared');
+  w.close();
+}
 // Quick day buttons: "This weekend" keeps games on Saturday or Sunday.
 p = await open('?zip=48066&radius=25');
 p.d.querySelector('#quick-days button[data-day="weekend"]').click();

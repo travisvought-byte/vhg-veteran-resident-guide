@@ -12,7 +12,7 @@ import re
 from instant_bingo import instant_page
 import findbingo_magic
 import family_states
-from findbingo_site import (indexed_state_pages, indexed_city_pages, indexed_day_pages, INFO_PAGES, LIVE_LINE, load_landing, load_events, upcoming_events,
+from findbingo_site import (CARD_ACTIONS, indexed_state_pages, indexed_city_pages, indexed_day_pages, INFO_PAGES, LIVE_LINE, load_landing, load_events, upcoming_events,
                             events_html, EVENT_CSS, ohio_towns, ohio_days, _slug, DAY_NAMES, DAY_SLUGS, GUIDE_LINKS, newbie_line)
 from html import escape
 
@@ -90,7 +90,9 @@ def standalone_finder(page, words=None):
     page = _replace(page, '</footer>', '<p><a href="partners.html">Partner with the Ohio Bingo Finder</a> · <a href="instant.html">Kinds of bingo</a> · '
                     '<a href="poster.html">Print a poster</a> · <a href="../">Bingo in other states</a> · '
                     f'<a href="{GUIDE}/?view=community">Veteran Resident Resource Guide</a></p></footer>', 1)
-    return page.replace('</body>', '<script defer src="assets/analytics.js"></script></body>', 1)
+    # Share buttons on every card (calendar buttons need posted weekly start times, which the Ohio cards do not carry yet).
+    page = _replace(page, '.source-note{', '.card-said{flex-basis:100%;font-size:16px;font-weight:650}.card-said:empty{display:none}.source-note{', 1)
+    return page.replace('</body>', CARD_ACTIONS + '<script defer src="assets/analytics.js"></script></body>', 1)
 
 
 STYLE = '''
