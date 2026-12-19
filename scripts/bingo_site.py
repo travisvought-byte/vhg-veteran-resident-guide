@@ -203,6 +203,7 @@ def distributions_page():
 <p>The Attorney General posts notices, settlements and orders on its <a href="{AG_ENFORCEMENT}">bingo enforcement page</a>. Problems are usually caught at annual inspections or license renewal.</p></article>
 <article><h2>Questions</h2>
 <p>Ohio Attorney General, Charitable Law Section: <a href="tel:614-466-3181">614-466-3181</a>.</p>
+<p>For the rest of Ohio&rsquo;s bingo rules in plain words (W-2G reporting, free sessions, the cash count, volunteers and raffles), take the <a href="https://travisvought.com/compliance/charitable-gaming/">Bingo and charitable gaming: free compliance course</a>, then <a href="https://travisvought.com/compliance/builder/?courses=charitable-gaming">build your hall&rsquo;s written procedures</a>.</p>
 <p>To name Veteran Home Guardians as a recipient (we ask for a modest share, usually 5 to 10 percent), or to ask how our community partnership works, email <a href="mailto:{EMAIL}?subject=Instant%20bingo%20distribution">{EMAIL}</a>. Every hall&rsquo;s listing stays free either way.</p>
 <p><a class="button" href="partners.html">Community partners</a><a class="button alt" href="./">Open the finder</a></p></article>
 </main>

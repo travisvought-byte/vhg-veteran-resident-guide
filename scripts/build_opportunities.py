@@ -571,7 +571,9 @@ def business_page(groups, states, ref):
     body.append('<h2 id="start">Starting from scratch</h2><p>Most of these programs want a registered business with a plan. '
                 '<a href="https://earthrules.org/business/" rel="noopener">Earth Rules: start a business</a> walks through it '
                 'in order, from who your customers are to your structure, state filing, agreements, bank, taxes and loans, '
-                'and its free plan builder turns a few answers into a checklist for your state and a one-page plan.</p>')
+                'and its free plan builder turns a few answers into a checklist for your state and a one-page plan. '
+                'Once you are running, the <a href="https://travisvought.com/compliance/" rel="noopener">Free Compliance School</a> '
+                'explains the rules for regulated businesses and nonprofits in plain words and helps you draft your own policies.</p>')
     body.append('<h2>How these are checked</h2><p>Each listing comes from the program’s own page, linked, with the date we '
                 f'read it (last {when(ref)}). Amounts, rules and deadlines change every round, so confirm them on the program’s '
                 'site before you apply. Veteran Home Guardians does not take applications and is not paid by any program here.</p>')

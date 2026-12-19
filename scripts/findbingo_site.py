@@ -722,6 +722,11 @@ HALL_HOW = (
     'written for Ohio’s bingo rules, plus a bingo caller that reads the numbers aloud and large-print cards for senior centers, nursing homes and small groups. '
     '<a href="https://www.ohiobingo.org/tools.html" target="_blank" rel="noopener noreferrer">Free hall tools ↗</a> · '
     '<a href="https://www.ohiobingo.org/seniors.html" target="_blank" rel="noopener noreferrer">Tools for senior groups ↗</a></p>'
+    # The Free Compliance School's charitable gaming course and policy builder (owner direction, December 18, 2026).
+    '<p><strong>Staying within the rules:</strong> a free course on Ohio’s bingo and charitable gaming law in plain words, '
+    'covering prize tax forms, free sessions, instant bingo, the cash count, volunteers and raffles, and a builder that drafts your hall’s written procedures. '
+    '<a href="https://travisvought.com/compliance/charitable-gaming/" target="_blank" rel="noopener noreferrer">Bingo and charitable gaming: free compliance course ↗</a> · '
+    '<a href="https://travisvought.com/compliance/builder/?courses=charitable-gaming" target="_blank" rel="noopener noreferrer">Build your hall’s policies and procedures ↗</a></p>'
     '<div class="big-actions"><a class="solid" href="'
     + escape(_mailto('Help for our bingo hall', 'Hall or group name:\nState and town:\nWhat would help most:\nBest way to reach us:\n'))
     + '">Talk with us about your hall</a></div></section>')
