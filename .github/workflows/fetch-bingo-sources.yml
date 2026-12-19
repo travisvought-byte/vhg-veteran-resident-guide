@@ -1,0 +1,44 @@
+name: Fetch official bingo source files
+
+# Downloads official state and local bingo lists (regulators' own files) that this sandbox's network cannot reach, and
+# commits them to sources/bingo-raw/ on the branch it runs on, for an importer to read. Run by hand on a working branch
+# (Actions > Run workflow), never on main. A download that fails or returns a block page is reported, not retried.
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Space-separated https URLs to download'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          mkdir -p sources/bingo-raw
+          for u in $URLS; do
+            case "$u" in https://*) ;; *) echo "skip $u"; continue;; esac
+            name=$(echo "$u" | sed -E 's#https://##; s#[^A-Za-z0-9._-]+#_#g' | cut -c1-150)
+            code=$(curl -sSL --max-time 120 -A 'Mozilla/5.0 (FindBingo source check; travis@vethomeguard.org)' -o "sources/bingo-raw/$name" -w '%{http_code}' "$u" || echo 000)
+            echo "$code $u -> $name" | tee -a sources/bingo-raw/FETCH-LOG.txt
+            file "sources/bingo-raw/$name" | tee -a sources/bingo-raw/FETCH-LOG.txt
+          done
+          date -u +%FT%TZ >> sources/bingo-raw/FETCH-LOG.txt
+      - name: Commit
+        run: |
+          git config user.name 'bingo source fetch'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sources/bingo-raw
+          if git diff --cached --quiet; then echo 'Nothing new.'; exit 0; fi
+          git commit -m "Find Bingo: raw official source files (fetch run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}
