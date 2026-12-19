@@ -2,15 +2,13 @@ name: Fetch official bingo source files
 
 # Downloads official state and local bingo lists (regulators' own files) that this sandbox's network cannot reach, and
 # commits them to sources/bingo-raw/ on the branch it runs on, for an importer to read. Run by hand on a working branch
-# (Actions > Run workflow), never on main. A download that fails or returns a block page is reported, not retried.
+# by pushing a change to sources/bingo-raw/urls.txt
+# (one https URL per line) on a claude/bingo-listings-* branch, never on main. A download that fails or returns a block page is reported, not retried.
 
 on:
-  workflow_dispatch:
-    inputs:
-      urls:
-        description: 'Space-separated https URLs to download'
-        required: true
-        type: string
+  push:
+    branches: ['claude/bingo-listings-*']
+    paths: ['sources/bingo-raw/urls.txt']
 
 permissions:
   contents: write
@@ -22,9 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Download
-        env:
-          URLS: ${{ inputs.urls }}
         run: |
+          URLS=$(grep -E '^https://' sources/bingo-raw/urls.txt)
           mkdir -p sources/bingo-raw
           for u in $URLS; do
             case "$u" in https://*) ;; *) echo "skip $u"; continue;; esac
