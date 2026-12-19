@@ -20,6 +20,9 @@ function fakeLeaflet(w, log) {
         fire(n, e) { (handlers[n] || []).forEach(fn => fn(e || {})) },
         setView(at, z) { map.views.push([at, z]); return map }, fitBounds(b, o) { map.fits.push([b, o]); return map },
         addLayer(l) { map.layers.push(l); return map }, invalidateSize() {}, closePopup() { map.closed = true },
+        view: {box: null, center: {lat: 39.5, lng: -96}},
+        getBounds() { const b = map.view.box; return {contains: ll => !b || (ll.lat >= b[0] && ll.lat <= b[2] && ll.lng >= b[1] && ll.lng <= b[3])} },
+        getCenter() { return map.view.center },
         scrollWheelZoom: {on: false, enabled() { return this.on }, enable() { this.on = true }},
         dragging: {on: !opts.dragging === false, enabled() { return this.on }, enable() { this.on = true }}};
       map.dragging.on = opts.dragging;
@@ -33,7 +36,7 @@ function fakeLeaflet(w, log) {
     marker(at, opts) {
       const m = {at, options: opts, _icon: w.document.createElement('div'),
         bindPopup(fn) { m.popup = fn; return m }, bindTooltip(t) { m.tooltip = t; return m }, addTo(l) { l.addLayer(m); return m },
-        openPopup() { m.opened = m.popup(); return m }};
+        openPopup() { m.opened = m.popup(); return m }, getLatLng() { return {lat: at[0], lng: at[1]} }};
       m._icon.tabIndex = 0;
       return m;
     },
@@ -168,6 +171,38 @@ const settle = () => new Promise(r => setTimeout(r, 120));
   assert.equal(ohio.dataset.pmBase, '../assets/map/');
   assert.equal(ohio.dataset.pmNumbers, undefined);
   assert(ohio.querySelector('a[href="../privacy/"]'));
+  // "Search this area" (December 19, 2026): a button once the visitor moves the map, never after the page's own moves.
+  p = run('findbingo-site/michigan/index.html', 'https://www.findbingo.org/michigan/');
+  await settle();
+  let amap = p.log.maps[0], row = p.d.querySelector('.pm-area-row');
+  assert(row && row.hidden, 'no button until the map is moved');
+  amap.fire('moveend');
+  assert(row.hidden, 'a move the page made (fitting the pins) shows no button');
+  amap.el.dispatchEvent(new p.w.Event('pointerdown'));
+  amap.fire('moveend');
+  assert(!row.hidden && /List only the places in this map area/.test(row.textContent), 'state pages list the places in view');
+  const mi = [...p.d.querySelectorAll('#listings article[data-pm-lat]')], keep = mi[0];
+  const [la, lo] = [Number(keep.dataset.pmLat), Number(keep.dataset.pmLon)];
+  amap.view.box = [la - 0.01, lo - 0.01, la + 0.01, lo + 0.01];
+  row.querySelector('button').click();
+  assert(!keep.classList.contains('pm-off') && mi.some(a => a.classList.contains('pm-off')), 'cards outside the view step aside');
+  assert(!keep.closest('section').classList.contains('pm-off') && [...p.d.querySelectorAll('#listings > section')].some(x => x.classList.contains('pm-off')), 'empty counties step aside too');
+  assert.equal(p.log.clusters[0].items.length, mi.length, 'every pin stays on the map');
+  row.querySelector('button').click();
+  assert(!p.d.querySelector('.pm-off') && row.hidden, 'the whole list comes back');
+  // The Ohio finder: "Search this area" searches the ZIP code nearest the middle of the map.
+  p = run('bingo.html', 'https://example.org/bingo.html');
+  await settle();
+  amap = p.log.maps[0]; row = p.d.querySelector('.pm-area-row');
+  amap.view.center = {lat: 39.9612, lng: -82.9988};
+  amap.el.dispatchEvent(new p.w.Event('wheel'));
+  amap.fire('moveend');
+  assert(!row.hidden && /Search this area/.test(row.textContent));
+  row.querySelector('button').click();
+  await settle();
+  const near = p.w.PlaceMap.nearestZip(p.w.eval('ZIP_CENTROIDS'), [39.9612, -82.9988]).zip;
+  assert.equal(p.d.getElementById('bingo-zip').value, near);
+  assert.equal(new URL(p.w.location.href).searchParams.get('zip'), near, 'the finder searched that ZIP code');
   // Close every page this test opened: a page that keeps a clock (Find Bingo's next-game line) would keep Node running.
   for (const dom of opened) dom.window.close();
   console.log('PASS place map: pins only at known points (Ohio bingo at street addresses), numbered group dots on Find Bingo, pin boxes with call, directions and the listing, list buttons, keyboard names, remembered hiding, the map following the list, and Use my location.');

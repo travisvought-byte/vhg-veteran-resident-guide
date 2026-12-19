@@ -31,9 +31,11 @@ def script(root=ROOT):
     return '<script>' + js.strip() + '</script>'
 
 
-def box(list_id, base, *, title, label, legend, privacy_href, zip_table='', numbers=True, dark=False, extra_hint='', street=False):
+def box(list_id, base, *, title, label, legend, privacy_href, zip_table='', numbers=True, dark=False, extra_hint='', street=False, area=''):
     """The map box, hidden until place-map.js has places to show. legend: (kind, words) pairs; 'you' is the searched ZIP code.
-    street: the pins sit on each place's own street address (data-pm-lat/lon from the source), not mid-ZIP."""
+    street: the pins sit on each place's own street address (data-pm-lat/lon from the source), not mid-ZIP.
+    area: what a button offers once the visitor moves the map (as map sites do). 'filter' lists only the places in view;
+    'search:<input id>:<form id>' searches the ZIP code nearest the map's middle with that form (needs zip_table)."""
     keys = ''.join(f'<li><span class="{"pm-you" if kind == "you" else "pm-pin pm-k-" + kind}" aria-hidden="true"></span>{escape(words)}</li>'
                    for kind, words in legend)
     hint = 'Tap or click a pin to call or get directions. Press Tab to move between pins and Enter to open one.'
@@ -42,7 +44,8 @@ def box(list_id, base, *, title, label, legend, privacy_href, zip_table='', numb
         hint, touch = hint + ' ' + extra_hint, touch + ' ' + extra_hint
     attrs = (f' data-pm-list="{escape(list_id)}" data-pm-base="{escape(base)}"'
              + (f' data-pm-zip-table="{escape(zip_table)}"' if zip_table else '')
-             + ('' if numbers else ' data-pm-numbers="0"') + (' data-pm-dark="1"' if dark else ''))
+             + ('' if numbers else ' data-pm-numbers="0"') + (' data-pm-dark="1"' if dark else '')
+             + (f' data-pm-area="{escape(area)}"' if area else ''))
     return (f'<section class="pm-box" id="map-box" hidden{attrs} aria-labelledby="map-title">'
             f'<div class="pm-head"><h2 id="map-title">{escape(title)}</h2>'
             '<button type="button" class="pm-toggle" aria-expanded="true" aria-controls="map-area">Hide the map</button></div>'
