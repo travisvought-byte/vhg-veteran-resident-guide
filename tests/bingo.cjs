@@ -3,6 +3,8 @@ const assert=require('assert'),fs=require('fs'),vm=require('vm'),path=require('p
 const html=fs.readFileSync(path.join(root,'bingo.html'),'utf8'),canonical=JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-bingo.json'),'utf8'));
 const authorized=JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-bingo-authorized.json'),'utf8'));const centers=JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-community-centers.json'),'utf8'));const base=canonical.map(r=>{const c=centers.find(c=>c.id===r.id);return c?{...r,...c,sources:Array.from(new Map(r.sources.concat(c.sources).map(s=>[s.url+'|'+s.scope,s])).values())}:r}).concat(centers.filter(c=>!canonical.some(r=>r.id===c.id)));const known=new Set(canonical.filter(r=>r.license_number).map(r=>r.license_number));const combined=base.concat(authorized.filter(r=>!known.has(r.license_number)));
 const nodes=Object.fromEntries(['bingo-county','bingo-kind','bingo-day','bingo-time','hidden-note','flyer','bingo-search','bingo-reset','bingo-print','count','listings','bingo-submit','submit-venue','submit-county','submit-info','submit-source','submit-contact','bingo-nearby','bingo-zip','bingo-radius','nearby-status'].map(id=>[id,{value:'',innerHTML:'',textContent:'',options:[],addEventListener(){}}]));nodes['bingo-county'].options=[{value:''},...JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-county-veterans-offices.json'),'utf8')).map(c=>({value:c.county}))];
+// How many cards a listings section holds (the page itself shows no counts, Travis's rule of December 19, 2026).
+const inSection=title=>{const m=nodes.listings.innerHTML.split('<section aria-label="'+title+'">')[1];return m?(m.split('</section>')[0].match(/<article /g)||[]).length:0};
 class GuideDate extends Date {constructor(...args){super(...(args.length?args:['2026-10-09T12:00:00Z']))}}
 const context=vm.createContext({Date:GuideDate,URL,URLSearchParams,document:{getElementById:id=>nodes[id]},location:{href:'https://example.org/bingo.html',search:''},history:{replaceState(){}},window:{print(){}}});vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
 const built=JSON.parse(vm.runInContext('JSON.stringify(BINGO)',context));assert(built.filter(r=>r.also_sold).length>300&&built.every(r=>!r.also_sold||r.license_number),'session extras come from the state report');assert.deepEqual(built.map(({also_sold,lat,lon,calendar,...r})=>r),combined);{const pts=JSON.parse(fs.readFileSync(path.join(root,'data/public/ohio-bingo-geocodes.json'),'utf8')).points;assert(built.every(r=>pts[r.address]?r.lat===pts[r.address].lat&&r.lon===pts[r.address].lon:r.lat===undefined),'map points come only from the street-address geocodes');assert(built.filter(r=>r.lat!=null).length>600,'most listings have a street-address point')}
@@ -27,7 +29,7 @@ assert(vm.runInContext("nearbyBingo(BINGO,'43334',25).some(r=>r.id==='marengo-le
 assert(!vm.runInContext("nearbyBingo(BINGO,'43334',25).some(r=>r.id==='oh-license-0100-49-543-5')",context));
 assert(vm.runInContext("nearbyBingo(BINGO,'00000',50)===null",context));
 const close=JSON.parse(vm.runInContext("JSON.stringify(nearbyBingo(BINGO,'43334',50))",context));assert(close.length>3);assert(close.every((r,i)=>r.distanceMiles<=50&&(!i||close[i-1].distanceMiles<=r.distanceMiles)));
-nodes['bingo-zip'].value='43334';nodes['bingo-radius'].value='25';nodes['bingo-nearby'].onsubmit({preventDefault(){}});assert(nodes.count.textContent.includes('within 25 miles of 43334'));assert(nodes.listings.innerHTML.includes('miles away'));
+nodes['bingo-zip'].value='43334';nodes['bingo-radius'].value='25';nodes['bingo-nearby'].onsubmit({preventDefault(){}});assert(nodes.count.textContent.includes('within 25 miles of 43334'));assert(!/\d+ (places|halls|games)/.test(nodes.count.textContent+nodes['hidden-note'].innerHTML+nodes.listings.innerHTML.replace(/<article[\s\S]*?<\/article>/g,'')),'no counts on the Ohio finder');assert(nodes.listings.innerHTML.includes('miles away'));
 nodes['bingo-zip'].value='00000';nodes['bingo-nearby'].onsubmit({preventDefault(){}});assert(nodes['nearby-status'].textContent.includes('We could not find ZIP code 00000'));nodes['bingo-zip'].value='4333';nodes['bingo-nearby'].onsubmit({preventDefault(){}});assert(nodes['nearby-status'].textContent.includes('type the five numbers of your ZIP code'));nodes['bingo-zip'].value='00000';assert(nodes.count.textContent.includes('published schedules'));assert(nodes['hidden-note'].innerHTML.includes('haven&rsquo;t posted game times yet'));
 nodes['bingo-reset'].onclick();assert.equal(nodes['bingo-zip'].value,'');assert.equal(nodes['bingo-radius'].value,'50');
 console.log('PASS: ZIP distance math, nearest sorting, radius inclusion, invalid ZIP and reset.');
@@ -42,11 +44,11 @@ assert(vm.runInContext("nearbyBingo(filteredBingo('','centers',''),'43334',25).s
 assert(vm.runInContext("nearbyBingo(filteredBingo('','meals',''),'43334',25).some(r=>r.id==='seniors-on-center')",context));
 assert(centers.every(c=>c.is_center&&c.sources.length));
 console.log('PASS: 114 senior centers, non-bingo categories, no duplicate centers and ZIP integration.');
-assert(nodes.listings.innerHTML.includes('Senior Centers (114)'));
-assert(!nodes.listings.innerHTML.includes('Bingo (737)'));nodes['hidden-note'].onclick({target:{closest:()=>({dataset:{all:'1'}})}});assert(nodes.listings.innerHTML.includes('Bingo (737)'));assert(nodes['hidden-note'].innerHTML.includes('Hide halls without game times'));
+assert.equal(inSection('Senior Centers'),114);
+assert.notEqual(inSection('Bingo'),737);nodes['hidden-note'].onclick({target:{closest:()=>({dataset:{all:'1'}})}});assert.equal(inSection('Bingo'),737);assert(nodes['hidden-note'].innerHTML.includes('Hide halls without game times'));
 nodes['bingo-kind'].value='bingo';vm.runInContext('render()',context);
-assert(nodes.listings.innerHTML.includes('Bingo (763)'));
-assert(!nodes.listings.innerHTML.includes('Senior Centers ('));
+assert.equal(inSection('Bingo'),763);
+assert(!nodes.listings.innerHTML.includes('aria-label="Senior Centers"'));
 nodes['bingo-kind'].value='';vm.runInContext('render()',context);
 console.log('PASS: distinct groups, no duplicate all-view cards and center bingo included in Bingo filter.');
 assert(html.includes('id="quick"')&&html.includes("u.searchParams.set('zip',activeZip)"),'quick searches keep the visitor ZIP');
@@ -190,9 +192,9 @@ assert(vm.runInContext("matchesTime(BINGO.find(r=>r.id==='cardington-legion-97')
 assert(!vm.runInContext("matchesTime(BINGO.find(r=>r.license_number==='0168-37'),'evening','2026-10-29')",context));
 assert(!vm.runInContext("matchesTime(BINGO.find(r=>!r.schedule&&r.category==='licensed'),'afternoon','2026-10-09')",context));
 nodes['bingo-reset'].onclick();vm.runInContext("todayISO=()=> '2026-10-09'",context);vm.runInContext('render()',context);
-const limitedCount=Number(nodes.count.textContent.split(' ')[0]);assert(limitedCount>70&&limitedCount<300,limitedCount);
+const limitedCount=inSection('Bingo')+inSection('Senior Centers');assert(limitedCount>70&&limitedCount<300,limitedCount);assert(!/\d/.test(nodes.count.textContent),'no counts in the count line');
 assert(!nodes.listings.innerHTML.includes('Bingo · state authorization'));assert(nodes.listings.innerHTML.includes('Last checked Oct'));
-nodes['bingo-kind'].value='licensed';vm.runInContext('render()',context);assert(nodes.listings.innerHTML.includes('Bingo (737)'));assert.equal(nodes['hidden-note'].innerHTML,'');nodes['bingo-kind'].value='';
+nodes['bingo-kind'].value='licensed';vm.runInContext('render()',context);assert.equal(inSection('Bingo'),737);assert.equal(nodes['hidden-note'].innerHTML,'');nodes['bingo-kind'].value='';
 nodes['bingo-time'].value='afternoon';vm.runInContext('render()',context);assert(nodes.listings.innerHTML.includes('id="sourcepoint-bingo"'));assert(!nodes.listings.innerHTML.includes('id="cardington-legion-97"'));nodes['bingo-reset'].onclick();assert.equal(nodes['bingo-time'].value,'');
 const flyer=JSON.parse(vm.runInContext("JSON.stringify(flyerRows('43334',25,'2026-10-09'))",context));assert(flyer.length&&flyer.length<=10);assert(flyer.every((r,i)=>(r.is_center||r.schedule)&&(!i||flyer[i-1].distanceMiles<=r.distanceMiles)));
 vm.runInContext("renderFlyer('Bennington Glen','43334',25,'2026-10-09')",context);assert(nodes.flyer.innerHTML.includes('Bingo &amp; senior activities near Bennington Glen'));assert(nodes.flyer.innerHTML.includes('assets/bingo-qr.svg'));assert(nodes.flyer.innerHTML.includes('Jenkins-Vaughan American Legion Post 97'));
