@@ -274,13 +274,14 @@ assert.match(p.d.getElementById('state-FL').textContent, /does not license bingo
 assert.equal(p.d.querySelector('#state-FL a[target]').href, 'https://www.flsenate.gov/Laws/Statutes/2025/849.0931');
 // Few or no games close by (December 19, 2026): the closest listed games still show, nearest first, with the distance
 // that finds more, and links to this state's and nearby states' pages. Distances only, never a count of places.
+// Distances are measured as the page measures them: from a listing's street-address point when it has one.
 const milesOnly = t => !/\d/.test(t.replace(/\d+ miles?/g, ''));
 {
   const widen = p.d.getElementById('widen'), far = [...p.d.querySelectorAll('#results section')].find(x => x.querySelector('h2').textContent === 'The closest bingo we know of');
   assert(!widen.hidden && /The closest listed bingo is about \d+ miles away\./.test(widen.textContent) && milesOnly(widen.textContent), 'Key West: how far the closest game is');
   assert(far, 'Key West: the closest listed games still show');
   const ids = [...far.querySelectorAll('article')].map(a => a.id), o = zips['33040'];
-  const dist = id => { const v = data.venues.find(x => x.id === id), c = zips[v.zip], r = x => x * Math.PI / 180;
+  const dist = id => { const v = data.venues.find(x => x.id === id), c = v.point || zips[v.zip], r = x => x * Math.PI / 180;
     const h = Math.sin(r(c[0] - o[0]) / 2) ** 2 + Math.cos(r(o[0])) * Math.cos(r(c[0])) * Math.sin(r(c[1] - o[1]) / 2) ** 2; return 7917.5 * Math.asin(Math.sqrt(h)); };
   assert(ids.length && ids.length <= 6 && ids.every(id => dist(id) > 25 && dist(id) <= 250), 'farther games are past the distance picked and within 250 miles');
   assert.deepEqual(ids, [...ids].sort((a, b) => dist(a) - dist(b)), 'closest first');
