@@ -1092,6 +1092,23 @@ Paul, Kankakee's Cameo Room, K of C 2112 Orlando), event listings that do not sa
 "Bingo Casino"), two posted dates with no stated pattern (Victor Elks), a county event page with no street address
 (Brandon Rec Center) and news articles or third-party calendars with no own page behind them.
 
+**Fourth pass, same day (9 places, 1 of them "call for time").** The productive source this time was charity bingo
+halls run by drum and bugle corps, which post full weekly schedules on the corps' own sites. Each place was read
+December 19, 2026 on its own page:
+
+- **California (6):** Vanguard Bingo in Santa Clara and Redwood City (Santa Clara Vanguard), BD Bingo in Concord and
+  Suisun City (Blue Devils; Concord's Tuesday and Sunday night games benefit the Aquanuts), U.P.S.E.S. in San Diego
+  (Thursdays) and Santa Ana Elks 794 (Mondays, from the lodge's August 24, 2026 newsletter).
+- **Colorado (1):** Bingo Oasis in Northglenn, with the charity for each session; the two slots the hall lists as
+  "Available" are left out.
+- **Georgia (1):** American Legion Post 9 in Brunswick (Mondays and Saturdays; ZIP from the post's own Zeffy page).
+- **New Jersey (1):** St. Mary Byzantine Catholic Church in Hillsborough (Wednesdays and Saturdays, call for time: the
+  page prints "10:30 p.m." while its kitchen volunteers work 8:30 a.m. to 1:15 p.m.).
+
+Chicago, Illinois, Pennsylvania, Florida and Minnesota gained nothing: the leads found were Patch posts from 2010 to
+2014, a 2015 CBS list, pages with no date, monthly or seasonal games, residents-only senior programs and sites that did
+not load. Each is named in its state's registry note so the next pass does not repeat it.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
