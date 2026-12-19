@@ -104,11 +104,11 @@ for (const rel of checked) {
   const d = dom('va-pension-aid-attendance.html');
   const fig = d.querySelector('figure.vz-chart');
   const page = words(d.querySelector('main'));
-  assert(page.includes('has a maximum of $29,093') && page.includes('counts $20,000') && page.includes('the pension is $9,093 a year'), 'the example sentence stays');
+  assert(page.includes('has a maximum of $30,141') && page.includes('counts $20,000') && page.includes('the pension is $10,141 a year'), 'the example sentence stays');
   const cells = [...fig.querySelectorAll('tbody td')].map(td => Number(td.textContent.replace(/[$,]/g, '')));
-  assert.deepEqual(cells, [29093, 20000, 9093], 'the chart data matches the example');
+  assert.deepEqual(cells, [30141, 20000, 10141], 'the chart data matches the example');
   const counted = Number(fig.querySelector('.vz-seg-counted').getAttribute('width')) + 1;
-  assert(Math.abs(counted / 600 - 20000 / 29093) < 0.005, 'the bar is to scale');
+  assert(Math.abs(counted / 600 - 20000 / 30141) < 0.005, 'the bar is to scale');
   assert(fig.querySelector('pattern'), 'the counted income is hatched, not told apart by color alone');
 }
 // The bad paper roads and the board questions say what the page says.
