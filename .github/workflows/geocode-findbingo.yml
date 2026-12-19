@@ -1,0 +1,66 @@
+name: Geocode Find Bingo addresses and metro ZIP codes
+
+# Two U.S. Census Bureau sources, then a rebuild and a commit (the same pattern as geocode-bingo.yml):
+# - scripts/import_zcta_points.py: Census ZCTA points for the metro ZIP codes our centroid file gives one shared,
+#   county-wide point (all of Los Angeles at one spot, all of Houston at another), so ZIP searches measure from the
+#   right place. Read when the file is missing or when asked (refresh_zcta).
+# - scripts/geocode_findbingo.py: street-address points for listings outside Ohio, so map pins sit on the real address
+#   and distances are measured from it. Only new addresses on a normal run.
+# Runs Mondays after the Ohio geocoder, or by hand (Actions > Run workflow).
+
+on:
+  schedule:
+    - cron: '11 12 * * 1'   # Mondays, about 7:11 a.m. Eastern
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Look up every address again, not only new ones'
+        type: boolean
+        default: false
+      refresh_zcta:
+        description: 'Read the Census ZCTA file again'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geocode-findbingo
+  cancel-in-progress: false
+
+jobs:
+  geocode:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Census ZCTA points for metro ZIP codes
+        if: ${{ inputs.refresh_zcta || hashFiles('data/public/zcta-points.json') == '' }}
+        run: python3 scripts/import_zcta_points.py
+      - name: Geocode listing addresses
+        env:
+          ALL: ${{ inputs.all && '--all' || '' }}
+        run: python3 scripts/geocode_findbingo.py $ALL
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Rebuild and check
+        run: |
+          python3 scripts/build_public.py
+          python3 scripts/build_public.py --check
+          python3 scripts/validate_public.py
+          python3 tests/zip_points.py
+          npm ci
+          node tests/findbingo.cjs
+          node tests/bingo.cjs
+          node tests/bingo-site.cjs
+          node tests/place-map.cjs
+      - name: Commit
+        run: |
+          git config user.name 'bingo geocoder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -m "Find Bingo: Census street-address points and metro ZIP code points (${{ github.event_name }})"
+          git pull --rebase origin main
+          git push origin HEAD:main

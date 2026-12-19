@@ -14,6 +14,7 @@ from pathlib import Path
 from html import escape
 from urllib.parse import quote
 import place_map
+import zip_points
 import bingo_local_causes
 import findbingo_magic
 import family_states
@@ -216,6 +217,16 @@ def _public_state(s):
     return {k: s[k] for k in keep if k in s}
 
 
+def _national_points(root):
+    """{address: point} from data/public/findbingo-geocodes.json (scripts/geocode_findbingo.py), if it exists."""
+    path = root / 'data/public/findbingo-geocodes.json'
+    if not path.exists():
+        return {}
+    points = json.loads(path.read_text())['points']
+    assert all(17 <= p['lat'] <= 72 and -180 <= p['lon'] <= -64 and p['geocoded_on'] for p in points.values())
+    return points
+
+
 def _public_record(r, keys):
     return {k: r[k] for k in keys if k in r}
 
@@ -249,6 +260,8 @@ def make_findbingo(root, ads=None, events=None):
             assert rows and all(r['state'] == code for r in rows), LICENSE_FILES[code]
             licensed += rows
     all_zips = json.loads((root / 'data/public/us-zip-centroids.json').read_text())
+    # Metro ZIP codes that the centroid file gives one shared, county-wide point get the Census ZCTA point (zip_points.py).
+    zip_points.fix(all_zips, root)
     for extra in json.loads((root / 'data/public/zip-points-supplement.json').read_text()):
         # Census Geocoder points for the few covered ZIP codes that the centroid file lacks.
         assert extra['zip'] not in all_zips and extra['source_url'].startswith('https://') and date.fromisoformat(extra['reviewed_on'])
@@ -261,15 +274,24 @@ def make_findbingo(root, ads=None, events=None):
         events = load_events(root)
     validate_events(events, zips)
     generated_on = max([s['reviewed_on'] for s in states] + [r['reviewed_on'] for r in venues + licensed])
+    # Street-address points (Census Geocoder) for listings outside Ohio: the finder pins them there and measures miles
+    # from there. Listings without one keep their ZIP code's point.
+    street = _national_points(root)
+    def pointed(r, keys):
+        out = _public_record(r, keys)
+        at = street.get(r.get('address'))
+        if at:
+            out['point'] = [at['lat'], at['lon']]
+        return out
     data = {
         'generated_on': generated_on,
         # First three ZIP digits to state, plus the few ZIP codes that sit in another state.
         'zip3': ZIP_STATES['zip3'],
         'zip_exceptions': ZIP_STATES['exceptions'],
         'states': [_public_state(s) for s in states],
-        'venues': [_public_record(v, ('id', 'state', 'kind', 'name', 'organizations', 'address', 'city', 'zip', 'county', 'phone', 'sessions',
+        'venues': [pointed(v, ('id', 'state', 'kind', 'name', 'organizations', 'address', 'city', 'zip', 'county', 'phone', 'sessions',
                                       'audience', 'hours', 'schedule_note', 'notes', 'source_url', 'source_label', 'reviewed_on')) for v in venues],
-        'licensed': [_public_record(r, ('id', 'state', 'name', 'address', 'city', 'zip', 'county', 'phone', 'license_number', 'license_type', 'license_expires', 'reviewed_on')) for r in licensed],
+        'licensed': [pointed(r, ('id', 'state', 'name', 'address', 'city', 'zip', 'county', 'phone', 'license_number', 'license_type', 'license_expires', 'reviewed_on')) for r in licensed],
         # Paid featured events (owner direction, November 20, 2026), shown in their own labeled box, never in the listings.
         'events': [_public_record(e, EVENT_PUBLIC) for e in upcoming_events(events, generated_on)],
     }
@@ -317,9 +339,13 @@ def make_findbingo(root, ads=None, events=None):
     ADDRESS_POINTS.clear()
     if geocodes.exists():
         ADDRESS_POINTS.update(json.loads(geocodes.read_text())['points'])
+    ADDRESS_POINTS.update(street)
     for key, value in (('__MAP_BOX__', _map_box('', 'the bingo games listed below')),
                        ('__LOCATE__', place_map.locate_button('zip', 'zip-form', 'zip-status', 'ZIPS', 'Or use my location')),
                        ('__SOURCES__', json.dumps(DATA_SOURCES)), ('__STATE_BUTTONS__', buttons), ('__ABOUT__', about), ('__ICONS__', ICONS), ('__BALLS__', BALLS),
+                       ('__CENSUS_CREDIT__', (', with <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau</a> points for metro ZIP codes'
+                                              if (root / 'data/public/zcta-points.json').exists() else '')
+                        + ('. Street-address map pins: <a href="https://geocoding.geo.census.gov/geocoder/">U.S. Census Geocoder</a>' if ADDRESS_POINTS else '')),
                        ('__UPDATED__', _date_label(generated_on)), ('__AD_HOME__', _ad_html(_ads_for(ads, 'home'), '')),
                        ('__GUIDES__', guides_panel()), ('__GUIDE_LINKS__', GUIDE_LINKS.format(up='')),
                        ('__LIVE_STRIP__', LIVE_STRIP), ('__LIVE_LINE__', LIVE_LINE.format(up=''))):

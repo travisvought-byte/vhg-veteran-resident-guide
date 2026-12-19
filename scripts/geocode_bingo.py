@@ -27,13 +27,13 @@ def parts(address):
     return m.groups() if m else None
 
 
-def lookup(rows):
-    """rows: [(key, street, city, zip)] -> {key: census result row}."""
+def lookup(rows, state='OH'):
+    """rows: [(key, street, city, zip)] in one state -> {key: census result row}."""
     found = {}
     for start in range(0, len(rows), 500):
         part = rows[start:start + 500]
         with tempfile.NamedTemporaryFile('w', suffix='.csv', newline='') as f:
-            csv.writer(f).writerows([i, street, city, 'OH', z] for i, (_, street, city, z) in enumerate(part))
+            csv.writer(f).writerows([i, street, city, state, z] for i, (_, street, city, z) in enumerate(part))
             f.flush()
             for attempt in range(4):
                 try:
