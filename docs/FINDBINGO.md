@@ -83,8 +83,12 @@ finder no longer stops there:
 - With fewer than five places in range, "The closest places we know of" (none in range) or "A little farther away" lists
   the nearest ones beyond the distance, and a box under the count says how far the closest is and offers "Search within
   N miles" for the next distances that find more, "Show any day and time" and "Clear the county and name search" when
-  those filters hide places in range. Each tap counts as `search/ohio-zip/widen/...`. The "N places within X miles"
-  count line is unchanged (Travis is deciding its wording).
+  those filters hide places in range. Each tap counts as `search/ohio-zip/widen/...`.
+- **No counts on the Ohio finder either** (Travis, December 19, 2026: "Take them out"). The line above the list says what
+  and where, not how many ("Bingo within 25 miles of 43334 · closest first", "Nothing listed yet within 10 miles of ...",
+  "Places with published schedules or senior-center details"); the section headings are "Bingo" and "Senior Centers"
+  with no number; halls without posted game times are offered as "More bingo halls in this area haven't posted game
+  times yet. Show them too". `tests/bingo.cjs` counts the cards itself and checks the page shows no count.
 - A ZIP code outside Ohio (the finder reads neighboring states' ZIP codes too) gets a link to the national finder with
   the same ZIP; a short list in Ohio gets "Near a state line? See bingo in nearby states on Find Bingo".
 - "Bingo this weekend" joins the quick searches and the day menu (the coming Saturday and Sunday; just Sunday on a
