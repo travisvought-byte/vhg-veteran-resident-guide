@@ -56,6 +56,28 @@ are listed, anywhere on the site. `tests/findbingo.cjs` checks the state pages a
 Ohio data is not copied into the national page. Ohio searches hand off to https://www.findbingo.org/ohio/
 with the same ZIP code and distance, so Ohio has one source of truth.
 
+## Few or no games nearby (added December 19, 2026)
+
+Visit counts (November 19 to December 19, 2026) showed people searching ZIP codes in states with short lists (California,
+Florida, Illinois, Pennsylvania, Minnesota, Georgia, Colorado, New Jersey) and getting nothing, or very little, back. The
+finder no longer stops there:
+
+- **The closest games anyway.** With no game in range, "The closest bingo we know of" lists up to six listed games
+  within 250 miles, nearest first, after the state's card (who licenses bingo there and how to send game times). With
+  one to four games in range, "A little farther away" adds up to four more within 150 miles. Where licensed groups
+  without game days are in range (Indiana, Montana, Mississippi, New Mexico), the heading reads "The closest bingo with
+  posted game days".
+- **One tap to widen.** A note under the heading says how far the closest game is (when none is in range) and offers
+  "Search within 50 miles" / "Search within 100 miles", only for distances that find more games. With a day picked and
+  games in range on other days, it offers "Show games on any day". Each tap counts as a search event
+  (`search/bingo-zip/widen/<miles>` or `widen/any-day`).
+- **Pages for this area.** "More bingo pages for this area" links the home state's page and the pages of states within
+  60 miles (Ohio's goes to the Ohio finder). Ohio ZIP codes still hand off to the Ohio finder alone.
+- **State lists for starter states.** Where a starter state publishes its own list or licensee lookup (Alaska, D.C.,
+  Idaho, Kansas, Louisiana, Maine, North Dakota, Washington), its card now leads with that list, as the no-list states do.
+- Distances only, never a count of places (the no-counts rule). `tests/findbingo.cjs` checks Key West, Denver, Atlanta
+  on a Monday, Philadelphia and an Ohio ZIP.
+
 ## Town pages and Event markup (added November 26, 2026)
 
 Travis's direction (November 26, 2026): lean into Find Bingo, his best site on Google. Search Console showed people
