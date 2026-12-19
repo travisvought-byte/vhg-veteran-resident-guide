@@ -1238,6 +1238,18 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
     ['stamp', 'corners', 'two', 'stamp', 'line'], 'featured games at 11 AM, 3 PM and 7 PM Eastern');
   assert.equal(B.closesAt(0, null), 530000);
   assert.equal(B.closesAt(0, 30), 229000);
+  // "1 away" on a live card (December 19, 2026): the squares still needed for the game's pattern, from what is daubed.
+  const liveJs = fs.readFileSync(path.join(root, 'templates/findbingo/live.js'), 'utf8');
+  const toGo = vm.runInNewContext(liveJs.match(/function toGo\([\s\S]*?\n}\n/)[0] + ';toGo', {B});
+  const c1 = B.card(48213), daub = (...sq) => new Set([12, ...sq]);
+  assert.equal(toGo(c1, daub(), 'line'), 4, 'the free space counts: a diagonal needs four');
+  assert.equal(toGo(c1, daub(0, 6, 18), 'line'), 1, 'one away on the diagonal');
+  assert.equal(toGo(c1, daub(0, 1, 2, 3), 'line'), 1, 'one away on the top row');
+  assert.equal(toGo(c1, daub(0, 4, 20), 'corners'), 1);
+  assert.equal(toGo(c1, daub(0, 1, 5), 'stamp'), 1);
+  assert.equal(toGo(c1, daub(0, 1, 2, 3, 4, 10, 11, 13), 'two'), 1, 'two lines: the top row plus the middle row less one');
+  assert.equal(toGo(c1, daub(), 'two'), 8, 'two lines through the free space need eight');
+  assert(/document\.visibilityState === 'hidden'/.test(liveJs) && /const TITLE = document\.title/.test(liveJs), 'the tab title follows the game only in a background tab');
 
   const playHtml = fs.readFileSync(path.join(site, 'play/index.html'), 'utf8');
   assert.equal(playHtml, unAd(fs.readFileSync(path.join(root, 'bingo-site/findbingo/play/index.html'), 'utf8')), 'play copies match');

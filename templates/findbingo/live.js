@@ -311,7 +311,10 @@ function paintSheet(g, cards, k, later) {
     const yourWin = win && win.every(i => set.has(i));
     box.classList.toggle('won', !!yourWin);
     const need = box.querySelector('.face-need'), state = claimed[g + ':' + s];
-    need.textContent = later ? '(next game)' : state === 'won' ? 'BINGO!' : state === 'lost' ? '' : yourWin ? 'Bingo! Press BINGO' : '';
+    const left = later || yourWin || state || !c ? 99 : toGo(nums, set, c.pattern);
+    box.classList.toggle('close', left === 1);
+    need.textContent = later ? '(next game)' : state === 'won' ? 'BINGO!' : state === 'lost' ? '' : yourWin ? 'Bingo! Press BINGO'
+      : left === 1 ? '· 1 away' : left <= 3 ? '· needs ' + left : '';
     box.querySelectorAll('button').forEach(b => {
       const i = +b.dataset.i, n = nums[i], on = set.has(i), waiting = n && !on && out.has(n);
       b.setAttribute('aria-pressed', on && n ? 'true' : 'false');
@@ -320,6 +323,17 @@ function paintSheet(g, cards, k, later) {
       b.setAttribute('aria-label', (n ? say(n) + (on ? ', daubed' : waiting ? ', called' : '') : 'Free space') + ', card ' + s);
     });
   });
+}
+// Squares still needed on a card for this game's pattern, from the squares daubed so far: the "1 away" (one to go) that online bingo
+// halls show (December 19, 2026). Two lines counts the best pair, sharing any square they cross on.
+function toGo(nums, set, pattern) {
+  const p = B.PATTERNS[pattern];
+  if (!p) return 99;
+  const miss = m => m.filter(i => nums[i] && !set.has(i));
+  if (p.need === 1) return Math.min(...p.masks.map(m => miss(m).length));
+  let best = 99;
+  for (let a = 0; a < p.masks.length; a++) for (let b = a + 1; b < p.masks.length; b++) best = Math.min(best, new Set([...miss(p.masks[a]), ...miss(p.masks[b])]).size);
+  return best;
 }
 // Daub a square yourself (when "Daub for me" is off), and move around a card with the arrow keys.
 $('live-sheet').addEventListener('click', e => {
@@ -530,6 +544,14 @@ applyPrefs();
 if (prefs.voice) loadVoice();
 connect();
 setInterval(tick, 250);
+// In a background tab (solitaire or the word search open beside it), the tab's title follows the game: the next game's
+// countdown, the ball just called, or BINGO when a card has it. Back on the page, the usual title returns.
+const TITLE = document.title;
+setInterval(() => {
+  const t = document.visibilityState === 'hidden'
+    ? ($('live-bingo').classList.contains('ready') ? 'BINGO! Press the button' : $('live-line').textContent) + ' · Find Bingo Live' : TITLE;
+  if (document.title !== t) document.title = t;
+}, 1000);
 setTimeout(() => { if (!everConnected) resting(true); }, 9000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { lastAsk = 0; ask(true); if (root.classList.contains('playing') && playing.n) keepAwake(true); } });
 tick();
