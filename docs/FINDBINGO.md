@@ -484,6 +484,11 @@ at guide.vethomeguard.org/findbingo-site/play/). Free, just for fun, no money, n
   eight set hellos (no free text, so nothing to moderate), today's winners, and after each game the next start time and
   a ZIP box for a real game nearby. Keyboard and screen reader friendly: calls are announced politely, the sheet is
   reachable by Tab, nothing depends on color alone. GoatCounter events: `live/joined`, `live/bingo`, `live/find-game`.
+- **"1 away" and the tab title** (December 19, 2026, after /play visits more than doubled in a week): each live card's
+  caption says "needs 3", "needs 2" or "1 away" (outlined in gold) for this game's pattern, counted from the squares
+  daubed so far (`toGo` in `live.js`; the practice game already said so). With the tab in the background (the page
+  sends players to solitaire and the word search in a new tab), the tab's title follows the game: "Next game in 3:12",
+  the ball just called, or "BINGO! Press the button". In the foreground the usual title stays, so search engines see it.
 - **Facts** (`data/findbingo-facts.json`): one short fact for every ball (shown as it is called, and listed on the page)
   and history facts shown between games, each with its source link and the date it was checked. `load_facts` refuses a
   missing ball, a fact that runs long, a source that is not https or a count of halls or places. Readers can mail a

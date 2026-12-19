@@ -40,7 +40,7 @@
 .live-sheet .face button.free{font-size:clamp(9px,2vw,14px);font-size:clamp(9px,3.6cqi,16px)}
 .live-sheet .face caption{font-size:17px;white-space:normal}
 .live-sheet.later .face{border-style:dashed}
-.live-sheet .face.won{animation:won 1.2s ease-out}
+.live-sheet .face.won{animation:won 1.2s ease-out}.live-sheet .face.close caption .face-need{font-weight:800}.live-sheet .face.close table{outline:3px solid #b8862b;outline-offset:2px}
 @keyframes won{0%{transform:scale(1)}30%{transform:scale(1.03)}100%{transform:scale(1)}}
 .empty-sheet{font-size:19px;margin:6px 0;grid-column:1/-1}
 .live .called{max-width:none}
