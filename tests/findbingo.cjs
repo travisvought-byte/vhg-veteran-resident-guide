@@ -288,17 +288,17 @@ const milesOnly = t => !/\d/.test(t.replace(/\d+ miles?/g, ''));
   assert.equal(p.d.querySelector('.nearby-states a').getAttribute('href'), 'florida/', 'and the Florida page');
   assert(p.cards.indexOf('state-FL') < p.cards.indexOf(ids[0]), 'the Florida card (who to ask) comes first');
 }
-p = await open('?zip=80202');
+p = await open('?zip=80903');
 {
   const far = [...p.d.querySelectorAll('#results section')].find(x => x.querySelector('h2').textContent === 'A little farther away');
   const near = [...p.d.querySelectorAll('#results section')].find(x => x.querySelector('h2').textContent === 'Bingo with game days');
-  assert(near && far && near.querySelectorAll('article').length < 5, 'Denver: few games in range, then a few farther away');
+  assert(near && far && near.querySelectorAll('article').length < 5, 'Colorado Springs: few games in range, then a few farther away');
   const b = p.d.querySelector('#widen button[data-radius="50"]');
   assert(b && milesOnly(p.d.getElementById('widen').textContent), 'offers the next distance that finds more');
   b.click();
   assert.equal(p.d.getElementById('radius').value, '50');
   assert.equal(new URL(p.w.location.href).searchParams.get('radius'), '50');
-  assert.match(p.d.getElementById('count').textContent, /^Bingo within 50 miles of 80202/);
+  assert.match(p.d.getElementById('count').textContent, /^Bingo within 50 miles of 80903/);
 }
 p = await open('?zip=30303&day=1');
 {

@@ -1067,6 +1067,31 @@ registry's `organizer_networks`. Pages whose Legionsite subscription has expired
 (summer-only) games, military-installation halls and pages giving no street address were held out; each is named in
 its state's `next` note in the registry.
 
+**Third pass, same day (24 places, 2 of them "call for time").** The owner decided on December 19 that games whose own
+page gives the days but no start time are listed with "call for time" (as Arlington Heights and Vernon were). Seasonal
+games, undated pages, irregular week-to-week calendars and pages with conflicting addresses stay out. The Elks network
+was the most productive source this time: the elks.org events list for each state (`events.cfm?State=XX`) shows weekly
+bingo series with dates into 2027, and each lodge's facilities page gives its street address. Each place was read
+December 19, 2026 on its own page:
+
+- **Colorado (3):** Pop's Bingo Hall and Turn Of The Century Bingo in Aurora, the two big charity halls east of Denver,
+  each with its full week of sessions and the charity that runs each one, and Summit County Elks 2561 (Silverthorne).
+- **California (7):** Elks lodges in Ontario, Santa Barbara, Porterville, Yreka, Merced (Tuesdays, call for time) and
+  San Bernardino (Thursdays on posted dates), and VFW Post 3261 in Gardena.
+- **Minnesota (2):** West St. Paul Bingo Palace (two sessions daily, call for time) and Waconia Legion Post 150.
+- **Pennsylvania (3):** Franklin Township Dist. 4 VFC (Lehighton), Ephrata-Reading Elks 115 and Bristol Elks 970.
+- **New Jersey (3):** Elks lodges in Bridgewater (Somerville 1068), Brick and Millville.
+- **Georgia (2):** Legion Post 40 (Ringgold) and Legion Auxiliary Unit 239 (Dahlonega).
+- **Illinois (1):** T.H.B. Legion Post 187 (Elmhurst). Chicago itself still has no listing: no parish, post, lodge or
+  senior center in the city was found with a current own page (leads checked are named in the registry).
+- **Florida (1):** Tarpon Springs Elks 1719. **North Carolina (1):** Shallotte Elks 2854. **Iowa (1):** Des Moines Elks
+  98 (Pleasant Hill).
+
+Held out this pass (named in each state's registry note): pages dated only 2023 to 2025 (Hoggsbreath bar bingo in St.
+Paul, Kankakee's Cameo Room, K of C 2112 Orlando), event listings that do not say where the game is played (Pueblo Elks
+"Bingo Casino"), two posted dates with no stated pattern (Victor Elks), a county event page with no street address
+(Brandon Rec Center) and news articles or third-party calendars with no own page behind them.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
