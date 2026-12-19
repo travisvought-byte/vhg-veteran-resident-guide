@@ -118,8 +118,10 @@ the middle of their ZIP code. Two U.S. Census Bureau sources fix both, read in G
   and pins it there; the state, town and day pages pin it there too. Unmatched addresses keep the ZIP code point and are
   listed under `unmatched` with the date tried.
 - The workflow rebuilds, runs `--check`, `validate_public.py`, `tests/zip_points.py` and the Find Bingo and Ohio finder
-  tests, then commits to `main` (the geocode-bingo pattern). `tests/zip_points.py` (in Validate) checks the swap rule
-  and that every street point reaches `data.json`.
+  tests, then commits to the branch it runs on (`main` on the Monday schedule; the geocode-bingo pattern). With
+  `data_only`, it commits only the two data files, to review and fix tests on a branch first (how the first data landed,
+  December 19, 2026: 3,411 ZCTA points; 1,647 of 1,883 addresses matched). `tests/zip_points.py` (in Validate) checks
+  the swap rule and that every street point reaches `data.json`.
 
 ## Town pages and Event markup (added November 26, 2026)
 
