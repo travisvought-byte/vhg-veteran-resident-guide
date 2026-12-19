@@ -84,6 +84,12 @@ for path in sorted(bo.DATA.glob('*.json')):
             assert not page.exists(), (r['id'], 'search excerpts, ad leads and closed programs get no page')
             assert r['id'] not in (ROOT / bo.FOLDER / folder / 'index.html').read_text() if (ROOT / bo.FOLDER / folder / 'index.html').exists() else True
 
+# A passed date never stays on a page (owner, December 19, 2026: "take down everything that's passed"). Counted from the
+# newest day any listing was read, so the check gives the same answer on any day: close a one-off event and delete its
+# page, move a series to its next listed date, or pause a round (docs/OPPORTUNITIES.md, "When a date passes").
+newest = max(r['checked_on'] for rows in bo.load().values() for r in rows)
+stale = sorted(r['id'] for r in published if r.get('deadline_date') and r['deadline_date'] < newest)
+assert not stale, ('listed after their own date; see docs/OPPORTUNITIES.md "When a date passes"', newest, stale)
 assert len(published) > 200, len(published)
 for rel in ['', 'us/', 'business/'] + [p.stem + '/' for p in bo.DATA.glob('*.json') if p.stem != 'national']:
     assert f'<loc>{bo.BASE_URL}{bo.FOLDER}/{rel}</loc>' in sitemap, rel
