@@ -90,7 +90,7 @@ def standalone_finder(page, words=None):
     page = _replace(page, '</footer>', '<p><a href="partners.html">Partner with the Ohio Bingo Finder</a> · <a href="instant.html">Kinds of bingo</a> · '
                     '<a href="poster.html">Print a poster</a> · <a href="../">Bingo in other states</a> · '
                     f'<a href="{GUIDE}/?view=community">Veteran Resident Resource Guide</a></p></footer>', 1)
-    # Share buttons on every card (calendar buttons need posted weekly start times, which the Ohio cards do not carry yet).
+    # Share buttons on every card; "Add to my calendar" on weekly games with a clear first-game time (scripts/bingo_calendar.py).
     page = _replace(page, '.source-note{', '.card-said{flex-basis:100%;font-size:16px;font-weight:650}.card-said:empty{display:none}.source-note{', 1)
     return page.replace('</body>', CARD_ACTIONS + '<script defer src="assets/analytics.js"></script></body>', 1)
 
