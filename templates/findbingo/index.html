@@ -31,6 +31,8 @@ button.primary,a.primary{display:flex;align-items:center;justify-content:center;
 .narrow label{font-size:18px}.narrow select{min-height:54px;font-size:19px}.narrow button{min-height:54px;font-size:18px;padding:0 18px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;cursor:pointer}
 #count{font-family:Georgia,serif;font-size:clamp(24px,5vw,30px);color:var(--head);line-height:1.25;margin:26px 0 4px;scroll-margin-top:12px}
 #change-search{margin:0 0 6px}#change-search a{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:650}
+.widen{background:#fff6dc;border:2px solid #b8862b;border-radius:12px;padding:6px 16px 10px;margin:8px 0;font-size:19px;max-width:860px}.widen p{margin:6px 0}.widen-buttons{display:flex;flex-wrap:wrap;gap:10px}.widen button{min-height:52px;padding:0 18px;font-size:19px;font-weight:700;border-radius:10px;border:0;background:var(--green);color:#fff;cursor:pointer}
+.nearby-states{margin:26px 0 0}.nearby-states h2{font-size:22px;margin:0 0 4px}.nearby-states .small-links{font-size:18px}
 #more-note{font-size:18px}#more-note button{min-height:48px;padding:0 16px;font-size:17px;border-radius:8px;border:0;background:var(--green);color:#fff;cursor:pointer;margin-left:4px}
 #results>section>h2{font-size:28px;margin:24px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 article{background:var(--card);border:1px solid #c9d3cd;border-top:6px solid var(--accent);border-radius:14px;padding:16px 20px 18px;overflow-wrap:anywhere;box-shadow:0 1px 4px rgba(24,52,73,.07)}article h3{font-size:26px;margin:8px 0 4px}
@@ -117,13 +119,13 @@ footer{max-width:1120px;margin:0 auto;padding:10px 18px 40px;font-size:16px}foot
 article{border-color:#3d4d55;border-top-color:var(--accent);box-shadow:none}.state-card{border-color:var(--accent)}.zip-box{box-shadow:none}
 .badge{background:#25372e;color:#d7eee1}.badge.state{background:#22313f;color:#d3e3f2}.badge.muted{background:#382d17;color:#f2dfb2}
 .when,#play-win{background:#1d2e27}.sessions li{border-bottom-color:#3d5047}.sessions .org,.address,.called{color:#c3d0d6}
-.note{color:#f4e6bf;background:#2c2614;border-color:#7d6630}.today-tag{background:var(--gold);color:#1d1606}
+.note,.widen{color:#f4e6bf;background:#2c2614;border-color:#7d6630}.today-tag{background:var(--gold);color:#1d1606}
 .ad-slot{background:#1f242b;border-color:#8b94a1}.ad-label{color:#c9d0da}
 #play{background:#1d1b14;border-color:#5c5032}.pattern-kicker{color:#ecd28c}.pt-grid rect{stroke:#9fb1aa}.face,.face button{border-color:#6f8279}.face button.free{background:#22313f;color:#dce9f2}.face button.in-pat,.face.near{border-color:#e3b75e}.brow span{color:#b9c7cc}.face.won{box-shadow:0 0 0 3px #2f6a3f}
 /* The featured-events styles come later in the page, so these carry :root to win. */
 :root .email-signup[style]{background:var(--card)!important;color:var(--ink)!important;border-color:var(--accent)!important}:root .featured-events{background:#2a2414;border-color:#a88a3f}:root .featured-events .ad-label{color:#ecd28c}:root .featured-events article{background:var(--card);border-color:#6b5a2c}
 }
-@media print{#play,.ad-slot,header,.zip-box,.states,.narrow,#change-search,#more-note button,.small-links,.panel,footer .noprint,.skip{display:none!important}body{background:#fff;font-size:12pt}
+@media print{#play,.widen,.nearby-states,.ad-slot,header,.zip-box,.states,.narrow,#change-search,#more-note button,.small-links,.panel,footer .noprint,.skip{display:none!important}body{background:#fff;font-size:12pt}
  main{padding:0}.grid{display:block}article{break-inside:avoid;margin:0 0 10px;padding:8px 10px;border:1px solid #999}.when{background:none;border:0;padding:0}.big-actions{display:none}#count{font-size:16pt;margin:0 0 8px}details.sources{display:none}.sessions li.today{background:none;box-shadow:none;padding:3px 0}.today-tag{background:none;color:#000;border:1px solid #000}.ic{display:none}}
 </style>
 </head><body>
@@ -151,6 +153,7 @@ __LOCATE__<p id="zip-status" role="status" aria-live="polite">Miles are approxim
 <div><button id="print" type="button">Print this list</button></div></div></section>
 <p id="count" role="status" aria-live="polite" tabindex="-1"></p>
 <p id="change-search" hidden><a href="#zip-form">Change ZIP code or distance</a></p>
+<div id="widen" class="widen" hidden></div>
 <p id="more-note"></p>
 <div id="featured"></div>
 __MAP_BOX__<div id="results"></div>
@@ -253,7 +256,7 @@ function licensedCard(r,today){const s=STATES[r.state]||{};
 function ohioCard(zip,radius){const s=STATES.OH||{},u=s.finder_url+(zip?'?zip='+encodeURIComponent(zip)+'&radius='+encodeURIComponent(radius)+'#count':'');
  return '<article class="state-card" id="state-OH"><h3>'+(zip?'Ohio bingo near '+esc(zip):'Ohio bingo')+'</h3><p>'+esc(s.about)+'</p><div class="big-actions"><a class="solid" href="'+esc(u)+'">'+(zip?'Show Ohio games near '+esc(zip):'Open the Ohio bingo finder')+'</a></div><p class="small-links"><a href="https://www.ohiobingo.org/">OhioBingo.org ↗</a></p></article>'}
 function noListCard(code){const s=STATES[code]||{};
- const official=s.coverage==='none'&&s.list_url;
+ const official=['none','starter'].includes(s.coverage)&&s.list_url;
  return '<article class="state-card" id="state-'+esc(code)+'"><h3>'+esc(s.name)+'</h3><p>'+esc(s.about)+'</p>'
  +(official?'<div class="big-actions"><a class="solid official" href="'+esc(s.list_url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.list_label)+' ↗</a></div>':'')
  +'<p><strong>Run a bingo game in '+esc(s.name)+'?</strong> Send us your days and times and we&rsquo;ll add your game free.</p>'
@@ -265,7 +268,20 @@ function featured(evs,today){if(!evs.length)return '';return '<section class="fe
 // Paid featured events for this search: near the ZIP code, or in the chosen state; soonest first, past ones left out.
 function eventsFor(today,radius){const all=(DATA.events||[]).filter(e=>e.date>=today);const near=activeZip?all.filter(e=>ZIPS[e.zip]&&ZIPS[activeZip]&&milesBetween(ZIPS[activeZip],ZIPS[e.zip])<=radius):activeState?all.filter(e=>e.state===activeState):[];return near.sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start))}
 function fillCounties(code){const wrap=$('county-wrap'),sel=$('county'),keep=sel.value;const cov=(STATES[code]||{}).coverage;const rows=['times','starter'].includes(cov)?DATA.venues:cov==='licenses'?DATA.licensed:[];const names=[...new Set(rows.filter(r=>r.state===code).map(r=>r.county))].sort();wrap.hidden=!names.length;sel.innerHTML='<option value="">All counties</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(area(n,true))+'</option>').join('');if(names.includes(keep))sel.value=keep}
-function render(){const today=todayISO(),day=$('day').value,radius=Number($('radius').value),county=$('county').value;let html='',count='',more=0;
+// The next distance that finds more games, the closest game's distance when none is in range, and "any day" when the day
+// filter hides games that are in range. Distances only, never a count of places.
+function widenNote(all,have,radius,day,origin,licensedNear){const parts=[],next=[25,50,100].filter(r=>r>radius&&all.filter(x=>x.distance<=r).length>have);
+ if(!have&&all.length)parts.push('The closest '+(licensedNear?'bingo with posted game days':'listed bingo')+(day?' on that day':'')+' is '+milesLabel(all[0].distance).toLowerCase()+'.');
+ const buttons=next.slice(0,2).map(r=>'<button type="button" data-radius="'+r+'">Search within '+r+' miles</button>');
+ if(day&&!have&&DATA.venues.some(x=>x.sessions.length&&ZIPS[x.zip]&&milesBetween(origin,ZIPS[x.zip])<=radius))buttons.push('<button type="button" data-anyday="1">Show games on any day</button>');
+ return parts.length||buttons.length?'<p>'+parts.join(' ')+'</p>'+(buttons.length?'<p class="widen-buttons">'+buttons.join('')+'</p>':''):''}
+// Links to the pages of states near the ZIP code (within 60 miles), for people near a state line.
+function nearbyStates(origin,home){const near=statesInRange(origin,60),codes=Object.keys(near).filter(c=>c!==home&&STATES[c]).sort((a,b)=>near[a]-near[b]);
+ const links=[home==='OH'?'':home,...codes].filter(c=>c&&STATES[c]).map(c=>'<a href="'+(c==='OH'?esc(STATES.OH.finder_url||'ohio/'):statePage(c))+'">'+(c===home?'Every '+esc(STATES[c].name)+' listing':'Bingo in '+esc(STATES[c].name))+'</a>');
+ return links.length?'<nav class="nearby-states" aria-label="Bingo pages for this area"><h2>More bingo pages for this area</h2><p class="small-links">'+links.join('')+'</p></nav>':''}
+function statePage(c){return esc(STATES[c].name.toLowerCase().replaceAll(' ','-'))+'/'}
+let widen='';
+function render(){const today=todayISO(),day=$('day').value,radius=Number($('radius').value),county=$('county').value;let html='',count='',more=0;widen='';
  const venues=DATA.venues.filter(v=>v.sessions.length&&(!day||nextGame(v,day,today)));const licensed=DATA.licensed.filter(r=>licenseCurrent(r,today));
  document.querySelectorAll('#state-buttons a').forEach(a=>a.setAttribute('aria-current',String(!activeZip&&a.dataset.state===activeState)));
  $('change-search').hidden=!(activeZip||activeState);$('narrow').hidden=!(activeZip||activeState);
@@ -273,11 +289,17 @@ function render(){const today=todayISO(),day=$('day').value,radius=Number($('rad
   const v=withDistance(venues,origin,radius),l=withDistance(licensed,origin,radius),showL=showMore||!v.length;more=v.length?l.length:0;
   const helpCodes=Object.keys(near).filter(c=>c==='OH'||(STATES[c]&&['none','starter','pending'].includes(STATES[c].coverage))).sort((a,b)=>near[a]-near[b]);
   const help=helpCodes.length?group(helpCodes.length===1&&helpCodes[0]==='OH'?'Ohio bingo':'More bingo help for this area',helpCodes.map(c=>c==='OH'?ohioCard(activeZip,radius):noListCard(c))):'';
-  const found=group('Bingo with game days',v.map(x=>venueCard(x,today,day)))+(showL?group('Licensed groups, game days not posted',l.map(x=>licensedCard(x,today))):'');
+  // Few or no games close by (December 19, 2026): searches in states with short lists hit a dead end. Show the closest
+  // listed games anyway, offer the next distance that finds more, and point to nearby states' pages.
+  const ohioOnly=home==='OH',all=ohioOnly&&!v.length?[]:withDistance(venues,origin,Infinity),beyond=all.filter(x=>x.distance>radius);
+  const farther=v.length>=5?[]:beyond.filter(x=>x.distance<=(v.length?150:250)).slice(0,v.length?4:6);
+  const found=group('Bingo with game days',v.map(x=>venueCard(x,today,day)))+(showL?group('Licensed groups, game days not posted',l.map(x=>licensedCard(x,today))):'')
+   +(farther.length?group(v.length?'A little farther away':l.length?'The closest bingo with posted game days':'The closest bingo we know of',farther.map(x=>venueCard(x,today,day))):'');
   searchResult=(home||'xx').toLowerCase()+'/'+(v.length?(v.length<5?'few':'many'):l.length?'licenses-only':near.OH!=null?'ohio':'none');
   count=v.length||l.length?'Bingo within '+radius+' miles of '+activeZip+' · closest first':near.OH!=null?'Bingo near '+activeZip+' is on the Ohio bingo finder':'No bingo games listed yet within '+radius+' miles of '+activeZip+(day?' on that day':'')+'.';
   const homeFirst=home&&helpCodes[0]===home&&(STATES[home].coverage!=='starter'||!v.length);
-  html=(near.MI!=null?pendingNote('MI'):'')+((homeFirst?help+found:found+help)||'<p class="empty">Try a larger distance'+(day?' or any day':'')+'. Or <a href="#run-a-game">tell us about a game</a> near you.</p>');
+  widen=v.length>=5||ohioOnly&&!v.length?'':widenNote(all,v.length,radius,day,origin,l.length>0);
+  html=(near.MI!=null?pendingNote('MI'):'')+((homeFirst?help+found:found+help)||'<p class="empty">Try a larger distance'+(day?' or any day':'')+'. Or <a href="#run-a-game">tell us about a game</a> near you.</p>')+nearbyStates(origin,home);
  }else if(activeState){const s=STATES[activeState];fillCounties(activeState);const inCounty=r=>!county||r.county===county;
   if(['times','starter'].includes(s.coverage)){const v=venues.filter(x=>x.state===activeState&&inCounty(x)).sort((a,b)=>a.county.localeCompare(b.county)||a.city.localeCompare(b.city)||a.name.localeCompare(b.name));count=s.name+' bingo '+(s.coverage==='times'?'halls':'places')+' with game days'+(county?' in '+area(county):'')+(day?' on that day':'');html=pendingNote(activeState)+(group(s.name+' bingo',v.map(x=>venueCard(x,today,day)))||'<p class="empty">No games match. Try any day or all counties.</p>')+(s.coverage==='starter'?group('Help grow this list',[noListCard(activeState)]):'')}
   else if(s.coverage==='licenses'){const l=licensed.filter(x=>x.state===activeState&&inCounty(x)).sort((a,b)=>a.county.localeCompare(b.county)||a.city.localeCompare(b.city)||a.name.localeCompare(b.name));count=(s.license_heading||s.name+' groups licensed for bingo')+(county?' in '+area(county):'');html='<p class="note">'+esc(s.license_note)+'</p>'+group(s.name+' bingo licenses',l.map(x=>licensedCard(x,today)))}
@@ -286,7 +308,7 @@ function render(){const today=todayISO(),day=$('day').value,radius=Number($('rad
  }else{count='Type your ZIP code above, or pick a state.';}
  $('featured').innerHTML=featured(eventsFor(today,radius),today);
  if(!activeState||activeZip)$('county-wrap').hidden=true;
- $('count').textContent=count;$('results').innerHTML=html;
+ $('count').textContent=count;$('results').innerHTML=html;$('widen').innerHTML=widen;$('widen').hidden=!widen;
  $('more-note').innerHTML=activeZip&&more?(showMore?'<button type="button" data-more="0">Hide groups without game days</button>':'Some groups licensed for bingo nearby haven&rsquo;t posted game days. <button type="button" data-more="1">Show them too</button>'):'';
  const u=new URL(location.href);u.search='';if(activeZip){u.searchParams.set('zip',activeZip);u.searchParams.set('radius',String(radius))}else if(activeState){u.searchParams.set('state',activeState);if(county)u.searchParams.set('county',county)}if(day)u.searchParams.set('day',day);if(showMore)u.searchParams.set('all','1');try{history.replaceState(null,'',u)}catch(e){}}
 function zipMessage(zip){return /^[0-9]{5}$/.test(zip)?'We could not find ZIP code '+zip+'. Please check the five numbers.':'Please type the five numbers of your ZIP code, for example 48161.'}
@@ -298,6 +320,7 @@ function applyZip(){searchResult='';const zip=$('zip').value.trim();if(!zip){act
 $('zip-form').addEventListener('submit',e=>{e.preventDefault();if(!DATA){setStatus('Still loading the bingo list. Please try again in a moment.');return}const found=applyZip();countSearch();if(found)$('count').scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth',block:'start'})});
 $('state-buttons').addEventListener('click',e=>{const a=e.target.closest('a[data-state]');if(!a||!DATA||!STATES[a.dataset.state])return;e.preventDefault();activeState=a.dataset.state;activeZip='';$('zip').value='';$('county').value='';showMore=false;setStatus('Miles are approximate, as the crow flies.');render();$('count').scrollIntoView?.({block:'start'})});
 $('radius').addEventListener('change',()=>{if(activeZip)render()});$('day').addEventListener('change',()=>{if(DATA)render()});$('county').addEventListener('change',()=>{if(DATA)render()});
+$('widen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.radius){$('radius').value=b.dataset.radius;searchResult='widen/'+b.dataset.radius}else{$('day').value='';searchResult='widen/any-day'}render();countSearch();$('count').focus?.()});
 $('more-note').addEventListener('click',e=>{const b=e.target.closest('button[data-more]');if(!b)return;showMore=b.dataset.more==='1';render()});
 $('print').addEventListener('click',()=>window.print());
 $('choose-find').addEventListener('click',e=>{e.preventDefault();$('zip-form').scrollIntoView?.({block:'start'});$('zip').focus()});
