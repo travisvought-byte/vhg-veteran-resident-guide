@@ -78,6 +78,24 @@ finder no longer stops there:
 - Distances only, never a count of places (the no-counts rule). `tests/findbingo.cjs` checks Key West, Denver, Atlanta
   on a Monday, Philadelphia and an Ohio ZIP.
 
+## Calendar, share and quick days (added December 19, 2026)
+
+Event finders (Eventbrite, Meetup, Google's event results) let people save and pass on a game in one tap. Find Bingo
+cards now do the same, from what each listing already says:
+
+- **Add to my calendar.** A card whose game runs every week (no schedule note, so no "some weeks" pattern) and has a
+  posted start time gets "Add <weekday>'s game to my calendar": a calendar file made on the device for the next game
+  (repeating weekly; an end time only where the list gives one; the place, address, phone, and "call ahead") and a
+  "Google Calendar ↗" link with the same details. No price, no invented end time. Games that skip weeks get no button.
+- **Share this game.** Every listing card: the device's share menu, or the link copied, pointing at the card (`#id`).
+- **Where.** `templates/findbingo/card-actions.js`, written into the finder (after each search) and into every state,
+  town and day page, Ohio's town and day pages included (`CARD_ACTIONS`). The cards carry `data-start` and `data-end` on
+  weekly sessions for it. GoatCounter events: `search/bingo-card/calendar`, `google-calendar`, `share`. The privacy
+  page says what each sends (`privacy/#calendar`).
+- **Quick days.** Above the filters: Any day, Today, Tomorrow, This weekend (Saturday and Sunday; `day=weekend`), as
+  buttons with `aria-pressed`, beside the existing "Which day?" list.
+- The Ohio finder (findbingo.org/ohio/) is built from the guide's `bingo.html` and does not have these buttons yet.
+
 ## Town pages and Event markup (added November 26, 2026)
 
 Travis's direction (November 26, 2026): lean into Find Bingo, his best site on Google. Search Console showed people
