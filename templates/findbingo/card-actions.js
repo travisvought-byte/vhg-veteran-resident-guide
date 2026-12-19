@@ -11,7 +11,7 @@ function count(path){try{document.dispatchEvent(new CustomEvent('vhg:search',{de
 function next(li){var now=new Date(),mins=now.getHours()*60+now.getMinutes(),best=null;
  li.forEach(function(x){var day=+x.dataset.day,t=x.dataset.start,st=+t.slice(0,2)*60+ +t.slice(3,5),n=(day-now.getDay()+7)%7;if(!n&&st<=mins)n=7;
   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);if(!best||d<best.d||+d===+best.d&&t<best.t)best={d:d,t:t,end:x.dataset.end||'',day:day}});return best}
-function details(a){var name=a.querySelector('h3').textContent.trim(),addr=(a.querySelector('.address')||{}).textContent||'',phone=a.querySelector('a[href^="tel:"]');
+function details(a){var name=a.querySelector('h3,h2').textContent.trim(),ad=a.querySelector('.address'),addr=ad&&ad.firstChild?ad.firstChild.textContent:'',phone=a.querySelector('a[href^="tel:"]');
  var url=location.href.split('#')[0]+'#'+a.id;return {name:name,addr:addr.split(' · ')[0].trim(),phone:phone?phone.textContent.replace(/^Call /,''):'',url:url}}
 function ics(a,g){var i=details(a),end=g.end&&g.end>g.t?g.end:'',lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FindBingo.org//Bingo listing//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
  'UID:'+a.id+'-'+BY[g.day]+'@findbingo.org','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+stamp(g.d,g.t)].concat(end?['DTEND:'+stamp(g.d,end)]:[],
@@ -37,5 +37,7 @@ function addTo(a){var row=a.querySelector('.small-links');if(!row||a.dataset.act
   if(navigator.share){navigator.share({title:'Bingo at '+i.name,text:text,url:i.url}).then(function(){count('bingo-card/share')},function(){});return}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(i.url).then(function(){say(a,'Link copied. Paste it in a text or post.');count('bingo-card/share')},function(){say(a,'Copy this link: '+i.url)});return}
   say(a,'Copy this link: '+i.url)})}
-window.fbCardActions=function(){[].forEach.call(document.querySelectorAll('main article[id]:not(.state-card)'),addTo)};
-window.fbCardActions()})();
+window.fbCardActions=function(){[].forEach.call(document.querySelectorAll('main article[id]:not(.state-card)'),function(a){if(a.querySelector('h3,h2'))addTo(a)})};
+window.fbCardActions();
+// Lists drawn after a search (the Ohio finder) get the buttons too.
+var main=document.querySelector('main'),soon=0;if(main&&window.MutationObserver)new MutationObserver(function(){if(!soon)soon=setTimeout(function(){soon=0;window.fbCardActions()},0)}).observe(main,{childList:true,subtree:true})})();

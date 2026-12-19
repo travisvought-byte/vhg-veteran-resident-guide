@@ -32,6 +32,7 @@ button.primary,a.primary{display:flex;align-items:center;justify-content:center;
 .widen{background:#fff6dc;border:2px solid #b8862b;border-radius:12px;padding:6px 16px 10px;margin:8px 0;font-size:19px;max-width:860px}.widen p{margin:6px 0}.widen-buttons{display:flex;flex-wrap:wrap;gap:10px}.widen button{min-height:52px;padding:0 18px;font-size:19px;font-weight:700;border-radius:10px;border:0;background:var(--green);color:#fff;cursor:pointer}
 .small-links .card-act{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--link);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.card-said{flex-basis:100%;font-size:16px;font-weight:650}.card-said:empty{display:none}
 .quick-days{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.quick-days button{min-height:48px;padding:0 18px;font-size:18px;font-weight:700;border-radius:24px;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}.quick-days button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.quick-days button[aria-pressed=true]::before{content:"\2713\00a0"}
+article.shared{outline:4px solid var(--gold);outline-offset:3px}
 .nearby-states{margin:26px 0 0}.nearby-states h2{font-size:22px;margin:0 0 4px}.nearby-states .small-links{font-size:18px}
 #more-note{font-size:18px}#more-note button{min-height:48px;padding:0 16px;font-size:17px;border-radius:8px;border:0;background:var(--green);color:#fff;cursor:pointer;margin-left:4px}
 #results>section>h2{font-size:28px;margin:24px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -142,7 +143,7 @@ function count(path){try{document.dispatchEvent(new CustomEvent('vhg:search',{de
 function next(li){var now=new Date(),mins=now.getHours()*60+now.getMinutes(),best=null;
  li.forEach(function(x){var day=+x.dataset.day,t=x.dataset.start,st=+t.slice(0,2)*60+ +t.slice(3,5),n=(day-now.getDay()+7)%7;if(!n&&st<=mins)n=7;
   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);if(!best||d<best.d||+d===+best.d&&t<best.t)best={d:d,t:t,end:x.dataset.end||'',day:day}});return best}
-function details(a){var name=a.querySelector('h3').textContent.trim(),addr=(a.querySelector('.address')||{}).textContent||'',phone=a.querySelector('a[href^="tel:"]');
+function details(a){var name=a.querySelector('h3,h2').textContent.trim(),ad=a.querySelector('.address'),addr=ad&&ad.firstChild?ad.firstChild.textContent:'',phone=a.querySelector('a[href^="tel:"]');
  var url=location.href.split('#')[0]+'#'+a.id;return {name:name,addr:addr.split(' · ')[0].trim(),phone:phone?phone.textContent.replace(/^Call /,''):'',url:url}}
 function ics(a,g){var i=details(a),end=g.end&&g.end>g.t?g.end:'',lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FindBingo.org//Bingo listing//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
  'UID:'+a.id+'-'+BY[g.day]+'@findbingo.org','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+stamp(g.d,g.t)].concat(end?['DTEND:'+stamp(g.d,end)]:[],
@@ -168,8 +169,10 @@ function addTo(a){var row=a.querySelector('.small-links');if(!row||a.dataset.act
   if(navigator.share){navigator.share({title:'Bingo at '+i.name,text:text,url:i.url}).then(function(){count('bingo-card/share')},function(){});return}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(i.url).then(function(){say(a,'Link copied. Paste it in a text or post.');count('bingo-card/share')},function(){say(a,'Copy this link: '+i.url)});return}
   say(a,'Copy this link: '+i.url)})}
-window.fbCardActions=function(){[].forEach.call(document.querySelectorAll('main article[id]:not(.state-card)'),addTo)};
-window.fbCardActions()})();</script><script>/* Place map: shows the places in a page's list on a map you can zoom, in the style of Nina's Map.
+window.fbCardActions=function(){[].forEach.call(document.querySelectorAll('main article[id]:not(.state-card)'),function(a){if(a.querySelector('h3,h2'))addTo(a)})};
+window.fbCardActions();
+// Lists drawn after a search (the Ohio finder) get the buttons too.
+var main=document.querySelector('main'),soon=0;if(main&&window.MutationObserver)new MutationObserver(function(){if(!soon)soon=setTimeout(function(){soon=0;window.fbCardActions()},0)}).observe(main,{childList:true,subtree:true})})();</script><script>/* Place map: shows the places in a page's list on a map you can zoom, in the style of Nina's Map.
  * The list stays the page: the map only shows what the list shows, and every place on the map is also in the list.
  * Without JavaScript, or until the map files load, the map box stays hidden and the plain list is the page.
  *

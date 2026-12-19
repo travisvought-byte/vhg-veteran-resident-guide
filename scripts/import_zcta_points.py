@@ -33,10 +33,15 @@ def main():
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         name = next(n for n in z.namelist() if n.endswith('.txt'))
         text = z.read(name).decode('utf-8-sig')
-    rows = list(csv.reader(io.StringIO(text), delimiter='\t'))
-    head = [h.strip() for h in rows[0]]
-    gi, la, lo = head.index('GEOID'), head.index('INTPTLAT'), head.index('INTPTLONG')
-    census = {r[gi].strip(): [round(float(r[la]), 5), round(float(r[lo]), 5)] for r in rows[1:] if len(r) > lo}
+    first = text.split('\n', 1)[0]
+    delim = max('\t|,', key=first.count)  # tab in older years; newer files may use another separator
+    rows = list(csv.reader(io.StringIO(text), delimiter=delim))
+    head = [h.strip().upper() for h in rows[0]]
+    col = lambda *names: next((i for i, h in enumerate(head) for n in names if h == n or h.startswith(n)), None)
+    gi, la, lo = col('GEOID'), col('INTPTLAT'), col('INTPTLONG', 'INTPTLON')
+    if None in (gi, la, lo):
+        raise SystemExit(f'Unexpected columns in {url} ({name}): {head[:12]}; nothing was written.')
+    census = {r[gi].strip()[-5:]: [round(float(r[la]), 5), round(float(r[lo]), 5)] for r in rows[1:] if len(r) > max(gi, la, lo) and r[la].strip()}
     centroids = json.loads((ROOT / 'data/public/us-zip-centroids.json').read_text())
     want = shared(centroids)
     points = {z: census[z] for z in sorted(want) if z in census}
@@ -45,7 +50,7 @@ def main():
            'note': 'Internal points (INTPTLAT, INTPTLONG) only for ZIP codes that us-zip-centroids.json gives a point shared by '
                    'three or more ZIP codes. zip_points.fix() uses them in place of the shared point.',
            'points': points}
-    OUT.write_text(json.dumps(out, indent=0, separators=(',', ':')) + '\n')
+    OUT.write_text(json.dumps(out, separators=(',', ':')) + '\n')
     print(f'{len(points)} of {len(want)} shared-point ZIP codes have a Census ZCTA point ({url}).')
 
 
