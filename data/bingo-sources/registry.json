@@ -134,6 +134,14 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "regulator",
+          "label": "City and county bingo licensing (Los Angeles Police Commission, San Diego Police and Sheriff, Stanislaus County)",
+          "url": "https://www.lapdonline.org/police-commission/cid/charitable-services-section/",
+          "status": "not_usable",
+          "checked_on": "2026-12-19",
+          "note": "The largest local licensing offices checked publish application forms and rules only, no list of licensees or games."
         }
       ],
       "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
@@ -151,9 +159,17 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "license_list",
+          "label": "Colorado Secretary of State: Bingo-raffle revenue by licensee (quarterly XLSX)",
+          "url": "https://coloradosos.gov/pubs/bingo_raffles/reports.html",
+          "status": "lead_only",
+          "checked_on": "2026-12-19",
+          "note": "2nd quarter 2026 file read through the fetch workflow: licensee name, license number, county and number of bingo occasions, but no address, hall or game days. Used as a lead list (about 200 licensees reported bingo occasions) and to confirm a charity's own bingo page is current."
         }
       ],
-      "next": "Add organizer schedules. Leads: the commercial bingo halls in the Denver area (Turn II, Bingo Oasis and others), each from its own site. Skip listings found only on recreation-registration sites."
+      "next": "Add organizer schedules. The Secretary of State's quarterly revenue-by-licensee file names the charities that held bingo; search each one's own page for its hall and session (that is how Slammers Bingo and The Bingo Company were found on December 19, 2026). Lead: Barry's Bingo, 1860 S Federal Blvd, Denver (named by the Colorado Rapids Youth Soccer Club page with no session times; the hall's own site did not load)."
     },
     {
       "code": "CT",
@@ -223,6 +239,14 @@
           "status": "loaded",
           "checked_on": "2026-11-15",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "regulator",
+          "label": "County licensing (Pinellas County)",
+          "url": "https://pinellas.gov/bingo/",
+          "status": "not_usable",
+          "checked_on": "2026-12-19",
+          "note": "Florida does not license bingo statewide; the counties that license it publish no list. Seminole casino bingo and city or county senior center calendars are the best sources."
         }
       ],
       "next": "Add organizer schedules in counties with none yet."
@@ -239,6 +263,14 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "lookup",
+          "label": "Georgia Secretary of State license verification",
+          "url": "https://verify.sos.ga.gov/verification/Search.aspx?facility=Y&SubmitComplaint=Y",
+          "status": "blocked",
+          "checked_on": "2026-12-19",
+          "note": "Did not load for this session's reader; the Office of Charity Bingo publishes no list of licensees."
         }
       ],
       "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
@@ -296,9 +328,17 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "lookup",
+          "label": "Illinois Department of Revenue: Lookup Gaming Licenses (MyTax Illinois)",
+          "url": "https://mytax.illinois.gov/?Link=GLVLKP",
+          "status": "not_usable",
+          "checked_on": "2026-12-19",
+          "note": "A license lookup by name, not a list; the bingo page offers no downloadable list of licensees or locations."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet. Lead: Crestwood (ZIP 60418 is not in zips.json yet; add it before listing Biela Senior Center or Chicago South Elks #1596)."
+      "next": "Add organizer schedules in counties with none yet. Chicago itself still has no listing: St. Juliana and St. Barbara parish pages refused the reader (HTTP 403) on December 19, 2026."
     },
     {
       "code": "IN",
@@ -513,9 +553,17 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "license_list",
+          "label": "Gambling Control Board: Sites Where Gambling is Conducted",
+          "url": "https://mn.gov/gcb/data/sites-gambling/index.jsp",
+          "status": "blocked",
+          "checked_on": "2026-12-19",
+          "note": "Redirected to a bot check (ShieldSquare) on December 19, 2026; not worked around. Earlier browser read: no column for the games played."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet. Leads: Rochester Legion Post 92, Fergus Falls VFW 612. Minnesota's Gambling Control Board publishes licensed sites but not game days.",
+      "next": "Add organizer schedules in counties with none yet. Leads: Rochester Legion Post 92, Fergus Falls VFW 612, and Twin Cities charity halls (Carousel Bingo refused the reader; Pot O' Gold's site did not load; Treasure Island's bingo page showed a bot-check page) on December 19, 2026. Minnesota's Gambling Control Board publishes licensed sites but not game days.",
       "blocked_hosts": "mn.gov/gcb turns away automated readers; read it in an ordinary browser."
     },
     {
@@ -659,9 +707,17 @@
           "status": "loaded",
           "checked_on": "2026-11-17",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "license_list",
+          "label": "Legalized Games of Chance Control Commission: Active Registered Organizations (PDF, updated daily)",
+          "url": "https://njconsumeraffairs.gov/lgccc/Pages/Registered-Organizations.aspx",
+          "status": "blocked",
+          "checked_on": "2026-12-19",
+          "note": "Refused the fetch workflow (HTTP 403). Registration covers bingo and raffles together and the license comes from the town, so even when readable it would not show which groups play bingo or when."
         }
       ],
-      "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
+      "next": "Add organizer schedules in counties with none yet. Bergen County senior center calendars (bergencountynj.gov) returned 404 to the fetch workflow on December 19, 2026; try them in a browser.",
       "blocked_hosts": "New Jersey Consumer Affairs pages turn away automated readers."
     },
     {
@@ -812,9 +868,17 @@
           "status": "loaded",
           "checked_on": "2026-11-16",
           "note": "Who licenses bingo; used for the state page."
+        },
+        {
+          "kind": "regulator",
+          "label": "County treasurers (Beaver, Berks, Philadelphia and others)",
+          "url": "https://beavercountypa.gov/departments/treasurers-office/bingo-licenses",
+          "status": "not_usable",
+          "checked_on": "2026-12-19",
+          "note": "Checked again December 19, 2026: county treasurer pages carry applications and the law only, no list of licensees."
         }
       ],
-      "next": "Add organizer schedules in counties with none yet."
+      "next": "Add organizer schedules in counties with none yet. Philadelphia leads from the Northeast Times community calendar (June 2026): Cannstatter's (9130 Academy Road, Thursdays) and KleinLife Rhawnhurst; neither group's own page was found."
     },
     {
       "code": "RI",

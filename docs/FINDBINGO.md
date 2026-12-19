@@ -954,6 +954,37 @@ Murray and Ogden senior centers) and Delaware (CHEER Community Center in Georget
 centers were held out because their calendar PDFs gave different weekdays on two readings. South Dakota, Vermont,
 Wyoming, Alaska and Idaho gave nothing new this pass; the shared search budget ran out partway through.
 
+### Thin-result states, December 19, 2026
+
+Visit counts showed ZIP searches with no or few games in California, Florida, Illinois, Pennsylvania, Minnesota, Georgia,
+Colorado and New Jersey. Each regulator was checked again for a list of licensed games or licensees; none publishes one
+this site can load (details and dates in each state's registry entry, `data/bingo-sources/registry.json`):
+
+- **Colorado.** The Secretary of State's quarterly "Revenue by licensee" spreadsheet names every bingo-raffle licensee
+  with its county and the number of bingo occasions it held, but no address, hall or days. It is a lead list: a charity
+  with weekly occasions usually posts its hall and session on its own page. Recorded as `lead_only`.
+- **New Jersey** (Active Registered Organizations PDF) refused the reader (HTTP 403). **Minnesota**'s site list sent the
+  reader to a bot check. **Georgia**'s license verification did not load. None was worked around.
+- **Illinois** offers a license lookup by name only. **California**, **Pennsylvania** and **Florida** license locally,
+  and the city, county and treasurer offices checked (Los Angeles, San Diego, Stanislaus, Beaver, Berks, Philadelphia,
+  Pinellas) publish forms and rules, not lists.
+
+So the new listings are organizer schedules, read December 19, 2026 from the hall's, charity's or government's own page,
+with the same evidence rules as before (a game is listed only when its page shows it is current, with a street address
+and ZIP): Slammers Bingo (Lakewood) and The Bingo Company (Arvada), the two charity halls nearest Denver, each with its
+full weekly session list, the Bingo Company's corroborated by the Secretary of State's 2026 report; Lankershim Bingo
+(North Hollywood), the Mission Viejo Elks and Aquamaids Bingo (Santa Clara) in California; Seminole Brighton Bay's bingo
+hall (Okeechobee) and the Gainesville Senior Recreation Center in Florida; American Legion Post 264 (Mableton), two City
+of Savannah centers, Port Wentworth and the Bartow County Senior Center in Georgia; Crestwood's Biela Center in Illinois
+(ZIP 60418 added to `zip-points-supplement.json` from the Census Geocoder); and the Parish of St. John Neumann (North
+Cape May) in New Jersey. Held out: Barry's Bingo in Denver (open, per a licensee's page, but no session times found and
+its site did not load), pages with no street address or ZIP (Miami Beach's North Beach Senior Center, Secaucus, whose
+page gives two addresses), one-off events, and senior calendars whose bingo days change week to week.
+
+Pages this session's network could not reach were read through `.github/workflows/fetch-bingo-sources.yml`, which
+downloads a URL list on a `claude/bingo-listings-*` branch and commits the files there for reading; the raw files are
+deleted before merge.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
