@@ -38,7 +38,6 @@ export const STATES=Object.freeze({
   "VT": "Vermont",
   "WY": "Wyoming",
   "DC": "District of Columbia",
-  "MT": "Montana",
   "ND": "North Dakota",
   "IA": "Iowa",
   "CT": "Connecticut",
@@ -51,12 +50,13 @@ export const STATES=Object.freeze({
   "ID": "Idaho",
   "MA": "Massachusetts",
   "AK": "Alaska",
-  "NE": "Nebraska",
   "KS": "Kansas",
   "ME": "Maine",
   "NJ": "New Jersey",
-  "NH": "New Hampshire",
-  "OK": "Oklahoma"
+  "OK": "Oklahoma",
+  "MT": "Montana",
+  "NE": "Nebraska",
+  "NH": "New Hampshire"
 });
 export const STATE_FILES=Object.freeze({
   "OH": [
@@ -207,10 +207,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/district-of-columbia-resources.json",
     "data/public/district-of-columbia-county-veterans-offices.json"
   ],
-  "MT": [
-    "data/public/montana-resources.json",
-    "data/public/montana-county-veterans-offices.json"
-  ],
   "ND": [
     "data/public/north-dakota-resources.json",
     "data/public/north-dakota-county-veterans-offices.json"
@@ -259,10 +255,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/alaska-resources.json",
     "data/public/alaska-county-veterans-offices.json"
   ],
-  "NE": [
-    "data/public/nebraska-resources.json",
-    "data/public/nebraska-county-veterans-offices.json"
-  ],
   "KS": [
     "data/public/kansas-resources.json",
     "data/public/kansas-county-veterans-offices.json"
@@ -275,13 +267,21 @@ export const STATE_FILES=Object.freeze({
     "data/public/new-jersey-resources.json",
     "data/public/new-jersey-county-veterans-offices.json"
   ],
-  "NH": [
-    "data/public/new-hampshire-resources.json",
-    "data/public/new-hampshire-county-veterans-offices.json"
-  ],
   "OK": [
     "data/public/oklahoma-resources.json",
     "data/public/oklahoma-county-veterans-offices.json"
+  ],
+  "MT": [
+    "data/public/montana-resources.json",
+    "data/public/montana-county-veterans-offices.json"
+  ],
+  "NE": [
+    "data/public/nebraska-resources.json",
+    "data/public/nebraska-county-veterans-offices.json"
+  ],
+  "NH": [
+    "data/public/new-hampshire-resources.json",
+    "data/public/new-hampshire-county-veterans-offices.json"
   ]
 });
 export const localityLabel=row=>row?(["independent_city","statewide","borough","census_area","city_and_county"].includes(row.county_type)?row.county:row.county+(row.county_type==="parish"?" Parish":" County")):"";
