@@ -136,4 +136,13 @@ assert 'href="../business/"' in (ROOT / bo.FOLDER / 'us/index.html').read_text()
 for path in bo.DATA.glob('*.json'):
     if path.stem != 'national':
         assert 'href="../business/"' in (ROOT / bo.FOLDER / path.stem / 'index.html').read_text(), path.stem
+# A listed date before the newest checked date has passed: its own page says so, and no funding round past its
+# deadline counts as open.
+ref = bo.reference_date(bo.load())
+for r in published:
+    if r.get('deadline_date') and r['deadline_date'] < ref:
+        page_html = (ROOT / bo.FOLDER / (r['state'].lower() if r['scope'] not in ('national', 'travel') else 'us') / f'{bo.short_id(r)}.html')
+        if page_html.exists():
+            assert 'This date has passed.' in page_html.read_text(), (r['id'], 'past date marked')
+        assert bo.funding_group(r) != 'open', (r['id'], 'past deadline is not open')
 print('opportunities:', len(published), 'published listings,', len(fund), 'business funding: ok')

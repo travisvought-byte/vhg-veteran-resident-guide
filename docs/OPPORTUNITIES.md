@@ -113,6 +113,10 @@ sit on its page as current, so:
 - Never add a date the program's page did not give, and leave `checked_on` alone: these changes are not a re-read.
   Say in `notes` what changed and when.
 
+Between those hand updates the build guards the pages itself: any listing whose `deadline_date` is before the newest
+`checked_on` in the data gets a "This date has passed" line on its card, and a funding round past its deadline is shown
+as between rounds ("Last round closed ..."), never as open. Nothing is hidden or deleted by this.
+
 `scripts/check_schedule_freshness.py`, which writes the weekly freshness issue (`.github/workflows/schedule-freshness.yml`),
 lists every listing not marked `closed` whose `deadline_date` has passed; `tests/freshness.py` covers it.
 
@@ -270,3 +274,12 @@ re-read each listing before its dated deadline passes.
 - Business funding between rounds (Veteran Shark Tank, Founders First, VetsinTech, Clemson, Women Veterans Giving,
   Farmer Veteran Coalition, TWU, Warrior Rising): recheck for next-round dates; Rice's 2027 application deadline is
   not published yet.
+
+December 19, 2026: 27 listings were still open or rolling after their own date. Moved to the next date already on
+their page: Wednesdays at WorkOne, the Bemidji State Military Appreciation Games (women's game), NJ military retirement
+transition seminars, the Legal Aid Society Operation Stand Down clinic and WDVA's VTSC workshops. Date cleared with a
+note: the NMDVS Mobile Outreach Vehicle, SC National Guard College Assistance Program (fall window kept), the UNLV
+Military and Veteran Services Center and the Massachusetts Women Veterans Network. Paused: the ADVA Veterans
+Well-Being Grant, the Hiring Our Heroes small business grant and the Pennsylvania Veterans Trust Fund grants. The
+15 one-day events left (December 8 to 15, 2026) keep their pages with the "date has passed" line until someone closes
+them.
