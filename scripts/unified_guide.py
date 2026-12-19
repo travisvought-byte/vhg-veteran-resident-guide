@@ -3,6 +3,7 @@ import hashlib,json,re
 from html import escape
 import landing
 import zip_finder
+from page_weight import compact_path,compact_json,slim_records
 from sister_routes import SUPPORT_GROUPS_HUB
 
 BASE_URL='https://guide.vethomeguard.org/'
@@ -40,6 +41,8 @@ TILES={'AK':(0,0),'ME':(10,0),'WI':(5,1),'VT':(9,1),'NH':(10,1),
 # which is also the easier way to reach the smallest states on a phone.
 from pathlib import Path
 US_MAP=json.loads((Path(__file__).resolve().parent.parent/'data/map/us-states.json').read_text())
+# The same outlines written as short relative moves (scripts/page_weight.py): every guide page carries the map.
+MAP_PATHS={m['code']:compact_path(m['d']) for m in US_MAP['states']}
 
 def place_map(states, current, world_count, open_map):
     """The guide's starting point: a map of every state, a list of the same states by name, then the world pages."""
@@ -51,7 +54,7 @@ def place_map(states, current, world_count, open_map):
     assert set(by_code)=={m['code'] for m in US_MAP['states']},'the map and the guide cover the same states'
     def href(s):return './' if s['page']=='index.html' else s['page']
     def cur(code):return ' aria-current="page"' if code==current else ''
-    shapes=''.join('<a href="'+href(by_code[m['code']])+'" data-state="'+m['code']+'"'+cur(m['code'])+' aria-label="'+escape(by_code[m['code']]['name'])+'"><title>'+escape(by_code[m['code']]['name'])+'</title><path d="'+m['d']+'"/></a>' for m in US_MAP['states'])
+    shapes=''.join('<a href="'+href(by_code[m['code']])+'" data-state="'+m['code']+'"'+cur(m['code'])+' aria-label="'+escape(by_code[m['code']]['name'])+'"><title>'+escape(by_code[m['code']]['name'])+'</title><path d="'+MAP_PATHS[m['code']]+'"/></a>' for m in US_MAP['states'])
     svg=('<svg class="usmap" viewBox="0 0 '+str(US_MAP['width'])+' '+str(US_MAP['height'])+'" role="group" aria-labelledby="usmap-t usmap-d">'
          '<title id="usmap-t">Map of the United States</title><desc id="usmap-d">Each state is a link to its page in this guide. The same links are in the list of states after the map.</desc>'
          '<g>'+shapes+'</g></svg>')
@@ -82,7 +85,7 @@ def unified_outputs(root, editions, states):
         landings[s['code']]=landing.state(s['code'],s['name'],records,root)
     assert set(landings)-{states[0]['code']}==landing.states_codes(root),'every state has landing text, and only registered states'
     script=re.search(r'<script>(.*?)</script>',base,re.S).group(1)
-    configs=[]
+    parts=[]
     markups={}
     override_names=['officeCard','renderCounty','renderOfficeList','audience','renderAccessibility','renderSeniorGuide']
     for state,page in pages.items():
@@ -99,7 +102,14 @@ def unified_outputs(root, editions, states):
         land=landings[state]
         # Switching state in place shows that state's own heading and opening (assets/guide-runtime.js).
         land_js={'title':land['title'],'h1':land['h1'],'eyebrow':land['eyebrow'],'intro':land['intro']}
-        configs.append((state,'{name:'+json.dumps(names[state])+',statewideNames:'+json.dumps(statewide[state])+',sharePage:'+json.dumps(meta[state]['sharePage'])+',files:'+json.dumps(meta[state]['files'])+',coverageNote:'+json.dumps(meta[state]['coverageNote'])+',landing:'+json.dumps(land_js)+',data:'+data+',counties:'+counties+',markup:'+json.dumps(markup)+',configure:function(){'+init+'return {priority,routes,seniorTopics,routeNames};},'+','.join(functions)+'}'))
+        parts.append((state,land_js,json.loads(data),json.loads(counties),markup,init,functions))
+    def configs_for(code_names):
+        # Each state's records keep only the fields a page script reads (scripts/page_weight.py); the full records
+        # stay in data/public/. code_names is every script that can render a record, so a field stays in use.
+        out=[]
+        for state,land_js,data,counties,markup,init,functions in parts:
+            out.append((state,'{name:'+json.dumps(names[state])+',statewideNames:'+json.dumps(statewide[state])+',sharePage:'+json.dumps(meta[state]['sharePage'])+',files:'+json.dumps(meta[state]['files'])+',coverageNote:'+json.dumps(meta[state]['coverageNote'])+',landing:'+json.dumps(land_js)+',data:'+compact_json(slim_records(data,code_names))+',counties:'+compact_json(slim_records(counties,code_names))+',markup:'+json.dumps(markup)+',configure:function(){'+init+'return {priority,routes,seniorTopics,routeNames};},'+','.join(functions)+'}'))
+        return out
     # Common rendering and event handling, with only genuinely state-specific routing in adapters.
     common=script[script.index('const $='):]
     begin=common.index('const priority=');end=common.index('const tel=')
@@ -168,6 +178,10 @@ def unified_outputs(root, editions, states):
         return path+'?v='+hashlib.sha256(text.encode()).hexdigest()[:10]
     result={}
     files={}
+    code_names=common+helpers+''.join(init+''.join(functions) for _s,_l,_d,_c,_m,init,functions in parts)
+    for name in ('zip-finder.js','care-topics.js','field-comments.js','site-forms.js'):
+        code_names+=(root/'assets'/name).read_text()
+    configs=configs_for(code_names)
     for state,config in configs:
         path='assets/editions/'+state.lower()+'.js'
         text='(window.VHG_EDITIONS=window.VHG_EDITIONS||{})['+json.dumps(state)+']='+config+';\n'
