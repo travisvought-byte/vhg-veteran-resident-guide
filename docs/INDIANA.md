@@ -25,3 +25,7 @@ The [PathWays provider manual](https://www.in.gov/medicaid/providers/files/modul
 Canonical records are `data/public/indiana-county-veterans-offices.json`, `in-programs.json` and `in-regional-referrals.json`. Configuration is in `states/in/` and `states/registry.json`. The shared builder creates the on-demand Indiana bundle, combined resource download, `in.html` redirect and `share-in.html`; its QR points to `?state=IN`.
 
 Run all checks in `docs/ADDING-A-STATE.md`. Registry tests check all 92 county panels and county isolation; `tests/indiana.cjs` additionally checks ombudsman conflicts, Marion scope, Union publication boundaries and Indiana-specific pathways. Local providers, tribal or installation boundaries, phone reachability, current intake, equipment inventory and funding availability were not directly confirmed. No agency was contacted.
+
+## Office street addresses (December 20, 2026)
+
+All 92 county records carry the office address printed in each county's panel of Indiana DVA's "Locate your County Veteran Service Officer" page (in.gov/dva/home/cvso-locate/), read from a stored copy dated December 16, 2026 (`address_evidence`). Jefferson keeps its mailing address in parentheses. Miami's panel shows a different phone (765-472-2618) from the record's; the address was still taken because the panel is the same county office. Hamilton's address ("One Hamilton County Sq.") has no street number, so no directions link is drawn.

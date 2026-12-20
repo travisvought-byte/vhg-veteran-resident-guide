@@ -12,7 +12,7 @@ Updated October 8, 2026.
 
 ## Data and sources
 
-County contact projection: `data/public/ohio-county-veterans-offices.json`. Each entry has a county name, phone, source URL and title, PDF page when applicable, review date and contact evidence status. No street address, named staff or hours were added from the directory because those can become stale independently of a phone.
+County contact projection: `data/public/ohio-county-veterans-offices.json`. Each entry has a county name, phone, source URL and title, PDF page when applicable, review date and contact evidence status. No named staff or hours were added from the directory. Street addresses were added on December 20, 2026 from a separate source (below).
 
 County sources:
 
@@ -112,3 +112,7 @@ Community connections starts with official American Legion, AMVETS and VFW post 
 ## Maintenance and sharing pass — October 8, 2026
 
 The canonical public JSON now drives embedded page data through `scripts/build_public.py`; its `--check` mode detects drift, and GitHub Actions runs synchronization and functional checks. Use this build instead of editing projections separately. See `docs/MAINTENANCE.md` and `docs/VERIFICATION-QUEUE.md` for review priorities and unresolved evidence. The site now offers email corrections as well as GitHub issues, and `share.html` provides a printable QR flyer, newsletter text and audience-specific links. Social preview metadata uses a VHG image. No source status was upgraded without evidence, no outreach was sent and no analytics service was activated.
+
+## Office street addresses (December 20, 2026)
+
+All 88 county records carry the office address printed in the Ohio Department of Veterans Services' "County Veterans Service Offices" listing (dam.assets.ohio.gov, `cvso-listing.pdf`, undated), read on December 20, 2026 and cited in each record's `address_evidence`. Every one of the 88 office phones printed beside those addresses matches the record's phone. Vinton prints only "Courthouse, P.O. Box 63", so its card shows the address without a directions link. Hours were not added (the listing prints none).
