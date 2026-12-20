@@ -20,6 +20,7 @@ import findbingo_magic
 import family_states
 from visuals import locator
 from bingo_edition import ohio_records
+from hidden_listings import matcher as hidden_matcher
 
 # Every state and DC has an entry in bingo-states.json, in alphabetical order by name. A state we have not
 # researched yet has coverage "pending": a plain "send us your games" card and page, kept out of search
@@ -286,6 +287,12 @@ def make_findbingo(root, ads=None, events=None):
             rows = json.loads((root / 'data/public' / LICENSE_FILES[code]).read_text())
             assert rows and all(r['state'] == code for r in rows), LICENSE_FILES[code]
             licensed += rows
+    # data/hidden-listings.json: listings kept in the data with every field (a state list's next import adds them back
+    # unchanged) but left off every page, map, hall page, sitemap and download, for example a hall whose state
+    # license is no longer active.
+    is_hidden = hidden_matcher(root)
+    venues = [v for v in venues if not is_hidden(v)]
+    licensed = [r for r in licensed if not is_hidden(r)]
     all_zips = json.loads((root / 'data/public/us-zip-centroids.json').read_text())
     # Metro ZIP codes that the centroid file gives one shared, county-wide point get the Census ZCTA point (zip_points.py).
     zip_points.fix(all_zips, root)
@@ -1072,13 +1079,14 @@ CITY_MIN = 3
 
 
 def load_venues(root):
-    """Every state list with game days (the times lists and the starter lists), in state order."""
+    """Every state list with game days (the times lists and the starter lists), in state order, less hidden listings."""
     venues = []
     for code in ORDER:
         for files in (TIMES_FILES, STARTER_FILES):
             if code in files:
                 venues += json.loads((root / 'data/public' / files[code]).read_text())
-    return venues
+    is_hidden = hidden_matcher(root)  # data/hidden-listings.json, as make_findbingo drops them
+    return [v for v in venues if not is_hidden(v)]
 
 
 def city_groups(venues):
@@ -1621,6 +1629,7 @@ def page_dates(root):
     states = json.loads((root / 'data/public/bingo-states.json').read_text())
     venues = load_venues(root)
     licensed = [r for code in ORDER if code in LICENSE_FILES for r in json.loads((root / 'data/public' / LICENSE_FILES[code]).read_text())]
+    licensed = [r for r in licensed if not hidden_matcher(root)(r)]
     newest = lambda rows, *extra: max([r['reviewed_on'] for r in rows] + list(extra))
     today = newest(states + venues + licensed)  # generated_on in make_findbingo
     out = {'': today}

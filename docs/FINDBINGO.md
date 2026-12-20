@@ -1236,6 +1236,25 @@ Both states' official lists were read through the fetch workflow (`.github/workf
   Barry's Bingo and Turn II Bingo (Denver) no longer have working websites, Gold Mine Bingo's site shows a bot check, and
   Bingo World, the Evans Moose hall and the Pueblo Eagles hall have no own page found; the registry lists them as leads.
 
+**Lapsed-license check, December 20, 2026 (3 Texas halls hidden).** The owner's rule: take down what has passed, so a hall
+whose state license is no longer active comes off Find Bingo. Each state list that is public and readable was compared with
+every listing, through the fetch workflow; only clear official evidence takes a hall down, and ambiguous cases stay listed and
+are named in the registry. A hall taken down is hidden, not deleted (`data/hidden-listings.json`, now applied to every state's
+lists, hall pages and sitemap as well as Ohio's), with its reason, source and date, so a state list's next import does not
+bring it back and it can return in one edit.
+
+- **Texas** (TDLR conductor locations, rows updated December 14): hidden American Legion Post 547 (Nixon) and St Ambrose
+  Catholic Church Auditorium (Houston), which hold no license of any kind, and Daytime Bingo at 3303 W Illinois Ave
+  (Midland), whose charities moved their licenses to 1001 Austin St. No listed hall is on administrative hold. Twelve halls
+  whose only licenses are in their grace period stay listed (the registry names them).
+- **Indiana** (list as of December 18): every license still listed; six that expired November 30 were renewed to
+  November 30, 2027 and show again.
+- **Ohio** (AG report printed December 18), **Virginia** (still the September 1 directory), **New Mexico**, **Montana**
+  (November 30 list) and **Colorado** (2026 landlord licenses): nothing to take down. Montana's Reno Club now shows a
+  Laurel address on the list and stays listed at its Billings hall.
+- **Not rechecked:** Michigan, Wisconsin and Missouri (their lookups need a browser), Mississippi (map), Minnesota and New
+  Jersey (blocked), and the Texas Hall Locator (502 Bad Gateway all day). Massachusetts was read the same day in its own pass.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare

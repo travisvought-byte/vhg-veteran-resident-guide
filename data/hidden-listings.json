@@ -1,4 +1,56 @@
 {
-  "about": "Listings kept in the data with every field, but left off every page, map, game, list and download the guide and Find Bingo build. To show a listing again, delete its entry here (or set \"hidden\": false) and rebuild with python3 scripts/build_public.py. Owner's call (Travis Vought).",
-  "hidden": []
+  "about": "Listings kept in the data with every field, but left off every page, map, hall page, sitemap, game, list and download the guide and Find Bingo build: the owner's own calls, and halls whose state license is no longer active (owner's standing rule, December 20, 2026: take down what has passed). Each entry says why, with the official source and the date it was read. To show a listing again, delete its entry here (or set \"hidden\": false) and rebuild with python3 scripts/build_public.py.",
+  "hidden": [
+    {
+      "hidden": true,
+      "name": "American Legion Post 547 Mahan Patteson (Nixon, Texas)",
+      "state": "TX",
+      "ids": [
+        "tx-american-legion-post-547-mahan-patteson-nixon"
+      ],
+      "since": "2026-12-20",
+      "reason": "license_not_active",
+      "source": {
+        "url": "https://data.texas.gov/resource/vwqp-9wj8.json",
+        "label": "Texas Department of Licensing and Regulation, Bingo Conductor Locations (open data; active and grace-period conductor licenses by playing location)",
+        "read_on": "2026-12-20",
+        "data_as_of": "2026-12-14"
+      },
+      "note": "No conductor license of any kind (active, grace period or on hold) is recorded at 580 County Road 483, Nixon, and American Legion Post 547 holds no license anywhere in the state list. The Hall Locator, where the listing came from on November 17, returned 502 Bad Gateway on December 20. Show it again if the post is licensed again."
+    },
+    {
+      "hidden": true,
+      "name": "St Ambrose Catholic Church Auditorium (Houston, Texas)",
+      "state": "TX",
+      "ids": [
+        "tx-st-ambrose-catholic-church-auditorium-houston"
+      ],
+      "since": "2026-12-20",
+      "reason": "license_not_active",
+      "source": {
+        "url": "https://data.texas.gov/resource/vwqp-9wj8.json",
+        "label": "Texas Department of Licensing and Regulation, Bingo Conductor Locations (open data; active and grace-period conductor licenses by playing location)",
+        "read_on": "2026-12-20",
+        "data_as_of": "2026-12-14"
+      },
+      "note": "No conductor license is recorded at 4213 Mangum Rd, Houston, and St Ambrose Mens Club holds no license anywhere in the state list (the only St Ambrose entry is an occasional license in Wall, Texas). Show it again if the men's club is licensed again."
+    },
+    {
+      "hidden": true,
+      "name": "Daytime Bingo at 3303 W Illinois Ave Ste 15 (Midland, Texas)",
+      "state": "TX",
+      "ids": [
+        "tx-daytime-bingo-midland"
+      ],
+      "since": "2026-12-20",
+      "reason": "license_moved",
+      "source": {
+        "url": "https://data.texas.gov/resource/vwqp-9wj8.json",
+        "label": "Texas Department of Licensing and Regulation, Bingo Conductor Locations (open data; active and grace-period conductor licenses by playing location)",
+        "read_on": "2026-12-20",
+        "data_as_of": "2026-12-14"
+      },
+      "note": "Four of the five charities listed here (Jewish Philanthropic Union, Lou Rosenberg Scholarship Fund, Permian Basin Youth Chavarim, Sisterhood Of Temple Beth El) now hold their active licenses at Daytime Bingo, 1001 Austin St., Midland. The fifth, Temple Beth El, is the only license left at this address and is in its grace period (expired December 1, 2026, not renewed yet). List Daytime Bingo again at 1001 Austin St. once the Hall Locator gives its licensed days and times."
+    }
+  ]
 }

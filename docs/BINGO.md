@@ -12,7 +12,7 @@ Official organizer sources establish the other activities. Northmor's earlier fu
 
 ## Hidden listings
 
-`data/hidden-listings.json` lists records that stay in the data with every field but are left off every page, map, game, list and download (bingo.html, Find Bingo's Ohio pages, the instant-ticket page, the games CSV and coverage counts). Mining and merges still see a hidden record, so a refresh of the AG list does not add it back. To show one again, delete its entry (or set `"hidden": false`) and run `python3 scripts/build_public.py`. The list is empty: nothing is hidden now.
+`data/hidden-listings.json` lists records that stay in the data with every field but are left off every page, map, game, list and download (bingo.html, Find Bingo's Ohio pages and every state's lists, hall pages and sitemap, the instant-ticket page, the games CSV and coverage counts). Mining, merges and state-list imports still see a hidden record, so a refresh of a state list does not add it back. It holds the owner's own calls and halls whose state license is no longer active (owner's rule, December 20, 2026: take down what has passed), each with its reason, the official source and the date read. To show one again, delete its entry (or set `"hidden": false`) and run `python3 scripts/build_public.py`. Hidden now (December 20, 2026): three Texas halls (see docs/FINDBINGO.md, "Lapsed-license check").
 
 ## Statewide source
 
