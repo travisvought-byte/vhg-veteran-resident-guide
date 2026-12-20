@@ -806,6 +806,13 @@ for (const s of partnered) {
 const waPanel = new JSDOM(fs.readFileSync(path.join(site, 'washington/index.html'), 'utf8')).window.document.getElementById('partner').textContent;
 assert(waPanel.includes('not bingo proceeds') && !/bingo night for them/i.test(waPanel), 'Washington keeps bingo proceeds with the group, so no benefit game is asked');
 assert(!ky.getElementById('partner') && !ga.getElementById('partner'), 'states without a partner show no partner panel');
+// The listing card whose name links the page an Event points at (a hall page, findbingo.org/texas/san-antonio/bingo-barn/):
+// every game is one event, at the address of its own page.
+function cardOf(doc, eventUrl) {
+  const own = eventUrl.replace('https://www.findbingo.org/', '');
+  const a = [...doc.querySelectorAll('article a.hall-link')].find(x => x.getAttribute('href').replace(/^(\.\.\/)+/, '') === own);
+  return a ? a.closest('article') : null;
+}
 const allPages = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -1170,8 +1177,10 @@ for (const dir of [site, path.join(root, 'bingo-site/findbingo'), root])
     }
     const plain = d.body.cloneNode(true);
     // Hall names can hold numbers ("777 Bingo Hall"): leave out names on listing cards and in a town's day-by-day list,
-    // and the notes quoted from a group's own page ("Up to 30 games each Wednesday").
-    for (const e of plain.querySelectorAll('script, article h3, article details, .by-day li a, .org, .small, .address')) e.remove();
+    // and the notes quoted from a group's own page ("Up to 30 games each Wednesday"); on a hall page, its name (heading,
+    // trail and nearby places) and the sources and facts quoted from the lists.
+    for (const e of plain.querySelectorAll('script, article h3, article details, .by-day li a, .org, .small, .address'
+      + (plain.querySelector('article.hall') ? ', header h1, header .brand, #near-title, .nearby a, .hall-sources, .facts' : ''))) e.remove();
     assert(!countWords.test(plain.textContent), rel + ': no counts on the site');
   }
   // The finder (Monday 10 a.m.): today's weekly games carry a "Today" tag in words, not color alone; monthly patterns never do.
@@ -1544,8 +1553,7 @@ const townSlug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$
       assert(e.name && e.location && e.location.address && e.location.address.postalCode && e.organizer && e.organizer.name, e.name);
       assert(!e.startDate && !e.offers, 'no fixed date or price is written into the page: ' + e.name);
       assert(/^https:\/\/schema\.org\/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day$/.test(e.eventSchedule.byDay) && /^\d\d:\d\d:00$/.test(e.eventSchedule.startTime), e.name);
-      const id = e.url.split('#')[1];
-      assert(doc.getElementById(id), 'event points at a listing on the page: ' + id);
+      assert(/^https:\/\/www\.findbingo\.org\/[a-z-]+\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(e.url) && cardOf(doc, e.url), 'event points at the hall page of a listing on the page: ' + e.url);
     }
   }
   freeScratch(); await new Promise(r => setImmediate(r));
@@ -1624,7 +1632,7 @@ const townSlug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$
       assert(e.name && e.location.address.postalCode && e.location.address.addressRegion === 'OH' && e.organizer.name, e.name);
       assert(!e.startDate && !e.offers, 'no fixed date or price is written into the page: ' + e.name);
       assert(/^https:\/\/schema\.org\/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day$/.test(e.eventSchedule.byDay) && /^\d\d:\d\d:00$/.test(e.eventSchedule.startTime), e.name);
-      const card = doc.getElementById(e.url.split('#')[1]);
+      const card = cardOf(doc, e.url);
       assert(card && !card.querySelector('.badge.muted'), 'Event markup only for a listing with posted times: ' + e.name);
     }
   }
@@ -1720,11 +1728,11 @@ const townSlug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$
         assert(e.name && e.location.address.addressRegion === s.code && e.organizer.name, e.name);
         assert(!e.startDate && !e.offers, 'no fixed date or price is written into the page: ' + e.name);
         assert.equal(e.eventSchedule.byDay, 'https://schema.org/' + day, 'only this day\'s games carry markup: ' + e.name);
-        const [base, id] = e.url.split('#'), card = doc.getElementById(id);
-        assert(card && card.tagName === 'ARTICLE' && !card.querySelector('.badge.muted'), 'event points at a listing on the page: ' + id);
-        // A game whose town has its own page points there, so it is one event with one address on both pages.
-        const town = card.closest('section').querySelector('h2').textContent, townPage = `https://www.findbingo.org/${slug}/${townSlug(town)}/`;
-        assert.equal(base, fs.existsSync(path.join(fbDir, slug, townSlug(town), 'index.html')) ? townPage : url, 'event address: ' + e.name);
+        const card = cardOf(doc, e.url);
+        assert(card && card.tagName === 'ARTICLE' && !card.querySelector('.badge.muted'), 'event points at a listing on the page: ' + e.url);
+        // Every game points at its own hall page, so it is one event with one address on the town, day and hall pages.
+        const town = card.closest('section').querySelector('h2').textContent;
+        assert(e.url.startsWith(`https://www.findbingo.org/${slug}/${townSlug(town)}/`) && fs.existsSync(path.join(fbDir, e.url.slice(26), 'index.html')), 'event address: ' + e.name);
       }
     }
   }
