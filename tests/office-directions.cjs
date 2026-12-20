@@ -10,7 +10,7 @@ dom.window.eval(editions+fs.readFileSync(root+'/assets/guide.js','utf8'));
 const d=dom.window.document,change=(id,value)=>{const n=d.getElementById(id);n.value=value;n.dispatchEvent(new dom.window.Event('change'))};
 const va=d.querySelector('#start-here [data-start-va]');
 assert.equal(va.getAttribute('href'),'va-locations/','the front page links every state');
-for(const [state,county,want] of [['CO','Adams','11860 Pecos Street, Suite 2300, Westminster, CO 80234'],['TX','Bosque','110 S. Main St., Meridian, TX 76665'],['MI','Wayne',null]]){
+for(const [state,county,want] of [['CO','Adams','11860 Pecos Street, Suite 2300, Westminster, CO 80234'],['TX','Bosque','110 S. Main St., Meridian, TX 76665'],['MI','Wayne','400 Monroe, Suite 405, Detroit, MI 48226'],['MI','Keweenaw',null]]){
   change('edition-state',state);change('county',county);
   const card=d.querySelector('#county-panel .office-card');assert(card,state+' office card');
   const link=card.querySelector('a.directions');
