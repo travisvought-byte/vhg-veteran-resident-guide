@@ -1220,6 +1220,22 @@ Rhine VFW Post 2729 and St. Turibius in Chicago hold bingo licenses but have no 
 Irish American Heritage Center's bingo is monthly with no fixed day. Details are in data/bingo-sources/registry.json.
 Colorado and Texas were not reached this pass.
 
+**Colorado and Texas pass, December 20, 2026 (1 new place, 1 hall expanded).** Visitors in Colorado found few results.
+Both states' official lists were read through the fetch workflow (`.github/workflows/fetch-bingo-sources.yml`):
+
+- **Texas:** the Department of Licensing and Regulation's open dataset of bingo conductor locations (data.texas.gov
+  `vwqp-9wj8`, rows updated December 14, 2026) confirms the Hall Locator load is close to complete: 273 of the 284 street
+  addresses with a regular conductor license are already listed. The 944 non-regular (occasional) licenses are one-off
+  events and stay out. Two regular halls are new (Daytime Bingo in Midland, Salon San Martin in San Antonio), but the
+  dataset has no days or times and the Hall Locator returned 502 Bad Gateway all day, so they wait for the next locator
+  read. Nine others have every licensee on administrative hold and stay out.
+- **Colorado:** the Secretary of State's list of 16 licensed landlords (the commercial halls) shows which halls are
+  still missing. Carefree Bingo (Colorado Springs) now carries its full daily session list and the charity for each
+  session from the hall's own site, with its own ZIP code (80917) and phone. Victor Elks Lodge 367 was added from its
+  facilities page (first and third Saturdays at 6 p.m., "open to all"), confirmed by six dated sessions on elks.org.
+  Barry's Bingo and Turn II Bingo (Denver) no longer have working websites, Gold Mine Bingo's site shows a bot check, and
+  Bingo World, the Evans Moose hall and the Pueblo Eagles hall have no own page found; the registry lists them as leads.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare

@@ -87,19 +87,20 @@
   "code": "CO",
   "name": "Colorado",
   "coverage": "starter",
-  "places": 16,
-  "places_with_days": 16,
-  "games": 81,
-  "counties_listed": 9,
+  "places": 17,
+  "places_with_days": 17,
+  "games": 94,
+  "counties_listed": 10,
   "counties_total": 64,
-  "county_share": 0.141,
-  "sources_used": 16,
+  "county_share": 0.156,
+  "sources_used": 17,
   "next_review_due": "2027-02-21",
   "statewide": [
-   "Colorado Secretary of State: Bingo-raffle revenue by licensee (quarterly XLSX): lead_only"
+   "Colorado Secretary of State: Bingo-raffle revenue by licensee (quarterly XLSX): lead_only",
+   "Colorado Secretary of State: licensed landlords, manufacturers and suppliers: lead_only"
   ],
-  "next": "Add organizer schedules. The Secretary of State's quarterly revenue-by-licensee file names the charities that held bingo; search each one's own page for its hall and session (that is how Slammers Bingo and The Bingo Company were found on December 19, 2026). Lead: Barry's Bingo, 1860 S Federal Blvd, Denver (named by the Colorado Rapids Youth Soccer Club page with no session times; the hall's own site did not load). December 19, 2026 added Ute Mountain Casino (Towaoc). Held out: Sky Ute Casino (Ignacio; bingo page shows no 2026 date) and Gold Mine Bingo (Grand Junction; its calendar page gave this reader no schedule text). December 19, 2026 (third pass) added Pop's Bingo Hall and Turn Of The Century Bingo (both Aurora, full charity session lists) and Summit County Elks 2561 (Silverthorne). Held out: Pueblo Elks 90 'Bingo Casino' Saturdays (the event does not say whether it is at the lodge or at the Bingo Casino hall) and Victor Elks 367 (two posted Saturdays, no stated pattern). December 19, 2026 (fourth pass) added Bingo Oasis (Northglenn, a session list with the charity for each session; two open slots left out). Barry's Bingo and Turn II Bingo (Denver) did not load for this reader. December 20, 2026 (east pass): no new listing. Leads from the Colorado Springs Gazette's December 13, 2026 military events list: Bingo World, 272 S. Academy Blvd, Colorado Springs (Military Order of the Purple Heart Chapter 423, Wednesdays) and DAV Chapter 26 at 6880 Palmer Park Blvd (Sundays); neither has an own page found yet. Held out: Northglenn Senior Center bingo (Tuesdays, for residents 55 and up), Superior's Move and Groove Bingo (exercise class, residents 60+), Denver Elks 17 (fourth Fridays, member event).",
-  "thin_rank": 33
+  "next": "Add organizer schedules. The Secretary of State's quarterly revenue-by-licensee file names the charities that held bingo; search each one's own page for its hall and session (that is how Slammers Bingo and The Bingo Company were found on December 19, 2026). Lead: Barry's Bingo, 1860 S Federal Blvd, Denver (named by the Colorado Rapids Youth Soccer Club page with no session times; the hall's own site did not load). December 19, 2026 added Ute Mountain Casino (Towaoc). Held out: Sky Ute Casino (Ignacio; bingo page shows no 2026 date) and Gold Mine Bingo (Grand Junction; its calendar page gave this reader no schedule text). December 19, 2026 (third pass) added Pop's Bingo Hall and Turn Of The Century Bingo (both Aurora, full charity session lists) and Summit County Elks 2561 (Silverthorne). Held out: Pueblo Elks 90 'Bingo Casino' Saturdays (the event does not say whether it is at the lodge or at the Bingo Casino hall) and Victor Elks 367 (two posted Saturdays, no stated pattern). December 19, 2026 (fourth pass) added Bingo Oasis (Northglenn, a session list with the charity for each session; two open slots left out). Barry's Bingo and Turn II Bingo (Denver) did not load for this reader. December 20, 2026 (east pass): no new listing. Leads from the Colorado Springs Gazette's December 13, 2026 military events list: Bingo World, 272 S. Academy Blvd, Colorado Springs (Military Order of the Purple Heart Chapter 423, Wednesdays) and DAV Chapter 26 at 6880 Palmer Park Blvd (Sundays); neither has an own page found yet. Held out: Northglenn Senior Center bingo (Tuesdays, for residents 55 and up), Superior's Move and Groove Bingo (exercise class, residents 60+), Denver Elks 17 (fourth Fridays, member event). December 20, 2026 (CO-TX pass): the Secretary of State's landlord list names 16 licensed halls; still not listed are Barry's Bingo and Turn II Bingo (Denver; both hall websites no longer resolve, from the cloud browser or GitHub's runners), Bingo World (Colorado Springs; no own site found), GJ Equity Group / Gold Mine Bingo (Grand Junction; goldminebingo.com shows a bot check, skipped), Greeley Evans Moose Lodge 909 (Evans; the largest bingo licensee in Q2 2026, no own page found), Fraternal Order of Eagles 145 (Pueblo), Spiers-Dennis American Legion Post 24, 640 LLC and Copper River LLC (no page found). Added Victor Elks 367 (first and third Saturdays, open to all) and gave Carefree Bingo its full daily session list from the hall's own site (carefreebingo.com, read through the fetch workflow; its ZIP is 80917, not 80918). Held out: Colorado Springs Elks 309 'Bar Bingo' Wednesdays (lounge, no public statement), Woodland Park Kiwanis monthly themed bingo (one dated 2026 event, no stated pattern), Alamosa Senior Citizens Thursday bingo (undated newspaper item only). Brewery and bar music bingo (springsmag.com list) is not charitable bingo and stays out.",
+  "thin_rank": 35
  },
  {
   "code": "CT",
@@ -115,7 +116,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 35
+  "thin_rank": 34
  },
  {
   "code": "DE",
@@ -358,7 +359,7 @@
   "next_review_due": "2027-03-02",
   "statewide": [],
   "next": "Started 2026-12-02 from organizers' own pages (scripts/mining/bingo_with_claude.py). Add organizer schedules in counties with none yet.",
-  "thin_rank": 34
+  "thin_rank": 33
  },
  {
   "code": "MA",
@@ -750,9 +751,10 @@
   "sources_used": 1,
   "next_review_due": "2027-05-16",
   "statewide": [
-   "Texas Bingo Hall Locator: loaded"
+   "Texas Bingo Hall Locator: loaded",
+   "Texas Department of Licensing and Regulation: Bingo Conductor Locations (open data, weekly): lead_only"
   ],
-  "next": "Refresh from the state list on schedule.",
+  "next": "Refresh from the state list on schedule. December 20, 2026: the conductor-locations dataset shows two regular halls not yet listed, Daytime Bingo (1001 Austin St., Midland; four licensed charities) and Salon San Martin (1742 Dahlgreen Ave., San Antonio; San Martin de Porres Catholic Church); add them with their licensed days and times when the Hall Locator loads again. Nine more regular halls there have every licensee on administrative hold and stay out until the hold clears. Two listed halls no longer appear among active conductors: American Legion Post 547 (Nixon) and St Ambrose Mens Club (4213 Mangum Rd, Houston); recheck them on the locator and drop them if their licenses have ended.",
   "thin_rank": 51
  },
  {
