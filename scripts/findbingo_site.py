@@ -1595,6 +1595,38 @@ def indexed_day_pages(root):
     return tuple(f'{slug}/{DAY_SLUGS[d]}/' for slug, d in sorted(pages, key=lambda p: (p[0], WEEK.index(p[1]))))
 
 
+def page_dates(root):
+    """{sitemap address: 'YYYY-MM-DD'} for the pages built from the lists: the newest review date among what each page
+    shows (the state's own facts and its listings, the town's or the day's listings). The sitemap's lastmod comes from
+    here, so it moves only when a listing or a state's facts are checked again. Pages with no list behind them (About,
+    Privacy, the guides) get no date rather than a made-up one."""
+    states = json.loads((root / 'data/public/bingo-states.json').read_text())
+    venues = load_venues(root)
+    licensed = [r for code in ORDER if code in LICENSE_FILES for r in json.loads((root / 'data/public' / LICENSE_FILES[code]).read_text())]
+    newest = lambda rows, *extra: max([r['reviewed_on'] for r in rows] + list(extra))
+    today = newest(states + venues + licensed)  # generated_on in make_findbingo
+    out = {'': today}
+    for s in states:
+        if s['code'] == 'OH' or s['coverage'] == 'pending':
+            continue
+        if s['coverage'] == 'licenses':
+            rows = [r for r in licensed if r['state'] == s['code'] and r.get('license_expires', today) >= today]
+        else:
+            rows = [v for v in venues if v['state'] == s['code']]
+        out[SLUGS[s['code']] + '/'] = newest(rows, s['reviewed_on'])
+    for (code, town), rows in city_groups(venues).items():
+        out[f'{SLUGS[code]}/{_slug(town)}/'] = newest(rows)
+    for (code, d), rows in day_groups(venues).items():
+        out[f'{SLUGS[code]}/{DAY_SLUGS[d]}/'] = newest(rows)
+    ohio_rows, ohio_as_of = ohio_venues(root)
+    out['ohio/'] = ohio_as_of
+    for town, rows in ohio_town_groups(ohio_rows).items():
+        out[f'ohio/{_slug(town)}/'] = newest(rows)
+    for d, rows in ohio_day_groups(ohio_rows).items():
+        out[f'ohio/{DAY_SLUGS[d]}/'] = newest(rows)
+    return out
+
+
 def _day_page(s, d, rows, town_pages, day_pages, style, analytics, generated_on, ohio=False):
     """A state's page for one weekday: every listing with a game that day, by town, earliest first. town_pages: the
     state's towns with their own page (each town links to it); day_pages: the weekdays with a day page, for "Bingo by day"."""

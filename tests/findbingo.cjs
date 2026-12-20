@@ -607,6 +607,29 @@ assert(p.d.getElementById('results').textContent.includes('F & AM 70'));
 // One plain page per state, for search engines and people without JavaScript: a real title, description,
 // canonical address and heading, and the state's listings written out as HTML, by county. Never counts.
 const sitemap = fs.readFileSync(path.join(root, 'bingo-site/findbingo/sitemap.xml'), 'utf8');
+// lastmod (December 20, 2026): each page built from the lists carries the newest review date of what it lists, never a
+// build date, so it never runs ahead of the lists; pages with no list behind them carry none.
+{
+  const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(m => ({loc: m[1], lastmod: m[2]}));
+  assert.equal(entries.length, (sitemap.match(/<url>/g) || []).length, 'every sitemap entry is one loc with at most one lastmod');
+  const lastmod = Object.fromEntries(entries.map(e => [e.loc.replace('https://www.findbingo.org/', ''), e.lastmod]));
+  assert.equal(lastmod[''], data.generated_on, 'the home page is as new as the newest listing');
+  for (const [p, d] of Object.entries(lastmod)) {
+    if (d) assert(/^\d{4}-\d\d-\d\d$/.test(d) && d <= data.generated_on || p.startsWith('ohio/') || p.startsWith('magic/'), 'a real date, not ahead of the lists: ' + p + ' ' + d);
+  }
+  for (const s of states.filter(s => s.code !== 'OH' && s.coverage !== 'pending')) {
+    const slug = SLUGS[s.code], rows = s.coverage === 'licenses' ? data.licensed.filter(r => r.state === s.code && (r.license_expires || data.generated_on) >= data.generated_on)
+      : data.venues.filter(v => v.state === s.code);
+    assert.equal(lastmod[slug + '/'], [s.reviewed_on, ...rows.map(r => r.reviewed_on)].sort().pop(), 'a state page is dated by its newest check: ' + slug);
+  }
+  const town = Object.keys(lastmod).find(p => p.startsWith('texas/') && p.split('/').length === 3 && !/day\/$/.test(p));
+  const townDir = path.join(root, 'bingo-site/findbingo', town);
+  const townIds = [...fs.readFileSync(path.join(townDir, 'index.html'), 'utf8').matchAll(/<article[^>]* id="([^"]+)"/g)].map(m => m[1]);
+  assert(townIds.length, 'the town page lists games: ' + town);
+  assert.equal(lastmod[town], data.venues.filter(v => townIds.includes(v.id)).map(v => v.reviewed_on).sort().pop(), 'a town page is dated by its own listings: ' + town);
+  for (const p of ['about/', 'privacy/', 'terms/', 'how-to-play-bingo/']) assert(p in lastmod && !lastmod[p], 'no made-up date on ' + p);
+  assert(/^\d{4}-\d\d-\d\d$/.test(lastmod['ohio/']) && Object.keys(lastmod).filter(p => /^ohio\/[a-z-]+\/$/.test(p)).every(p => lastmod[p] <= lastmod['ohio/']), 'Ohio town and day pages are no newer than the Ohio finder');
+}
 const home = static_;
 const ld = JSON.parse(home.querySelector('script[type="application/ld+json"]').textContent);
 assert.equal(ld['@type'], 'WebSite');

@@ -125,6 +125,17 @@ def pages_for(root):
     return out
 
 
+def dates_for(root):
+    """{sitemap address: the date its store list or price check was read} for the sitemap's lastmod. The start guide
+    has no list behind it, so it gets none."""
+    states = load(root)
+    out = {f"magic/{s['folder']}/": s['stores']['checked_on'] for s in states}
+    out.update({f"magic/{s['folder']}/prices/": s['prices']['checked_on'] for s in states if compared(s)})
+    if states:
+        out['magic/'] = max(s['stores']['checked_on'] for s in states)
+    return out
+
+
 def compared(s):
     return [o for o in s['prices']['offers'] if o.get('item')]
 

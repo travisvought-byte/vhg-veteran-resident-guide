@@ -1126,6 +1126,23 @@ Chicago itself still has no listing: parish pages found only one-off or undated 
 (Leyden United Senior Club), members' (Elmhurst Park District) and address-less listings (Tuscola Moose, Mendota Moose,
 Pleasant Hall VFC) are named in the registry notes.
 
+**Metro pass, December 20, 2026 (17 places, California and New York).** Visitors' ZIP searches in both states still
+came back empty or thin, so this pass looked in the big metro areas. Each place was read December 20, 2026:
+
+- **California (12):** Sacramento area: Optimist Bingo Sacramento Hall and Optimist Bingo Grand Oaks (Citrus Heights),
+  Thunder Valley (Lincoln) and Red Hawk (Placerville). Bay Area: Durant Square Bingo Hall (Oakland; the schedule gives
+  door times only, so it is listed "call for time"), Santa Clara County Fairgrounds Bingo (San Jose) and the San Rafael
+  Community Center's Wednesday bingo. San Diego: American Legion Post 6 (Wednesdays) and Sycuan's Saturday BAD Bingo
+  (its daily session sheet is still from 2022). Inland and Central Valley: Morongo (Cabazon), Fantasy Springs (Indio)
+  and Tachi Palace (Lemoore).
+- **New York (5):** St. Charles Church (Staten Island), Blessed Trinity's St. Charles Hall (Buffalo), Fourteen Holy
+  Helpers (West Seneca), Knights of Columbus Council 3481 (Oceanside) and Akwesasne Mohawk Casino Resort (Hogansburg).
+
+The most productive new source was bingo halls' own websites in the cities (Optimist Bingo, Durant Square, the
+Fairgrounds), found from bingonearmetoday.com's state guides, which are used as lead lists only. Two ZIP codes the
+pages do not print (Buffalo's St. Charles Hall, San Diego Post 6) come from the U.S. Census Bureau geocoder, read
+through the fetch tool. Leads held out are named in each state's registry note.
+
 **East pass, December 20, 2026 (11 places, Massachusetts, New Jersey and Pennsylvania).** Visitors' ZIP searches in
 Pennsylvania, New Jersey, Illinois, Colorado, Massachusetts and Texas came back thin or empty in the week before. Parish
 bulletins (sponsors.bonventure.net, files.ecatholic.com, church-bulletin.org) and town council-on-aging pages gave the
