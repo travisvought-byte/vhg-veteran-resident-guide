@@ -12,7 +12,7 @@ import re
 from instant_bingo import instant_page
 import findbingo_magic
 import family_states
-from findbingo_site import (CARD_ACTIONS, page_dates, indexed_state_pages, indexed_city_pages, indexed_day_pages, INFO_PAGES, LIVE_LINE, load_landing, load_events, upcoming_events,
+from findbingo_site import (CARD_ACTIONS, page_dates, indexed_state_pages, indexed_city_pages, indexed_day_pages, indexed_hall_pages, hall_paths, load_venues, ohio_venues, INFO_PAGES, LIVE_LINE, load_landing, load_events, upcoming_events,
                             events_html, EVENT_CSS, ohio_towns, ohio_days, _slug, DAY_NAMES, DAY_SLUGS, GUIDE_LINKS, newbie_line)
 from html import escape
 
@@ -327,6 +327,8 @@ def findbingo_sitemap(root):
             + ''.join(url(p) for p in indexed_city_pages(root))
             # Day pages (findbingo.org/texas/monday/, /ohio/monday/), for days with enough games.
             + ''.join(url(p) for p in indexed_day_pages(root))
+            # One page per place (findbingo.org/texas/san-antonio/bingo-barn/), dated by its listing's check.
+            + ''.join(url(p) for p in indexed_hall_pages(root))
             # The Privacy and Advertise pages, linked from every footer.
             + ''.join(url(p) for p in INFO_PAGES)
             # The Magic: The Gathering section (findbingo_magic.py).
@@ -350,6 +352,10 @@ def make_bingo_site(root, finder_page):
         'assets/bingo-qr.svg': (root / 'assets/findbingo-ohio-qr.svg').read_text(),
         'assets/bingo-submit-qr.svg': (root / 'assets/findbingo-ohio-submit-qr.svg').read_text(),
     }
+    # Each card's name links the place's own page (findbingo.org/ohio/<town>/<place>/, built by findbingo_site.hall_pages);
+    # the card script (CARD_ACTIONS) reads FB_HALLS, since the finder draws its cards in the browser.
+    halls = {i: p[len('ohio/'):] for i, p in hall_paths(load_venues(root), ohio_venues(root)[0]).items() if p.startswith('ohio/')}
+    site['index.html'] = _replace(site['index.html'], CARD_ACTIONS, '<script>window.FB_HALLS=' + json.dumps(halls, separators=(',', ':')).replace('</', '<\\/') + '</script>' + CARD_ACTIONS, 1)
     site['index.html'] = _replace(_replace(site['index.html'], '</style>', TOWNS_CSS + WEEKDAYS_CSS + '</style>', 1),
                                   '<section class="help-box"', days_nav(ohio_days(root)) + towns_nav(ohio_towns(root)) + '<section class="help-box"', 1)
     # The line for first-timers that every state page carries (findbingo_site.newbie_line), here under "Good to know".

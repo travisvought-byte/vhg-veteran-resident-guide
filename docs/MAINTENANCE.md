@@ -82,3 +82,12 @@ the few needs most people come for and give each office call and directions butt
 - Tests: `tests/state_start.py` (also checks that the browser and the county pages read every address the same way)
   and `tests/office-directions.cjs` (part of `npm test`).
 
+
+## Sitemap dates (added December 20, 2026)
+
+- `sitemap.xml` gives each page a `lastmod`: the newest date the finished page itself says one of its sources was checked,
+  reviewed, verified or retrieved ("Checked October 8, 2026", "Revisado el 8 de octubre de 2026"), read by
+  `scripts/sitemap_dates.py` after every other build step. Scripts, styles and comments are left out, so data a page carries
+  but does not show never dates it. A page that shows no such date (sharing kits, hubs, About pages) gets no `lastmod`
+  rather than a made-up one, as on findbingo.org. Rechecking a listing moves its pages' dates on the next build.
+- Test: `tests/sitemap_dates.py` (in the Validate workflow).

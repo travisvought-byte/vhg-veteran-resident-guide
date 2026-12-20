@@ -38,6 +38,7 @@ from build_claims_appeals import outputs as claims_outputs, pages as claims_page
 from build_veteran_topics import outputs as veteran_topic_outputs, pages as veteran_topic_pages
 from build_emily import outputs as emily_outputs
 from build_state_homes import outputs as state_home_outputs
+import sitemap_dates
 import visuals
 import state_visuals
 import page_visuals
@@ -280,7 +281,6 @@ def outputs():
     urls += [BASE_URL + page for page in contractor_pages()]
     # Help at home: find help, who pays, provider signup.
     urls += [BASE_URL + page for page in help_at_home_pages()]
-    result['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>' + u.replace('&', '&amp;') + '</loc></url>\n' for u in urls) + '</urlset>\n'
     # Build inputs that are served but are not pages (partial templates, flyer sources) stay out of search results.
     result['robots.txt'] = ('User-agent: *\nAllow: /\nDisallow: /templates/\nDisallow: /flyers/src/\n\n'
                             'Sitemap: ' + BASE_URL + 'sitemap.xml\n')
@@ -302,6 +302,13 @@ def outputs():
     # other free guides at the end of each footer (scripts/a11y_finish.py, scripts/related_guides.py).
     # It also adds structured data for search engines to any page that has none (scripts/seo_finish.py).
     result.update(a11y_finish_all(result))
+    # The sitemap, once every page is finished. lastmod: the newest date each page says one of its sources was checked
+    # (scripts/sitemap_dates.py); none where the page states no such date.
+    def page_html(key):
+        if key in result:
+            return result[key]
+        return (ROOT / key).read_text() if (ROOT / key).is_file() else None
+    result['sitemap.xml'] = sitemap_dates.sitemap(urls, BASE_URL, page_html)
     # The phone app's offline data (app/v1/): one file per state, D.C. and territory, U.S.-wide and outside the U.S.,
     # from the same canonical files as the pages (scripts/app_feed.py).
     result.update(app_feed.outputs(ROOT))

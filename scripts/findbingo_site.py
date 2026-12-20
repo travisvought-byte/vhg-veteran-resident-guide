@@ -295,6 +295,10 @@ def make_findbingo(root, ads=None, events=None):
         all_zips[extra['zip']] = [extra['lat'], extra['lon']]
     zips = {z: [round(c[0], 3), round(c[1], 3)] for z, c in sorted(all_zips.items()) if _state_of_zip(z)}
     validate(states, venues, licensed, zips)
+    # Every listing's own page (hall_pages below); the finder's cards and the state, town and day pages link to it.
+    ohio_rows, ohio_as_of = ohio_venues(root)
+    HALL_PATHS.clear()
+    HALL_PATHS.update(hall_paths(venues, ohio_rows))
     landing = load_landing(root)
     validate_landing(landing, states)
     if events is None:
@@ -317,7 +321,7 @@ def make_findbingo(root, ads=None, events=None):
         'zip_exceptions': ZIP_STATES['exceptions'],
         'states': [_public_state(s) for s in states],
         'venues': [pointed(v, ('id', 'state', 'kind', 'name', 'organizations', 'address', 'city', 'zip', 'county', 'phone', 'sessions',
-                                      'audience', 'hours', 'schedule_note', 'notes', 'source_url', 'source_label', 'reviewed_on')) for v in venues],
+                                      'audience', 'hours', 'schedule_note', 'notes', 'source_url', 'source_label', 'reviewed_on')) | {'page': HALL_PATHS[v['id']]} for v in venues],
         'licensed': [pointed(r, ('id', 'state', 'name', 'address', 'city', 'zip', 'county', 'phone', 'license_number', 'license_type', 'license_expires', 'reviewed_on')) for r in licensed],
         # Paid featured events (owner direction, November 20, 2026), shown in their own labeled box, never in the listings.
         'events': [_public_record(e, EVENT_PUBLIC) for e in upcoming_events(events, generated_on)],
@@ -404,8 +408,8 @@ Lists updated {_date_label(generated_on)}.
     assert page.count('</body>') == 1
     analytics = (root / 'assets/analytics.js').read_text().strip()
     page = page.replace('</body>', CARD_ACTIONS + place_map.script(root) + '<script>' + analytics + '</script></body>', 1)
-    # Tell search engines what the site is and who publishes it. Event markup for weekly games is on the town
-    # pages only (game_events), so the home page and the big state pages stay light.
+    # Tell search engines what the site is and who publishes it. Event markup for weekly games is on the hall pages
+    # (hall_events) and the town and day pages (game_events), so the home page and the big state pages stay light.
     publisher = {'@type': 'Organization', 'name': 'Veteran Home Guardians', 'url': 'https://www.vethomeguard.org/',
                  'logo': SITE + '/ohio/assets/vhg-logo.png', 'email': EMAIL}
     page = page.replace('</head>', _json_ld({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Find Bingo',
@@ -433,7 +437,6 @@ Lists updated {_date_label(generated_on)}.
         pages[key] = _day_page(by_code[code], d, rows, {t for c, t in groups if c == code}, state_days[code], style, analytics, generated_on)
     # Ohio town and day pages sit inside the Ohio finder's folder (findbingo.org/ohio/columbus/, /ohio/monday/), which only
     # bingo-site/findbingo/ has.
-    ohio_rows, ohio_as_of = ohio_venues(root)
     ohio_groups = ohio_town_groups(ohio_rows)
     ohio_dgroups = ohio_day_groups(ohio_rows)
     ohio_days_list = [d for d in WEEK if d in ohio_dgroups]
@@ -444,6 +447,12 @@ Lists updated {_date_label(generated_on)}.
         key = f'ohio/{DAY_SLUGS[d]}/index.html'
         assert key not in ohio_pages, ('an Ohio day page would replace a town page', key)
         ohio_pages[key] = _day_page(by_code['OH'], d, rows, set(ohio_groups), ohio_days_list, style, analytics, ohio_as_of, ohio=True)
+    # One page per place (findbingo.org/texas/san-antonio/bingo-barn/), for Google's single-event pages.
+    halls, ohio_halls = hall_pages(venues, ohio_rows, states, style, analytics, generated_on, ohio_as_of,
+                                   {f'{SLUGS[c]}/{_slug(t)}/' for c, t in groups} | {f'ohio/{_slug(t)}/' for t in ohio_groups})
+    assert not set(halls) & set(pages) and not set(ohio_halls) & set(ohio_pages), 'a hall page would replace another page'
+    pages.update(halls)
+    ohio_pages.update(ohio_halls)
     for s in states:
         if s['code'] == 'OH':
             continue
@@ -595,9 +604,17 @@ def _out(url, label):
     return f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(label)} ↗</a>'
 
 
-def _venue_html(v, s, pick=None):
+def _hall_name(v, up):
+    """The card's heading: the listing's name, linking its own page (hall_pages) from a page up= below the site root."""
+    if up is None or v['id'] not in HALL_PATHS:
+        return escape(v['name'])
+    return f'<a class="hall-link" href="{up}{HALL_PATHS[v["id"]]}">{escape(v["name"])}</a>'
+
+
+def _venue_html(v, s, pick=None, up=None):
     """One listing's card. pick is a day page's weekday: the card shows that day's games and names the hall's other
-    bingo days in a line, so a long week of sessions does not bury the day the visitor asked for."""
+    bingo days in a line, so a long week of sessions does not bury the day the visitor asked for. up: the way from the page
+    to the site root, so the name links the listing's own page."""
     many = len(v['organizations']) > 1
     sessions = ''.join(
         f'<li data-day="{x["day"]}"{_time_attr(x)}><strong>{DAY_NAMES[x["day"]]}</strong>, {escape(_time_range(x["start"], x.get("end")))}'
@@ -612,7 +629,7 @@ def _venue_html(v, s, pick=None):
     kind = 'Senior center bingo' if v.get('kind') == 'senior_center' else 'Bingo'
     days = ', '.join(dict.fromkeys(DAY_NAMES[x['day']] for x in v['sessions']))
     return (f'<article id="{escape(v["id"])}"{_pin(v, "game", kind + " · " + v["city"] + (" · " + days if days else ""))}><p><span class="badge">{kind}</span></p>'
-            f'<h3>{escape(v["name"])}</h3><p class="where">{_ic("pin")}{escape(v["city"])}</p>'
+            f'<h3>{_hall_name(v, up)}</h3><p class="where">{_ic("pin")}{escape(v["city"])}</p>'
             + (f'<p class="small">{escape(v["audience"])}</p>' if v.get('audience') else '')
             + f'<div class="when"><p>{_ic("cal")}<strong>Bingo days:</strong></p><ul class="sessions"{"" if v.get("schedule_note") else " data-weekly"}>{sessions}</ul>'
             + ('<p>Bingo runs here every day of the week.</p>' if len(others) == 6 else f'<p>Other bingo days here: {escape(_and(others))}.</p>' if others else '')
@@ -638,7 +655,7 @@ def _on_day(v, pick):
     return [x for x in v['sessions'] if pick is None or x['day'] == pick]
 
 
-def _licensed_html(r, s):
+def _licensed_html(r, s, up=None):
     return (f'<article id="{escape(r["id"])}"{_pin(r, "nodays", "Licensed for bingo, game days not posted · " + r["city"])}><p><span class="badge muted">{escape(s.get("license_badge", LICENSE_BADGE))}</span></p>'
             f'<h3>{escape(r["name"])}</h3><p class="where">{_ic("pin")}{escape(r["city"])}</p>'
             + '<div class="big-actions">' + (f'<a class="solid" href="tel:{re.sub(r"[^0-9]", "", r["phone"])}">{_ic("phone")}Call {escape(r["phone"])}</a>' if r.get('phone') else
@@ -1121,7 +1138,8 @@ def game_events(rows, page_url, only_day=None, town_urls=None):
                 '@context': 'https://schema.org', '@type': 'Event',
                 'name': f'Bingo at {v["name"]}',
                 'description': f'Weekly bingo at {v["name"]} in {v["city"]}, {when}, run by {x["organization"]}. Call ahead before you go.',
-                'url': f'{(town_urls or {}).get(v["city"], page_url)}#{v["id"]}',
+                # The listing's own page where it has one (hall_pages), so each game is one event at one address.
+                'url': f'{SITE}/{HALL_PATHS[v["id"]]}' if v['id'] in HALL_PATHS else f'{(town_urls or {}).get(v["city"], page_url)}#{v["id"]}',
                 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
                 'eventStatus': 'https://schema.org/EventScheduled',
                 'eventSchedule': schedule,
@@ -1243,7 +1261,7 @@ def _city_page(s, town, rows, towns, style, analytics, generated_on, ohio=False,
     if any(_pinned(r) for r in rows):
         body += _map_box('../../', f'the {town} bingo listed below', *(('Licensed, game times not posted',) if ohio else ()))
     body += (f'<div id="listings"><h2 id="list-title">Every bingo listing in {escape(town)}</h2>{_sort_bar("By name")}<div class="grid">'
-             + ''.join((_ohio_card if ohio else _venue_html)(r, s) for r in rows) + '</div></div>')
+             + ''.join((_ohio_card if ohio else _venue_html)(r, s, up='../../') for r in rows) + '</div></div>')
     if ohio:  # a local cause halls and players can back, where one is listed (owner direction, November 29, 2026)
         body += bingo_local_causes.block(_local_causes().get((code, town.lower())), town, bingo_local_causes.LEAF)
     body += _days_nav(s, day_pages, '../')
@@ -1478,7 +1496,7 @@ def _ohio_notice(o):
             f'Confirm games are running before you go. {_out(e["url"], label)}</p>')
 
 
-def _ohio_card(v, s, pick=None):
+def _ohio_card(v, s, pick=None, up=None):
     """One Ohio listing on a town or day page, from the Ohio finder's record. pick is a day page's weekday: the list of
     bingo days shows that day only (the posted schedule below it still gives the whole week)."""
     o = v['oh']
@@ -1520,7 +1538,7 @@ def _ohio_card(v, s, pick=None):
     claim = '' if center else (f' · <a href="{escape(OHIO_CLAIM + "?hall=" + quote(v["name"], safe="") + "&town=" + quote(v["city"], safe=""))}" '
                                'target="_blank" rel="noopener noreferrer">Run this game? Claim it ↗</a>')
     return (f'<article id="{escape(v["id"])}"{_pin(v, pin, sub)}><p>{badge}</p>'
-            f'<h3>{escape(v["name"])}</h3><p class="where">{_ic("pin")}{escape(v["city"])}</p>'
+            f'<h3>{_hall_name(v, up)}</h3><p class="where">{_ic("pin")}{escape(v["city"])}</p>'
             + _ohio_notice(o) + when
             + (f'<p><strong>Price:</strong> {escape(price)}</p>' if price else '')
             + (f'<p class="small"><strong>Who can come:</strong> {escape(o["admission"])}</p>' if o.get('admission') and o['admission'] != OHIO_DEFAULT_ADMISSION else '')
@@ -1624,7 +1642,420 @@ def page_dates(root):
         out[f'ohio/{_slug(town)}/'] = newest(rows)
     for d, rows in ohio_day_groups(ohio_rows).items():
         out[f'ohio/{DAY_SLUGS[d]}/'] = newest(rows)
+    # Each hall page: the date its own listing was checked.
+    out.update(hall_index(root))
     return out
+
+
+# ---- Hall pages (findbingo.org/texas/san-antonio/bingo-barn/ and so on) -----------------------------------------------
+# December 20, 2026: Find Bingo is the busiest of the family's sites and search sends about a third of its visits. Google
+# shows event results only for a page about one event ("The event experience on Google only supports pages that focus on a
+# single event"; "Each event MUST have a unique URL (a leaf page) and markup on that URL",
+# https://developers.google.com/search/docs/appearance/structured-data/event, read December 20, 2026). So every place with
+# bingo days gets its own page at state/town/place/: its name, street address, map and directions, the published phone, each
+# game the list gives (day, start time or "call for time", end time, the posted schedule with doors and early birds where the
+# list has one), the source and the date it was checked, and the nearest other places. A game that runs every week with a
+# posted start time is marked up as one Event per date for the next HALL_EVENT_DAYS days ("add a separate Event element for
+# each performance"), with startDate, location (Place with PostalAddress), organizer, eventStatus and a description, and no
+# price, image or performer because the lists give none. Dates come from the build's "today" (the newest check date), and the
+# page's script moves them to the visitor's own next dates, so they are never stale for long. Games that skip weeks, monthly
+# or listed-date games, secondhand schedules, halls under a state licensing notice and members-only games get no markup.
+# Licensed groups with no game days (Indiana, Mississippi, Montana, New Mexico) stay on their state pages.
+HALL_EVENT_DAYS = 14
+HALL_NEARBY = 6
+HALL_NEARBY_MILES = 40
+HALL_PATHS = {}  # listing id: its page under the site root ('texas/san-antonio/bingo-barn/'), set by hall_paths()
+# Google: "Events that require a membership, or invitation prior to purchasing the ticket or attending the event are
+# ineligible." Who-may-come wording that names members, joining or registration keeps a game out of the markup.
+MEMBERS_ONLY = re.compile(r'\bmembers?\b|\bmembership\b|\bjoin(ing)?\b|registration (is )?required|\bregister\b|\bComPASS\b|signed in|invitation', re.I)
+
+
+def hall_paths(venues, ohio_rows):
+    """{listing id: 'state/town/place/'} for every national listing and every Ohio town-page record. The place's part is its
+    name; two places of one name in a town add their street, and the id only if that still repeats."""
+    groups = {}
+    for v in venues:
+        assert v['state'] != 'OH', v['id']
+        groups.setdefault((SLUGS[v['state']], _slug(v['city'])), []).append(v)
+    for r in ohio_rows:
+        groups.setdefault((SLUGS['OH'], _slug(r['city'])), []).append(r)
+    out = {}
+    for (state, town), rows in sorted(groups.items()):
+        assert town and town not in DAY_SLUGS + ('assets', 'ads'), ('a town folder would take another page\'s address', state, town)
+        names = Counter(_slug(r['name']) or 'bingo' for r in rows)
+        used = set()
+        for r in sorted(rows, key=lambda r: r['id']):
+            slug = _slug(r['name']) or 'bingo'
+            if names[slug] > 1:
+                slug = (slug + '-' + _slug(_street(r)))[:96].strip('-')
+            if slug in used:
+                slug = slug + '-' + _slug(r['id'])
+            assert slug not in used and r['id'] not in out, ('two places share a page', state, town, slug, r['id'])
+            used.add(slug)
+            out[r['id']] = f'{state}/{town}/{slug}/'
+    return out
+
+
+def hall_index(root):
+    """{sitemap address: the date the listing was checked} for every hall page."""
+    venues = load_venues(root)
+    ohio_rows = ohio_venues(root)[0]
+    paths = hall_paths(venues, ohio_rows)
+    return {paths[r['id']]: r['reviewed_on'] for r in venues + ohio_rows}
+
+
+def indexed_hall_pages(root):
+    """Hall pages for the sitemap, A to Z by address."""
+    return tuple(sorted(hall_index(root)))
+
+
+def _js_day(d):
+    """A date's weekday as the lists number it (Sunday 0)."""
+    return (d.weekday() + 1) % 7
+
+
+def _members_only(v):
+    o = v.get('oh') or {}
+    return any(MEMBERS_ONLY.search(t or '') for t in (v.get('audience'), o.get('admission'), o.get('participation')))
+
+
+def _marked_sessions(v):
+    """The sessions that get Event markup: weekly, with a posted start time, at a place open without membership."""
+    if _members_only(v):
+        return []
+    return [x for x in v['sessions'] if _weekly(v, x) and x.get('start')]
+
+
+def _point(v):
+    """The listing's street-address point (Census geocoder), else, outside Ohio, its ZIP code's middle; None without either."""
+    at = ADDRESS_POINTS.get(v.get('address'))
+    if at:
+        return at['lat'], at['lon'], True
+    o = v.get('oh') or {}
+    if o.get('lat') is not None and o.get('lon') is not None:  # the Ohio record's own point: near enough for distances, not a pin
+        return o['lat'], o['lon'], False
+    z = ZIP_POINTS.get(v.get('zip')) if v.get('state') != 'OH' else None
+    return (z[0], z[1], False) if z else None
+
+
+def _miles(a, b):
+    from math import radians, sin, cos, asin, sqrt
+    la1, lo1, la2, lo2 = map(radians, (a[0], a[1], b[0], b[1]))
+    h = sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2
+    return 3958.8 * 2 * asin(sqrt(h))
+
+
+def hall_occurrences(v, as_of, days=HALL_EVENT_DAYS):
+    """[(date, session)] for each marked game from as_of through the next days, soonest first."""
+    first = date.fromisoformat(as_of)
+    from datetime import timedelta
+    out = []
+    marked = _marked_sessions(v)
+    for i in range(days):
+        d = first + timedelta(days=i)
+        out += [(d, x) for x in marked if x['day'] == _js_day(d)]
+    return sorted(out, key=lambda p: (p[0], p[1]['start']))
+
+
+def hall_events(v, url, as_of):
+    """schema.org Event markup for a hall page: one Event per game date (Google's event guidelines), built only from the
+    listing. No price, image or performer: the lists give none."""
+    from datetime import timedelta
+    at = _point(v)
+    place = {'@type': 'Place', 'name': v['name'], 'address': {
+        '@type': 'PostalAddress', 'streetAddress': _street(v), 'addressLocality': v['city'], 'addressRegion': v['state'],
+        **({'postalCode': v['zip']} if v.get('zip') else {}), 'addressCountry': 'US'}}
+    if at and at[2]:  # a street-address point only, never a ZIP code's middle
+        place['geo'] = {'@type': 'GeoCoordinates', 'latitude': at[0], 'longitude': at[1]}
+    out = []
+    for d, x in hall_occurrences(v, as_of):
+        when = _time_range(x['start'], x.get('end'))
+        e = {'@context': 'https://schema.org', '@type': 'Event', 'name': f'Bingo at {v["name"]}',
+             'description': f'{DAY_NAMES[x["day"]]} bingo at {v["name"]} in {v["city"]}, {when}, run by {x["organization"]}. Call ahead before you go.',
+             'startDate': f'{d.isoformat()}T{x["start"]}'}
+        if x.get('end'):
+            e['endDate'] = f'{(d + timedelta(days=1) if x["end"] <= x["start"] else d).isoformat()}T{x["end"]}'
+        e.update({'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+                  'location': place, 'organizer': {'@type': 'Organization', 'name': x['organization']}, 'url': url})
+        out.append(e)
+    return out
+
+
+def _next_dates(v, as_of):
+    """The visible list of the same game dates the markup holds; HALL_DATES_SCRIPT moves both to the visitor's own dates."""
+    occ = hall_occurrences(v, as_of)
+    if not occ:
+        return ''
+    many = len({x['organization'] for x in v['sessions']}) > 1
+    items = ''.join(
+        f'<li data-wd="{x["day"]}" data-s="{x["start"]}" data-f="{x.get("end") or ""}" data-o="{escape(x["organization"])}">'
+        f'<time datetime="{d.isoformat()}T{x["start"]}">{DAY_NAMES[x["day"]]}, {d.strftime("%B")} {d.day}</time>, '
+        f'{escape(_time_range(x["start"], x.get("end")))}' + (f' <span class="org">· {escape(x["organization"])}</span>' if many else '') + '</li>'
+        for d, x in occ)
+    return (f'<section class="hall-box" aria-labelledby="dates-title"><h2 id="dates-title">{_ic("cal")}Next game dates</h2>'
+            f'<ol class="dates" id="next-dates">{items}</ol>'
+            '<p class="small">Dates for the next two weeks, from the posted weekly times. Call ahead before you go: halls close for holidays and change times.</p></section>')
+
+
+# Moves the hall page's game dates (the visible list and the Event markup) to the next HALL_EVENT_DAYS days from the
+# visitor's own today, so the page never shows a date that has passed. Without scripts the build's dates stay.
+HALL_DATES_SCRIPT = (
+    "<script>(function(){var N=" + str(HALL_EVENT_DAYS) + ",ld=document.getElementById('games-ld'),ol=document.getElementById('next-dates');if(!ld||!ol)return;"
+    "var p=function(n){return(n<10?'0':'')+n},iso=function(d){return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())},"
+    "wd=function(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]).getDay()},"
+    "key=function(w,s,f,o){return w+'|'+s+'|'+f+'|'+o},ev=JSON.parse(ld.textContent),tl={},tk=[],tv={};"
+    "[].forEach.call(ol.children,function(li){var k=key(li.dataset.wd,li.dataset.s,li.dataset.f,li.dataset.o);if(!tl[k]){tl[k]=li;tk.push(k)}});"
+    "ev.forEach(function(e){var a=e.startDate.split('T'),f=e.endDate?e.endDate.split('T')[1]:'',k=key(wd(a[0]),a[1],f,e.organizer.name);if(!tv[k])tv[k]=e});"
+    "var now=new Date(),b=new Date(now.getFullYear(),now.getMonth(),now.getDate()),lis=[],evs=[];"
+    "for(var i=0;i<N;i++){var d=new Date(b);d.setDate(b.getDate()+i);"
+    "tk.forEach(function(k){var li=tl[k];if(+li.dataset.wd!==d.getDay())return;var x=li.cloneNode(true),t=x.querySelector('time');"
+    "t.setAttribute('datetime',iso(d)+'T'+li.dataset.s);t.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});lis.push(x);"
+    "var e=tv[k];if(!e)return;e=JSON.parse(JSON.stringify(e));e.startDate=iso(d)+'T'+li.dataset.s;"
+    "if(li.dataset.f){var f=new Date(d);if(li.dataset.f<=li.dataset.s)f.setDate(f.getDate()+1);e.endDate=iso(f)+'T'+li.dataset.f}evs.push(e)})}"
+    "ol.textContent='';lis.forEach(function(x){ol.appendChild(x)});ld.textContent=JSON.stringify(evs)})()</script>")
+
+HALL_CSS = ('.hall{border-top-width:8px}.hall h2{font-size:24px;margin:16px 0 6px;display:flex;align-items:center;gap:10px}.hall h2 .ic{color:var(--accent)}'
+            '.hall-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin:18px 0}'
+            '.hall-box h2{font-size:24px;margin:10px 0 6px;display:flex;align-items:center;gap:10px}.hall-box h2 .ic{color:var(--accent)}'
+            '.dates{list-style:none;padding:0;margin:4px 0}.dates li{padding:6px 0;border-bottom:1px dashed #cdd9d1;font-size:18px}.dates time{font-weight:700;color:var(--head)}'
+            '.games{list-style:none;padding:0;margin:6px 0}.games li{padding:6px 0;border-bottom:1px dashed #cdd9d1}'
+            '.nearby{list-style:none;padding:0;margin:4px 0}.nearby li{padding:4px 0}.nearby a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}'
+            '.facts{margin:8px 0}.facts dt{font-weight:700;color:var(--head);margin-top:8px}.facts dd{margin:0}'
+            '@media print{.hall-box.nearby-box{display:none}}')
+
+_CSS_NOT = re.compile(r':not\([^()]*\)')
+
+
+def _prune_css(css, html):
+    """The rules of css whose class and id names all appear somewhere in html (its markup or its scripts), so a hall page
+    carries the few rules it uses instead of the whole site's styles. @media blocks are pruned inside; other at-rules stay."""
+    words = set()
+    for m in re.finditer(r'''\b(?:class|id|className)\s*=\s*\\?["']([^"'\\]+)''', html):
+        words.update(m.group(1).split())
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+
+    def wanted(sel):
+        sel = re.sub(r'\[[^\]]*\]', '', _CSS_NOT.sub('', sel))
+        return all(t in words for t in re.findall(r'[.#](-?[A-Za-z_][A-Za-z0-9_-]*)', sel))
+
+    def walk(text):
+        out, i = [], 0
+        while True:
+            j = text.find('{', i)
+            if j < 0:
+                return ''.join(out)
+            prelude = text[i:j].strip()
+            depth, k = 1, j + 1
+            while depth:
+                depth += {'{': 1, '}': -1}.get(text[k], 0)
+                k += 1
+            inner = text[j + 1:k - 1]
+            if prelude.startswith('@media') or prelude.startswith('@supports'):
+                kept = walk(inner)
+                if kept:
+                    out.append(f'{prelude}{{{kept}}}')
+            elif prelude.startswith('@keyframes'):
+                frames.append((prelude.split()[1], f'{prelude}{{{inner}}}'))
+            elif prelude.startswith('@'):
+                out.append(f'{prelude}{{{inner}}}')
+            else:
+                sels = [s for s in re.split(r',(?![^()]*\))', prelude) if s.strip() and wanted(s)]
+                if sels:
+                    out.append(','.join(s.strip() for s in sels) + '{' + inner + '}')
+            i = k
+    frames = []
+    kept = walk(css)
+    return kept + ''.join(f for n, f in frames if n in kept)
+
+
+def _hall_title(v, s):
+    what = 'bingo times' if any(x.get('start') for x in v['sessions']) else 'bingo days' if v['sessions'] or v.get('license_days') else 'bingo'
+    for t in (f'{v["name"]}, {v["city"]}, {s["code"]}: {what} | Find Bingo', f'{v["name"]}, {v["city"]}, {s["code"]}: bingo | Find Bingo',
+              f'{v["name"]}: bingo in {v["city"]}, {s["code"]}', f'{v["name"]} bingo'):
+        if len(t) <= 70:
+            return t
+    return v['name'][:64].rstrip() + ' bingo'
+
+
+def _hall_games(v, s, ohio):
+    """The games: each listed session, then what the list says about it (posted schedule, price, who may come)."""
+    o = v.get('oh') or {}
+    many = len({x['organization'] for x in v['sessions']}) > 1
+    weekly = not v.get('schedule_note')
+    items = ''
+    for x in sorted(v['sessions'], key=lambda x: (WEEK.index(x['day']), x.get('start') or '99')):
+        mark = f' data-day="{x["day"]}"' + _time_attr(x) if weekly and _weekly(v, x) and x.get('start') else ''
+        # The list's own hours ("4 to 11 p.m.", Michigan's and Texas's licensed hours), a start time alone, or none posted.
+        when = (_time_range(x['start'], x['end']) if x.get('end') else f'starts {_clock(x["start"])}') if x.get('start') else 'call for time'
+        items += (f'<li{mark}><strong>{DAY_NAMES[x["day"]]}</strong>: {escape(when)}'
+                  + (f' <span class="org">· {escape(x["label"])}</span>' if x.get('label') else '')
+                  + (f' <span class="org">· {escape(x["organization"])}</span>' if many else '') + '</li>')
+    out = ''
+    if items:
+        out += f'<ul class="sessions games"{" data-weekly" if weekly else ""}>{items}</ul>'
+    elif v.get('license_days'):
+        out += (f'<p><strong>Days on the state license:</strong> {escape(_and([DAY_NAMES[d] for d in v["license_days"]]))}.</p>'
+                '<p class="note">The state lists the days this group may hold bingo, not its game times. Call to ask when games are played.</p>')
+    elif ohio and o.get('schedule'):
+        out += f'<p class="note">Bingo dates change here. <a href="../../#{escape(v["id"])}">See the dates on the Ohio finder</a> or call ahead.</p>'
+    else:
+        out += '<p class="note">Ask when bingo is played.</p>'
+    facts = []
+    if ohio and v['posted'] and o.get('schedule'):
+        facts.append(('Posted schedule', escape(o['schedule'])))
+    if ohio and v['posted'] and o.get('cost') and not o.get('price_valid_until'):
+        facts.append(('Price', escape(o['cost'])))
+    if v.get('audience'):
+        facts.append(('Who can come', escape(v['audience'])))
+    if o.get('admission') and o['admission'] != OHIO_DEFAULT_ADMISSION:
+        facts.append(('Who can come', escape(o['admission'])))
+    if v.get('hours'):
+        facts.append(('Hours', escape(v['hours'])))
+    if o.get('opening_hours'):
+        facts.append(('Center hours', escape(o['opening_hours'])))
+    if o.get('accessibility'):
+        facts.append(('Getting in', escape(o['accessibility'])))
+    if o.get('transportation'):
+        facts.append(('Rides', escape(o['transportation'])))
+    if len(v.get('organizations') or ()) > 1:
+        facts.append(('Run by', escape(_and(v['organizations']))))
+    if facts:
+        out += '<dl class="facts">' + ''.join(f'<dt>{k}</dt><dd>{t}</dd>' for k, t in facts) + '</dl>'
+    if ohio:
+        if o.get('schedule_source'):
+            note = f'This schedule comes from {o["schedule_source"]}. Please call to confirm before you go.'
+        elif o.get('schedule_valid_until'):
+            note = f'Published dates through {_date_label(o["schedule_valid_until"])}. Call ahead to confirm before you go.'
+        else:
+            note = 'Call ahead to confirm before you go.'
+    else:
+        note = v.get('schedule_note') or s.get('hours_note') or 'Call ahead to confirm before you go.'
+    return out + f'<p class="note">{escape(note)}</p>'
+
+
+def _hall_sources(v, s, ohio):
+    o = v.get('oh') or {}
+    links = []
+    if ohio:
+        links = [(x['url'], x['scope']) for x in o.get('sources', []) if x.get('url', '').startswith('https://')]
+    else:
+        links.append((v['source_url'], v['source_label']) if v.get('source_url') else (s['list_url'], s['list_label']))
+        links += [(x['url'], x['scope']) for x in v.get('sources', []) if x.get('url', '').startswith('https://') and x['url'] not in [u for u, _ in links]]
+    lines = ''.join(f'<li>{_out(u, l)}</li>' for u, l in dict.fromkeys(links))
+    lic = (f'<p>Ohio bingo license {escape(o["license_number"])}' + (f' ({escape(o["license_type"])})' if o.get('license_type') else '') + '</p>'
+           if o.get('license_number') else '')
+    notes = ''.join(f'<p>{escape(n)}</p>' for n in (o.get('notes') if ohio else v.get('notes')) or [])
+    return (f'<section class="hall-box hall-sources" aria-labelledby="source-title"><h2 id="source-title">Where this comes from</h2>'
+            f'<p>Checked {_date_label(v["reviewed_on"])}.</p>{lic}' + (f'<ul>{lines}</ul>' if lines else '') + notes + '</section>')
+
+
+def _hall_page(v, s, path, nearby, town_page, style, analytics, generated_on, ohio=False):
+    """One place's page. nearby: [(listing, its path, miles)]. town_page: whether the town has its own page."""
+    up = '../../../'
+    url = f'{SITE}/{path}'
+    name, town, state = v['name'], v['city'], s['name']
+    days = [DAY_NAMES[d] for d in _week_order(x['day'] for x in v['sessions'])] or [DAY_NAMES[d] for d in v.get('license_days', ())]
+    kind = 'Senior center bingo' if v.get('kind') == 'senior_center' else 'Bingo'
+    title = _hall_title(v, s)
+    description = (f'{kind} at {name}, {_street(v)}, {town}, {s["code"]}' + (f': {_and(days)}' if days else '')
+                   + '. Game times, phone, directions and the source, free on Find Bingo.')
+    if len(description) > 165:
+        description = f'{kind} at {name} in {town}, {s["code"]}: game days, times, phone and directions. Free on Find Bingo.'
+    if len(description) > 165:
+        description = description[:162].rsplit(' ', 1)[0] + '…'
+    lead = (f'{kind} in {town}, {state}' + (f', on {_and(days)}' if days else '') + '. Call ahead before you go.')
+    events = hall_events(v, url, generated_on)
+    state_home = f'{up}{SLUGS[s["code"]]}/'
+    trail = [{'@type': 'ListItem', 'position': 1, 'name': 'Find Bingo', 'item': SITE + '/'},
+             {'@type': 'ListItem', 'position': 2, 'name': f'Bingo in {state}', 'item': f'{SITE}/{SLUGS[s["code"]]}/'}]
+    if town_page:
+        trail.append({'@type': 'ListItem', 'position': 3, 'name': f'Bingo in {town}', 'item': f'{SITE}/{SLUGS[s["code"]]}/{_slug(town)}/'})
+    trail.append({'@type': 'ListItem', 'position': len(trail) + 1, 'name': name, 'item': url})
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': trail}
+    if v.get('phone'):
+        call = f'<a class="solid" href="tel:{re.sub(r"[^0-9]", "", v["phone"])}">{_ic("phone")}Call {escape(v["phone"])}</a>'
+    else:
+        call = f'<a class="solid" href="{escape(_maps(name + " " + v["address"]))}" target="_blank" rel="noopener noreferrer">{_ic("search")}Look up phone number ↗</a>'
+    directions = 'https://www.google.com/maps/dir/?api=1&destination=' + quote(v['address'], safe='')
+    o = v.get('oh') or {}
+    report = f'<a href="{escape(_report(v))}">Report a change</a>'
+    if ohio:
+        report = f'<a href="../../#{escape(v["id"])}">See it on the Ohio finder</a> · ' + report
+        if v.get('kind') != 'senior_center':
+            report += (f' · <a href="{escape(OHIO_CLAIM + "?hall=" + quote(name, safe="") + "&town=" + quote(town, safe=""))}" '
+                       'target="_blank" rel="noopener noreferrer">Run this game? Claim it ↗</a>')
+    card = (f'<article class="hall" id="{escape(v["id"])}" data-name="{escape(name)}" data-url="{url}">'
+            f'<p><span class="badge">{kind}</span></p>'
+            + (_ohio_notice(o) if ohio else '')
+            + f'<p class="address">{_ic("pin")}{escape(v["address"])} · {escape(_area(v["county"]))}</p>'
+            f'<div class="big-actions">{call}<a class="outline" href="{escape(directions)}" target="_blank" rel="noopener noreferrer">{_ic("route")}Directions ↗</a></div>'
+            f'<p class="small-links"><a href="{escape(_maps(v["address"]))}" target="_blank" rel="noopener noreferrer">See it on a map ↗</a></p>'
+            f'<h2>{_ic("cal")}Bingo games</h2><div class="when">{_hall_games(v, s, ohio)}</div>'
+            f'<p class="small-links">{report}</p></article>')
+    body = card + _next_dates(v, generated_on) + _hall_sources(v, s, ohio)
+    if nearby:
+        body += (f'<section class="hall-box nearby-box" aria-labelledby="near-title"><h2 id="near-title">{_ic("pin")}More bingo near {escape(name)}</h2><ul class="nearby">'
+                 + ''.join(f'<li><a href="{up}{p}">{escape(r["name"])}</a>, {escape(r["city"])}' + (f', {r["state"]}' if r['state'] != v['state'] else '')
+                           + f' · {"under 1 mile" if m < 1 else f"about {round(m)} mile" + ("" if round(m) == 1 else "s")}</li>' for r, p, m in nearby)
+                 + '</ul><p class="small">Distances are straight-line miles.</p></section>')
+    links = ([f'<a href="../">All bingo in {escape(town)}</a>'] if town_page else []) + [
+        f'<a href="{state_home}">{"The Ohio Bingo Finder" if ohio else "All bingo in " + escape(state)}</a>',
+        f'<a href="{up}">Search every state by ZIP code</a>']
+    body += f'<p class="small-links">{" · ".join(links)}</p>'
+    ld = '\n' + _json_ld(crumbs)
+    if events:
+        ld += '\n<script type="application/ld+json" id="games-ld">' + json.dumps(events, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+    brand = (f'<a href="{up}">FindBingo.org</a> · <a href="{state_home}">{escape(state)}</a>'
+             + (f' · <a href="../">{escape(town)}</a>' if town_page else ''))
+    tail = (f'{_footer(generated_on, up)}{CARD_ACTIONS}{HALL_DATES_SCRIPT if events else ""}<script>{analytics}</script></body></html>\n')
+    page_body = (f'<body id="top">{ICONS}<a class="skip" href="#{escape(v["id"])}">Skip to the games</a>'
+                 f'<header>{BALLS}<p class="brand">{brand}</p><h1>{escape(name)}</h1><p class="lead">{escape(lead)}</p></header>'
+                 f'<main>{body}</main>{tail}')
+    css = re.search(r'<style>(.*?)</style>', style, re.S).group(1) + HALL_CSS
+    head = (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(description)}">\n<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Find Bingo"><meta property="og:title" content="{escape(name)}">'
+            f'<meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/ohio/assets/vhg-logo.png">\n'
+            f'<style>{_prune_css(css, page_body)}</style>' + ld + '\n</head>')
+    # No counts (Travis's rule); a place's own name or street ("777 Bingo Hall") is not one.
+    assert not COUNT_WORDS.search((title + description + lead).replace(name, '').replace(_street(v), '')), (v['id'], title)
+    return head + page_body
+
+
+def _nearby(v, pool, paths):
+    """The HALL_NEARBY nearest other places in pool within HALL_NEARBY_MILES, nearest first."""
+    here = _point(v)
+    if not here:
+        return []
+    near = []
+    for r in pool:
+        if r['id'] == v['id']:
+            continue
+        at = _point(r)
+        if at:
+            m = _miles(here, at)
+            if m <= HALL_NEARBY_MILES:
+                near.append((m, r['name'].lower(), r['id'], r))
+    return [(r, paths[r['id']], m) for m, _, _, r in sorted(near)[:HALL_NEARBY]]
+
+
+def hall_pages(venues, ohio_rows, states, style, analytics, generated_on, ohio_as_of, town_slugs):
+    """({national page file: html}, {Ohio page file: html}). town_slugs: {'texas/san-antonio/', 'ohio/columbus/', ...}
+    the town pages, so a hall page links its town's page only where there is one."""
+    by_code = {s['code']: s for s in states}
+    paths = hall_paths(venues, ohio_rows)
+    HALL_PATHS.clear()
+    HALL_PATHS.update(paths)
+    national, ohio = {}, {}
+    for v in venues:
+        p = paths[v['id']]
+        national[p + 'index.html'] = _hall_page(v, by_code[v['state']], p, _nearby(v, venues, paths), p.rsplit('/', 2)[0] + '/' in town_slugs,
+                                                style, analytics, generated_on)
+    for r in ohio_rows:
+        p = paths[r['id']]
+        ohio[p + 'index.html'] = _hall_page(r, by_code['OH'], p, _nearby(r, ohio_rows + venues, paths), p.rsplit('/', 2)[0] + '/' in town_slugs,
+                                            style, analytics, ohio_as_of, ohio=True)
+    return national, ohio
 
 
 def _day_page(s, d, rows, town_pages, day_pages, style, analytics, generated_on, ohio=False):
@@ -1672,7 +2103,7 @@ def _day_page(s, d, rows, town_pages, day_pages, style, analytics, generated_on,
         body += _map_box('../../', f'the {day} bingo listed below')
     body += (_sort_bar('By town') + '<div id="listings">' + ''.join(
         f'<section aria-labelledby="town-{_slug(t)}"><h2 id="town-{_slug(t)}">{escape(t)}</h2><div class="grid">'
-        + ''.join(card(r, s, pick=d) for r in towns[t]) + '</div><p class="top">'
+        + ''.join(card(r, s, pick=d, up='../../') for r in towns[t]) + '</div><p class="top">'
         + (f'<a href="../{_slug(t)}/">All bingo in {escape(t)}, day by day</a> · ' if t in town_pages else '')
         + '<a href="#top">Back to the top</a></p></section>' for t in order) + '</div>')
     body += (f'<p class="small-links"><a href="../">All bingo in {escape(name)}</a> · <a href="../../">Search every state by ZIP code</a></p>'
@@ -1738,7 +2169,7 @@ def _state_page(s, states, rows, style, analytics, generated_on, landing, ads=()
             body += _map_box('../', f'the {name} bingo listed below')
         body += _sort_bar('By county') + '<div id="listings">' + ''.join(
             f'<section aria-labelledby="county-{_slug(c)}"><h2 id="county-{_slug(c)}">{escape(_area(c))}</h2><div class="grid">'
-            + ''.join(card(r, s) for r in rows if r['county'] == c) + '</div><p class="top"><a href="#top">Back to the top</a></p></section>'
+            + ''.join(card(r, s, up='../') for r in rows if r['county'] == c) + '</div><p class="top"><a href="#top">Back to the top</a></p></section>'
             for c in counties) + '</div>'
     else:
         body += (f'<div id="listings"><p class="empty">We have not listed any {escape(name)} games yet. '

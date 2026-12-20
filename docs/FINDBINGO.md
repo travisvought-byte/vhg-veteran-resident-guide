@@ -48,7 +48,7 @@ HTML by county with "Jump to your county" links. Indiana's page lists licenses c
 The home page's state buttons link to these pages (with the lists loaded, the finder still shows the state
 in place), they are in `sitemap.xml`, and short addresses such as findbingo.org/mi or /FL forward to them
 (`_redirects`). The home page carries WebSite markup naming Veteran Home Guardians as publisher; state
-pages carry breadcrumb markup. Event markup is on the town pages (below), for weekly games only.
+pages carry breadcrumb markup. Event markup is on the hall pages (one Event per game date) and the town and day pages, for weekly games only.
 
 **No counts.** Travis's rule (November 16, 2026): never state how many halls, places, groups or counties
 are listed, anywhere on the site. `tests/findbingo.cjs` checks the state pages and the finder's wording.
@@ -194,6 +194,44 @@ searching "bingo near me", "bingo tonight", a weekday ("bingo tuesday night near
 - `tests/findbingo.cjs` checks every town page (sitemap, canonical, title and description limits, no counts, at least
   three listings, day-by-day list, links, visit counter, the state page's link) and every Event (address, organizer,
   weekday, no fixed date or price, points at a listing on the page), and runs the date script.
+
+## Hall pages (added December 20, 2026)
+
+Find Bingo is the family's busiest site and search sends about a third of its visits. Google shows event results only for
+"pages that focus on a single event", and "each event MUST have a unique URL (a leaf page) and markup on that URL"
+([Google's event structured data guide](https://developers.google.com/search/docs/appearance/structured-data/event), read
+December 20, 2026). Town and day pages list many games, so every place now has its own page.
+
+- **Which places.** Every listing with game days: every national listing (`load_venues`) and every Ohio record a town page
+  could list (`ohio_venues`: games and senior centers with bingo, and licensed halls with weekdays on their license). Licensed
+  groups with no game days (Indiana, Mississippi, Montana, New Mexico) stay on their state pages.
+- **Address.** `state/town/place/`, for example https://www.findbingo.org/michigan/mikado/mikado-township-hall/ and
+  https://www.findbingo.org/ohio/marengo/american-legion-post-710/ (`hall_paths`). The place part is the name; two places of
+  one name in a town add their street. National pages go to both copies like the town pages; Ohio's only to
+  `bingo-site/findbingo/ohio/`. A town without a town page still gets the folder; its hall pages link the state page instead.
+- **What a page shows** (`_hall_page`): the name, street address and county, Call (the published phone, else a phone
+  lookup), Directions (Google Maps directions) and See it on a map, each game the list gives (day; the list's hours, a start
+  time alone or "call for time"; the session's label and organizer), Ohio's posted schedule (doors, early birds), price, who
+  can come, hours, access and rides where the record holds them, "Next game dates" for weekly games with a posted start, the
+  sources with the date checked, Report a change (Ohio: the finder, claim), up to six other places within 40 miles, and links
+  to the town page (if any), the state page or the Ohio finder, and the ZIP search. Share and Add to calendar come from
+  `card-actions.js` (they now share and save the hall page). The page carries only the CSS rules it uses (`_prune_css`) and
+  no map, so it stays light on phones; AdSense loads on the findbingo.org copy as on every page there.
+- **Event markup** (`hall_events`): one Event per game date for the next two weeks ("add a separate Event element for each
+  performance"), only for weekly games with a posted start time and no "some weeks" label, schedule note, secondhand source
+  or state notice, at places whose who-may-come wording names no membership, joining or registration (Google: events that
+  need a membership or invitation are ineligible). Each holds `name`, `description`, `startDate` (local time, ISO 8601),
+  `endDate` only where the list gives an end, `eventStatus`, `eventAttendanceMode`, `location` (Place with PostalAddress,
+  and `geo` only at a street-address point), `organizer` and `url` (the page). No price, image or performer: the lists give
+  none. The build dates the events from its own "today" (the newest check date, so `--check` is stable), and
+  `HALL_DATES_SCRIPT` moves the visible dates and the markup to the visitor's next two weeks. Town and day pages keep their
+  `eventSchedule` markup, now with each game's `url` at its hall page, so a game is one event with one address.
+- **Links in.** The name on every results card links the hall page: state, town and day pages in the HTML (`_hall_name`),
+  the national finder from `data.json` (`page`), the Ohio finder from `FB_HALLS` (read by the card script).
+- **Sitemap.** Every hall page, with `lastmod` from its own listing's check date (`hall_index`, `page_dates`).
+- `tests/findbingo-halls.cjs` (part of `npm test`) checks every hall page (address, canonical, title and description
+  lengths, phone, source and date, directions and map links, links that work, visit counter, size), every Event against
+  the list, the sitemap, the date script, calendar and share, and the links from the finder and the cards.
 
 ## Ohio town pages (added November 27, 2026)
 

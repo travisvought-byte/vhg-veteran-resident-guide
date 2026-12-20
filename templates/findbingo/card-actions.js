@@ -11,8 +11,12 @@ function count(path){try{document.dispatchEvent(new CustomEvent('vhg:search',{de
 function next(li){var now=new Date(),mins=now.getHours()*60+now.getMinutes(),best=null;
  li.forEach(function(x){var day=+x.dataset.day,t=x.dataset.start,st=+t.slice(0,2)*60+ +t.slice(3,5),n=(day-now.getDay()+7)%7;if(!n&&st<=mins)n=7;
   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);if(!best||d<best.d||+d===+best.d&&t<best.t)best={d:d,t:t,end:x.dataset.end||'',day:day}});return best}
-function details(a){var name=a.querySelector('h3,h2').textContent.trim(),ad=a.querySelector('.address'),addr=ad&&ad.firstChild?ad.firstChild.textContent:'',phone=a.querySelector('a[href^="tel:"]');
- var url=location.href.split('#')[0]+'#'+a.id;return {name:name,addr:addr.split(' · ')[0].trim(),phone:phone?phone.textContent.replace(/^Call /,''):'',url:url}}
+// A listing with its own page (findbingo.org/texas/san-antonio/bingo-barn/) shares and saves that page; others the card itself.
+function details(a){var name=a.dataset.name||a.querySelector('h3,h2').textContent.trim(),ad=a.querySelector('.address'),addr=ad?ad.textContent:'',phone=a.querySelector('a[href^="tel:"]'),own=a.querySelector('a.hall-link');
+ var url=a.dataset.url||(own?own.href:location.href.split('#')[0]+'#'+a.id);return {name:name,addr:addr.split(' · ')[0].trim(),phone:phone?phone.textContent.replace(/^Call /,''):'',url:url}}
+// The Ohio finder draws its cards from its own records; FB_HALLS ({id: 'town/place/'}) gives each its page, linked from the name.
+function ownPage(a){var p=window.FB_HALLS&&window.FB_HALLS[a.id],h=a.querySelector('h3');if(!p||!h||a.querySelector('a.hall-link'))return;
+ var x=document.createElement('a');x.className='hall-link';x.href=p;while(h.firstChild)x.appendChild(h.firstChild);h.appendChild(x)}
 function ics(a,g){var i=details(a),end=g.end&&g.end>g.t?g.end:'',lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FindBingo.org//Bingo listing//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
  'UID:'+a.id+'-'+BY[g.day]+'@findbingo.org','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+stamp(g.d,g.t)].concat(end?['DTEND:'+stamp(g.d,end)]:[],
  ['RRULE:FREQ=WEEKLY;BYDAY='+BY[g.day],'SUMMARY:'+esc('Bingo at '+i.name),'LOCATION:'+esc(i.addr),
@@ -22,7 +26,7 @@ function google(a,g){var i=details(a),end=g.end&&g.end>g.t?g.end:g.t;
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Bingo at '+i.name)+'&dates='+stamp(g.d,g.t)+'/'+stamp(g.d,end)
   +'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+BY[g.day])+'&location='+encodeURIComponent(i.addr)+'&details='+encodeURIComponent('Call ahead to confirm before you go.'+(i.phone?' Phone: '+i.phone+'.':'')+' Listing: '+i.url)}
 function say(a,msg){var s=a.querySelector('.card-said');if(s)s.textContent=msg}
-function addTo(a){var row=a.querySelector('.small-links');if(!row||a.dataset.actions)return;a.dataset.actions='1';
+function addTo(a){ownPage(a);var row=a.querySelector('.small-links');if(!row||a.dataset.actions)return;a.dataset.actions='1';
  var li=[].slice.call(a.querySelectorAll('ul.sessions[data-weekly] li[data-day][data-start]')),g=li.length?next(li):null,html='';
  if(g)html+='<button type="button" class="card-act" data-act="ics">Add '+DAYS[g.day]+'&rsquo;s game to my calendar</button>'
   +'<a class="card-act" data-act="google" href="'+google(a,g).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">Google Calendar ↗</a>';
