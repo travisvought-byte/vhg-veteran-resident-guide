@@ -24,16 +24,18 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.49.1
       - name: Missouri
+        if: hashFiles('sources/bingo-raw/midwest/out/missouri-finder.json') == ''
         continue-on-error: true
         run: |
           O=sources/bingo-raw/midwest/out; mkdir -p $O
           python3 scripts/read_missouri_finder.py $O/missouri-finder.json 2>&1 | tee $O/missouri-read.log
           python3 scripts/import_missouri_bingo.py $O/missouri-finder.json --reviewed $(date -u +%F) --out $O/missouri-bingo-sessions.json 2>&1 | tee $O/missouri-import.log
       - name: Mississippi
+        if: hashFiles('sources/bingo-raw/midwest/out/ms-layer.json') == '' && hashFiles('sources/bingo-raw/midwest/out/mississippi-bingo-licenses.json') == ''
         continue-on-error: true
         run: |
           O=sources/bingo-raw/midwest/out; mkdir -p $O
-          python3 -c "import asyncio,json,sys; sys.path.insert(0,'scripts'); import import_mississippi_bingo as m; json.dump(asyncio.run(m._read_map('/usr/bin/google-chrome')), open('$O/ms-layer.json','w'))" 2>&1 | tee $O/ms-read.log
+          python3 sources/bingo-raw/midwest/read_midwest.py mississippi $O 2>&1 | tee $O/ms-read.log
           python3 scripts/import_mississippi_bingo.py --saved $O/ms-layer.json --reviewed $(date -u +%F) 2>&1 | tee $O/ms-import.log
           cp data/public/mississippi-bingo-licenses.json $O/ && git checkout -- data/public/mississippi-bingo-licenses.json
       - name: Wisconsin

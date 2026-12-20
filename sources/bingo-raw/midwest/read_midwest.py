@@ -31,12 +31,14 @@ def michigan(out):
             log(out, 'MI: human check or block page; stopped')
             return
         sel = page.get_by_label('Look Up Bingo Games by County')
-        counties = [o for o in sel.locator('option').all_inner_texts() if o.strip() and not o.startswith('Search by')]
+        opts = page.evaluate("""() => [...document.querySelectorAll('#countySelect option')].map(o => [o.value, o.textContent.trim()])""")
+        values = {t: v for v, t in opts if v and not t.startswith('Search by')}
+        counties = list(values)
         log(out, f'MI: {len(counties)} counties in the lookup')
         result = {'read_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'url': MI, 'counties': {}}
         for county in counties:
             got = None
-            for attempt in range(4):
+            for attempt in range(3):
                 caught = []
 
                 def keep(resp):
@@ -48,9 +50,9 @@ def michigan(out):
                             caught.append({'url': resp.url, 'status': resp.status, 'error': str(e)})
                 page.on('response', keep)
                 try:
-                    sel.select_option(label=county)
+                    sel.select_option(value=values[county])
                     page.get_by_role('button', name='Select County').click()
-                    for _ in range(60):
+                    for _ in range(30):
                         page.wait_for_timeout(500)
                         if caught:
                             break
@@ -63,7 +65,7 @@ def michigan(out):
                     got = {'responses': caught, 'page_text': page.locator('main').inner_text()}
                     break
                 log(out, f'MI {county}: attempt {attempt + 1} failed ({[c.get("status") for c in caught]})')
-                page.wait_for_timeout(15000 * (attempt + 1))
+                page.wait_for_timeout(8000 * (attempt + 1))
             result['counties'][county] = got
             log(out, f'MI {county}: {"ok" if got else "FAILED"}')
             page.wait_for_timeout(2500)
@@ -92,24 +94,28 @@ def wisconsin(out, terms=('a', 'e', 'i', 'o', 'u', 'y', 'VFW', '#', '1', '2', '3
             total = int(m.group(1)) if m else 0
             got = []
             pg = 1
-            prev = None
             while True:
-                page.goto(f'{WI}?ActiveBingoOccasionGrid-page={pg}&ActiveBingoOccasionGrid-size=200', timeout=90000,
-                          wait_until='networkidle')
                 rows = page.evaluate(rows_js)
-                if not rows or (got and rows[0] == prev):
-                    break
-                prev = rows[0]
                 got += rows
-                if len(got) >= total:
+                if len(got) >= total or not rows:
+                    break
+                nxt = page.locator(f'a[href$="ActiveBingoOccasionGrid-page={pg + 1}"]').first
+                if not nxt.count():
+                    log(out, f'WI "{term}": no link to page {pg + 1}')
+                    break
+                nxt.click()
+                page.wait_for_load_state('networkidle')
+                info2 = page.locator('.k-pager-info').inner_text() if page.locator('.k-pager-info').count() else ''
+                if not info2.startswith(f'{pg * 50 + 1} '):
+                    log(out, f'WI "{term}": page {pg + 1} did not load ({info2!r})')
                     break
                 pg += 1
-                if pg > 200:
-                    break
             counts[term] = {'site_total': total, 'read': len(got)}
             log(out, f'WI "{term}": site says {total}, read {len(got)} ({info!r})')
             allrows += got
             page.wait_for_timeout(1500)
+        page.goto(WI.replace('search', 'googlemap') + '?org=VFW', timeout=90000, wait_until='networkidle')
+        (out / 'wi-googlemap-vfw.html').write_text(page.content())
         b.close()
     seen, uniq = set(), []
     for r in allrows:
@@ -127,5 +133,32 @@ def wisconsin(out, terms=('a', 'e', 'i', 'o', 'u', 'y', 'VFW', '#', '1', '2', '3
     log(out, f'WI: {len(uniq)} unique occasions')
 
 
+def mississippi(out):
+    out.mkdir(parents=True, exist_ok=True)
+    url = 'https://app.mapline.com/map/map_707213b0/K3l2SldYemdVcnJSYkF4c0RUWWE2YzRubkZmR2IrRnNWYjJqel'
+    found = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='chrome', args=['--no-sandbox'])
+        page = b.new_page()
+
+        def keep(resp):
+            if '/layers/' in resp.url and 'DataSource' in resp.url:
+                try:
+                    found.append(json.loads(resp.text()))
+                except Exception:  # noqa: BLE001
+                    pass
+        page.on('response', keep)
+        page.goto(url, wait_until='load', timeout=90000)
+        for _ in range(90):
+            if found:
+                break
+            page.wait_for_timeout(1000)
+        page.wait_for_timeout(3000)
+        b.close()
+    if found:
+        (out / 'ms-layer.json').write_text(json.dumps(found[0]))
+    log(out, f'MS: {len(found)} data layers caught')
+
+
 if __name__ == '__main__':
-    {'michigan': michigan, 'wisconsin': wisconsin}[sys.argv[1]](pathlib.Path(sys.argv[2]))
+    {'michigan': michigan, 'wisconsin': wisconsin, 'mississippi': mississippi}[sys.argv[1]](pathlib.Path(sys.argv[2]))
