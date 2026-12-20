@@ -1143,6 +1143,26 @@ Fairgrounds), found from bingonearmetoday.com's state guides, which are used as 
 pages do not print (Buffalo's St. Charles Hall, San Diego Post 6) come from the U.S. Census Bureau geocoder, read
 through the fetch tool. Leads held out are named in each state's registry note.
 
+**East pass, December 20, 2026 (11 places, Massachusetts, New Jersey and Pennsylvania).** Visitors' ZIP searches in
+Pennsylvania, New Jersey, Illinois, Colorado, Massachusetts and Texas came back thin or empty in the week before. Parish
+bulletins (sponsors.bonventure.net, files.ecatholic.com, church-bulletin.org) and town council-on-aging pages gave the
+most; discovermass.com gives each parish's own site. Each place was read December 20, 2026:
+
+- **Massachusetts (3):** Concord Council on Aging at the Harvey Wheeler Community Center (Wednesdays at 1 p.m.), the
+  Upton Center (Thursdays 1 to 3 p.m.) and Sacred Heart-St. Catherine of Sweden Parish, Worcester (Fridays).
+- **New Jersey (6):** Church of the Visitation, Brick (Tuesdays 11 a.m.); Our Lady of Mount Carmel, Lyndhurst (Thursdays
+  and Sundays); St. Helena, Edison (Thursday, Saturday and Sunday); St. Ambrose, Old Bridge (Wednesday morning, and
+  Saturday, Sunday and Monday nights); St. Elizabeth Ann Seton, Whiting (Mondays 12:30 p.m.); Church of the Holy
+  Trinity, Bridgewater (Fridays).
+- **Pennsylvania (2):** Our Lady of Perpetual Help's Wednesday afternoon 55+ bingo at St. Mary of the Assumption,
+  Glenshaw (call for time: the parish's bingo page and calendar give different times), and Holy Guardian Angels,
+  Reading (Sundays; back January 17, 2027 after a holiday break).
+
+Illinois (Chicago still has none), Colorado and Texas gained nothing; Texas already loads the state's hall locator. The
+Massachusetts Lottery's bingo locations page needs a browser. Leads held out or still to check are named in
+data/bingo-sources/registry.json. The new listings use their ZIP code point until the street-address geocode workflow
+next runs.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
