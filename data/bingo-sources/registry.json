@@ -566,8 +566,9 @@
           "label": "Michigan Charitable Gaming Division: Find a Weekly Bingo",
           "url": "https://www.michigan.gov/cg/panel-links-and-change-forms/links/find-a-weekly-bingo",
           "status": "loaded",
-          "checked_on": "2026-11-15",
-          "script": "manual: read the Find a Weekly Bingo lookup county by county (docs/FINDBINGO.md)"
+          "checked_on": "2026-12-20",
+          "script": "manual: read the Find a Weekly Bingo lookup county by county (docs/FINDBINGO.md)",
+          "note": "Read December 20, 2026 county by county (all 71 counties in the lookup answered) in a headless browser. The lookup now lists game times inside a window of about two weeks: the same game shows twice when it falls twice in that window, and games on December 24, 25 and 31 are mostly missing. So a hall or a game missing from one read is not evidence that its license lapsed, and nothing was taken down; 55 listed halls and some Thursday and Friday games did not show on December 20 and stay listed (still reviewed November 15). Recheck them in January, away from holidays. Added 6 halls (Clinton County now answers). The state list shows the Omni Center, Rapid River, at both 10574 and 10584 North Main with the same game; only 10574 is listed."
         }
       ],
       "next": "Refresh from the state list on schedule."
@@ -623,9 +624,9 @@
           "label": "Mississippi map of charitable gaming licensees",
           "url": "https://app.mapline.com/map/map_707213b0/K3l2SldYemdVcnJSYkF4c0RUWWE2YzRubkZmR2IrRnNWYjJqel",
           "status": "loaded",
-          "checked_on": "2026-11-17",
+          "checked_on": "2026-12-20",
           "script": "scripts/import_mississippi_bingo.py",
-          "note": "Not reread December 20, 2026 (the map needs a headless browser). Its two licenses that expired November 30, 2026 (Pass Christian, Gautier) drop off the site by their expiration dates."
+          "note": "Reread December 20, 2026 in a headless browser: the map is still dated September 29, 2026 and lists the same 46 bingo licensees. Its two licenses that expired November 30, 2026 (Pass Christian, Gautier) drop off the site by their expiration dates; nothing else changed."
         }
       ],
       "next": "Refresh from the state list; add organizer schedules for game days."
@@ -648,8 +649,9 @@
           "label": "Missouri Gaming Commission: Find Local Bingo Games",
           "url": "https://www.mgc.dps.mo.gov/BingoWebLocal/frmWebFindLocalBingoGame.aspx",
           "status": "loaded",
-          "checked_on": "2026-11-19",
-          "script": "scripts/read_missouri_finder.py + scripts/import_missouri_bingo.py"
+          "checked_on": "2026-12-20",
+          "script": "scripts/read_missouri_finder.py + scripts/import_missouri_bingo.py",
+          "note": "Read December 20, 2026 (all 17 pages, 164 games at 133 halls). James Bledsoe Post 26 American Legion (Mexico) and K C 1061 Inc (Boonville) are off the list and are hidden in data/hidden-listings.json. The importer now reads a range such as \"2nd -5th\" as every week from the second to the fifth."
         }
       ],
       "next": "Refresh from the state list on schedule."
@@ -1143,8 +1145,8 @@
           "label": "Wisconsin Department of Administration: Active Bingo Occasion Search",
           "url": "https://charitable.wi.gov/bingooccasion/search",
           "status": "loaded",
-          "checked_on": "2026-11-23",
-          "note": "Every licensed occasion with group, place, street address, ZIP, date and start time. Read in a browser (the shell proxy refuses the host), saved as a CSV, then turned into weekly patterns by the importer. Search by organization-name letters; a blank filter is refused. Nov 23 read: 2916 occasions, 11/24/2026 to 12/21/2027.",
+          "checked_on": "2026-12-20",
+          "note": "Every licensed occasion with group, place, street address, ZIP, date and start time. Read December 20, 2026 in a headless browser (the shell proxy refuses the host): 18 organization-name searches (each vowel, y, VFW, # and each digit), every row of each, 2,908 occasions from 12/21/2026 to 12/28/2027. Added 13 places. Hidden: VFW #6279 (Adams), Boscobel Community Foundation (Boscobel) and Racine County Cio Building Fund (Racine Labor Center), which have no occasions left. Sixteen listed places have only a few occasions left, ending between December 21, 2026 and February 12, 2027 (licenses not renewed yet): Oxford, Cudahy, Camp Douglas, Merrill, Stevens Point, Racine (Memorial Hall), Janesville, Cumberland, Winter, Viroqua, Genoa City, Superior, Star Prairie, and the three Elks Lodge #400 places (Menomonee Falls, Pewaukee, Waukesha). They stay listed; recheck them in February. Left out as uncertain: Born Abel at Smilin Moose Lodge, 601 2nd St, whose state row says Hudson with Mosinee's ZIP code 54455.",
           "script": "scripts/import_wisconsin_bingo.py"
         }
       ],
