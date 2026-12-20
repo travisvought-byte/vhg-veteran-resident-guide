@@ -133,7 +133,22 @@
         "reviewed_on": "2026-10-20",
         "selection": "Use the county’s current published office number; retain the conflicting 2024–2025 directory value."
       }
-    ]
+    ],
+    "address": "575 US Hwy 52 South, Wadesboro, NC 28170",
+    "hours": "Monday through Friday 8:30 a.m. to 5 p.m.; some walk-in services until 4:30 p.m.",
+    "address_evidence": {
+      "source_url": "https://www.co.anson.nc.us/181/Veteran-Services",
+      "source_title": "Anson County: Veteran Services",
+      "listing_name": "Veteran Services",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_county_page",
+      "fields_supported": [
+        "office street address",
+        "office hours"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
+    }
   },
   {
     "state": "NC",
@@ -223,6 +238,19 @@
       "source_period": "2024–2025",
       "county_list_source_url": "https://www.ncdhhs.gov/divisions/social-services/local-dss-directory",
       "selection": "Office phone from the county heading in the full official directory; not telephone-confirmed."
+    },
+    "address": "1308 Highland Dr #104, Washington, NC 27983",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/documents/files/services-county/open",
+      "source_title": "NCDMVA Resource Guide — County Veterans Service Offices (undated)",
+      "listing_name": "Beaufort County",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
     }
   },
   {
@@ -245,6 +273,19 @@
       "selection": "County assignment read from the official page’s embedded map data; phone from the same page’s text office table.",
       "phone_source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
       "county_mapping_source": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers"
+    },
+    "address": "1023 US 17 South, Suite 2, Elizabeth City, NC 27909",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
+      "source_title": "NC DMVA: Veterans Service Centers",
+      "listing_name": "Elizabeth City Veterans Service Center",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
     }
   },
   {
@@ -559,7 +600,20 @@
         "reviewed_on": "2026-10-20",
         "selection": "Current center main phone replaces the older center/outreach contact; confirm outreach arrangements directly."
       }
-    ]
+    ],
+    "address": "1027 Hwy 70 W., Suite 202, Garner, NC 27529",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
+      "source_title": "NC DMVA: Veterans Service Centers",
+      "listing_name": "Garner Veterans Service Center",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
+    }
   },
   {
     "state": "NC",
@@ -1158,6 +1212,19 @@
       "selection": "County assignment read from the official page’s embedded map data; phone from the same page’s text office table.",
       "phone_source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
       "county_mapping_source": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers"
+    },
+    "address": "3802 Clemmons Road, Suite C, Clemmons, NC 27012",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
+      "source_title": "NC DMVA: Veterans Service Centers",
+      "listing_name": "Clemmons Veterans Service Center",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
     }
   },
   {
@@ -1295,7 +1362,20 @@
         "reviewed_on": "2026-10-20",
         "selection": "Current center main phone replaces the older center/outreach contact; confirm outreach arrangements directly."
       }
-    ]
+    ],
+    "address": "427 Main Street, Canton, NC 28716",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
+      "source_title": "NC DMVA: Veterans Service Centers",
+      "listing_name": "Canton Veterans Service Center",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
+    }
   },
   {
     "state": "NC",
@@ -1882,6 +1962,21 @@
       "county_list_source_url": "https://www.ncdhhs.gov/divisions/social-services/local-dss-directory",
       "selection": "Office phone from the county heading in the full official directory; not telephone-confirmed.",
       "phone_source_url": "https://www.lincolncountync.gov/140/Veterans-Services"
+    },
+    "address": "302 North Academy St., Lincolnton, NC 28092",
+    "hours": "Monday through Friday 8 am - 5 pm",
+    "address_evidence": {
+      "source_url": "https://www.lincolncountync.gov/140/Veterans-Services",
+      "source_title": "Lincoln County: Veterans Services",
+      "listing_name": "Veterans Services",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_county_page",
+      "fields_supported": [
+        "office street address",
+        "office hours"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
     }
   },
   {
@@ -3011,7 +3106,20 @@
         "reviewed_on": "2026-10-20",
         "selection": "Current center main phone replaces the older center/outreach contact; confirm outreach arrangements directly."
       }
-    ]
+    ],
+    "address": "427 Main Street, Canton, NC 28716",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
+      "source_title": "NC DMVA: Veterans Service Centers",
+      "listing_name": "Canton Veterans Service Center",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
+    }
   },
   {
     "state": "NC",
@@ -3078,7 +3186,20 @@
         "reviewed_on": "2026-10-20",
         "selection": "Current center main phone replaces the older center/outreach contact; confirm outreach arrangements directly."
       }
-    ]
+    ],
+    "address": "3740 S Evans Street, Suite A, Greenville, NC 27834",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
+      "source_title": "NC DMVA: Veterans Service Centers",
+      "listing_name": "Greenville Veterans Service Center",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
+    }
   },
   {
     "state": "NC",
@@ -3390,7 +3511,20 @@
         "reviewed_on": "2026-10-20",
         "selection": "Current center main phone replaces the older center/outreach contact; confirm outreach arrangements directly."
       }
-    ]
+    ],
+    "address": "1901 Tarboro Street SW, Suite 202, Wilson, NC 27893",
+    "address_evidence": {
+      "source_url": "https://www.milvets.nc.gov/divisions/veterans-affairs/veterans-service-centers",
+      "source_title": "NC DMVA: Veterans Service Centers",
+      "listing_name": "Wilson Veterans Service Center",
+      "reviewed_on": "2026-12-20",
+      "review_method": "official_directory_listing",
+      "fields_supported": [
+        "office street address"
+      ],
+      "direct_agency_confirmation": false,
+      "access_method": "page text read 2026-12-20"
+    }
   },
   {
     "state": "NC",

@@ -37,7 +37,6 @@ export const STATES=Object.freeze({
   "VI": "U.S. Virgin Islands",
   "MP": "Northern Mariana Islands",
   "AS": "American Samoa",
-  "ID": "Idaho",
   "MA": "Massachusetts",
   "AK": "Alaska",
   "KS": "Kansas",
@@ -56,7 +55,8 @@ export const STATES=Object.freeze({
   "MT": "Montana",
   "AL": "Alabama",
   "NV": "Nevada",
-  "NM": "New Mexico"
+  "NM": "New Mexico",
+  "ID": "Idaho"
 });
 export const STATE_FILES=Object.freeze({
   "OH": [
@@ -203,10 +203,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/american-samoa-resources.json",
     "data/public/american-samoa-county-veterans-offices.json"
   ],
-  "ID": [
-    "data/public/idaho-resources.json",
-    "data/public/idaho-county-veterans-offices.json"
-  ],
   "MA": [
     "data/public/massachusetts-resources.json",
     "data/public/massachusetts-county-veterans-offices.json"
@@ -282,6 +278,10 @@ export const STATE_FILES=Object.freeze({
   "NM": [
     "data/public/new-mexico-resources.json",
     "data/public/new-mexico-county-veterans-offices.json"
+  ],
+  "ID": [
+    "data/public/idaho-resources.json",
+    "data/public/idaho-county-veterans-offices.json"
   ]
 });
 export const localityLabel=row=>row?(["independent_city","statewide","borough","census_area","city_and_county"].includes(row.county_type)?row.county:row.county+(row.county_type==="parish"?" Parish":" County")):"";
