@@ -62,7 +62,7 @@ def michigan(out):
                 page.remove_listener('response', keep)
                 ok = [c for c in caught if c.get('status') == 200 and 'Unable to process' not in (c.get('body') or '')]
                 if ok:
-                    got = {'responses': caught, 'page_text': page.locator('main').inner_text()}
+                    got = {'responses': caught, 'page_text': page.locator('main').first.inner_text()}
                     break
                 log(out, f'MI {county}: attempt {attempt + 1} failed ({[c.get("status") for c in caught]})')
                 page.wait_for_timeout(8000 * (attempt + 1))
@@ -99,7 +99,7 @@ def wisconsin(out, terms=('a', 'e', 'i', 'o', 'u', 'y', 'VFW', '#', '1', '2', '3
                 got += rows
                 if len(got) >= total or not rows:
                     break
-                nxt = page.locator(f'a[href$="ActiveBingoOccasionGrid-page={pg + 1}"]').first
+                nxt = page.locator(f'a[href*="ActiveBingoOccasionGrid-page={pg + 1}"]').first
                 if not nxt.count():
                     log(out, f'WI "{term}": no link to page {pg + 1}')
                     break
