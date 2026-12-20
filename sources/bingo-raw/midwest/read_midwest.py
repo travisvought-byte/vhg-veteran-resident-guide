@@ -21,7 +21,7 @@ def log(out, msg):
         f.write(msg + '\n')
 
 
-def michigan(out):
+def michigan(out, by='County'):
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(channel='chrome', args=['--no-sandbox'])
@@ -30,8 +30,8 @@ def michigan(out):
         if CHECK.search(page.content()):
             log(out, 'MI: human check or block page; stopped')
             return
-        sel = page.get_by_label('Look Up Bingo Games by County')
-        opts = page.evaluate("""() => [...document.querySelectorAll('#countySelect option')].map(o => [o.value, o.textContent.trim()])""")
+        sel = page.get_by_label(f'Look Up Bingo Games by {by}')
+        opts = sel.evaluate("""s => [...s.querySelectorAll('option')].map(o => [o.value, o.textContent.trim()])""")
         values = {t: v for v, t in opts if v and not t.startswith('Search by')}
         counties = list(values)
         log(out, f'MI: {len(counties)} counties in the lookup')
@@ -51,7 +51,7 @@ def michigan(out):
                 page.on('response', keep)
                 try:
                     sel.select_option(value=values[county])
-                    page.get_by_role('button', name='Select County').click()
+                    page.get_by_role('button', name=f'Select {by}').click()
                     for _ in range(30):
                         page.wait_for_timeout(500)
                         if caught:
@@ -69,7 +69,7 @@ def michigan(out):
             result['counties'][county] = got
             log(out, f'MI {county}: {"ok" if got else "FAILED"}')
             page.wait_for_timeout(2500)
-        (out / 'michigan.json').write_text(json.dumps(result, indent=1))
+        (out / ('michigan.json' if by == 'County' else 'michigan-cities.json')).write_text(json.dumps(result, indent=1))
         b.close()
 
 
@@ -93,19 +93,26 @@ def wisconsin(out, terms=('a', 'e', 'i', 'o', 'u', 'y', 'VFW', '#', '1', '2', '3
             m = re.search(r'of (\d+) items', info)
             total = int(m.group(1)) if m else 0
             got = []
-            pg = 1
-            while True:
+            seen_json = []
+
+            def keepj(resp):
+                if 'json' in (resp.headers.get('content-type') or ''):
+                    try:
+                        seen_json.append({'url': resp.url, 'request': resp.request.post_data, 'body': resp.text()[:400]})
+                    except Exception:  # noqa: BLE001
+                        pass
+            page.on('response', keepj)
+            how = page.evaluate("""(n) => { const $ = window.jQuery; if (!$) return 'no jquery';
+                const g = $('#ActiveBingoOccasionGrid').data('kendoGrid') || $('.k-grid').data('kendoGrid');
+                if (!g) return 'no grid object'; g.dataSource.pageSize(n); return 'pageSize set'; }""", max(total, 50))
+            for _ in range(120):
+                page.wait_for_timeout(1000)
                 rows = page.evaluate(rows_js)
-                got += rows
-                if len(got) >= total or not rows:
+                if len(rows) >= total:
                     break
-                want = f'{pg * 50 + 1} '
-                page.goto(f'{WI}?ActiveBingoOccasionGrid-page={pg + 1}', timeout=90000, wait_until='networkidle')
-                info2 = page.locator('.k-pager-info').inner_text() if page.locator('.k-pager-info').count() else ''
-                if not info2.startswith(want):
-                    log(out, f'WI "{term}": page {pg + 1} by address gave {info2!r}')
-                    break
-                pg += 1
+            page.remove_listener('response', keepj)
+            got = page.evaluate(rows_js)
+            log(out, f'WI "{term}": {how}; json responses: {json.dumps(seen_json)[:600]}')
             counts[term] = {'site_total': total, 'read': len(got)}
             log(out, f'WI "{term}": site says {total}, read {len(got)} ({info!r})')
             allrows += got
@@ -157,4 +164,4 @@ def mississippi(out):
 
 
 if __name__ == '__main__':
-    {'michigan': michigan, 'wisconsin': wisconsin, 'mississippi': mississippi}[sys.argv[1]](pathlib.Path(sys.argv[2]))
+    {'michigan': michigan, 'michigan-cities': lambda o: michigan(o, 'City'), 'wisconsin': wisconsin, 'mississippi': mississippi}[sys.argv[1]](pathlib.Path(sys.argv[2]))

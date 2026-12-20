@@ -48,6 +48,10 @@ jobs:
         if: hashFiles('sources/bingo-raw/midwest/out/michigan.json') == ''
         continue-on-error: true
         run: python3 sources/bingo-raw/midwest/read_midwest.py michigan sources/bingo-raw/midwest/out
+      - name: Michigan by city
+        if: hashFiles('sources/bingo-raw/midwest/out/michigan-cities.json') == ''
+        continue-on-error: true
+        run: python3 sources/bingo-raw/midwest/read_midwest.py michigan-cities sources/bingo-raw/midwest/out
       - name: Commit
         if: always()
         run: |
