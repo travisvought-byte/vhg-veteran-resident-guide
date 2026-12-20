@@ -64,7 +64,11 @@ def weeks_label(occur, day):
         return None
     if re.search(r'[A-Za-z]{4,}-|Oct|May|Sept', t):  # a seasonal note: keep the state's words
         return t.replace('&', 'and') + ' (from the state list)'
-    nums = re.findall(r'([1-5])(?:st|nd|rd|th|ST|ND|RD|TH)?', re.sub(r'\b(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day\b', '', t))
+    t = re.sub(r'\b(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day\b', '', t)
+    # a range ("2nd -5th", "1st thru 3rd") means every week from the first to the last, not just the two ends
+    t = re.sub(r'([1-5])(?:st|nd|rd|th)?\s*(?:-|thru|through|to)\s*([1-5])(?:st|nd|rd|th)?',
+               lambda m: ' & '.join(str(n) for n in range(int(m.group(1)), int(m.group(2)) + 1)), t, flags=re.I)
+    nums = re.findall(r'([1-5])(?:st|nd|rd|th|ST|ND|RD|TH)?', t)
     assert nums and len(set(nums)) == len(nums), occur
     words = [ORD[n] for n in nums]
     joined = words[0] if len(words) == 1 else ', '.join(words[:-1]) + ' and ' + words[-1]

@@ -256,10 +256,13 @@ p = await open('?zip=65101');
 assert.equal(p.count, 'Bingo within 25 miles of 65101 · closest first');
 assert(p.cards.includes('mo-basinger-sone-memorial-vfw-post-1003-jefferson-city'));
 assert.match(p.d.getElementById('mo-basinger-sone-memorial-vfw-post-1003-jefferson-city').querySelector('.when').textContent, /Next game: .*6:30 p\.m\./s);
+p = await open('?zip=63010');
+const eagles = p.d.getElementById('mo-arnold-eagles-3678-arnold');
+assert.match(eagles.querySelector('.when').textContent, /Usual bingo days:.*Thursday, 10:30 a\.m\. · First and third Thursday of the month/s);
+assert(!/Next (bingo day|game)/.test(eagles.textContent), 'no promised date when some games skip weeks');
+// A hall taken off the state list is hidden (data/hidden-listings.json), not shown with old times.
 p = await open('?zip=65265');
-const legion = p.d.getElementById('mo-james-bledsoe-post-26-american-legion-mexico');
-assert.match(legion.querySelector('.when').textContent, /Usual bingo days:.*Saturday, 6:30 p\.m\. · First and third Saturday of the month/s);
-assert(!/Next (bingo day|game)/.test(legion.textContent), 'no promised date when some games skip weeks');
+assert(!p.d.getElementById('mo-james-bledsoe-post-26-american-legion-mexico'), 'hidden: off the Missouri list December 20, 2026');
 // Kentucky's starter list: Frankfort finds the VFW post's Thursday game, then the way to send more game times.
 p = await open('?zip=40601');
 assert.equal(p.count, 'Bingo within 25 miles of 40601 · closest first');

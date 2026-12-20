@@ -600,7 +600,8 @@ breadcrumb markup, and with FAQPage markup built from the very same questions an
 
 ## Sources and how they were read (November 15, 2026)
 
-**Michigan.** The Michigan Lottery's Charitable Gaming Division publishes
+**Michigan.** (December 20, 2026: the lookup now returns the games that fall in roughly the next two weeks, so a
+game or hall missing from one read, around holidays above all, is not a lapsed license; see the registry note.) The Michigan Lottery's Charitable Gaming Division publishes
 [Find a Weekly Bingo](https://www.michigan.gov/cg/panel-links-and-change-forms/links/find-a-weekly-bingo).
 The page's own lookup (a POST to `/api-proxy/CG-FindABingo-Reverse-Proxy` with a county name) was
 read for every county in its list. Each row gives the licensed organization, location, day and
@@ -905,6 +906,8 @@ the next bingo day, as Texas does.
   (Shrewsbury: 63119). Halls already in the data file keep their ZIP code on a refresh.
 - **Counties** come from the state page itself ("St. Louis City" is stored the Census way, "St. Louis city").
   Michigan's pending-county check is per state now, because Missouri also has a Clinton County.
+- **Week ranges.** "2nd -5th" in the Occur column means every week from the second to the fifth, and the importer
+  writes it that way (fixed December 20, 2026; it had read only the two ends).
 
 ### Kansas (ready, held out November 23, 2026)
 
