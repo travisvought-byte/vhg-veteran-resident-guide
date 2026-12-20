@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/vhg-veteran-resident-guide/vhg-veteran-resident-guide/scripts/import_mississippi_bingo.py", line 138, in <module>
+    main()
+  File "/home/runner/work/vhg-veteran-resident-guide/vhg-veteran-resident-guide/scripts/import_mississippi_bingo.py", line 115, in main
+    layer = json.loads(pathlib.Path(a.saved).read_text()) if a.saved else asyncio.run(_read_map(a.chrome))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'sources/bingo-raw/midwest/out/ms-layer.json'
