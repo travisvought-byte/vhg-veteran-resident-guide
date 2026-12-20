@@ -1201,6 +1201,25 @@ Massachusetts Lottery's bingo locations page needs a browser. Leads held out or 
 data/bingo-sources/registry.json. The new listings use their ZIP code point until the street-address geocode workflow
 next runs.
 
+**Chicago and Massachusetts Lottery pass, December 20, 2026 (65 places, Illinois and Massachusetts).** Two sources that
+the text reader could not open were read in a browser. Each place was read December 20, 2026:
+
+- **Chicago (9), the city's first listings:** Chicago Park District bingo programs from the district's own activity pages
+  (ActiveNet), Winter 2027 session (January to March 2027): Amundsen, Bessemer (Tuesdays and Thursdays), Kosciuszko,
+  Mozart, Scottsdale Playground, Smith, McKinley (second Fridays) and Tilton (second and fourth Fridays) parks, free for
+  ages 60 and up, and Brooks Park (Thursday evenings, ages 18 and up, $11.50 for the session). Each page gives the park's
+  street address and phone; ZIP codes are from the Census geocoder. Sign-up is through the park district, and each
+  listing says so. Recheck them each season.
+- **Massachusetts (56):** the Massachusetts Lottery's list of licensed bingo games by town
+  (masslottery.com/about/charitable-games/bingo/bingo-locations-by-town-city), the state's own list, which marks inactive
+  and seasonal games. Inactive, winter-closed and summer-only games were left out. The list has no ZIP codes, so each
+  street address was matched with the Census geocoder; one that did not match (Chelmsford) was left out.
+
+The Illinois Department of Revenue's license search (by city or county) now shows an hCaptcha check and was not used.
+Rhine VFW Post 2729 and St. Turibius in Chicago hold bingo licenses but have no schedule on an own page found yet; the
+Irish American Heritage Center's bingo is monthly with no fixed day. Details are in data/bingo-sources/registry.json.
+Colorado and Texas were not reached this pass.
+
 ## The domain
 
 findbingo.org is registered and hosted on Cloudflare (set up November 16, 2026). The Cloudflare
