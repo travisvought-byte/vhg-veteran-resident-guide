@@ -1,0 +1,584 @@
+{
+  "id" : "5t3i-2mhp",
+  "name" : "Bingo Lessors",
+  "assetType" : "dataset",
+  "attribution" : "IT Lottery & Charitable Bingo, Texas Department of Licensing & Regulation",
+  "attributionLink" : "https://bsc.txbingo.org/bsp/faces/bspPublicReports.jsf",
+  "averageRating" : 0,
+  "category" : "See Category Tile",
+  "createdAt" : 1643344276,
+  "description" : "Active Bingo Lessors with identifying information.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 2592,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 39922934,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1693573719,
+  "publicationGroup" : 18579238,
+  "publicationStage" : "published",
+  "resourceName" : "ITLCB-OPD-002",
+  "rowsUpdatedAt" : 1797271413,
+  "rowsUpdatedBy" : "6w3n-95ae",
+  "tableId" : 19274725,
+  "totalTimesRated" : 0,
+  "viewCount" : 6013,
+  "viewLastModified" : 1756757243,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1643832433,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 5737039,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1643832433,
+    "targetAudience" : "public",
+    "workflowId" : 1858,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1643832433,
+      "failureCount" : 0,
+      "startedAt" : 1643832433,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "6w3n-95ae",
+      "displayName" : "ODP Publisher"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 580377472,
+    "name" : "Organization Name",
+    "dataTypeName" : "text",
+    "description" : "The name of the lessor.",
+    "fieldName" : "organization_name",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140681099,
+    "cachedContents" : {
+      "non_null" : "269",
+      "largest" : "World Of Bingo Inc",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Don Parkinson LLC",
+        "count" : "6"
+      }, {
+        "item" : "Bingo Gardens Inc",
+        "count" : "3"
+      }, {
+        "item" : "Bettina Investments Inc",
+        "count" : "3"
+      }, {
+        "item" : "Carpenter Land And Investment Company Inc",
+        "count" : "2"
+      }, {
+        "item" : "DNS Financial Group LLC",
+        "count" : "2"
+      }, {
+        "item" : "Brown & Anthony Inc",
+        "count" : "2"
+      }, {
+        "item" : "Win Place Show Bingo Inc",
+        "count" : "2"
+      }, {
+        "item" : "1919 Riverside Corp",
+        "count" : "1"
+      }, {
+        "item" : "Polytechnic Main Street Project Inc",
+        "count" : "1"
+      }, {
+        "item" : "Strike It Rich Bingo Inc",
+        "count" : "1"
+      }, {
+        "item" : "Bingo House Inc",
+        "count" : "1"
+      }, {
+        "item" : "Cherry Lane Bingo Inc",
+        "count" : "1"
+      }, {
+        "item" : "Heart of Texas VFW Post 3278",
+        "count" : "1"
+      }, {
+        "item" : "Love Bingo Inc",
+        "count" : "1"
+      }, {
+        "item" : "American Legion Post   19 Woods W Lynch",
+        "count" : "1"
+      }, {
+        "item" : "Jvt Inc",
+        "count" : "1"
+      }, {
+        "item" : "J & F LLC",
+        "count" : "1"
+      }, {
+        "item" : "Marisol Enterprises LLC",
+        "count" : "1"
+      }, {
+        "item" : "Lubbock Charitable Bingo Assn",
+        "count" : "1"
+      }, {
+        "item" : "Family Ties Family Resource Services",
+        "count" : "1"
+      } ],
+      "smallest" : "1919 Riverside Corp",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377473,
+    "name" : "License Start Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "The start date of the lessor's license.",
+    "fieldName" : "license_start_date",
+    "position" : 2,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 140681098,
+    "cachedContents" : {
+      "non_null" : "269",
+      "largest" : "2027-01-01T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2026-07-01T00:00:00.000",
+        "count" : "37"
+      }, {
+        "item" : "2026-06-01T00:00:00.000",
+        "count" : "22"
+      }, {
+        "item" : "2026-01-01T00:00:00.000",
+        "count" : "20"
+      }, {
+        "item" : "2026-03-01T00:00:00.000",
+        "count" : "16"
+      }, {
+        "item" : "2026-05-01T00:00:00.000",
+        "count" : "14"
+      }, {
+        "item" : "2026-04-01T00:00:00.000",
+        "count" : "14"
+      }, {
+        "item" : "2026-11-01T00:00:00.000",
+        "count" : "14"
+      }, {
+        "item" : "2026-09-01T00:00:00.000",
+        "count" : "12"
+      }, {
+        "item" : "2025-07-01T00:00:00.000",
+        "count" : "12"
+      }, {
+        "item" : "2025-05-01T00:00:00.000",
+        "count" : "10"
+      }, {
+        "item" : "2026-02-01T00:00:00.000",
+        "count" : "9"
+      }, {
+        "item" : "2025-12-01T00:00:00.000",
+        "count" : "9"
+      }, {
+        "item" : "2026-08-01T00:00:00.000",
+        "count" : "9"
+      }, {
+        "item" : "2025-10-01T00:00:00.000",
+        "count" : "8"
+      }, {
+        "item" : "2025-04-01T00:00:00.000",
+        "count" : "8"
+      }, {
+        "item" : "2025-11-01T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "2026-10-01T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "2025-09-01T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "2025-02-01T00:00:00.000",
+        "count" : "4"
+      }, {
+        "item" : "2025-08-01T00:00:00.000",
+        "count" : "4"
+      } ],
+      "smallest" : "2023-09-01T00:00:00.000",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : {
+      "view" : "date",
+      "align" : "right"
+    }
+  }, {
+    "id" : 580377474,
+    "name" : "License Expiration Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "The end date of the lessor's license.",
+    "fieldName" : "license_expire_date",
+    "position" : 3,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 140681097,
+    "cachedContents" : {
+      "non_null" : "269",
+      "largest" : "2028-11-30T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2027-06-30T00:00:00.000",
+        "count" : "27"
+      }, {
+        "item" : "2028-06-30T00:00:00.000",
+        "count" : "21"
+      }, {
+        "item" : "2027-03-31T00:00:00.000",
+        "count" : "18"
+      }, {
+        "item" : "2027-02-28T00:00:00.000",
+        "count" : "18"
+      }, {
+        "item" : "2027-08-31T00:00:00.000",
+        "count" : "15"
+      }, {
+        "item" : "2027-10-31T00:00:00.000",
+        "count" : "15"
+      }, {
+        "item" : "2027-04-30T00:00:00.000",
+        "count" : "14"
+      }, {
+        "item" : "2026-12-31T00:00:00.000",
+        "count" : "14"
+      }, {
+        "item" : "2028-05-31T00:00:00.000",
+        "count" : "14"
+      }, {
+        "item" : "2027-05-31T00:00:00.000",
+        "count" : "13"
+      }, {
+        "item" : "2027-12-31T00:00:00.000",
+        "count" : "12"
+      }, {
+        "item" : "2027-01-31T00:00:00.000",
+        "count" : "11"
+      }, {
+        "item" : "2027-09-30T00:00:00.000",
+        "count" : "11"
+      }, {
+        "item" : "2028-04-30T00:00:00.000",
+        "count" : "10"
+      }, {
+        "item" : "2027-07-31T00:00:00.000",
+        "count" : "10"
+      }, {
+        "item" : "2027-11-30T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "2026-11-30T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "2028-08-31T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "2028-03-31T00:00:00.000",
+        "count" : "4"
+      }, {
+        "item" : "2028-07-31T00:00:00.000",
+        "count" : "4"
+      } ],
+      "smallest" : "2025-08-31T00:00:00.000",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : {
+      "view" : "date",
+      "align" : "right"
+    }
+  }, {
+    "id" : 580377475,
+    "name" : "Grandfathered?",
+    "dataTypeName" : "text",
+    "description" : "A lessor who was licensed on June 10, 1989, whose license has been in effect continuously since that date.",
+    "fieldName" : "is_grandfathered_lessor",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140966695,
+    "cachedContents" : {
+      "non_null" : "269",
+      "largest" : "Yes",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Yes",
+        "count" : "162"
+      }, {
+        "item" : "No",
+        "count" : "107"
+      } ],
+      "smallest" : "No",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : {
+      "displayStyle" : "yesno"
+    }
+  }, {
+    "id" : 580377476,
+    "name" : "On Administrative Hold?",
+    "dataTypeName" : "text",
+    "description" : "Notification that the lessor is not playing bingo at the current moment but is retaining their license.",
+    "fieldName" : "administrative_hold_flg",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140966696,
+    "cachedContents" : {
+      "non_null" : "269",
+      "largest" : "Yes",
+      "null" : "0",
+      "top" : [ {
+        "item" : "No",
+        "count" : "209"
+      }, {
+        "item" : "Yes",
+        "count" : "60"
+      } ],
+      "smallest" : "No",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : {
+      "displayStyle" : "yesno"
+    }
+  }, {
+    "id" : 580377477,
+    "name" : "License Status",
+    "dataTypeName" : "text",
+    "description" : "The current status of the lessor's license.",
+    "fieldName" : "license_status",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140681094,
+    "cachedContents" : {
+      "non_null" : "269",
+      "largest" : "License Grace Period",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Active",
+        "count" : "258"
+      }, {
+        "item" : "License Grace Period",
+        "count" : "11"
+      } ],
+      "smallest" : "Active",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377478,
+    "name" : "Business Contact",
+    "dataTypeName" : "text",
+    "description" : "The full name of the lessor's point of contact.",
+    "fieldName" : "contact_full_name",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140681093,
+    "cachedContents" : {
+      "non_null" : "266",
+      "largest" : "Zack M.  Mozley",
+      "null" : "3",
+      "top" : [ {
+        "item" : "James D.  Recks",
+        "count" : "23"
+      }, {
+        "item" : "Scot A.  McFall",
+        "count" : "18"
+      }, {
+        "item" : "Patricia A.  Greenfield",
+        "count" : "11"
+      }, {
+        "item" : "Sharon K.  Ives",
+        "count" : "11"
+      }, {
+        "item" : "Jamal Tawil",
+        "count" : "9"
+      }, {
+        "item" : "Melissa A.  Baxter Kosub",
+        "count" : "8"
+      }, {
+        "item" : "Wesley J.  Newton",
+        "count" : "7"
+      }, {
+        "item" : "Jana Deen",
+        "count" : "6"
+      }, {
+        "item" : "Melodye L.  Green",
+        "count" : "5"
+      }, {
+        "item" : "Kris D.  Keller",
+        "count" : "4"
+      }, {
+        "item" : "Carroll S.  Smith",
+        "count" : "4"
+      }, {
+        "item" : "Lisa D.  Nunez",
+        "count" : "4"
+      }, {
+        "item" : "Anita M.  Blanks",
+        "count" : "4"
+      }, {
+        "item" : "Mary H.  Klement",
+        "count" : "4"
+      }, {
+        "item" : "Don Bishop",
+        "count" : "3"
+      }, {
+        "item" : "Fredrick J.  Tawil",
+        "count" : "3"
+      }, {
+        "item" : "Mary E.  Mcgowan",
+        "count" : "3"
+      }, {
+        "item" : "David B.  Daniels",
+        "count" : "3"
+      }, {
+        "item" : "Daniel K.  Hennessy",
+        "count" : "3"
+      }, {
+        "item" : "Kevin P.  Fontenot",
+        "count" : "3"
+      } ],
+      "smallest" : "Adalberto Pena",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377480,
+    "name" : "Fax Number",
+    "dataTypeName" : "text",
+    "description" : "The fax number of the lessor.",
+    "fieldName" : "fax",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140681091,
+    "cachedContents" : {
+      "non_null" : "112",
+      "largest" : "NO FAX",
+      "null" : "157",
+      "top" : [ {
+        "item" : "N/A",
+        "count" : "8"
+      }, {
+        "item" : "2104355504",
+        "count" : "6"
+      }, {
+        "item" : "210-616-2238",
+        "count" : "5"
+      }, {
+        "item" : "8174419499",
+        "count" : "4"
+      }, {
+        "item" : "361.786.3827",
+        "count" : "3"
+      }, {
+        "item" : "9036630376",
+        "count" : "3"
+      }, {
+        "item" : "2109460137",
+        "count" : "2"
+      }, {
+        "item" : "8175606684",
+        "count" : "2"
+      }, {
+        "item" : "817.441.9499",
+        "count" : "2"
+      }, {
+        "item" : "0",
+        "count" : "2"
+      }, {
+        "item" : "NA",
+        "count" : "2"
+      }, {
+        "item" : "817.560.6684",
+        "count" : "2"
+      }, {
+        "item" : "2144920904",
+        "count" : "2"
+      }, {
+        "item" : "3617863827",
+        "count" : "2"
+      }, {
+        "item" : "9406656856",
+        "count" : "2"
+      }, {
+        "item" : "8067625863",
+        "count" : "2"
+      }, {
+        "item" : "817-441-9499",
+        "count" : "2"
+      }, {
+        "item" : "n/a",
+        "count" : "2"
+      }, {
+        "item" : "9728520294",
+        "count" : "2"
+      }, {
+        "item" : "2813536741",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "269",
+      "cardinality" : "269"
+    },
+    "format" : {
+      "align" : "right"
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Dataset Category" : {
+        "Agency" : "Texas Department of Licensing and Regulation",
+        "Category Tile" : "Permits and Licensing"
+      },
+      "Publishing Information" : {
+        "Update Frequency" : "Weekly"
+      }
+    },
+    "rowLabel" : "Each lessor's name, licensing information and contact information.",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "6w3n-95ae",
+    "displayName" : "ODP Publisher",
+    "screenName" : "ODP Publisher",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "6w3n-95ae",
+    "displayName" : "ODP Publisher",
+    "screenName" : "ODP Publisher",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "gaming", "bingo", "charitable bingo", "texas department of licensing and regulation", "texas department of licensing & regulation", "texas lottery commission", "lottery", "texas lottery", "lottery & charitable bingo", "lessor", "lessors", "bingo lessor", "bingo lessors" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

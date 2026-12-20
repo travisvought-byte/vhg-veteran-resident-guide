@@ -1,0 +1,1138 @@
+{
+  "id" : "vwqp-9wj8",
+  "name" : "Bingo Conductor Locations",
+  "assetType" : "dataset",
+  "attribution" : "IT Lottery & Charitable Bingo, Texas Department of Licensing & Regulation",
+  "attributionLink" : "https://bsc.txbingo.org/bsp/faces/bspPublicReports.jsf",
+  "averageRating" : 0,
+  "category" : "See Category Tile",
+  "createdAt" : 1643512793,
+  "description" : "Active Bingo Conductors by playing location with identifying information.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 35371,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 39922936,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1693574046,
+  "publicationGroup" : 18580968,
+  "publicationStage" : "published",
+  "resourceName" : "ITLCB-ODP-003",
+  "rowsUpdatedAt" : 1797271536,
+  "rowsUpdatedBy" : "6w3n-95ae",
+  "tableId" : 19274726,
+  "totalTimesRated" : 0,
+  "viewCount" : 9999,
+  "viewLastModified" : 1756756728,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1643832468,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 5737040,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1643832468,
+    "targetAudience" : "public",
+    "workflowId" : 1858,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1643832468,
+      "failureCount" : 0,
+      "startedAt" : 1643832468,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "6w3n-95ae",
+      "displayName" : "ODP Publisher"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 580377483,
+    "name" : "Organization Name",
+    "dataTypeName" : "text",
+    "description" : "Name of the conductor.",
+    "fieldName" : "organization_name",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714860,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "Zonta Club of Dallas 1 Charitable Trust",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Sacred Heart Catholic Church",
+        "count" : "11"
+      }, {
+        "item" : "St Joseph Catholic Church",
+        "count" : "9"
+      }, {
+        "item" : "St Mary's Catholic Church",
+        "count" : "5"
+      }, {
+        "item" : "Sacred Heart Church",
+        "count" : "5"
+      }, {
+        "item" : "Our Lady Of Guadalupe Catholic Church",
+        "count" : "4"
+      }, {
+        "item" : "Our Lady Of Guadalupe Church",
+        "count" : "4"
+      }, {
+        "item" : "St Josephs Catholic Church",
+        "count" : "4"
+      }, {
+        "item" : "Holy Cross Catholic Church",
+        "count" : "4"
+      }, {
+        "item" : "St John The Baptist Catholic Church",
+        "count" : "3"
+      }, {
+        "item" : "Immaculate Heart Of Mary Church",
+        "count" : "3"
+      }, {
+        "item" : "Immaculate Conception Catholic Church",
+        "count" : "3"
+      }, {
+        "item" : "St Michaels Catholic Church",
+        "count" : "3"
+      }, {
+        "item" : "St Rose Of Lima Catholic Church",
+        "count" : "3"
+      }, {
+        "item" : "St Johns Catholic Church",
+        "count" : "2"
+      }, {
+        "item" : "St John Vianney Catholic Church",
+        "count" : "2"
+      }, {
+        "item" : "St Cecilia Church",
+        "count" : "2"
+      }, {
+        "item" : "St Ann Catholic Church",
+        "count" : "2"
+      }, {
+        "item" : "St James Catholic Church",
+        "count" : "2"
+      }, {
+        "item" : "Immaculate Conception Church",
+        "count" : "2"
+      }, {
+        "item" : "Holy Family Catholic Church",
+        "count" : "2"
+      } ],
+      "smallest" : "1894 Inc.",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377484,
+    "name" : "Location Name",
+    "dataTypeName" : "text",
+    "description" : "The location where the conductor hosts bingo events.",
+    "fieldName" : "location_name",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714859,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "YWCA of Lubbock Event Center",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Las Vegas Bingo",
+        "count" : "11"
+      }, {
+        "item" : "Big Star Bingo",
+        "count" : "10"
+      }, {
+        "item" : "Longview Bingo Center",
+        "count" : "10"
+      }, {
+        "item" : "Flamingo Bingo",
+        "count" : "8"
+      }, {
+        "item" : "Tejas Bingo",
+        "count" : "8"
+      }, {
+        "item" : "Jupiter Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Treasure Island Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Triple Crown Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Northeast Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Palace Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Bingo Barn",
+        "count" : "7"
+      }, {
+        "item" : "I35 Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Interstate 45 Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Arapaho Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Circus Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Big Tex Bingo",
+        "count" : "7"
+      }, {
+        "item" : "1960 Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Humble Bingo",
+        "count" : "7"
+      }, {
+        "item" : "Bingo Gardens",
+        "count" : "7"
+      }, {
+        "item" : "Two 29 on the Square",
+        "count" : "7"
+      } ],
+      "smallest" : "11th Street Bingo",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377485,
+    "name" : "Location Street Address",
+    "dataTypeName" : "text",
+    "description" : "The street address of the playing location.",
+    "fieldName" : "location_street_address",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714858,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "W End Washington St",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1218 S Frazier St",
+        "count" : "8"
+      }, {
+        "item" : "2214 S 15th St",
+        "count" : "8"
+      }, {
+        "item" : "13030 Veterans Memorial Dr",
+        "count" : "7"
+      }, {
+        "item" : "217 FM 1960 Suite A",
+        "count" : "7"
+      }, {
+        "item" : "2400 E Oltorf St Ste 11",
+        "count" : "7"
+      }, {
+        "item" : "210 1st St W",
+        "count" : "7"
+      }, {
+        "item" : "5306 Houston Hwy",
+        "count" : "7"
+      }, {
+        "item" : "503 E Expressway 83",
+        "count" : "7"
+      }, {
+        "item" : "211 FM 1960, Ste 221-E",
+        "count" : "7"
+      }, {
+        "item" : "2120 E Belt Line Rd Ste 110",
+        "count" : "7"
+      }, {
+        "item" : "580 W Arapaho Rd Ste 100",
+        "count" : "7"
+      }, {
+        "item" : "10535 Jones Rd Ste 200",
+        "count" : "7"
+      }, {
+        "item" : "3307 Wurzbach Rd",
+        "count" : "7"
+      }, {
+        "item" : "11123 Ih 35 N Suite 1101",
+        "count" : "7"
+      }, {
+        "item" : "6830 Ih 35 N",
+        "count" : "7"
+      }, {
+        "item" : "1416 Castle Dr",
+        "count" : "6"
+      }, {
+        "item" : "2550 14th St",
+        "count" : "6"
+      }, {
+        "item" : "3301 N Town East Blvd Ste 108",
+        "count" : "6"
+      }, {
+        "item" : "3500 Denton Highway",
+        "count" : "6"
+      }, {
+        "item" : "208 E Vfw Ln",
+        "count" : "6"
+      } ],
+      "smallest" : "10000 David Moore Dr",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377486,
+    "name" : "Location City",
+    "dataTypeName" : "text",
+    "description" : "The city of the playing location.",
+    "fieldName" : "location_city",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714857,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "Yorktown",
+      "null" : "0",
+      "top" : [ {
+        "item" : "San Antonio",
+        "count" : "200"
+      }, {
+        "item" : "Houston",
+        "count" : "124"
+      }, {
+        "item" : "Austin",
+        "count" : "63"
+      }, {
+        "item" : "Fort Worth",
+        "count" : "42"
+      }, {
+        "item" : "Corpus Christi",
+        "count" : "40"
+      }, {
+        "item" : "Dallas",
+        "count" : "38"
+      }, {
+        "item" : "Lubbock",
+        "count" : "21"
+      }, {
+        "item" : "Waco",
+        "count" : "20"
+      }, {
+        "item" : "Killeen",
+        "count" : "20"
+      }, {
+        "item" : "Victoria",
+        "count" : "20"
+      }, {
+        "item" : "Longview",
+        "count" : "19"
+      }, {
+        "item" : "Arlington",
+        "count" : "17"
+      }, {
+        "item" : "Richardson",
+        "count" : "17"
+      }, {
+        "item" : "Midland",
+        "count" : "17"
+      }, {
+        "item" : "Garland",
+        "count" : "16"
+      }, {
+        "item" : "Brownsville",
+        "count" : "15"
+      }, {
+        "item" : "Pearland",
+        "count" : "15"
+      }, {
+        "item" : "Bryan",
+        "count" : "14"
+      }, {
+        "item" : "Conroe",
+        "count" : "14"
+      }, {
+        "item" : "Pharr",
+        "count" : "14"
+      } ],
+      "smallest" : "Abilene",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377487,
+    "name" : "Location State",
+    "dataTypeName" : "text",
+    "description" : "The state of the playing location.",
+    "fieldName" : "location_state",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714856,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "TX",
+      "null" : "0",
+      "top" : [ {
+        "item" : "TX",
+        "count" : "1785"
+      } ],
+      "smallest" : "TX",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377488,
+    "name" : "Location ZIP Code",
+    "dataTypeName" : "text",
+    "description" : "The ZIP Code of the playing location.",
+    "fieldName" : "location_zip",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714855,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "79925",
+      "null" : "0",
+      "top" : [ {
+        "item" : "76134-1003",
+        "count" : "18"
+      }, {
+        "item" : "77090",
+        "count" : "14"
+      }, {
+        "item" : "78415",
+        "count" : "13"
+      }, {
+        "item" : "78130",
+        "count" : "11"
+      }, {
+        "item" : "78228-4311",
+        "count" : "10"
+      }, {
+        "item" : "76010-6406",
+        "count" : "10"
+      }, {
+        "item" : "77901",
+        "count" : "9"
+      }, {
+        "item" : "78228",
+        "count" : "9"
+      }, {
+        "item" : "76541-7825",
+        "count" : "9"
+      }, {
+        "item" : "78521-1408",
+        "count" : "9"
+      }, {
+        "item" : "77584",
+        "count" : "8"
+      }, {
+        "item" : "76706",
+        "count" : "8"
+      }, {
+        "item" : "78155",
+        "count" : "8"
+      }, {
+        "item" : "77065",
+        "count" : "8"
+      }, {
+        "item" : "77511",
+        "count" : "8"
+      }, {
+        "item" : "75501-4114",
+        "count" : "8"
+      }, {
+        "item" : "77301-4407",
+        "count" : "8"
+      }, {
+        "item" : "75009",
+        "count" : "8"
+      }, {
+        "item" : "77014-1902",
+        "count" : "7"
+      }, {
+        "item" : "75080-4359",
+        "count" : "7"
+      } ],
+      "smallest" : "74556",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : {
+      "align" : "right"
+    }
+  }, {
+    "id" : 580377489,
+    "name" : "In City Limits?",
+    "dataTypeName" : "text",
+    "description" : "If the conductor's location is within the city limits of the conductor's designated city.",
+    "fieldName" : "inside_city_limits",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140967469,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "Yes",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Yes",
+        "count" : "1535"
+      }, {
+        "item" : "No",
+        "count" : "250"
+      } ],
+      "smallest" : "No",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : {
+      "displayStyle" : "yesno"
+    }
+  }, {
+    "id" : 580377490,
+    "name" : "Location County",
+    "dataTypeName" : "text",
+    "description" : "The county of the playing location.",
+    "fieldName" : "county_name",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714853,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "Zavala",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Bexar",
+        "count" : "216"
+      }, {
+        "item" : "Harris",
+        "count" : "214"
+      }, {
+        "item" : "Dallas",
+        "count" : "113"
+      }, {
+        "item" : "Tarrant",
+        "count" : "101"
+      }, {
+        "item" : "Travis",
+        "count" : "71"
+      }, {
+        "item" : "Hidalgo",
+        "count" : "46"
+      }, {
+        "item" : "Nueces",
+        "count" : "44"
+      }, {
+        "item" : "Brazoria",
+        "count" : "42"
+      }, {
+        "item" : "Bell",
+        "count" : "41"
+      }, {
+        "item" : "Montgomery",
+        "count" : "39"
+      }, {
+        "item" : "Collin",
+        "count" : "33"
+      }, {
+        "item" : "McLennan",
+        "count" : "32"
+      }, {
+        "item" : "Galveston",
+        "count" : "28"
+      }, {
+        "item" : "Fort Bend",
+        "count" : "25"
+      }, {
+        "item" : "Guadalupe",
+        "count" : "23"
+      }, {
+        "item" : "Jefferson",
+        "count" : "23"
+      }, {
+        "item" : "Lubbock",
+        "count" : "21"
+      }, {
+        "item" : "Cameron",
+        "count" : "21"
+      }, {
+        "item" : "Gregg",
+        "count" : "20"
+      }, {
+        "item" : "Victoria",
+        "count" : "20"
+      } ],
+      "smallest" : "Anderson",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377491,
+    "name" : "Chairperson",
+    "dataTypeName" : "text",
+    "description" : "The name of the conductor's point of contact.",
+    "fieldName" : "contact_name",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714852,
+    "cachedContents" : {
+      "non_null" : "1781",
+      "largest" : "Zelda E.  Cryar",
+      "null" : "4",
+      "top" : [ {
+        "item" : "Stephanie R.  Lewis",
+        "count" : "12"
+      }, {
+        "item" : "Fredrick J.  Tawil",
+        "count" : "11"
+      }, {
+        "item" : "Melodye L.  Green",
+        "count" : "10"
+      }, {
+        "item" : "James P.  Arnold",
+        "count" : "9"
+      }, {
+        "item" : "David R.  Fisher",
+        "count" : "7"
+      }, {
+        "item" : "Christina G.  Loper",
+        "count" : "5"
+      }, {
+        "item" : "Connie J.  Wackett",
+        "count" : "4"
+      }, {
+        "item" : "Joyce I.  Razzo",
+        "count" : "4"
+      }, {
+        "item" : "Tracie G.  Browning",
+        "count" : "4"
+      }, {
+        "item" : "Rey Caballero",
+        "count" : "4"
+      }, {
+        "item" : "Rhonda R.  McCutchen",
+        "count" : "3"
+      }, {
+        "item" : "Michael J.  Rother",
+        "count" : "3"
+      }, {
+        "item" : "Richard Walker",
+        "count" : "3"
+      }, {
+        "item" : "Linda McMullen",
+        "count" : "3"
+      }, {
+        "item" : "Ben Amor",
+        "count" : "3"
+      }, {
+        "item" : "Marvin A.  Beleck",
+        "count" : "3"
+      }, {
+        "item" : "Hugh A.  Griffith",
+        "count" : "3"
+      }, {
+        "item" : "Graciela S.  Reyes",
+        "count" : "3"
+      }, {
+        "item" : "Andrew Martinez",
+        "count" : "3"
+      }, {
+        "item" : "Flavio Garcia Jr",
+        "count" : "3"
+      } ],
+      "smallest" : "Abbe G.  saenz",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377493,
+    "name" : "Organization City",
+    "dataTypeName" : "text",
+    "description" : "The city where the conductor is based.",
+    "fieldName" : "org_city",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714850,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "Yorktown, TX",
+      "null" : "0",
+      "top" : [ {
+        "item" : "San Antonio, TX",
+        "count" : "200"
+      }, {
+        "item" : "Fort Worth, TX",
+        "count" : "155"
+      }, {
+        "item" : "Houston, TX",
+        "count" : "106"
+      }, {
+        "item" : "Austin, TX",
+        "count" : "53"
+      }, {
+        "item" : "Corpus Christi, TX",
+        "count" : "29"
+      }, {
+        "item" : "Dallas, TX",
+        "count" : "27"
+      }, {
+        "item" : "Longview, TX",
+        "count" : "20"
+      }, {
+        "item" : "Lubbock, TX",
+        "count" : "20"
+      }, {
+        "item" : "Victoria, TX",
+        "count" : "19"
+      }, {
+        "item" : "Abilene, TX",
+        "count" : "19"
+      }, {
+        "item" : "Brownsville, TX",
+        "count" : "18"
+      }, {
+        "item" : "Midland, TX",
+        "count" : "16"
+      }, {
+        "item" : "Richardson, TX",
+        "count" : "16"
+      }, {
+        "item" : "Irving, TX",
+        "count" : "16"
+      }, {
+        "item" : "Lufkin, TX",
+        "count" : "14"
+      }, {
+        "item" : "Beaumont, TX",
+        "count" : "13"
+      }, {
+        "item" : "Mission, TX",
+        "count" : "13"
+      }, {
+        "item" : "Pearland, TX",
+        "count" : "13"
+      }, {
+        "item" : "Spring, TX",
+        "count" : "13"
+      }, {
+        "item" : "Waco, TX",
+        "count" : "13"
+      } ],
+      "smallest" : "Abbott, TX",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377494,
+    "name" : "Organization State",
+    "dataTypeName" : "text",
+    "description" : "The state where the conductor is based.",
+    "fieldName" : "org_state",
+    "position" : 12,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714849,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "TX",
+      "null" : "0",
+      "top" : [ {
+        "item" : "TX",
+        "count" : "1782"
+      }, {
+        "item" : "AR",
+        "count" : "1"
+      }, {
+        "item" : "MO",
+        "count" : "1"
+      }, {
+        "item" : "TN",
+        "count" : "1"
+      } ],
+      "smallest" : "AR",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377495,
+    "name" : "Organization ZIP Code",
+    "dataTypeName" : "text",
+    "description" : "The ZIP Code of the conductor's street address.",
+    "fieldName" : "org_zip",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714848,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "79925",
+      "null" : "0",
+      "top" : [ {
+        "item" : "76185-0967",
+        "count" : "64"
+      }, {
+        "item" : "76162",
+        "count" : "43"
+      }, {
+        "item" : "78230",
+        "count" : "29"
+      }, {
+        "item" : "76126",
+        "count" : "16"
+      }, {
+        "item" : "75085-2693",
+        "count" : "13"
+      }, {
+        "item" : "78521-1408",
+        "count" : "10"
+      }, {
+        "item" : "76185-1629",
+        "count" : "9"
+      }, {
+        "item" : "79606",
+        "count" : "9"
+      }, {
+        "item" : "76063",
+        "count" : "9"
+      }, {
+        "item" : "76185",
+        "count" : "9"
+      }, {
+        "item" : "75061-4273",
+        "count" : "9"
+      }, {
+        "item" : "78207",
+        "count" : "8"
+      }, {
+        "item" : "78572",
+        "count" : "8"
+      }, {
+        "item" : "75901",
+        "count" : "7"
+      }, {
+        "item" : "78213",
+        "count" : "7"
+      }, {
+        "item" : "78154",
+        "count" : "7"
+      }, {
+        "item" : "78155",
+        "count" : "7"
+      }, {
+        "item" : "75078",
+        "count" : "7"
+      }, {
+        "item" : "75169",
+        "count" : "6"
+      }, {
+        "item" : "77901",
+        "count" : "6"
+      } ],
+      "smallest" : "28574",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : {
+      "align" : "right"
+    }
+  }, {
+    "id" : 580377496,
+    "name" : "License Status",
+    "dataTypeName" : "text",
+    "description" : "The current status of the conductor's license.",
+    "fieldName" : "license_status",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140714847,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "License Grace Period",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Active",
+        "count" : "1697"
+      }, {
+        "item" : "License Grace Period",
+        "count" : "88"
+      } ],
+      "smallest" : "Active",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  }, {
+    "id" : 580377497,
+    "name" : "License Status Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date the license status took effect.",
+    "fieldName" : "status_date",
+    "position" : 15,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 140714846,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "2026-12-31T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2026-06-30T00:00:00.000",
+        "count" : "50"
+      }, {
+        "item" : "2025-09-30T00:00:00.000",
+        "count" : "46"
+      }, {
+        "item" : "2026-04-30T00:00:00.000",
+        "count" : "43"
+      }, {
+        "item" : "2026-07-31T00:00:00.000",
+        "count" : "41"
+      }, {
+        "item" : "2025-05-31T00:00:00.000",
+        "count" : "39"
+      }, {
+        "item" : "2025-04-30T00:00:00.000",
+        "count" : "39"
+      }, {
+        "item" : "2025-12-31T00:00:00.000",
+        "count" : "36"
+      }, {
+        "item" : "2026-01-31T00:00:00.000",
+        "count" : "35"
+      }, {
+        "item" : "2025-10-31T00:00:00.000",
+        "count" : "34"
+      }, {
+        "item" : "2026-05-31T00:00:00.000",
+        "count" : "34"
+      }, {
+        "item" : "2025-06-30T00:00:00.000",
+        "count" : "33"
+      }, {
+        "item" : "2026-02-28T00:00:00.000",
+        "count" : "33"
+      }, {
+        "item" : "2026-03-31T00:00:00.000",
+        "count" : "31"
+      }, {
+        "item" : "2025-08-31T00:00:00.000",
+        "count" : "31"
+      }, {
+        "item" : "2026-09-30T00:00:00.000",
+        "count" : "28"
+      }, {
+        "item" : "2025-11-30T00:00:00.000",
+        "count" : "27"
+      }, {
+        "item" : "2025-03-31T00:00:00.000",
+        "count" : "25"
+      }, {
+        "item" : "2025-01-31T00:00:00.000",
+        "count" : "25"
+      }, {
+        "item" : "2026-08-31T00:00:00.000",
+        "count" : "24"
+      }, {
+        "item" : "2024-12-31T00:00:00.000",
+        "count" : "24"
+      } ],
+      "smallest" : "2001-10-21T00:00:00.000",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : {
+      "view" : "date",
+      "align" : "right"
+    }
+  }, {
+    "id" : 580377498,
+    "name" : "License Start Date",
+    "dataTypeName" : "calendar_date",
+    "description" : "The original start date of the conductor's license.",
+    "fieldName" : "start_date",
+    "position" : 16,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 140714862,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "2027-03-20T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1994-06-10T00:00:00.000",
+        "count" : "14"
+      }, {
+        "item" : "2002-10-06T00:00:00.000",
+        "count" : "13"
+      }, {
+        "item" : "2003-05-04T00:00:00.000",
+        "count" : "13"
+      }, {
+        "item" : "2002-10-20T00:00:00.000",
+        "count" : "8"
+      }, {
+        "item" : "2003-05-18T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "2003-06-08T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "1994-06-09T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "2003-05-25T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "1994-05-11T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "1994-04-22T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "2003-04-27T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "2025-04-26T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "2020-01-01T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "2002-10-13T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "2024-04-27T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "2002-09-01T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "1994-05-04T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "1994-04-15T00:00:00.000",
+        "count" : "4"
+      }, {
+        "item" : "1993-10-19T00:00:00.000",
+        "count" : "4"
+      }, {
+        "item" : "1993-10-31T00:00:00.000",
+        "count" : "4"
+      } ],
+      "smallest" : "1993-10-05T00:00:00.000",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : {
+      "view" : "date",
+      "align" : "right"
+    }
+  }, {
+    "id" : 580377499,
+    "name" : "On Administrative Hold?",
+    "dataTypeName" : "text",
+    "description" : "Notification that the conductor is not playing bingo at the current moment but is retaining their license.",
+    "fieldName" : "administrative_hold_flg",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 140967470,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "Yes",
+      "null" : "0",
+      "top" : [ {
+        "item" : "No",
+        "count" : "1754"
+      }, {
+        "item" : "Yes",
+        "count" : "31"
+      } ],
+      "smallest" : "No",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : {
+      "displayStyle" : "yesno"
+    }
+  }, {
+    "id" : 580377500,
+    "name" : "Taxpayer Type",
+    "dataTypeName" : "text",
+    "description" : "The type of license holder. A Conductor is an authorized organization that holds a regular license to conduct bingo, and a Non-Regular Conductor is an authorized organization that may receive a temporary license to conduct bingo.",
+    "fieldName" : "taxpayer_type",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146587186,
+    "cachedContents" : {
+      "non_null" : "1785",
+      "largest" : "Non-Regular Conductor",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Non-Regular Conductor",
+        "count" : "944"
+      }, {
+        "item" : "Conductor",
+        "count" : "841"
+      } ],
+      "smallest" : "Conductor",
+      "count" : "1785",
+      "cardinality" : "1785"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Dataset Category" : {
+        "Agency" : "Texas Department of Licensing and Regulation",
+        "Category Tile" : "Permits and Licensing"
+      },
+      "Publishing Information" : {
+        "Update Frequency" : "Weekly"
+      }
+    },
+    "rowLabel" : "Each conductor's name, playing location, contact and licensing information.",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "6w3n-95ae",
+    "displayName" : "ODP Publisher",
+    "screenName" : "ODP Publisher",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "6w3n-95ae",
+    "displayName" : "ODP Publisher",
+    "screenName" : "ODP Publisher",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "gaming", "bingo", "charitable bingo", "texas department of licensing and regulation", "texas department of licensing & regulation", "texas lottery commission", "lottery", "texas lottery", "lottery & charitable bingo", "conductor", "conductors", "bingo conductor", "bingo conductors", "bingo conductor locations" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}
