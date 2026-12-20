@@ -79,3 +79,7 @@ The simulated DOM checks do not establish WCAG compliance or visual print pagina
 - **VA health care (`ny-vahealth-systems`).** One statewide card listing the 10 VA medical centers and campuses with their main phones. No counties are assigned.
 
 `tests/new-york.cjs` and `tests/unified.cjs` now expect 165 New York resources.
+
+## Office street addresses (December 20, 2026)
+
+56 county records carry the street address that the NYS Department of Veterans' Services office directory (veterans.ny.gov/location/...) prints for that county's agency, or for Chemung and Chenango the county's own page the record already cites (Chemung's hours too). Each is cited in `address_evidence` with the date read; where the page came from a stored copy, the copy's date is recorded and `access_method` says so. Not added: the five New York City boroughs (NYC DVS contact page prints no office address) and Clinton (the county page could only be read from an undated stored copy).

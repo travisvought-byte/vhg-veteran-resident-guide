@@ -57,3 +57,7 @@ Virginia’s `va-` state program IDs are distinct from shared federal VA records
 - **VA health care (`va-vahealth-systems`).** One statewide card for the Hampton, Richmond and Salem medical centers. It also notes that some Virginia clinics belong to systems in Mountain Home TN, Martinsburg WV and Washington DC. No localities are assigned.
 
 `tests/virginia.cjs` now expects 89 Virginia records. A check that a city and the county with the same name get different centers passed for Franklin and Richmond.
+
+## Office street addresses (December 20, 2026)
+
+Not added. The DVS facility directory pages (dvs.virginia.gov) refused both the text fetcher and the browser (HTTP 403, "Access Denied") on December 20, 2026, so no Virginia office has a street address yet.

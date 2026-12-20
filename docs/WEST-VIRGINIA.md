@@ -25,3 +25,7 @@ SHIP uses 877-987-4463, supported by CMS and the WVSU page’s explicit WV BOSS 
 Canonical files are `data/public/west-virginia-county-veterans-offices.json`, `wv-programs.json` and `wv-regional-referrals.json`. Configuration is in `states/wv/` and `states/registry.json`; the shared runtime gives caregiver rights inquiries the same statewide-first route. Public text omits research-process instructions while preserving visible evidence status, source metadata and substantive limitations. The original research packet is unchanged.
 
 Run all checks in `docs/ADDING-A-STATE.md`. Registry tests cover all 55 county panels and state isolation. `tests/west-virginia.cjs` checks statewide fallbacks, the Kanawha split, Doddridge omission, veterans alternatives, evidence warnings, Ohio County isolation, waiver approval wording, senior topics and printed caregiver handoffs. Browser checks cover on-demand loading, mobile layouts and state deep links. QR and sharing pages point to the West Virginia edition.
+
+## Office street addresses (December 20, 2026)
+
+53 county records carry the street address of the WVDVA benefits office that serves them, from each office's own page on veterans.wv.gov (stored copies dated October 23 to November 30, 2026, recorded per record in `address_evidence`). Every office phone matches the record. The two counties routed to the statewide contact have none.

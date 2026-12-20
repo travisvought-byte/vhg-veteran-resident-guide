@@ -39,3 +39,7 @@ The research checker reports 0 errors and 2 explained warnings for programs rout
 - **VA health care (`nc-vahealth-systems`).** One statewide card for the four medical centers (Asheville, Durham, Fayetteville, Salisbury) and their main phones. VA publishes county counts, not county lists, so no counties are assigned.
 
 All records come from official pages or official search excerpts. None were telephone-confirmed.
+
+## Office street addresses (December 20, 2026)
+
+88 county records carry the office address and hours printed in NCDMVA's 2024–2025 Resource Guide county directory (milvets.nc.gov, pages 6–9; stored copy dated December 14, 2026), cited in `address_evidence`. Chatham, Edgecombe, Iredell, New Hanover and Pender also list their second office in `other_offices`; Edgecombe's main address is the Tarboro office, whose phone is the record's. Camden, Currituck and Pasquotank (Elizabeth City Veterans Service Center) and Lenoir (Kinston center) match the directory's office and phone. Left without an address for a person to decide: Anson, Bertie, Caswell, Graham, Guilford, Swain, Tyrrell and Wilson (record phone differs from the directory's office), Beaufort (directory prints ZIP 27983, which is Windsor's, for Washington), Mecklenburg (phone not readable), and Forsyth and Lincoln (not in the directory). Alexander's Bethlehem library site was not added because its printed ZIP does not match Hickory.
