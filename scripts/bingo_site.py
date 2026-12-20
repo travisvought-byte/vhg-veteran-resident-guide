@@ -12,7 +12,7 @@ import re
 from instant_bingo import instant_page
 import findbingo_magic
 import family_states
-from findbingo_site import (CARD_ACTIONS, indexed_state_pages, indexed_city_pages, indexed_day_pages, INFO_PAGES, LIVE_LINE, load_landing, load_events, upcoming_events,
+from findbingo_site import (CARD_ACTIONS, page_dates, indexed_state_pages, indexed_city_pages, indexed_day_pages, INFO_PAGES, LIVE_LINE, load_landing, load_events, upcoming_events,
                             events_html, EVENT_CSS, ohio_towns, ohio_days, _slug, DAY_NAMES, DAY_SLUGS, GUIDE_LINKS, newbie_line)
 from html import escape
 
@@ -306,6 +306,35 @@ def days_nav(days):
             + ''.join(f'<li><a href="{DAY_SLUGS[d]}/">{DAY_NAMES[d]}</a></li>' for d in days) + '</ul></nav>')
 
 
+
+def findbingo_sitemap(root):
+    """findbingo.org/sitemap.xml: the home page, one page per state, the town and day pages, the footer pages, the Magic
+    section and the Ohio finder's own pages. lastmod is the newest review date of what the page lists
+    (findbingo_site.page_dates, findbingo_magic.dates_for); pages with no list behind them carry none."""
+    national = 'https://www.findbingo.org'
+    dates = {**page_dates(root), **findbingo_magic.dates_for(root)}
+    ohio = SITE[len(national) + 1:]  # 'ohio': the Ohio finder's pages are keyed 'ohio/', 'ohio/partners.html'
+
+    def url(path, base=national):
+        key = path if base == national else f'{ohio}/{path}'
+        lastmod = f'<lastmod>{dates[key]}</lastmod>' if key in dates else ''
+        return f'  <url><loc>{base}/{path}</loc>{lastmod}</url>\n'
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + url('')
+            # One page per state, built by findbingo_site.py.
+            + ''.join(url(p) for p in indexed_state_pages(root))
+            # Town pages (findbingo.org/texas/san-antonio/), for towns with enough listings.
+            + ''.join(url(p) for p in indexed_city_pages(root))
+            # Day pages (findbingo.org/texas/monday/, /ohio/monday/), for days with enough games.
+            + ''.join(url(p) for p in indexed_day_pages(root))
+            # The Privacy and Advertise pages, linked from every footer.
+            + ''.join(url(p) for p in INFO_PAGES)
+            # The Magic: The Gathering section (findbingo_magic.py).
+            + ''.join(url(p) for p in findbingo_magic.pages_for(root))
+            # The Ohio finder (findbingo.org/ohio/) and its own pages.
+            + ''.join(url(p, SITE) for p in ('',) + PAGES)
+            + '</urlset>\n')
+
 def make_bingo_site(root, finder_page):
     stats = finder_stats(finder_page)
     site = {
@@ -335,20 +364,7 @@ def make_bingo_site(root, finder_page):
     files.update({
         # Served by Cloudflare at www.findbingo.org: one sitemap for the national page and the Ohio finder.
         'bingo-site/findbingo/robots.txt': f'User-agent: *\nAllow: /\n\nSitemap: {national}/sitemap.xml\n',
-        'bingo-site/findbingo/sitemap.xml': ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                             + f'  <url><loc>{national}/</loc></url>\n'
-                                             # One page per state, built by findbingo_site.py.
-                                             + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in indexed_state_pages(root))
-                                             # Town pages (findbingo.org/texas/san-antonio/), for towns with enough listings.
-                                             + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in indexed_city_pages(root))
-                                             # Day pages (findbingo.org/texas/monday/, /ohio/monday/), for days with enough games.
-                                             + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in indexed_day_pages(root))
-                                             # The Privacy and Advertise pages, linked from every footer.
-                                             + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in INFO_PAGES)
-                                             # The Magic: The Gathering section (findbingo_magic.py).
-                                             + ''.join(f'  <url><loc>{national}/{p}</loc></url>\n' for p in findbingo_magic.pages_for(root))
-                                             + ''.join(f'  <url><loc>{SITE}/{p}</loc></url>\n' for p in ('',) + PAGES)
-                                             + '</urlset>\n'),
+        'bingo-site/findbingo/sitemap.xml': findbingo_sitemap(root),
         # Served by GitHub Pages at the retired address: every old page forwards to its new home.
         'bingo-site/index.html': moved_page(),
         'bingo-site/404.html': moved_page(),
