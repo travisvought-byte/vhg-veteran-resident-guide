@@ -45,6 +45,7 @@ jobs:
           python3 sources/bingo-raw/midwest/read_midwest.py wisconsin $O
           python3 scripts/import_wisconsin_bingo.py $O/wi-occasions.csv --reviewed $(date -u +%F) --out $O/wisconsin-bingo-sessions.json 2>&1 | tee $O/wi-import.log
       - name: Michigan
+        if: hashFiles('sources/bingo-raw/midwest/out/michigan.json') == ''
         continue-on-error: true
         run: python3 sources/bingo-raw/midwest/read_midwest.py michigan sources/bingo-raw/midwest/out
       - name: Commit

@@ -99,15 +99,11 @@ def wisconsin(out, terms=('a', 'e', 'i', 'o', 'u', 'y', 'VFW', '#', '1', '2', '3
                 got += rows
                 if len(got) >= total or not rows:
                     break
-                nxt = page.locator(f'a[href*="ActiveBingoOccasionGrid-page={pg + 1}"]').first
-                if not nxt.count():
-                    log(out, f'WI "{term}": no link to page {pg + 1}')
-                    break
-                nxt.click()
-                page.wait_for_load_state('networkidle')
+                want = f'{pg * 50 + 1} '
+                page.goto(f'{WI}?ActiveBingoOccasionGrid-page={pg + 1}', timeout=90000, wait_until='networkidle')
                 info2 = page.locator('.k-pager-info').inner_text() if page.locator('.k-pager-info').count() else ''
-                if not info2.startswith(f'{pg * 50 + 1} '):
-                    log(out, f'WI "{term}": page {pg + 1} did not load ({info2!r})')
+                if not info2.startswith(want):
+                    log(out, f'WI "{term}": page {pg + 1} by address gave {info2!r}')
                     break
                 pg += 1
             counts[term] = {'site_total': total, 'read': len(got)}
