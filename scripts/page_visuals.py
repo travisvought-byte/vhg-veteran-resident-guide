@@ -405,6 +405,23 @@ def add(result):
                                      ('Free claim help in your state', 'pin'), ('More help for some veterans', 'people')])
     page('diabetes.html', diabetes)
 
+    # The same page in Spanish (es/diabetes.html): the same figure and symbols, in Spanish.
+    def diabetes_es(html, path):
+        _check(html, path, ['por lo menos una vez al año', 'La diabetes tipo 2 está en la lista del VA de condiciones causadas por la exposición al Agente Naranja',
+                            'código de diagnóstico 7913', 'no más de $35', '1-855-260-3274'])
+        up = _up(path)
+        fig = flow('diabetes-cap', 'Cuatro tipos de ayuda en esta página', 'Cada uno abre su parte de la página.', [
+            ('medical', 'Atención de la diabetes en el VA', 'Educación, MOVE!, revisión anual de los pies y exámenes de la vista', '#va-care'),
+            ('doc', 'El reclamo por el Agente Naranja', 'La diabetes tipo 2 es presunta; cómo la califica el VA', '#agent-orange'),
+            ('pill', 'Cómo pagar la insulina', 'Copagos del VA, el tope de $35 de Medicare y programas de los fabricantes', '#medicines'),
+            ('people', 'Ayuda para cuidadores', 'Línea de apoyo para cuidadores del VA 1-855-260-3274', '#caregivers')], up)
+        html = _before(html, '<h2 id="va-care">', fig, path)
+        return h2_icons(html, path, [('La atención de la diabetes en el VA', 'medical'), ('La diabetes tipo 2 y el Agente Naranja', 'flag'),
+                                     ('Cómo califica el VA la diabetes', 'scale'), ('Cómo pagar las medicinas', 'pill'),
+                                     ('Cómo cuidar a un veterano con diabetes', 'heart'), ('Conozca las emergencias', 'alert'),
+                                     ('Ayuda gratis con su reclamo', 'pin'), ('Más ayuda para algunos veteranos', 'people')])
+    page('es/diabetes.html', diabetes_es)
+
     # Families: autism, ADHD and disabilities (headings the language switcher does not rewrite).
     page('family-guide.html', lambda html, path: h2_icons(html, path, [
         ('Military and veteran families', 'flag'), ('Words you', 'book'), ('What\'s changing', 'calendar'),

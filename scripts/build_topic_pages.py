@@ -594,6 +594,7 @@ def national_spanish_page():
 
 <section aria-labelledby="mas"><h2 id="mas">{icon('book', '../')}Más en español</h2>
 <p>{es_link('va_es', 'Asistencia y recursos del VA en español')}: formularios, beneficios para sobrevivientes y derechos civiles, del propio VA.</p>
+<p><a href="diabetes.html">Diabetes, en español</a>: la atención del VA para los pies y la vista, el reclamo por el Agente Naranja, cómo califica el VA la diabetes, la insulina, los cuidadores y las emergencias.</p>
 <p><a href="ohio.html">Ohio, en español</a>: la oficina de veteranos del condado, cuidado a largo plazo y los contactos de Ohio.</p></section>
 
 <p class="fix">¿Ve algo que deba corregirse, en la traducción o en un dato? <a href="{e(fix)}">Escríbanos</a> a {EMAIL} y lo arreglaremos.</p>
