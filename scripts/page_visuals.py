@@ -388,6 +388,23 @@ def add(result):
                                      ('What to have ready', 'clipboard'), ('Priority groups', 'people'), ('After you apply', 'calendar')])
     page('va-health-care.html', health)
 
+    # Diabetes (scripts/build_veteran_topics.py, December 21, 2026): the four kinds of help on the page.
+    def diabetes(html, path):
+        _check(html, path, ['at least once a year', 'Type 2 diabetes is on VA’s list of conditions caused by Agent Orange exposure',
+                            'diagnostic code 7913', 'no more than $35', '1-855-260-3274'])
+        up = _up(path)
+        fig = flow('diabetes-cap', 'Four kinds of help on this page', 'Each opens its part of the page.', [
+            ('medical', 'VA diabetes care', 'Education, MOVE!, yearly foot checks and eye exams', '#va-care'),
+            ('doc', 'The Agent Orange claim', 'Type 2 diabetes is presumptive; how VA rates it', '#agent-orange'),
+            ('pill', 'Paying for insulin', 'VA copays, Medicare’s $35 cap and drugmaker programs', '#medicines'),
+            ('people', 'Help for caregivers', 'VA Caregiver Support Line 1-855-260-3274', '#caregivers')], up)
+        html = _before(html, '<h2 id="va-care">', fig, path)
+        return h2_icons(html, path, [('Diabetes care at VA', 'medical'), ('Type 2 diabetes and Agent Orange', 'flag'),
+                                     ('How VA rates diabetes', 'scale'), ('Paying for diabetes medicines', 'pill'),
+                                     ('Caring for a veteran with diabetes', 'heart'), ('Know the emergencies', 'alert'),
+                                     ('Free claim help in your state', 'pin'), ('More help for some veterans', 'people')])
+    page('diabetes.html', diabetes)
+
     # Families: autism, ADHD and disabilities (headings the language switcher does not rewrite).
     page('family-guide.html', lambda html, path: h2_icons(html, path, [
         ('Military and veteran families', 'flag'), ('Words you', 'book'), ('What\'s changing', 'calendar'),

@@ -82,6 +82,14 @@ FACTS = {
                             'Health Eligibility Center, PO Box 5207, Janesville, WI 53547-5207', '877-222-8387',
                             'Monday through Friday, 8:00 a.m. to 8:00 p.m. ET', '8 priority groups', 'less than 1 week',
                             'Veteran Health Identification Card (VHIC)', 'Character of Discharge review'],
+    'diabetes.html': ['nearly 25 percent of VA’s patients', 'Diabetes Self-Management Education and Support (DSMES)', 'MOVE!',
+                      'PAVE, Prevention of Amputation in Veterans Everywhere', 'at least once a year', 'eye care referral every year',
+                      'TeleEye', '38 CFR 3.309(e)', 'at least 10% disabling', 'January 9, 1962, to May 7, 1975',
+                      'September 1, 1967, to August 31, 1971', 'diagnostic code 7913', 'Manageable by restricted diet only',
+                      'evaluate compensable complications of diabetes separately', 'once you’ve been charged $700',
+                      'no more than $35', 'Program of General Caregiver Support Services', '1-855-260-3274',
+                      'fast heartbeat, shaking, sweating', 'injectable glucagon is the best treatment', 'fruity-smelling breath',
+                      'stays at 300 mg/dL or above'],
 }
 SECTIONS = {
     'beneficiary-travel.html': ['who', 'caregivers', 'what', 'deductible', 'file', 'special-mode', 'rides'],
@@ -92,6 +100,8 @@ SECTIONS = {
     'va-health-care.html': ['who', 'discharge', 'apply', 'free-help', 'ready', 'priority', 'after'],
     'dental-care.html': ['medicare', 'medicare-when', 'medicare-what', 'medicare-how', 'medicare-advantage', 'medicaid', 'nursing-homes',
                          'va-dental', 'vadip', 'programs'],
+    'diabetes.html': ['va-care', 'feet', 'eyes', 'agent-orange', 'where', 'file', 'rating', 'complications', 'medicines', 'va-copays',
+                      'outside-va', 'caregivers', 'emergencies', 'low', 'dka', 'your-state', 'more'],
 }
 # Links the page must carry: the guide's own pages and the sister guides that fit the reader (PR #275's routing).
 MUST_LINK = {
@@ -103,6 +113,10 @@ MUST_LINK = {
     'va-health-care.html': ['toxic-exposure.html', 'bad-paper/va-without-upgrade.html', 'counties/', 'community-care.html',
                             'beneficiary-travel.html', 'va-claims-appeals.html', b.MOBILITY_LOCAL],
     'dental-care.html': ['counties/', 'elder-abuse.html', 'opportunities/oh/franklin-county-vsc-dental.html', b.MOBILITY_DENTAL],
+    'diabetes.html': ['va-health-care.html', 'toxic-exposure.html#agent-orange', 'va-claims-appeals.html#step-itf',
+                      'va-claims-appeals.html#supplemental', 'survivors.html', 'counties/oh/', 'va-locations/oh/', b.EPHRAIMS_HELP,
+                      b.EPHRAIMS_LAW, b.MOBILITY, b.MOBILITY_VISION, b.MOBILITY_EQUIPMENT, b.MOBILITY_RESPITE, b.YMT, b.EARTH_RULES,
+                      b.NINAS_MAP, b.AFROMAPS],
 }
 
 registry = json.loads((ROOT / 'states/registry.json').read_text())
@@ -142,12 +156,12 @@ for slug, p in b.PAGES.items():
     assert checked in srcs, slug + ': sources give the date read'
     assert f'Facts checked against official sources on {checked}' in html, slug + ': checked date in the header'
     for label, url in p['sources']:
-        assert official(url), f'{slug}: unofficial source {url}'
+        assert official(url) or url in b.MAKER, f'{slug}: unofficial source {url}'
         assert f'href="{url}"' in srcs.replace('&amp;', '&'), f'{slug}: cites {url}'
     # Every outside link in the body is official or a sister guide's page.
     for url in re.findall(r'href="(https?://[^"]+)"', main):
         url = unescape(url)
-        assert official(url) or url in b.SISTER, f'{slug}: outside link {url}'
+        assert official(url) or url in b.SISTER or url in b.MAKER, f'{slug}: outside link {url}'
     for href in MUST_LINK[slug]:
         assert f'href="{href}"' in main, f'{slug}: links to {href}'
 
@@ -188,6 +202,17 @@ for page, href in [('mst.html', 'women-veterans.html'), ('mst.html', 'lgbtq-vete
                    ('bad-paper/index.html', '../lgbtq-veterans.html#dadt'), ('va-claims-appeals.html', 'beneficiary-travel.html'),
                    ('va-claims-appeals.html', 'lgbtq-veterans.html')]:
     assert f'href="{href}"' in (ROOT / page).read_text(encoding='utf-8'), page + ' links to ' + href
+
+# Diabetes: no insulin or medicine dose numbers, and no VA insulin cap (VA's copay page, read December 21, 2026, names
+# none); every state guide's county offices are linked; the related pages link in.
+dia = words_of((ROOT / 'diabetes.html').read_text(encoding='utf-8'))
+assert not re.search(r'\d+\s*(units?|mg\b|mcg|milligrams?)(?! ?/ ?dL)', dia), 'no medicine dose numbers'
+assert not re.search(r'\bVA\b[^.]{0,60}insulin (copays?|cap)[^.]{0,40}\$35', dia), 'no unconfirmed VA insulin cap'
+dhtml = (ROOT / 'diabetes.html').read_text(encoding='utf-8')
+for s in registry:
+    assert f'href="counties/{s["code"].lower()}/"' in dhtml, 'diabetes page links county offices for ' + s['name']
+for page in ['toxic-exposure.html', 'va-claims-appeals.html']:
+    assert 'href="diabetes.html"' in (ROOT / page).read_text(encoding='utf-8'), page + ' links to diabetes.html'
 
 # Toxic exposure: the Gulf War illness, K2 and Red Hill section, with VA sources read November 30, 2026.
 toxic = (ROOT / 'toxic-exposure.html').read_text(encoding='utf-8')

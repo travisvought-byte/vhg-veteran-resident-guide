@@ -62,6 +62,7 @@ RELATED = [
     ('bad-paper/', 'Other-than-honorable or bad-conduct discharge', 'What VA can still do, how upgrades work and free help'),
     ('mst.html', 'Help after military sexual trauma', 'Free VA care and the evidence VA accepts for MST-related claims'),
     ('toxic-exposure.html', 'Agent Orange and the PACT Act', 'Conditions VA presumes, screening and survivor benefits'),
+    ('diabetes.html', 'Diabetes: care, claims and insulin', 'The Agent Orange diabetes claim, how VA rates diabetes, and paying for insulin'),
     ('survivors.html', 'Gold Star and surviving families', 'Grief support, survivor payments, help from the branch'),
     ('va-pension-aid-attendance.html', 'VA pension and Aid and Attendance', 'Monthly help paying for care'),
     ('beneficiary-travel.html', 'VA travel pay', 'Mileage to a claim exam or VA appointment, and filing within 30 days'),
