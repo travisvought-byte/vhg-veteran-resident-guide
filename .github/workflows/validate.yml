@@ -87,6 +87,8 @@ jobs:
           cache: npm
       - name: Install UI test dependencies
         run: npm ci
+      - name: Check each county and local veterans office page (state card link, map links, sources, nearby offices, structured data)
+        run: python3 tests/office_pages.py
       - name: Check standalone Ohio Bingo Finder
         run: node tests/bingo-site.cjs
       - name: Check unified caregiver flow
