@@ -35,6 +35,7 @@ from pathlib import Path
 from urllib.parse import quote, urljoin
 
 from visuals import icon, stylesheet
+import family_states
 import featured_nonprofits
 import sister_routes
 
@@ -52,10 +53,10 @@ BINGO_LISTED = {'times', 'licenses', 'starter', 'ohio_finder'}
 
 
 
-def directions_url(address, state=''):
-    """A map link to a published street address, read from its street number on, or '' (December 19, 2026).
+def street_text(address, state=''):
+    """A published street address, read from its street number on, or '' (December 19, 2026).
 
-    A post office box, a mailing address and a line saying there is no local office get none. The same rule as
+    A post office box, a mailing address and a line saying there is no local office give none. The same rule as
     directionsURL in assets/guide-runtime.js, which draws the link on each state page's office card.
     """
     parts = [re.sub(r'\s+', ' ', p).strip() for p in re.sub(r'\([^)]*\)', ' ', str(address or '')).split(',')]
@@ -69,7 +70,33 @@ def directions_url(address, state=''):
     text = ', '.join(kept[start:])
     if state and not re.search(r'\b[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?$', text):
         text += ', ' + state
-    return 'https://www.google.com/maps/dir/?api=1&destination=' + quote(text, safe='')
+    return text
+
+
+def directions_url(address, state=''):
+    """A map link with directions to a published street address, or '' (see street_text)."""
+    text = street_text(address, state)
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + quote(text, safe='') if text else ''
+
+
+def map_url(address, state=''):
+    """The same street address on OpenStreetMap (December 21, 2026), or '' when there is no street address."""
+    text = street_text(address, state)
+    return 'https://www.openstreetmap.org/search?query=' + quote(text, safe='') if text else ''
+
+
+def postal_address(address, state=''):
+    """schema.org PostalAddress for a street address that ends "town, ST 12345", else the address as published."""
+    text = street_text(address, state)
+    m = re.match(r'^(.+),\s*([^,]+?),\s*([A-Z]{2})(?:\s+(\d{5}(?:-\d{4})?))?$', text)
+    if not m:
+        return address
+    out = {'@type': 'PostalAddress', 'streetAddress': m[1], 'addressLocality': m[2], 'addressRegion': m[3]}
+    if m[4]:
+        out['postalCode'] = m[4]
+    out['addressCountry'] = 'US'
+    return out
+
 
 def e(text):
     return html.escape(str(text or ''), quote=True)
@@ -200,6 +227,73 @@ def urgent(state_name):
             'National Call Center for Homeless Veterans, any time, day or night.</p></section>')
 
 
+def place_links(address, state, tag='p'):
+    """Directions and an OpenStreetMap view for a published street address; nothing for a post office box."""
+    url = directions_url(address, state)
+    if not url:
+        return ''
+    return (f'<{tag} class="directions"><a href="{e(url)}" rel="noopener">Directions to this office</a>'
+            f' · <a href="{e(map_url(address, state))}" rel="noopener">See it on OpenStreetMap</a></{tag}>')
+
+
+def source_lines(r):
+    """Every source the card's details came from, each with the date it was actually checked (December 21, 2026).
+
+    The office's listing first, then, where the record keeps them, the page its street address, hours or other details
+    came from and the page that names the person to ask for. Each line shows its own date, so the sitemap's lastmod
+    (the newest date a page shows) moves only when one of them is checked again."""
+    lines = [f'Source: <a href="{e(r["source_url"])}" rel="noopener">{e(r["source_title"])}</a>, '
+             f'checked {when(r["reviewed_on"])}.']
+    if r.get('details_source_url') and r.get('details_reviewed_on'):
+        if r['details_source_url'] == r['source_url']:
+            lines.append(f'Office details from the same source, checked {when(r["details_reviewed_on"])}.')
+        else:
+            lines.append(f'Office details: <a href="{e(r["details_source_url"])}" rel="noopener">official listing</a>, '
+                         f'checked {when(r["details_reviewed_on"])}.')
+    ev = r.get('address_evidence') or {}
+    if r.get('address') and ev.get('source_url') and ev.get('reviewed_on'):
+        lines.append(f'Street address: <a href="{e(ev["source_url"])}" rel="noopener">{e(ev.get("source_title") or "official listing")}</a>, '
+                     f'checked {when(ev["reviewed_on"])}.')
+    if r.get('contact_first_name') and r.get('contact_reviewed_on'):
+        where = r.get('contact_source_url')
+        named = (f'<a href="{e(where)}" rel="noopener">official listing</a>' if where and where != r['source_url']
+                 else 'the source above')
+        lines.append(f'Name to ask for: {named}, checked {when(r["contact_reviewed_on"])}.')
+    return ' '.join(lines)
+
+
+def more_offices(r, name, st=''):
+    """Other offices and numbers the office's sources publish for the county: branch offices first (the record's
+    own source), then other published numbers, each linking the page it came from. Names of people are never shown."""
+    state = r.get('state') or st
+    items = []
+    for o in r.get('other_offices') or []:
+        line = f'<li><strong>{e(o.get("place") or "Another office")}</strong>'
+        if o.get('phone'):
+            line += f' · {tel(o["phone"])}'
+        if o.get('address'):
+            line += f'<br>{e(o["address"])}'
+        if o.get('schedule') or o.get('hours'):
+            line += f'<br><span class="small">Hours: {e(o.get("schedule") or o.get("hours"))}</span>'
+        if o.get('note'):
+            line += f'<br><span class="small">{e(o["note"])}</span>'
+        links = place_links(o.get('address'), state, 'span')
+        items.append(line + (f'<br>{links}' if links else '') + '</li>')
+    for key in ('alternate_offices', 'published_alternate_offices', 'published_alternate_contacts'):
+        for o in r.get(key) or []:
+            if not o.get('phone'):
+                continue
+            line = f'<li><strong>{e(o.get("organization") or o.get("label") or "Also published")}</strong> · {tel(o["phone"])}'
+            if o.get('source_url'):
+                line += f' <span class="small">(<a href="{e(o["source_url"])}" rel="noopener">source</a>'
+                line += f', checked {when(o["reviewed_on"])})</span>' if o.get('reviewed_on') else ')</span>'
+            items.append(line + '</li>')
+    if not items:
+        return ''
+    return (f'<section aria-labelledby="more-offices"><h2 id="more-offices">Other offices and numbers for {e(name)}</h2>'
+            f'<ul>{"".join(items)}</ul></section>')
+
+
 def office_card(r, name, sharing=1, in_state=0, unit='counties', sname=''):
     """sharing: how many of the state's offices list this phone; in_state: how many the state has."""
     org = r.get('organization') or f'{name} veterans service office'
@@ -219,9 +313,7 @@ def office_card(r, name, sharing=1, in_state=0, unit='counties', sname=''):
         parts.append(f'<p>Also: {tel(other)}</p>')
     if r.get('address'):
         parts.append(f'<p>{e(r["address"])}</p>')
-        url = directions_url(r['address'], r.get('state') or '')
-        if url:
-            parts.append(f'<p class="directions"><a href="{e(url)}" rel="noopener">Directions to this office</a></p>')
+        parts.append(place_links(r['address'], r.get('state') or ''))
     if r.get('hours'):
         parts.append(f'<p><strong>Hours:</strong> {e(r["hours"])}</p>')
     if r.get('email'):
@@ -233,8 +325,7 @@ def office_card(r, name, sharing=1, in_state=0, unit='counties', sname=''):
     if r.get('directory_url'):
         # Where the state finds the local office by town or community, the card links the state's own list.
         parts.append(f'<p><a href="{e(r["directory_url"])}" rel="noopener">{e(r["directory_title"])}</a></p>')
-    parts.append(f'<p class="meta">Source: <a href="{e(r["source_url"])}" rel="noopener">{e(r["source_title"])}</a>. '
-                 f'Checked {when(r.get("details_reviewed_on") or r["reviewed_on"])}. Published numbers are not telephone-confirmed.</p></article>')
+    parts.append(f'<p class="meta">{source_lines(r)} Published numbers are not telephone-confirmed.</p></article>')
     return ''.join(parts)
 
 
@@ -267,6 +358,10 @@ def nearby(code, sname, s, name, bingo):
              # Owner direction, November 28, 2026: guides link to each other by how visitors identify.
              f'<li><a href="{NINA_ROOT}{state_slug(sname)}.html">Native American, Alaska Native and Indigenous help in {e(sname)}</a> '
              '<span class="small">(Nina\'s Map: Native centers, health care, Nations and community)</span></li>']
+    # Afromaps' page for the same state, at the address every guide's state list uses (scripts/family_states.py).
+    afro = next(url for key, *_rest, url in family_states.state_links(code, sname, state_slug(sname)) if key == 'afro')
+    items.append(f'<li><a href="{e(afro)}">Help for Black communities in {e(sname)}</a> '
+                 '<span class="small">(Afromaps: organizing, land, funding and help)</span></li>')
     if sister_routes.territory(sname):
         # A U.S. territory: Mobility Talk has its page (and a Spanish one for Puerto Rico); Yoga Mom Talk and Nina's
         # Map have none (scripts/sister_routes.py).
@@ -387,15 +482,39 @@ def programs_section(name, county, code, sname, rows):
             f'<p>These name {e(name)}:</p><ul class="opp-rows">{li}</ul>{more}</section>')
 
 
-def structured(crumbs, path, org, r, place):
+NEARBY_OFFICES = 5
+
+
+def nearby_offices(name, here, others, sname):
+    """The veterans offices of the nearest other counties in the same state (December 21, 2026), measured between the
+    counties' approximate middles. others: [(name, page, phone, point)] for every county of the state."""
+    if not here:
+        return ''
+    ranked = sorted((miles(here, pt), n, page_, phone) for n, page_, phone, pt in others if pt and n != name)
+    rows = ''.join(f'<li><a href="{e(page_)}">{e(n)}</a> · {tel(phone)} <span class="small">· {distance(d)} away</span></li>'
+                   for d, n, page_, phone in ranked[:NEARBY_OFFICES])
+    if not rows:
+        return ''
+    return (f'<section aria-labelledby="near-offices"><h2 id="near-offices">Veterans offices in counties near {e(name)}</h2>'
+            f'<p>Each county office serves the people who live in its county. If you live near a county line or are '
+            f'helping someone who lives elsewhere, these are the nearest other offices in {e(sname)}.</p>'
+            f'<ul>{rows}</ul><p class="small">Straight-line miles between the approximate middles of the counties, '
+            'not driving miles.</p></section>')
+
+
+def structured(crumbs, path, org, r, place, st=''):
     """Breadcrumb and office details for search engines, from the same record the page shows."""
     here = BASE_URL + path
     trail = [{'@type': 'ListItem', 'position': i + 1, 'name': text, 'item': urljoin(here, href) if href else here}
              for i, (text, href) in enumerate(crumbs)]
     office = {'@context': 'https://schema.org', '@type': 'GovernmentOffice', 'name': org, 'telephone': r['phone'],
-              'areaServed': place, 'url': here}
+              'areaServed': {'@type': 'AdministrativeArea', 'name': place}, 'url': here}
     if r.get('address'):
-        office['address'] = r['address']
+        office['address'] = postal_address(r['address'], r.get('state') or st)
+        if map_url(r['address'], r.get('state') or st):
+            office['hasMap'] = map_url(r['address'], r.get('state') or st)
+    if r.get('email'):
+        office['email'] = r['email']
     if r.get('website'):
         office['sameAs'] = r['website']
     data = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': trail}, office]
@@ -428,6 +547,10 @@ def outputs(root=ROOT):
         # from the county's own point, are.
         shared = Counter(r['phone'] for r in records)
         kind = 'parishes' if code == 'la' else 'counties and areas' if code in ('ak', 'va') else 'counties'
+        state_points = points.get(state['code']) or {}
+        others = [(label(r), f'{slug(label(r))}.html', r['phone'], (state_points.get(r['county']) or [None, None])[:2])
+                  for r in records]
+        others = [(n, pg, ph, tuple(pt) if pt[0] is not None else None) for n, pg, ph, pt in others]
         for r in sorted(records, key=lambda r: label(r)):
             name = label(r)
             s = slug(name)
@@ -449,6 +572,7 @@ def outputs(root=ROOT):
             featured = partners.get((state['code'].upper(), r['county'].strip().lower()), [])
             agencies = [a for a in aging.get(state['code'], []) if r['county'] in (a.get('service_area') or [])]
             body = (office_card(r, name, shared[r['phone']], len(records), kind, sname)
+                    + more_offices(r, name, state['code'].upper())
                     + (partner_section(featured, name) if featured else '')
                     + '<h2>What the office can help with</h2><ul class="vz-ilist">'
                     f'<li>{icon("doc-check", "../../")}Filing a VA disability compensation claim, or an increase, and gathering the records it needs</li>'
@@ -466,6 +590,7 @@ def outputs(root=ROOT):
                     # Ohio's county pages get their programs block from scripts/build_opportunities.py (sorted by region).
                     + (programs_section(name, r['county'], code, sname, programs[state['code']])
                        if state['code'] in programs and state['code'] not in REGIONS else '')
+                    + nearby_offices(name, tuple(point[:2]) if point else None, others, sname)
                     + nearby(code, sname, s, name, state['code'] in bingo)
                     + f'<p><a href="./">Every county in {e(sname)}</a></p>'
                     + featured_nonprofits.block(nonprofits.get((state['code'].upper(), featured_nonprofits.county_key(r['county']))), name))
@@ -473,7 +598,7 @@ def outputs(root=ROOT):
             own = shared[r['phone']] == 1 or bool(picks)
             org = r.get('organization') or f'{name} veterans service office'
             out[path] = page(title, desc, path, crumbs, hero, body, 2, robots='' if own else 'noindex,follow',
-                             head=structured(crumbs, path, org, r, place), style=PARTNER_STYLE if featured else '')
+                             head=structured(crumbs, path, org, r, place, state['code'].upper()), style=PARTNER_STYLE if featured else '')
             if own:
                 urls.append(BASE_URL + path)
             rows.append(f'<li><a href="{e(s)}.html">{e(name)}</a></li>')
