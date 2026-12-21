@@ -931,7 +931,8 @@ def page(slug):
 ES_DIABETES = 'es/diabetes.html'
 CHECKED_DIABETES_ES = '21 de diciembre de 2026'
 YMT_DIABETES_ES = YMT + 'es/help/diabetes.html'
-SISTER |= {YMT_DIABETES_ES, YMT_DIABETES_ES + '#caregiving'}
+MOBILITY_DIABETES_ES = MOBILITY + 'diabetes-discapacidad.html'
+SISTER |= {YMT_DIABETES_ES, YMT_DIABETES_ES + '#caregiving', MOBILITY_DIABETES_ES}
 # (label, url, 'es' for an official page in Spanish, 'en' for one in English)
 DIABETES_ES_SOURCES = [
     ('VA: Asistencia y recursos del VA en español', 'https://www.va.gov/asistencia-y-recursos-en-espanol/', 'es'),
@@ -1089,7 +1090,7 @@ def diabetes_es_body():
 <h2 id="more">Más ayuda para algunos veteranos y familias</h2>
 <ul>
 <li><strong>Mamás y familias:</strong> {es_link(YMT_DIABETES_ES, 'Yoga Mom Talk: La diabetes en la familia')}, en español: un niño con diabetes tipo 1, los derechos en la escuela, campamentos y la diabetes del embarazo.</li>
-<li><strong>Amputación, pérdida de la vista u otra discapacidad:</strong> {en_link(MOBILITY_DIABETES, 'Mobility Talk: Diabetes and disability')}, desde el cuidado de los pies y la amputación hasta la pérdida de la vista, el Seguro Social y la ayuda de empleo de cada estado, o {en_link(MOBILITY, 'todo Mobility Talk')}.</li>
+<li><strong>Amputación, pérdida de la vista u otra discapacidad:</strong> {es_link(MOBILITY_DIABETES_ES, 'Mobility Talk: diabetes y discapacidad')}, desde el cuidado de los pies y la amputación hasta la pérdida de la vista, el Seguro Social y la ayuda de empleo de cada estado, o {en_link(MOBILITY, 'todo Mobility Talk')}.</li>
 <li><strong>La vida diaria de un adulto:</strong> {en_link(EARTH_RULES_DIABETES, 'Earth Rules: Diabetes')}, lo básico para cualquier adulto, desde hacerse la prueba hasta los derechos en el trabajo y en los viajes.</li>
 <li><strong>Veteranos y familias nativos:</strong> {en_link(NINAS_MAP, 'Nina’s Map')}, recursos para personas nativas americanas e indígenas.</li>
 <li><strong>Veteranos y familias afroamericanos:</strong> {en_link(AFROMAPS, 'Afromaps')}, una guía gratis para las comunidades negras.</li>
