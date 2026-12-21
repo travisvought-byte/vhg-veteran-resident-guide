@@ -17,6 +17,11 @@
                            linked" rule: transplants, heart valve surgery, cancer treatment, dialysis), Medicare
                            Advantage, Medicaid, nursing home duties under 42 CFR 483.55, VA dental classes, VADIP, and
                            the guide's state and county veteran dental programs
+  diabetes.html            Diabetes (December 21, 2026): VA diabetes care (DSMES, MOVE!, PAVE foot care, eye exams and
+                           TeleEye), type 2 diabetes and Agent Orange (38 CFR 3.309(e), the locations and dates), how VA
+                           rates diabetes (diagnostic code 7913, 38 CFR 4.119), VA medication copays, insulin outside VA
+                           (Medicare, two drugmakers, Ephraim's Law), caregivers, low blood sugar and DKA (CDC), and each
+                           state's county veterans offices and VA locations
 
 Run by scripts/build_public.py. Every fact on a page comes from a page in that page's sources (VA, DoD, HUD and the
 Code of Federal Regulations on eCFR), read on CHECKED. A figure no official page stated was left out. VA changes the
@@ -52,7 +57,7 @@ YMT_STATES = YMT + 'states.html'
 SISTER = {MOBILITY_TRAVEL, MOBILITY_LOCAL, MOBILITY_HOUSING, MOBILITY_DENTAL, YMT_PREGNANCY, YMT_HOUSING, YMT_MILITARY, YMT_STATES}
 
 # Official domains every outside link and source must sit on (tests/veteran_topics.py checks them).
-OFFICIAL = ('va.gov', 'defense.gov', 'hud.gov', 'ecfr.gov', 'congress.gov', 'federalregister.gov', 'cms.gov', 'hhs.gov')
+OFFICIAL = ('va.gov', 'defense.gov', 'hud.gov', 'ecfr.gov', 'congress.gov', 'federalregister.gov', 'cms.gov', 'hhs.gov', 'medicare.gov', 'cdc.gov')
 
 
 def tel(display, digits=None):
@@ -554,6 +559,178 @@ def health_body():
 '''
 
 
+# ---------------------------------------------------------------- Diabetes (December 21, 2026)
+# Travis asked for help "for dealing with or supporting somebody with diabetes" across his guides. Every fact below
+# comes from a page in DIABETES_SOURCES, read on CHECKED_DIABETES. Left out on purpose: any insulin or medicine dose,
+# and a VA insulin copay cap (VA's copay page, read that day, names none). Ephraim's Law, Travis's insulin price guide,
+# keeps the drugmaker programs and state copay caps current; this page summarizes two drugmaker programs from the
+# drugmakers' own pages (MAKER) and links Ephraim's Law for the rest.
+CHECKED_DIABETES = 'December 21, 2026'
+EPHRAIMS_LAW = 'https://travisvought.com/ephraimslaw/'
+EPHRAIMS_HELP = EPHRAIMS_LAW + 'help.html'
+MOBILITY_VISION = MOBILITY + 'blind-low-vision.html'
+MOBILITY_EQUIPMENT = MOBILITY + 'free-medical-equipment.html'
+MOBILITY_RESPITE = MOBILITY + 'caregiver-respite.html'
+YMT_TAKE_CARE = YMT + 'help.html#take-care'
+EARTH_RULES = 'https://earthrules.org/'
+NINAS_MAP = 'https://ninas-map.com/'
+AFROMAPS = 'https://afromaps.org/'
+SISTER |= {EPHRAIMS_LAW, EPHRAIMS_HELP, MOBILITY, MOBILITY_VISION, MOBILITY_EQUIPMENT, MOBILITY_RESPITE, YMT, YMT_TAKE_CARE,
+           EARTH_RULES, NINAS_MAP, AFROMAPS}
+LILLY = 'https://insulinaffordability.lilly.com/'
+NOVO = 'https://www.novocare.com/diabetes/help-with-costs/help-with-insulin-costs.html'
+# A drugmaker's own page is the primary source for its own program (tests/veteran_topics.py allows these two).
+MAKER = {LILLY, NOVO}
+DIABETES_SOURCES = [
+    ('VA Research: Diabetes (share of VA patients, complications)', 'https://www.research.va.gov/topics/diabetes.cfm'),
+    ('VA Nutrition and Food Services: Diabetes Self-Management Education and Support', 'https://nutrition.va.gov/NUTRITION/Diabetes_Self_Management_Education_and_Support.asp'),
+    ('VA Lexington Health Care: MOVE! weight management (VA’s national program, TeleMOVE!, MOVE! Coach)', 'https://www.va.gov/lexington-health-care/programs/move-weight-management-for-veterans/'),
+    ('VHA Directive 1410: Prevention of Amputation in Veterans Everywhere (PAVE) Program, June 30, 2022', 'https://www.va.gov/vhapublications/ViewPublication.asp?pub_ID=9852'),
+    ('VHA Directive 1121: VHA Eye and Vision Care (diabetic eye referrals, teleretinal screening)', 'https://www.va.gov/OPTOMETRY/docs/1121_D_2019-10-02.pdf'),
+    ('VA TeleEye Screening Program brochure', 'https://www.va.gov/files/2025-03/TeleEye%20Care%20Brochure_SLC_508_BB_Final_2025_15746.pdf'),
+    ('VA: Agent Orange exposure and disability compensation (locations, dates, how to file)', 'https://www.va.gov/disability/eligibility/hazardous-materials-exposure/agent-orange/'),
+    ('VA: Is my type 2 diabetes a presumptive condition?', 'https://www.va.gov/resources/is-my-type-2-diabetes-a-presumptive-condition/'),
+    ('VA Public Health: Diabetes mellitus type 2 and Agent Orange', 'https://www.publichealth.va.gov/exposures/agentorange/conditions/diabetes.asp'),
+    ('38 CFR 3.309(e), Disease associated with exposure to certain herbicide agents', 'https://www.ecfr.gov/current/title-38/part-3/section-3.309'),
+    ('38 CFR 4.119, Schedule of ratings, endocrine system (diagnostic code 7913, diabetes mellitus)', 'https://www.ecfr.gov/current/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRef7fe30d7aad8d4/section-4.119'),
+    ('VA: Current VA health care copay rates (outpatient medications, 2026)', 'https://www.va.gov/health-care/copay-rates/'),
+    ('VA Caregiver Support Program: Program of General Caregiver Support Services', 'https://www.caregiver.va.gov/care_caregivers.asp'),
+    ('Medicare: Insulin coverage', 'https://www.medicare.gov/coverage/insulin'),
+    ('Lilly Insulin Value Program (the drugmaker’s own page)', LILLY),
+    ('NovoCare: Find help with insulin costs (the drugmaker’s own page)', NOVO),
+    ('CDC: Low blood sugar (hypoglycemia)', 'https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html'),
+    ('CDC: Treatment of low blood sugar', 'https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html'),
+    ('CDC: Diabetic ketoacidosis', 'https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html'),
+]
+
+
+def state_claim_links():
+    """Each state's county veterans offices (free claim help) and VA locations, from the pages the build already makes."""
+    items = []
+    for s in sorted(states(), key=lambda s: s['name']):
+        code = s['code'].lower()
+        if not (ROOT / f'counties/{code}/index.html').is_file():
+            continue
+        va = f' · <a href="va-locations/{code}/">VA locations</a>' if (ROOT / f'va-locations/{code}/index.html').is_file() else ''
+        items.append(f'<li><a href="counties/{code}/">{escape(s["name"])}</a>{va}</li>')
+    return f'<ul class="state-links">{"".join(items)}</ul>'
+
+
+def diabetes_body():
+    return f'''
+<h2 id="va-care">Diabetes care at VA</h2>
+<p>Diabetes is common among veterans: VA says it affects <strong>nearly 25 percent of VA’s patients</strong>, and it is a leading cause of blindness, end-stage kidney disease and amputation for VA patients. VA care is built to catch those problems early. If you aren’t enrolled yet, start with <a href="va-health-care.html">getting VA health care</a>.</p>
+<ul>
+<li><strong>Your primary care team</strong> manages your diabetes and sends you to the programs below. Ask them for each one by name.</li>
+<li><strong>Diabetes Self-Management Education and Support (DSMES):</strong> VA diabetes educators help you with eating healthy, physical activity, taking medicines correctly, managing diabetes distress, setting goals and solving problems. For one-on-one help with food, ask to speak with a Registered Dietitian Nutritionist at your local VA.</li>
+<li><strong>MOVE!</strong> is VA’s national weight management program. Ask your primary care team for a MOVE! consult. There is also an at-home version, TeleMOVE!, and a free MOVE! Coach app for Apple and Android phones.</li>
+</ul>
+<h3 id="feet">Foot care: VA’s amputation prevention program (PAVE)</h3>
+<p>VA policy requires every VA medical facility to run <strong>PAVE, Prevention of Amputation in Veterans Everywhere</strong>. Your feet are checked when you enter VA care, then <strong>at least once a year</strong>, depending on your foot risk score. Diabetes puts you in the at-risk group. The score runs from 0 (normal risk) to 3 (high risk), and a higher score means closer follow-up with VA podiatry.</p>
+<p>If you notice a sore, blister, color change or loss of feeling in your feet, tell your VA team rather than waiting for your yearly check.</p>
+<h3 id="eyes">Eye exams</h3>
+<p>VA eye care policy calls for an <strong>eye care referral every year</strong> for veterans with diabetes. If exams have shown no diabetic eye disease (retinopathy), your eye care provider can stretch that to every 2 years. Some veterans can be screened through VA’s <strong>TeleEye</strong> program, which takes pictures of the back of the eye instead of a full eye exam. VA says anyone with diabetes is at risk for retinopathy. Ask your VA provider for a TeleEye consult, or send the request by secure message.</p>
+<p>Losing sight or a limb? Our sister guide Mobility Talk lists <a href="{MOBILITY_VISION}">blind and low vision help in every state</a> and <a href="{MOBILITY_EQUIPMENT}">free and low-cost wheelchairs and equipment</a>.</p>
+
+<h2 id="agent-orange">Type 2 diabetes and Agent Orange</h2>
+<p>Type 2 diabetes is on VA’s list of conditions caused by Agent Orange exposure (38 CFR 3.309(e)). Because it is <strong>presumptive</strong>, you don’t have to prove that your service caused your diabetes. You only have to meet the service requirement.</p>
+<p>VA presumes type 2 diabetes is service connected if either is true:</p>
+<ul>
+<li>You meet VA’s Agent Orange exposure requirements, and your diabetes became at least 10% disabling at any time after you left service.</li>
+<li>Your diabetes was at least 10% disabling within one year of leaving service.</li>
+</ul>
+<h3 id="where">Where and when VA presumes exposure</h3>
+<ul>
+<li><strong>Vietnam,</strong> January 9, 1962, to May 7, 1975: in the Republic of Vietnam, aboard a U.S. military vessel in Vietnam’s inland waterways, or on a vessel within 12 nautical miles of the Vietnam and Cambodia demarcation line.</li>
+<li><strong>Korean DMZ,</strong> in or near it for any length of time, September 1, 1967, to August 31, 1971.</li>
+<li><strong>Thailand,</strong> any U.S. or Royal Thai military base, January 9, 1962, to June 30, 1976.</li>
+<li><strong>Laos,</strong> December 1, 1965, to September 30, 1969.</li>
+<li><strong>Cambodia,</strong> at Mimot or Krek, Kampong Cham Province, April 16 to April 30, 1969.</li>
+<li><strong>Guam or American Samoa,</strong> on land or in their territorial waters, January 9, 1962, to July 31, 1980.</li>
+<li><strong>Johnston Atoll,</strong> or a ship that called there, January 1, 1972, to September 30, 1977.</li>
+<li><strong>C-123 aircraft:</strong> an Air Force unit location where a C-123 with traces of Agent Orange was assigned, with repeated contact through flight, ground or medical duties.</li>
+<li><strong>Handling Agent Orange:</strong> you transported, tested, stored or otherwise used it in service.</li>
+</ul>
+<p>The PACT Act added Thailand, Laos, Cambodia, Guam and American Samoa, and Johnston Atoll. If you served in Vietnam, the Korean DMZ or another place where Agent Orange was used, you may also qualify for a free Agent Orange Registry health exam. The <a href="toxic-exposure.html#agent-orange">Agent Orange and PACT Act page</a> lists every condition VA presumes.</p>
+<h3 id="file">How to file the claim</h3>
+<ol class="steps-list">
+<li><strong>Gather your records:</strong> a medical record showing type 2 diabetes, and your DD214 or other separation papers showing where and when you served. For a C-123 claim, also USAF Form 2096, Form 5 or Form 781.</li>
+<li><strong>Consider an intent to file first.</strong> It can protect your start date while you gather evidence. The <a href="va-claims-appeals.html#step-itf">claims page explains it</a>.</li>
+<li><strong>File</strong> online, by mail, in person, or with a free accredited helper. Your county veterans service office helps for free; find yours in <a href="#your-state">your state</a> below.</li>
+<li><strong>Denied before?</strong> File a Supplemental Claim so VA reviews it again. See <a href="va-claims-appeals.html#supplemental">how a Supplemental Claim works</a>.</li>
+</ol>
+<p><strong>Survivors:</strong> a surviving spouse, dependent child or dependent parent may qualify for survivor benefits if the veteran was exposed to herbicides in service and died from type 2 diabetes. See <a href="survivors.html">help for Gold Star and surviving families</a>.</p>
+
+<h2 id="rating">How VA rates diabetes</h2>
+<p>VA rates diabetes under <strong>diagnostic code 7913</strong> in 38 CFR 4.119. The rating depends on what your treatment requires. In the regulation’s own words:</p>
+<div class="table-wrap"><table><caption>Diagnostic code 7913, diabetes mellitus (38 CFR 4.119)</caption>
+<thead><tr><th scope="col">Rating</th><th scope="col">What the regulation says</th></tr></thead>
+<tbody>
+<tr><td>100%</td><td>Requiring more than one daily injection of insulin, restricted diet, and regulation of activities (avoidance of strenuous occupational and recreational activities) with episodes of ketoacidosis or hypoglycemic reactions requiring at least three hospitalizations per year or weekly visits to a diabetic care provider, plus either progressive loss of weight and strength or complications that would be compensable if separately evaluated</td></tr>
+<tr><td>60%</td><td>Requiring one or more daily injection of insulin, restricted diet, and regulation of activities with episodes of ketoacidosis or hypoglycemic reactions requiring one or two hospitalizations per year or twice a month visits to a diabetic care provider, plus complications that would not be compensable if separately evaluated</td></tr>
+<tr><td>40%</td><td>Requiring one or more daily injection of insulin, restricted diet, and regulation of activities</td></tr>
+<tr><td>20%</td><td>Requiring one or more daily injection of insulin and restricted diet, or; oral hypoglycemic agent and restricted diet</td></tr>
+<tr><td>10%</td><td>Manageable by restricted diet only</td></tr>
+</tbody></table></div>
+<p>In plain words: <strong>“regulation of activities”</strong> means your provider has told you to avoid strenuous work and exercise because of your diabetes. Put that in your medical record if it is true, because it separates 20% from 40%.</p>
+<h3 id="complications">Complications are rated separately</h3>
+<p>Diabetes can damage nerves (neuropathy), eyes (retinopathy) and kidneys. The regulation says to <strong>evaluate compensable complications of diabetes separately</strong>, unless they are part of the criteria used to support a 100% rating. Complications that wouldn’t be compensable on their own are counted as part of the diabetes. So list each complication on your claim, and ask your accredited helper to make sure VA rates each one. VA also won’t ask for a glucose tolerance test just for rating purposes once diabetes is clearly diagnosed.</p>
+
+<h2 id="medicines">Paying for diabetes medicines and insulin</h2>
+<h3 id="va-copays">At VA</h3>
+<p>VA’s 2026 outpatient medication copays, for each 1 to 30 day supply:</p>
+<ul>
+<li><strong>Tier 1</strong> (preferred generics): $5. <strong>Tier 2</strong> (non-preferred generics and some over-the-counter medicines): $8. <strong>Tier 3</strong> (brand names): $11. Tier 0 medicines have no copay.</li>
+<li><strong>Yearly cap:</strong> once you’ve been charged $700 in medication copays in a calendar year, you pay no more medication copays that year.</li>
+<li><strong>No medication copays</strong> in priority group 1, which includes veterans rated 50% or more for a service-connected condition. Veterans rated 40% or less whose income is at or below VA’s national limits may also get free medicines if they give VA their income information.</li>
+</ul>
+<p>Ask your VA pharmacy which tier each of your diabetes medicines is in.</p>
+<h3 id="outside-va">Outside VA</h3>
+<ul>
+<li><strong>Medicare:</strong> a one-month supply of each Part D- or Part B-covered insulin costs <strong>no more than $35</strong>, with no deductible. Part B covers insulin used in a pump covered as durable medical equipment.</li>
+<li><strong>Lilly:</strong> all Lilly insulins are $35 a month at retail pharmacies for people with commercial insurance or no insurance, with a savings card from Lilly’s site. Lilly says government rules exclude people in federal insurance programs.</li>
+<li><strong>Novo Nordisk (NovoCare):</strong> MyInsulinRx offers a monthly supply of covered Novo Nordisk insulins for as little as $35, for people with commercial insurance or none. Its Patient Assistance Program may give diabetes medicine free to people who are uninsured or on Medicare, and a one-time Immediate Supply helps people at risk of rationing insulin.</li>
+</ul>
+<p><strong>Ephraim’s Law</strong>, our sister guide on insulin prices, keeps the full list current: every drugmaker program, free insulin programs, state insulin copay caps, and how lawmakers voted on insulin prices. <a href="{EPHRAIMS_HELP}">See every way to get insulin you can afford</a>, or start at <a href="{EPHRAIMS_LAW}">Ephraim’s Law</a>.</p>
+
+<h2 id="caregivers">Caring for a veteran with diabetes</h2>
+<p>Family members, friends and neighbors who help a veteran can get support from VA. The <strong>Program of General Caregiver Support Services</strong> is open to caregivers of veterans enrolled in VA health care. A caregiver doesn’t have to be a relative or live with the veteran.</p>
+<ul>
+<li><strong>What it offers:</strong> peer support mentoring, skills training, coaching, telephone support, online programs, respite care and referrals.</li>
+<li><strong>Who to call:</strong> the VA Caregiver Support Line, {tel("1-855-260-3274", "18552603274")}. Every VA facility has a Caregiver Support Team; ask for yours.</li>
+<li><strong>Learn the emergencies below.</strong> CDC says the people around you should know the signs of low blood sugar, how to test blood sugar, what to do, and, if there’s a glucagon kit, how and when to use it and where it is kept.</li>
+</ul>
+<p>Our sister guide Mobility Talk has more <a href="{MOBILITY_RESPITE}">caregiver and respite help</a>, and for moms carrying a lot, Yoga Mom Talk lists <a href="{YMT_TAKE_CARE}">someone to talk to on the hard days</a>.</p>
+
+<h2 id="emergencies">Know the emergencies</h2>
+<p>Your VA care team can give you a plan made for you. These are the general signs CDC lists.</p>
+<h3 id="low">Low blood sugar (hypoglycemia)</h3>
+<p><strong>Common signs:</strong> fast heartbeat, shaking, sweating, nervousness or anxiety, irritability or confusion, dizziness and hunger. <strong>As it gets worse:</strong> feeling weak, trouble walking or seeing clearly, acting strange or confused, and seizures. Severe low blood sugar can make someone pass out, and they often need someone else’s help.</p>
+<ol class="steps-list">
+<li><strong>If the person is awake and can swallow:</strong> CDC’s 15-15 rule is to have 15 grams of carbs, wait 15 minutes, and check blood sugar again. If it is still below 70 mg/dL, repeat. Once it is back in range, eat a balanced snack or meal with protein and carbs.</li>
+<li><strong>If the person passes out from severe low blood sugar:</strong> CDC says injectable glucagon is the best treatment. Use it if they have a kit and you know how. Then get emergency medical care right away: call {tel("911")}.</li>
+<li><strong>Once they wake up and can swallow,</strong> give a fast-acting sugar such as regular (not diet) soda or fruit juice, then food with long-acting carbs and protein.</li>
+</ol>
+<h3 id="dka">Diabetic ketoacidosis (DKA)</h3>
+<p>DKA happens when blood sugar is very high and insulin is low. It is a medical emergency. <strong>Early signs</strong> are being very thirsty and urinating much more than usual. Worse signs can come quickly: fast, deep breathing, dry skin and mouth, a flushed face, fruity-smelling breath, headache, muscle stiffness or aches, being very tired, nausea and vomiting, and stomach pain. Common causes are illness and missed insulin, a clogged insulin pump or the wrong insulin dose.</p>
+<p><strong>Go to the emergency room or call {tel("911")} right away</strong> if blood sugar stays at 300 mg/dL or above, the breath smells fruity, the person is vomiting and can’t keep food or drinks down, has trouble breathing, or has several signs of DKA.</p>
+
+<h2 id="your-state">Free claim help in your state</h2>
+<p>A county or local veterans service office helps you file a diabetes or Agent Orange claim for free, and VA medical centers and clinics are where diabetes care starts. Choose your state for its veterans offices; the second link lists its VA locations, nearest first:</p>
+{state_claim_links()}
+
+<h2 id="more">More help for some veterans and families</h2>
+<ul>
+<li><strong>Amputation, vision loss or another disability:</strong> <a href="{MOBILITY}">Mobility Talk</a>, our sister guide for people with disabilities, in every state.</li>
+<li><strong>Moms and families:</strong> <a href="{YMT}">Yoga Mom Talk</a>, help for mothers and families.</li>
+<li><strong>Everyday adult life:</strong> <a href="{EARTH_RULES}">Earth Rules</a>, a plain guide to the life skills school should have taught, for any adult.</li>
+<li><strong>Native veterans and families:</strong> <a href="{NINAS_MAP}">Nina’s Map</a>, resources for Native American and Indigenous people.</li>
+<li><strong>Black veterans and families:</strong> <a href="{AFROMAPS}">Afromaps</a>, a free guide for Black communities.</li>
+<li><strong>Insulin prices and how lawmakers voted:</strong> <a href="{EPHRAIMS_LAW}">Ephraim’s Law</a>.</li>
+</ul>
+'''
+
+
 PAGES = {
     'va-health-care.html': {
         'title': 'VA Health Care: Who Qualifies, How to Apply and Priority Groups | VHG',
@@ -633,6 +810,18 @@ PAGES = {
                 ('programs', 'State and county programs'), ('sources', 'Sources')],
         'body': dental_body, 'sources': DENTAL_SOURCES, 'urgent': False, 'checked': CHECKED_DENTAL,
         'card': ('Dental care: Medicare, Medicaid and VA', 'When Medicare pays for dental work, nursing home rules, VA dental and VADIP'),
+    },
+    'diabetes.html': {
+        'title': 'Diabetes Help for Veterans: VA Care, Agent Orange Claims, Ratings and Insulin | VHG',
+        'description': 'For veterans with diabetes and their families: VA diabetes care, Agent Orange claims, how VA rates diabetes, paying for insulin, caregivers and emergencies.',
+        'eyebrow': 'FOR VETERANS, FAMILIES AND CAREGIVERS', 'h1': 'Living with diabetes, or helping someone who is',
+        'intro': 'Practical help for veterans with diabetes and the people who support them: VA care that protects feet and eyes, the Agent Orange claim, how VA rates diabetes, paying for insulin, and the emergencies to know.',
+        'nav': [('#agent-orange', 'Agent Orange claims'), ('#emergencies', 'Emergencies'), ('#related', 'Other topics')],
+        'toc': [('va-care', 'Diabetes care at VA'), ('agent-orange', 'Type 2 diabetes and Agent Orange'), ('rating', 'How VA rates diabetes'),
+                ('medicines', 'Paying for medicines and insulin'), ('caregivers', 'Caring for a veteran'), ('emergencies', 'Know the emergencies'),
+                ('your-state', 'Free claim help in your state'), ('more', 'More help'), ('sources', 'Sources')],
+        'body': diabetes_body, 'sources': DIABETES_SOURCES, 'urgent': False, 'checked': CHECKED_DIABETES,
+        'card': ('Diabetes: care, claims and insulin', 'VA diabetes care, Agent Orange claims, ratings, insulin costs and help for caregivers'),
     },
 }
 
