@@ -277,7 +277,7 @@ for m in re.finditer(r'<a href="([^"]+)" hreflang="en"[^>]*>.*?</a>(.{0,13})', e
     if m[1].startswith('http'):
         assert m[2].startswith(' (en inglés)'), f'{ES}: {m[1]} not marked (en inglés)'
 # Routing: Yoga Mom Talk's Spanish diabetes page, and the English sister pages marked as English.
-for url in [b.YMT_DIABETES_ES, b.MOBILITY_DIABETES, b.EARTH_RULES_DIABETES, b.EPHRAIMS_HELP, b.EPHRAIMS_LAW, b.NINAS_MAP, b.AFROMAPS]:
+for url in [b.YMT_DIABETES_ES, b.MOBILITY_DIABETES_ES, b.EARTH_RULES_DIABETES, b.EPHRAIMS_HELP, b.EPHRAIMS_LAW, b.NINAS_MAP, b.AFROMAPS]:
     assert f'href="{url}"' in es_main, f'{ES}: links {url}'
 # No doses, no unconfirmed VA insulin cap, no top banner; the emergencies sit inside the page.
 assert not re.search(r'\d+\s*(units?|unidades|mg\b|mcg|miligramos?)(?! ?/ ?dL)', es_words), ES + ': no medicine dose numbers'
