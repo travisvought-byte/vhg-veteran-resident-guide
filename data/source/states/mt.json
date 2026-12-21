@@ -7,7 +7,7 @@
  "reviewed_on": "2026-11-16",
  "month_label": "November 16, 2026",
  "template_date": "November 4, 2026",
- "phones_sentence": "Veterans office phones come from the Veterans Affairs Division’s Veteran Services page. Counties without an office show the division’s statewide line and all nine office phones.",
+ "phones_sentence": "Veterans office phones come from the Veterans Affairs Division’s Veteran Services page. Six counties show the office the Montana courts’ county resource guide lists for them; other counties without an office show the division’s statewide line and all nine office phones.",
  "senior_line_id": "mt-adrc",
  "agency": {
   "url": "https://veterans.mt.gov/Veteran-Services/Veteran-Services-Program-Home"
@@ -17,7 +17,7 @@
   "source_title": "Montana Veterans Affairs Division: Veteran Services",
   "review_method": "full_official_page_text",
   "note": "Veteran Service Officers help with VA claims, pension, survivor benefits and appeals at no charge.",
-  "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current official page says which counties each office serves, so the nine counties that hold an office show it, and the other 47 show the division’s statewide line with every office phone.",
+  "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current MVAD page says which counties each office serves, so the nine counties that hold an office show it; six more (Carbon, Chouteau, Liberty, Mineral, Sweet Grass, Valley) show the office the Montana Judicial Branch’s county resource guide lists for them, Ravalli shows its own county office, and the rest show the division’s statewide line with every office phone.",
   "list": [
    {
     "county": "Beaverhead",
@@ -44,7 +44,7 @@
       "review_method": "full_official_page_text",
       "direct_agency_confirmation": false,
       "county_list_source_url": "https://veterans.mt.gov/Veteran-Services/Veteran-Services-Program-Home",
-      "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current official page says which counties each office serves, so the nine counties that hold an office show it, and the other 47 show the division’s statewide line with every office phone. The Crow Tribe Veterans Affairs office (phone and street address) comes from the Crow Tribe Executive Branch's official site, https://www.crow-nsn.gov/veteran-affairs.html, read 2026-12-06; the page prints no hours or service area."
+      "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current MVAD page says which counties each office serves, so the nine counties that hold an office show it; six more (Carbon, Chouteau, Liberty, Mineral, Sweet Grass, Valley) show the office the Montana Judicial Branch’s county resource guide lists for them, Ravalli shows its own county office, and the rest show the division’s statewide line with every office phone. The Crow Tribe Veterans Affairs office (phone and street address) comes from the Crow Tribe Executive Branch's official site, https://www.crow-nsn.gov/veteran-affairs.html, read 2026-12-06; the page prints no hours or service area."
      }
     }
    },
@@ -66,11 +66,24 @@
    },
    {
     "county": "Carbon",
-    "organization": "Montana Veterans Affairs Division (statewide line)",
-    "phone": "406-324-3742",
-    "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
-    "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "record": {
+     "county_type": "county",
+     "phone": "406-248-8579",
+     "organization": "Montana Veterans Affairs Division, Billings Veteran Service Office (serves Carbon County)",
+     "office_type": "state_field_office",
+     "address": "1500 University Dr, College of Education Room 114, Billings, MT 59101",
+     "source_url": "https://courts.mt.gov/external/mediation/forall/carbon.pdf",
+     "source_title": "Montana Judicial Branch: Carbon County Resource Guide (last updated January 2024)",
+     "reviewed_on": "2026-12-21",
+     "contact_status": "official_website",
+     "note": "The Montana courts' Carbon County resource guide lists the division's Billings office for this county. Service officers also hold outreach visits; call ahead. The division's main line is 406-324-3742. Veteran Service Officers help with VA claims, pension, survivor benefits and appeals at no charge.",
+     "evidence": {
+      "review_method": "official_pdf_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://courts.mt.gov/external/mediation/forall/carbon.pdf",
+      "selection": "The Montana Judicial Branch's Carbon County Resource Guide (courts.mt.gov, last updated January 2024; read 2026-12-21) lists the Montana Veterans Affairs Division's Billings office, with the same phone the division's Veteran Services page gives that office, as the county's veterans office. MVAD itself publishes no county assignments (Veteran Services page and 2024 biennial report). Office phone and street address are the division's own, as on the office's home-county card."
+     }
+    }
    },
    {
     "county": "Carter",
@@ -90,11 +103,24 @@
    },
    {
     "county": "Chouteau",
-    "organization": "Montana Veterans Affairs Division (statewide line)",
-    "phone": "406-324-3742",
-    "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
-    "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "record": {
+     "county_type": "county",
+     "phone": "406-452-2265",
+     "organization": "Montana Veterans Affairs Division, Great Falls Veteran Service Office (serves Chouteau County)",
+     "office_type": "state_field_office",
+     "address": "600 Central Ave #418, Great Falls, MT 59401",
+     "source_url": "https://courts.mt.gov/external/mediation/forall/chouteau.pdf",
+     "source_title": "Montana Judicial Branch: Chouteau County Resource Guide (last updated January 2024)",
+     "reviewed_on": "2026-12-21",
+     "contact_status": "official_website",
+     "note": "The Montana courts' Chouteau County resource guide lists the division's Great Falls office for this county. The guide also gives the Havre office, 406-265-4225. Service officers also hold outreach visits; call ahead. The division's main line is 406-324-3742. Veteran Service Officers help with VA claims, pension, survivor benefits and appeals at no charge.",
+     "evidence": {
+      "review_method": "official_pdf_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://courts.mt.gov/external/mediation/forall/chouteau.pdf",
+      "selection": "The Montana Judicial Branch's Chouteau County Resource Guide (courts.mt.gov, last updated January 2024; read 2026-12-21) lists the Montana Veterans Affairs Division's Great Falls office, with the same phone the division's Veteran Services page gives that office, as the county's veterans office. MVAD itself publishes no county assignments (Veteran Services page and 2024 biennial report). Office phone and street address are the division's own, as on the office's home-county card."
+     }
+    }
    },
    {
     "county": "Custer",
@@ -182,7 +208,7 @@
       "review_method": "full_official_page_text",
       "direct_agency_confirmation": false,
       "county_list_source_url": "https://veterans.mt.gov/Veteran-Services/Veteran-Services-Program-Home",
-      "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current official page says which counties each office serves, so the nine counties that hold an office show it, and the other 47 show the division’s statewide line with every office phone. The Blackfeet Nation Veteran Affairs entry comes from the Blackfeet Nation's tribal directory, https://blackfeetnation.com/tribaldirectory/, read 2026-12-06; it lists only the tribal main line, no hours or service area."
+      "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current MVAD page says which counties each office serves, so the nine counties that hold an office show it; six more (Carbon, Chouteau, Liberty, Mineral, Sweet Grass, Valley) show the office the Montana Judicial Branch’s county resource guide lists for them, Ravalli shows its own county office, and the rest show the division’s statewide line with every office phone. The Blackfeet Nation Veteran Affairs entry comes from the Blackfeet Nation's tribal directory, https://blackfeetnation.com/tribaldirectory/, read 2026-12-06; it lists only the tribal main line, no hours or service area."
      }
     }
    },
@@ -243,11 +269,24 @@
    },
    {
     "county": "Liberty",
-    "organization": "Montana Veterans Affairs Division (statewide line)",
-    "phone": "406-324-3742",
-    "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
-    "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "record": {
+     "county_type": "county",
+     "phone": "406-265-4225",
+     "organization": "Montana Veterans Affairs Division, Havre Veteran Service Office (serves Liberty County)",
+     "office_type": "state_field_office",
+     "address": "232 1st St W, Havre, MT 59501",
+     "source_url": "https://courts.mt.gov/external/mediation/forall/liberty.pdf",
+     "source_title": "Montana Judicial Branch: Liberty County Resource Guide (last updated January 2024)",
+     "reviewed_on": "2026-12-21",
+     "contact_status": "official_website",
+     "note": "The Montana courts' Liberty County resource guide lists the division's Havre office for this county. Service officers also hold outreach visits; call ahead. The division's main line is 406-324-3742. Veteran Service Officers help with VA claims, pension, survivor benefits and appeals at no charge.",
+     "evidence": {
+      "review_method": "official_pdf_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://courts.mt.gov/external/mediation/forall/liberty.pdf",
+      "selection": "The Montana Judicial Branch's Liberty County Resource Guide (courts.mt.gov, last updated January 2024; read 2026-12-21) lists the Montana Veterans Affairs Division's Havre office, with the same phone the division's Veteran Services page gives that office, as the county's veterans office. MVAD itself publishes no county assignments (Veteran Services page and 2024 biennial report). Office phone and street address are the division's own, as on the office's home-county card."
+     }
+    }
    },
    {
     "county": "Lincoln",
@@ -283,11 +322,24 @@
    },
    {
     "county": "Mineral",
-    "organization": "Montana Veterans Affairs Division (statewide line)",
-    "phone": "406-324-3742",
-    "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
-    "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "record": {
+     "county_type": "county",
+     "phone": "406-542-2501",
+     "organization": "Montana Veterans Affairs Division, Missoula Veteran Service Office (serves Mineral County)",
+     "office_type": "state_field_office",
+     "address": "1911 Tower St, Missoula, MT 59804",
+     "source_url": "https://courts.mt.gov/external/mediation/forall/mineral.pdf",
+     "source_title": "Montana Judicial Branch: Mineral County Resource Guide (last updated January 2024)",
+     "reviewed_on": "2026-12-21",
+     "contact_status": "official_website",
+     "note": "The Montana courts' Mineral County resource guide lists the division's Missoula office for this county. Service officers also hold outreach visits; call ahead. The division's main line is 406-324-3742. Veteran Service Officers help with VA claims, pension, survivor benefits and appeals at no charge.",
+     "evidence": {
+      "review_method": "official_pdf_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://courts.mt.gov/external/mediation/forall/mineral.pdf",
+      "selection": "The Montana Judicial Branch's Mineral County Resource Guide (courts.mt.gov, last updated January 2024; read 2026-12-21) lists the Montana Veterans Affairs Division's Missoula office, with the same phone the division's Veteran Services page gives that office, as the county's veterans office. MVAD itself publishes no county assignments (Veteran Services page and 2024 biennial report). Office phone and street address are the division's own, as on the office's home-county card."
+     }
+    }
    },
    {
     "county": "Missoula",
@@ -371,14 +423,17 @@
      "source_title": "Ravalli County, Montana: Veterans Services",
      "reviewed_on": "2026-12-01",
      "contact_status": "official_website",
-     "note": "Ravalli County runs its own veterans service center; the county’s directory lists Jamie Smothers under Veterans Services at this number. Call for the office location and hours. The state Veterans Affairs Division also helps at 406-324-3742. Veterans service officers help with VA claims, pension, survivor benefits and appeals at no charge.",
+     "note": "Ravalli County runs its own veterans service center; the county’s directory lists Jamie under Veterans Services at this number. Call for the office location and hours. The state Veterans Affairs Division also helps at 406-324-3742. Veterans service officers help with VA claims, pension, survivor benefits and appeals at no charge.",
      "evidence": {
       "review_method": "full_official_page_text",
       "direct_agency_confirmation": false,
       "county_list_source_url": "https://ravallicounty.gov/566/Veterans-Services",
-      "selection": "Ravalli County’s own Veterans Services page (read in full) gives the Ravalli County Veteran’s Service Center number, and the county staff directory (https://ravallicounty.gov/directory.aspx?EID=62) lists Jamie Smothers under Veterans Services at the same number. Neither page prints a street address or hours. The Montana Veterans Affairs Division publishes no county assignments for its nine offices (Veteran Services page, outreach page, staff directory and office contact sheet all read in full on 2026-12-01)."
+      "selection": "Ravalli County’s own Veterans Services page (read in full) gives the Ravalli County Veteran’s Service Center number, and the county staff directory (https://ravallicounty.gov/directory.aspx?EID=62) lists Jamie (first name only kept) under Veterans Services at the same number. Neither page prints a street address or hours. The Montana Veterans Affairs Division publishes no county assignments for its nine offices (Veteran Services page, outreach page, staff directory and office contact sheet all read in full on 2026-12-01)."
      }
-    }
+    },
+    "contact_first_name": "Jamie",
+    "contact_source_url": "https://ravallicounty.gov/directory.aspx?EID=62",
+    "contact_reviewed_on": "2026-12-01"
    },
    {
     "county": "Richland",
@@ -394,7 +449,8 @@
     "phone": "406-324-3742",
     "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
     "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "note": "No state veteran service office is in this county. The Fort Peck Tribes run their own Veteran Affairs office at 501 Medicine Bear Road, Poplar, MT 59255 (PO Box 1027), 406-768-2445; call to ask whom it serves. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities.",
+    "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current MVAD page says which counties each office serves, so the nine counties that hold an office show it; six more (Carbon, Chouteau, Liberty, Mineral, Sweet Grass, Valley) show the office the Montana Judicial Branch’s county resource guide lists for them, Ravalli shows its own county office, and the rest show the division’s statewide line with every office phone. The Fort Peck Tribes Veteran Affairs office (street address, PO box and phone) comes from the Montana Judicial Branch's Roosevelt County Resource Guide (https://courts.mt.gov/external/mediation/forall/roosevelt.pdf), read 2026-12-21; the guide prints no hours or service area."
    },
    {
     "county": "Rosebud",
@@ -418,7 +474,8 @@
     "phone": "406-324-3742",
     "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
     "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "note": "No state veteran service office is in this county. The Fort Peck Tribes run their own Veteran Affairs office at 501 Medicine Bear Road, Poplar, MT 59255 (PO Box 1027), 406-768-2445; call to ask whom it serves. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities.",
+    "selection": "Montana has no county veterans offices; the Veterans Affairs Division has nine service offices. Phones come from the division’s Veteran Services page (read in full), street addresses from its office contact sheet (https://dma.mt.gov/MVAD/MVAD-Documents/MVAD-Office-Contacts.pdf; read in full) and Butte’s hours from its office page. No current MVAD page says which counties each office serves, so the nine counties that hold an office show it; six more (Carbon, Chouteau, Liberty, Mineral, Sweet Grass, Valley) show the office the Montana Judicial Branch’s county resource guide lists for them, Ravalli shows its own county office, and the rest show the division’s statewide line with every office phone. The Fort Peck Tribes Veteran Affairs office (street address, PO box and phone) comes from the Montana Judicial Branch's Sheridan County Resource Guide (https://courts.mt.gov/external/mediation/forall/sheridan.pdf), read 2026-12-21; the guide prints no hours or service area."
    },
    {
     "county": "Silver Bow",
@@ -439,11 +496,24 @@
    },
    {
     "county": "Sweet Grass",
-    "organization": "Montana Veterans Affairs Division (statewide line)",
-    "phone": "406-324-3742",
-    "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
-    "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "record": {
+     "county_type": "county",
+     "phone": "406-248-8579",
+     "organization": "Montana Veterans Affairs Division, Billings Veteran Service Office (serves Sweet Grass County)",
+     "office_type": "state_field_office",
+     "address": "1500 University Dr, College of Education Room 114, Billings, MT 59101",
+     "source_url": "https://courts.mt.gov/external/mediation/forall/sweetgrass.pdf",
+     "source_title": "Montana Judicial Branch: Sweet Grass County Resource Guide (last updated January 2018)",
+     "reviewed_on": "2026-12-21",
+     "contact_status": "official_website",
+     "note": "The Montana courts' Sweet Grass County resource guide lists the division's Billings office for this county. The guide also gives the Helena office. Service officers also hold outreach visits; call ahead. The division's main line is 406-324-3742. Veteran Service Officers help with VA claims, pension, survivor benefits and appeals at no charge.",
+     "evidence": {
+      "review_method": "official_pdf_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://courts.mt.gov/external/mediation/forall/sweetgrass.pdf",
+      "selection": "The Montana Judicial Branch's Sweet Grass County Resource Guide (courts.mt.gov, last updated January 2018; read 2026-12-21) lists the Montana Veterans Affairs Division's Billings office, with the same phone the division's Veteran Services page gives that office, as the county's veterans office. MVAD itself publishes no county assignments (Veteran Services page and 2024 biennial report). Office phone and street address are the division's own, as on the office's home-county card."
+     }
+    }
    },
    {
     "county": "Teton",
@@ -471,11 +541,24 @@
    },
    {
     "county": "Valley",
-    "organization": "Montana Veterans Affairs Division (statewide line)",
-    "phone": "406-324-3742",
-    "address": "1956 Mt. Majo Street, PO Box 4789, Fort Harrison, MT 59636-4789",
-    "office_type": "statewide",
-    "note": "No veteran service office is in this county. Call the division or the nearest of its nine offices: Belgrade 406-388-4601; Billings 406-248-8579; Butte 406-533-0910; Great Falls 406-452-2265; Havre 406-265-4225; Helena 406-324-4774; Kalispell 406-755-3795; Miles City 406-232-1203; Missoula 406-542-2501. Service officers also hold outreach in more than 47 communities."
+    "record": {
+     "county_type": "county",
+     "phone": "406-265-4225",
+     "organization": "Montana Veterans Affairs Division, Havre Veteran Service Office (serves Valley County)",
+     "office_type": "state_field_office",
+     "address": "232 1st St W, Havre, MT 59501",
+     "source_url": "https://courts.mt.gov/external/mediation/forall/valley.pdf",
+     "source_title": "Montana Judicial Branch: Valley County Resource Guide (last updated January 2024)",
+     "reviewed_on": "2026-12-21",
+     "contact_status": "official_website",
+     "note": "The Montana courts' Valley County resource guide lists the division's Havre office for this county. Service officers also hold outreach visits; call ahead. The division's main line is 406-324-3742. Veteran Service Officers help with VA claims, pension, survivor benefits and appeals at no charge.",
+     "evidence": {
+      "review_method": "official_pdf_text_extract",
+      "direct_agency_confirmation": false,
+      "county_list_source_url": "https://courts.mt.gov/external/mediation/forall/valley.pdf",
+      "selection": "The Montana Judicial Branch's Valley County Resource Guide (courts.mt.gov, last updated January 2024; read 2026-12-21) lists the Montana Veterans Affairs Division's Havre office, with the same phone the division's Veteran Services page gives that office, as the county's veterans office. MVAD itself publishes no county assignments (Veteran Services page and 2024 biennial report). Office phone and street address are the division's own, as on the office's home-county card."
+     }
+    }
    },
    {
     "county": "Wheatland",
@@ -1108,7 +1191,7 @@
    "state veterans offices"
   ]
  ],
- "coverage_scope": "Referral edition. All 56 counties show a Veterans Affairs Division office (nine counties) or its statewide line with every office phone, their Area Agency on Aging, a long-term care ombudsman and a Center for Independent Living.",
+ "coverage_scope": "Referral edition. All 56 counties show a Veterans Affairs Division office (the nine office counties and six more the state courts’ county resource guides assign), Ravalli County’s own office, or the division’s statewide line with every office phone, their Area Agency on Aging, a long-term care ombudsman and a Center for Independent Living.",
  "coverage_note": "Veterans offices come from the Montana Veterans Affairs Division. Area Agencies on Aging come from DPHHS. Centers for Independent Living come from the ILRU national directory and DPHHS. Reviewed November 16, 2026. Contacts are not telephone-confirmed.",
  "share_description": "state veterans offices, Area Agencies on Aging and long-term care ombudsman help across Montana"
 }

@@ -26,9 +26,7 @@ export const STATES=Object.freeze({
   "WI": "Wisconsin",
   "MN": "Minnesota",
   "OR": "Oregon",
-  "LA": "Louisiana",
   "MS": "Mississippi",
-  "SD": "South Dakota",
   "DE": "Delaware",
   "CT": "Connecticut",
   "AR": "Arkansas",
@@ -52,11 +50,13 @@ export const STATES=Object.freeze({
   "VT": "Vermont",
   "RI": "Rhode Island",
   "HI": "Hawaii",
-  "MT": "Montana",
   "AL": "Alabama",
   "NV": "Nevada",
   "NM": "New Mexico",
-  "ID": "Idaho"
+  "LA": "Louisiana",
+  "MT": "Montana",
+  "ID": "Idaho",
+  "SD": "South Dakota"
 });
 export const STATE_FILES=Object.freeze({
   "OH": [
@@ -159,17 +159,9 @@ export const STATE_FILES=Object.freeze({
     "data/public/oregon-resources.json",
     "data/public/oregon-county-veterans-offices.json"
   ],
-  "LA": [
-    "data/public/louisiana-resources.json",
-    "data/public/louisiana-county-veterans-offices.json"
-  ],
   "MS": [
     "data/public/mississippi-resources.json",
     "data/public/mississippi-county-veterans-offices.json"
-  ],
-  "SD": [
-    "data/public/south-dakota-resources.json",
-    "data/public/south-dakota-county-veterans-offices.json"
   ],
   "DE": [
     "data/public/delaware-resources.json",
@@ -263,10 +255,6 @@ export const STATE_FILES=Object.freeze({
     "data/public/hawaii-resources.json",
     "data/public/hawaii-county-veterans-offices.json"
   ],
-  "MT": [
-    "data/public/montana-resources.json",
-    "data/public/montana-county-veterans-offices.json"
-  ],
   "AL": [
     "data/public/alabama-resources.json",
     "data/public/alabama-county-veterans-offices.json"
@@ -279,9 +267,21 @@ export const STATE_FILES=Object.freeze({
     "data/public/new-mexico-resources.json",
     "data/public/new-mexico-county-veterans-offices.json"
   ],
+  "LA": [
+    "data/public/louisiana-resources.json",
+    "data/public/louisiana-county-veterans-offices.json"
+  ],
+  "MT": [
+    "data/public/montana-resources.json",
+    "data/public/montana-county-veterans-offices.json"
+  ],
   "ID": [
     "data/public/idaho-resources.json",
     "data/public/idaho-county-veterans-offices.json"
+  ],
+  "SD": [
+    "data/public/south-dakota-resources.json",
+    "data/public/south-dakota-county-veterans-offices.json"
   ]
 });
 export const localityLabel=row=>row?(["independent_city","statewide","borough","census_area","city_and_county"].includes(row.county_type)?row.county:row.county+(row.county_type==="parish"?" Parish":" County")):"";
