@@ -91,3 +91,22 @@ the few needs most people come for and give each office call and directions butt
   but does not show never dates it. A page that shows no such date (sharing kits, hubs, About pages) gets no `lastmod`
   rather than a made-up one, as on findbingo.org. Rechecking a listing moves its pages' dates on the next build.
 - Test: `tests/sitemap_dates.py` (in the Validate workflow).
+
+## Each office's own page (December 21, 2026)
+
+Find Bingo gives every hall its own page; the guide does the same for every county and local veterans office
+(`counties/<st>/<county>.html`, `scripts/build_county_pages.py`, from the same office files the state pages use).
+
+- The office card shows the phone, "Ask for:" where the record names a first name, the address, hours, website and
+  note, then every source the record keeps (the listing, the office-details page, the street-address listing, the page
+  naming who to ask for), each with the date it was checked. The sitemap's lastmod is the newest of the dates shown.
+- A published street address gets "Directions to this office" and "See it on OpenStreetMap"; a post office box or a
+  mailing address gets neither (`street_text`, the same rule as `directionsURL` in `assets/guide-runtime.js`).
+- Branch offices (`other_offices`) and other published numbers (`alternate_offices`, `published_alternate_*`) show
+  under "Other offices and numbers". Names of people other than the first name to ask for are never shown.
+- "Veterans offices in counties near …" lists the five nearest other counties of the same state, measured between the
+  county points in `data/public/us-county-points.json`.
+- Structured data: GovernmentOffice with a PostalAddress (street, town, state, ZIP) where the address reads that way,
+  the phone, an OpenStreetMap link and the county served.
+- Every state page's office card links the office's page (`officePageURL` in `assets/guide-runtime.js`).
+- Test: `tests/office_pages.py` (every record, in CI) and `tests/office-directions.cjs` (part of `npm test`).
