@@ -214,6 +214,101 @@ for s in registry:
 for page in ['toxic-exposure.html', 'va-claims-appeals.html']:
     assert 'href="diabetes.html"' in (ROOT / page).read_text(encoding='utf-8'), page + ' links to diabetes.html'
 
+# Diabetes in Spanish (es/diabetes.html): the whole topic, paired with the English page by hreflang both ways, every
+# section, date and phone the English page has, the 7913 criteria in the regulation's English words beside a translation
+# labeled as ours, official Spanish sources where VA, CDC and Medicare publish them and English pages marked, no doses,
+# the emergencies inside the page, every in-guide link resolving, the sitemap, the language links and the Spanish routing.
+ES = b.ES_DIABETES
+es_html = (ROOT / ES).read_text(encoding='utf-8')
+es_main = es_html[es_html.index('<main'):es_html.index('</main>')]
+es_words = words_of(es_main)
+assert '<html lang="es">' in es_html and es_html.count('<h1>') == 1, ES + ': Spanish, one heading'
+assert f'<link rel="canonical" href="{b.BASE_URL}{ES}">' in es_html, ES + ': canonical'
+for html_, name in ((es_html, ES), (dhtml, 'diabetes.html')):
+    for lang, url in (('en', b.BASE_URL + 'diabetes.html'), ('es', b.BASE_URL + ES), ('x-default', b.BASE_URL + 'diabetes.html')):
+        assert f'<link rel="alternate" hreflang="{lang}" href="{url}">' in html_, f'{name}: hreflang {lang}'
+assert '<a href="es/diabetes.html" hreflang="es" lang="es">Español</a>' in dhtml, 'diabetes.html: language link'
+assert '<a href="../diabetes.html" hreflang="en" lang="en">English</a>' in es_html, ES + ': language link'
+assert 'href="diabetes.html"' in (ROOT / 'es/index.html').read_text(encoding='utf-8'), 'es/index.html links the Spanish diabetes page'
+assert f'<loc>{b.BASE_URL}{ES}</loc>' in sitemap, ES + ': in the sitemap'
+assert 'assets/analytics.js' in es_html and 'Informe un problema con esta página' in es_html, ES + ': counter and report path'
+levels = [int(h) for h in re.findall(r'<h([1-6])\b', es_html)]
+assert all(b2 - a2 <= 1 for a2, b2 in zip(levels, levels[1:])), ES + ': no skipped heading levels'
+for section in SECTIONS['diabetes.html'] + ['related', 'sources']:
+    assert f'id="{section}"' in es_main, f'{ES}: section {section}'
+for h2 in re.findall(r'<h2 id="(?!related|sources)[^"]*">(.*?)</h2>', es_main):
+    assert h2.startswith('<svg class="vi"') and 'aria-hidden="true"' in h2, f'{ES}: heading symbol on {words_of(h2)!r}'
+assert re.search(r'<figure class="vz[^"]*" aria-labelledby="[^"]+"><figcaption id=', es_main), ES + ': one captioned figure'
+for fact in ['casi el 25 por ciento de los pacientes del VA', 'PAVE, Prevention of Amputation in Veterans Everywhere',
+             'por lo menos una vez al año', 'remisión al cuidado de la vista cada año', 'TeleEye', '38 CFR 3.309(e)',
+             'por lo menos un 10%', 'del 9 de enero de 1962 al 7 de mayo de 1975', 'del 1 de septiembre de 1967 al 31 de agosto de 1971',
+             'del 9 de enero de 1962 al 30 de junio de 1976', 'del 1 de diciembre de 1965 al 30 de septiembre de 1969',
+             'del 16 de abril al 30 de abril de 1969', 'del 9 de enero de 1962 al 31 de julio de 1980',
+             'del 1 de enero de 1972 al 30 de septiembre de 1977', 'código de diagnóstico 7913', 'traducción nuestra',
+             'evalúe por separado las complicaciones compensables de la diabetes', '$700', 'no más de $35',
+             'Programa de Servicios Generales de Apoyo al Cuidador', '1-855-260-3274', '800-698-2411',
+             'latidos rápidos del corazón, temblores, sudoración', 'el glucagón inyectable es la mejor forma de tratarlo',
+             'aliento con olor a fruta', 'se mantiene en 300 mg/dL o más']:
+    assert fact.lower() in es_words.lower(), f'{ES}: the page says {fact!r}'
+# The regulation's own English words for every rating, each beside its translation, and the translation labeled.
+for rating, en, es in b.RATING_7913:
+    assert f'<tr><td>{rating}</td><td lang="en">{en}</td><td>{es}</td></tr>' in es_main, f'{ES}: rating {rating}'
+    assert f'<tr><td>{rating}</td><td>{en}</td></tr>' in dhtml, f'diabetes.html: rating {rating} in the regulation\'s words'
+assert 'Traducción al español (nuestra, no oficial)' in es_main, ES + ': translation labeled'
+# Sources: every one official (or a drugmaker's own page), dated; Spanish pages for VA, CDC and Medicare where they
+# exist; every English page marked "(en inglés)" and hreflang="en".
+srcs = es_main[es_main.index('id="sources"'):]
+assert b.CHECKED_DIABETES_ES in srcs, ES + ': sources give the date read'
+langs = {lang for _, _, lang in b.DIABETES_ES_SOURCES}
+assert langs == {'es', 'en'}
+for label, url, lang in b.DIABETES_ES_SOURCES:
+    assert official(url) or url in b.MAKER, f'{ES}: unofficial source {url}'
+    m = re.search(r'<a href="' + re.escape(url.replace('&', '&amp;')) + r'"([^>]*)>.*?</a>( \(en inglés\))?', srcs)
+    assert m, f'{ES}: cites {url}'
+    assert (lang == 'en') == bool(m[2]) == ('hreflang="en"' in m[1]), f'{ES}: {url} marked wrong'
+for url in ['https://www.cdc.gov/diabetes/es/about/acerca-de-los-niveles-bajos-de-azucar-en-la-sangre-hipoglucemia.html',
+            'https://www.cdc.gov/diabetes/es/about/acerca-de-la-cetoacidosis-diabetica.html', 'https://es.medicare.gov/coverage/insulin',
+            'https://www.va.gov/resources/the-pact-act-and-your-va-benefits-esp/']:
+    assert any(u == url and lang == 'es' for _, u, lang in b.DIABETES_ES_SOURCES), f'{ES}: Spanish source {url}'
+for url in re.findall(r'href="(https?://[^"]+)"', es_main):
+    url = unescape(url)
+    assert official(url) or url in b.SISTER or url in b.MAKER, f'{ES}: outside link {url}'
+for m in re.finditer(r'<a href="([^"]+)" hreflang="en"[^>]*>.*?</a>(.{0,13})', es_main):
+    if m[1].startswith('http'):
+        assert m[2].startswith(' (en inglés)'), f'{ES}: {m[1]} not marked (en inglés)'
+# Routing: Yoga Mom Talk's Spanish diabetes page, and the English sister pages marked as English.
+for url in [b.YMT_DIABETES_ES, b.MOBILITY_DIABETES, b.EARTH_RULES_DIABETES, b.EPHRAIMS_HELP, b.EPHRAIMS_LAW, b.NINAS_MAP, b.AFROMAPS]:
+    assert f'href="{url}"' in es_main, f'{ES}: links {url}'
+# No doses, no unconfirmed VA insulin cap, no top banner; the emergencies sit inside the page.
+assert not re.search(r'\d+\s*(units?|unidades|mg\b|mcg|miligramos?)(?! ?/ ?dL)', es_words), ES + ': no medicine dose numbers'
+assert 'id="urgent-help"' not in es_html and not re.search(r'<(section|div)[^>]*class="[^"]*\b(notice|alert|banner)\b',
+                                                          es_html[:es_html.index('<main')]), ES + ': no banner'
+assert es_main.index('id="emergencies"') > len(es_main) // 2, ES + ': emergencies low on the page'
+# Every state's county offices, and every in-guide link resolves (relative to es/).
+for s in registry:
+    assert f'href="../counties/{s["code"].lower()}/"' in es_main, f'{ES}: county offices for {s["name"]}'
+for href in set(re.findall(r'href="([^"]+)"', es_html)):
+    href = unescape(href)
+    if re.match(r'(https?:|mailto:|tel:|sms:)', href):
+        continue
+    target, _, anchor = href.partition('#')
+    target = target.split('?')[0]
+    file = ES if target == '' else str((Path('es') / target).as_posix())
+    parts = []
+    for part in file.split('/'):
+        if part == '..':
+            parts.pop()
+        elif part not in ('', '.'):
+            parts.append(part)
+    file = '/'.join(parts)
+    if target.endswith('/') or target in ('./', ''):
+        file = (file + '/index.html') if target else ES
+    if target == './':
+        file = 'es/index.html'
+    assert (ROOT / file).is_file(), f'{ES}: missing page {href}'
+    if anchor:
+        assert f'id="{anchor}"' in (ROOT / file).read_text(encoding='utf-8'), f'{ES}: missing anchor {href}'
+
 # Toxic exposure: the Gulf War illness, K2 and Red Hill section, with VA sources read November 30, 2026.
 toxic = (ROOT / 'toxic-exposure.html').read_text(encoding='utf-8')
 tmain = toxic[toxic.index('<main'):toxic.index('</main>')]
@@ -233,4 +328,4 @@ assert 'href="#gulf-k2-red-hill"' in toxic, 'toxic table of contents lists the n
 
 print(f'PASS veteran topics: {len(b.PAGES)} pages, {sum(len(p["sources"]) for p in b.PAGES.values())} official sources, '
       f'listed on {len(registry)} state guides and in the sitemap; homeless page links {len(registry)} state housing lists; '
-      'toxic exposure has its Gulf War, K2 and Red Hill section.')
+      'toxic exposure has its Gulf War, K2 and Red Hill section; diabetes is in Spanish too.')
