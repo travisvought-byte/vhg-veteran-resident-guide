@@ -1,5 +1,5 @@
 {
-  "about": "Listings kept in the data with every field, but left off every page, map, hall page, sitemap, game, list and download the guide and Find Bingo build: the owner's own calls, and halls whose state license is no longer active (owner's standing rule, December 20, 2026: take down what has passed). Each entry says why, with the official source and the date it was read. To show a listing again, delete its entry here (or set \"hidden\": false) and rebuild with python3 scripts/build_public.py.",
+  "about": "Listings kept in the data with every field, but left off every page, map, hall page, sitemap, game, list and download the guide and Find Bingo build: the owner's own calls, and halls whose state license is no longer active (owner's standing rule, December 20, 2026: take down what has passed). Each entry says why, with the official source and the date it was read. To show a listing again, delete its entry here (or set \"hidden\": false) and rebuild with python3 scripts/build_public.py. A seasonal listing gets an entry with \"starts_on\": the day after its season ends, so it stays up while the season runs and comes down on its own.",
   "hidden": [
     {
       "hidden": true,
@@ -131,6 +131,26 @@
         "read_on": "2026-12-20"
       },
       "note": "The state search read December 20, 2026 (2,908 licensed occasions, every search complete) lists no bingo occasion for Racine County Cio Building Fund Inc anywhere. On November 23, 2026 it listed some Thursday 11:00 AM and 1:45 PM occasions at the Racine Labor Center, 2100 Layard Ave. The Racine Explorer & Scout Drum & Bugle Corps games at the same hall stay listed. Show it again if the fund licenses new occasions."
+    },
+    {
+      "hidden": true,
+      "name": "Mecklenburg County Park and Recreation Winter 2026 bingo programs (Charlotte and Huntersville, North Carolina)",
+      "state": "NC",
+      "ids": [
+        "nc-charlotte-arbor-glen-outreach-center",
+        "nc-charlotte-amay-james-recreation-center",
+        "nc-charlotte-eastway-regional-recreation-center",
+        "nc-huntersville-david-b-waymer-recreation-center",
+        "nc-charlotte-mallard-creek-recreation-center"
+      ],
+      "since": "2026-12-21",
+      "starts_on": "2027-03-01",
+      "reason": "season_ended",
+      "source": {
+        "label": "Mecklenburg County Park and Recreation activity pages (Winter 2026 program listings, December 2026 to February 2027)",
+        "read_on": "2026-12-20"
+      },
+      "note": "Seasonal programs: listed while the winter session runs and taken down after it ends (owner's standing rule: take down what has passed). If the county lists a spring session, re-read its pages, update the sessions and remove this entry."
     }
   ]
 }
