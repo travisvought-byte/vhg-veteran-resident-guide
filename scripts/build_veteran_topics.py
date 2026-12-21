@@ -573,10 +573,13 @@ MOBILITY_EQUIPMENT = MOBILITY + 'free-medical-equipment.html'
 MOBILITY_RESPITE = MOBILITY + 'caregiver-respite.html'
 YMT_TAKE_CARE = YMT + 'help.html#take-care'
 EARTH_RULES = 'https://earthrules.org/'
+EARTH_RULES_DIABETES = EARTH_RULES + 'diabetes.html'
+MOBILITY_DIABETES = MOBILITY + 'diabetes-disability.html'
+YMT_DIABETES = YMT + 'help/diabetes.html'
 NINAS_MAP = 'https://ninas-map.com/'
 AFROMAPS = 'https://afromaps.org/'
 SISTER |= {EPHRAIMS_LAW, EPHRAIMS_HELP, MOBILITY, MOBILITY_VISION, MOBILITY_EQUIPMENT, MOBILITY_RESPITE, YMT, YMT_TAKE_CARE,
-           EARTH_RULES, NINAS_MAP, AFROMAPS}
+           EARTH_RULES, NINAS_MAP, AFROMAPS, EARTH_RULES_DIABETES, MOBILITY_DIABETES, YMT_DIABETES}
 LILLY = 'https://insulinaffordability.lilly.com/'
 NOVO = 'https://www.novocare.com/diabetes/help-with-costs/help-with-insulin-costs.html'
 # A drugmaker's own page is the primary source for its own program (tests/veteran_topics.py allows these two).
@@ -721,9 +724,9 @@ def diabetes_body():
 
 <h2 id="more">More help for some veterans and families</h2>
 <ul>
-<li><strong>Amputation, vision loss or another disability:</strong> <a href="{MOBILITY}">Mobility Talk</a>, our sister guide for people with disabilities, in every state.</li>
-<li><strong>Moms and families:</strong> <a href="{YMT}">Yoga Mom Talk</a>, help for mothers and families.</li>
-<li><strong>Everyday adult life:</strong> <a href="{EARTH_RULES}">Earth Rules</a>, a plain guide to the life skills school should have taught, for any adult.</li>
+<li><strong>Amputation, vision loss or another disability:</strong> <a href="{MOBILITY_DIABETES}">Mobility Talk: Diabetes and disability</a>, from foot care and amputation to vision loss, Social Security and each state's job help, or <a href="{MOBILITY}">all of Mobility Talk</a>.</li>
+<li><strong>Moms and families:</strong> <a href="{YMT_DIABETES}">Yoga Mom Talk: Diabetes in the family</a>, for a child with type 1, school rights, camps and gestational diabetes.</li>
+<li><strong>Everyday adult life:</strong> <a href="{EARTH_RULES_DIABETES}">Earth Rules: Diabetes</a>, the everyday basics for any adult, from getting tested to work and travel rights.</li>
 <li><strong>Native veterans and families:</strong> <a href="{NINAS_MAP}">Nina’s Map</a>, resources for Native American and Indigenous people.</li>
 <li><strong>Black veterans and families:</strong> <a href="{AFROMAPS}">Afromaps</a>, a free guide for Black communities.</li>
 <li><strong>Insulin prices and how lawmakers voted:</strong> <a href="{EPHRAIMS_LAW}">Ephraim’s Law</a>.</li>
