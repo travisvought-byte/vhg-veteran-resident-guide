@@ -13,10 +13,20 @@ function directionsURL(address,state){
  if(state&&!/\b[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?$/.test(text))text+=', '+state;
  return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(text);
 }
+// Each county office has its own page (scripts/build_county_pages.py, December 21, 2026): the card links it. The
+// address is the county's label made into a slug, the same rule as label() and slug() there (tests/office_pages.py).
+function officePageURL(c,state){
+ if(!c||!c.county||!state)return '';
+ const name=String(c.county).trim(),kind=c.county_type||'county';
+ const full=kind==='parish'?(name.endsWith('Parish')?name:name+' Parish'):['borough','census_area','city_and_county','independent_city','statewide'].includes(kind)||/\b(County|City|Borough|Parish)$/.test(name)?name:name+' County';
+ const slug=full.toLowerCase().replace(/&/g,' and ').replace(/[’'.]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+ return slug?'counties/'+String(state).toLowerCase()+'/'+slug+'.html':'';
+}
 function withDirections(html,c){
- const url=directionsURL(c&&c.address,c&&c.state);
- if(!url)return html;
- const extra=(html.includes(esc(c.address))?'':'<p>'+esc(c.address)+'</p>')+'<p class="office-actions"><a class="directions" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Directions to this office<span class="sr-only"> (opens a map)</span></a></p>';
+ const url=directionsURL(c&&c.address,c&&c.state),page=officePageURL(c,typeof STATE==='string'?STATE:'');
+ if(!url&&!page)return html;
+ const links=[url?'<a class="directions" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Directions to this office<span class="sr-only"> (opens a map)</span></a>':'',page?'<a class="office-page" href="'+esc(page)+'">This office’s page: map and nearby offices</a>':''].filter(Boolean).join(' · ');
+ const extra=(url&&!html.includes(esc(c.address))?'<p>'+esc(c.address)+'</p>':'')+'<p class="office-actions">'+links+'</p>';
  const end=html.lastIndexOf('</article>');
  return end<0?html+extra:html.slice(0,end)+extra+html.slice(end);
 }

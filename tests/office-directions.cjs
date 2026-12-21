@@ -17,6 +17,9 @@ for(const [state,county,want] of [['CO','Adams','11860 Pecos Street, Suite 2300,
   if(want===null)assert(!link,state+': no address, no directions');
   else{assert.equal(new URL(link.href).searchParams.get('destination'),want,state+' directions');assert(card.textContent.includes(want.split(',')[0]),state+' address shown');assert.equal(link.target,'_blank')}
   assert(card.querySelector('a.phone[href^="tel:"]'),state+' tap to call');
+  // Every card links the office's own page (scripts/build_county_pages.py), with or without a street address.
+  const own=card.querySelector('a.office-page');assert(own,state+' office page link');
+  assert.equal(own.getAttribute('href'),'counties/'+state.toLowerCase()+'/'+county.toLowerCase()+'-county.html',state+' office page');assert(fs.existsSync(root+'/'+own.getAttribute('href')),state+' office page exists');
   assert.equal(va.getAttribute('href'),'va-locations/'+state.toLowerCase()+'/',state+' VA locations');
 }
-console.log('PASS: office directions from published street addresses only, tap-to-call on every card, Start here follows the state.');
+console.log('PASS: office directions from published street addresses only, tap-to-call and the office’s own page on every card, Start here follows the state.');
