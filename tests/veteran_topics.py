@@ -115,7 +115,7 @@ MUST_LINK = {
     'dental-care.html': ['counties/', 'elder-abuse.html', 'opportunities/oh/franklin-county-vsc-dental.html', b.MOBILITY_DENTAL],
     'diabetes.html': ['va-health-care.html', 'toxic-exposure.html#agent-orange', 'va-claims-appeals.html#step-itf',
                       'va-claims-appeals.html#supplemental', 'survivors.html', 'counties/oh/', 'va-locations/oh/', b.EPHRAIMS_HELP,
-                      b.EPHRAIMS_LAW, b.MOBILITY, b.MOBILITY_VISION, b.MOBILITY_EQUIPMENT, b.MOBILITY_RESPITE, b.YMT, b.EARTH_RULES,
+                      b.EPHRAIMS_LAW, b.MOBILITY, b.MOBILITY_VISION, b.MOBILITY_EQUIPMENT, b.MOBILITY_RESPITE, b.YMT_DIABETES, b.EARTH_RULES_DIABETES, b.MOBILITY_DIABETES,
                       b.NINAS_MAP, b.AFROMAPS],
 }
 
